@@ -54,13 +54,11 @@ async function loadLeaderboard(){
   leaderboardMessage(error.message?.includes('مهلة')?'الاتصال بـ Supabase تأخر أكثر من 10 ثوانٍ. اضغط تحديث وحاول مرة أخرى.':'تعذر تحميل المتصدرين: '+(error.message||'خطأ غير معروف'));
  }finally{clearTimeout(timer)}
 }
-async function ensureLeaderboardUser(){
+async function ensureLeaderboardUser(displayName){
  if(!sb)throw new Error('Supabase unavailable');
  let {data:{session}}=await sb.auth.getSession();
  if(!session){const result=await sb.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session}
  const user=session.user;
- let displayName=localStorage.getItem('mathvoroDisplayName');
- if(!displayName){displayName=prompt('اختر اسمًا يظهر في قائمة المتصدرين (من 2 إلى 20 حرفًا):')||'لاعب';displayName=displayName.trim().slice(0,20);if(displayName.length<2)displayName='لاعب';localStorage.setItem('mathvoroDisplayName',displayName)}
  const {error}=await sb.from('player_profiles').upsert({user_id:user.id,display_name:displayName},{onConflict:'user_id'});
  if(error)throw error;
  return user.id;
@@ -68,11 +66,18 @@ async function ensureLeaderboardUser(){
 async function recordLeaderboardWin(){
  if(dateKey!==localDate)return;
  try{
-  const userId=await ensureLeaderboardUser();
+  let displayName=localStorage.getItem('mathvoroDisplayName');
+  if(!displayName){
+   displayName=prompt('اختر اسمًا يظهر في قائمة المتصدرين (من 2 إلى 20 حرفًا):')||'لاعب';
+   displayName=displayName.trim().slice(0,20);
+   if(displayName.length<2)displayName='لاعب';
+   localStorage.setItem('mathvoroDisplayName',displayName);
+  }
+  const userId=await ensureLeaderboardUser(displayName);
   const {error}=await sb.from('player_wins').insert({user_id:userId,puzzle_date:dateKey,mode});
   if(error&&error.code!=='23505')throw error;
   await loadLeaderboard();
- }catch(error){console.error('Leaderboard win save failed:',error);msg('تعذر تسجيل الفوز في المتصدرين.')}
+ }catch(error){console.error('Leaderboard win save failed:',error);msg('تعذر تسجيل الفوز في المتصدرين: '+(error.message||'خطأ غير معروف'))}
 }
 window.mathvoroLeaderboard=function(modeName){
  leaderboardMode=modeName==='weekly'?'weekly':modeName==='all_time'?'all_time':'daily';
