@@ -72,7 +72,15 @@ async function recordLeaderboardWin(){
 }
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- $('.leader-tab').forEach(button=>button.onclick=()=>{$('.leader-tab').forEach(b=>b.classList.remove('active'));button.classList.add('active');leaderboardMode=button.dataset.board;loadLeaderboard()});
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('.leader-tab');
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  $('.leader-tab').forEach(b=>b.classList.toggle('active',b===button));
+  leaderboardMode=button.dataset.board||'daily';
+  loadLeaderboard();
+ },true);
  $('#refreshLeaderboard')?.addEventListener('click',loadLeaderboard);
  loadLeaderboard();
 }
