@@ -70,25 +70,22 @@ async function recordLeaderboardWin(){
   await loadLeaderboard();
  }catch(error){console.error('Leaderboard win save failed:',error);msg('تعذر تسجيل الفوز في المتصدرين.')}
 }
+window.mathvoroLeaderboard=function(modeName){
+ leaderboardMode=modeName==='weekly'?'weekly':modeName==='all_time'?'all_time':'daily';
+ $$('.leader-tab').forEach(tab=>{
+  const active=tab.dataset.board===leaderboardMode;
+  tab.classList.toggle('active',active);
+  tab.setAttribute('aria-selected',String(active));
+ });
+ leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
+ loadLeaderboard();
+};
+window.mathvoroLeaderboardRefresh=function(){
+ leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
+ loadLeaderboard();
+};
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- $$('.leader-tab').forEach(button=>{
-  button.onclick=function(){
-   leaderboardMode=this.dataset.board||'daily';
-   $$('.leader-tab').forEach(tab=>{
-    const active=tab===this;
-    tab.classList.toggle('active',active);
-    tab.setAttribute('aria-selected',String(active));
-   });
-   leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
-   loadLeaderboard();
-  };
- });
- const refresh=$('#refreshLeaderboard');
- if(refresh)refresh.onclick=function(){
-  leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
-  loadLeaderboard();
- };
  loadLeaderboard();
 }
 
