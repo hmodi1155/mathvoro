@@ -4,7 +4,7 @@ const defaults={date:'',mode:'daily',practice:false,streak:0,maxStreak:0,played:
 let stored={};
 try{stored=JSON.parse(localStorage.getItem('cipherState')||'{}')||{}}catch{stored={}}
 const state={...defaults,...stored,games:stored.games&&typeof stored.games==='object'?stored.games:{},dist:Array.isArray(stored.dist)?stored.dist:defaults.dist};
-let mode='daily', target='', guess='', row=0, over=false, lang='ar';
+let mode='daily', target='', guess='', row=0, over=false, lang=window.mathvoroLanguage||document.documentElement.lang||'ar';
 let quickMode=false,quickStartedAt=0,quickTimerHandle=null,quickSolved=0,quickFailed=0,quickLastTarget='',quickSessionKey='',quickUsedTargets=new Set();
 const today=new Date(); const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'); const params=new URLSearchParams(location.search); const requestedDate=params.get('challengeDate'); const dateKey=requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate:localDate; const requestedMode=params.get('mode'); if(requestedMode==='genius'||requestedMode==='daily') mode=requestedMode; if(requestedDate) state.practice=false; const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function buildEquationPools(){
