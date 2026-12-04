@@ -68,7 +68,27 @@ const LAST_PLAYER_KEY='mathvoro_last_player';
 function playerStatsKey(name){return 'mathvoro_profile_'+encodeURIComponent(String(name||'').trim().toLowerCase())}
 function currentPlayerStats(){return {wins:Number(state.wins)||0,played:Number(state.played)||0,streak:Number(state.streak)||0,maxStreak:Number(state.maxStreak)||0,dist:Array.isArray(state.dist)?state.dist.slice():[0,0,0,0,0,0]}}
 function saveNamedPlayerStats(name){const clean=String(name||'').trim();if(!clean)return;try{localStorage.setItem(LAST_PLAYER_KEY,clean);localStorage.setItem(playerStatsKey(clean),JSON.stringify(currentPlayerStats()))}catch(e){console.warn('Player profile save failed',e)}}
-function restoreNamedPlayerStats(){let name='';try{name=localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||''}catch{}if(!name)return '';try{const raw=localStorage.getItem(playerStatsKey(name));if(raw){const p=JSON.parse(raw);state.wins=Number(p.wins)||0;state.played=Number(p.played)||0;state.streak=Number(p.streak)||0;state.maxStreak=Number(p.maxStreak)||0;state.dist=Array.isArray(p.dist)?p.dist:[0,0,0,0,0,0]}else saveNamedPlayerStats(name);localStorage.setItem('mathvoroDisplayName',name)}catch(e){console.warn('Player profile restore failed',e)}return name}
+function restoreNamedPlayerStats(){
+ let name='';
+ try{name=(localStorage.getItem(LAST_PLAYER_KEY)||'').trim()||(localStorage.getItem('mathvoroDisplayName')||'').trim()||(readPlayerCookie('mv_player_name')||'').trim()}catch{}
+ // Recover the saved player name from the per-player stats key if the name keys are missing.
+ if(!name){try{const key=Object.keys(localStorage).find(k=>k.startsWith('mathvoro_profile_'));if(key)name=decodeURIComponent(key.slice('mathvoro_profile_'.length))}catch{}}
+ if(!name)return '';
+ try{
+  const raw=localStorage.getItem(playerStatsKey(name));
+  if(raw){
+   const p=JSON.parse(raw);
+   state.wins=Number(p.wins)||0;state.played=Number(p.played)||0;state.streak=Number(p.streak)||0;state.maxStreak=Number(p.maxStreak)||0;
+   state.dist=Array.isArray(p.dist)?p.dist:[0,0,0,0,0,0];
+  }
+  // Always restore both identity keys, not only when creating a new stats record.
+  localStorage.setItem(LAST_PLAYER_KEY,name);
+  localStorage.setItem('mathvoroDisplayName',name);
+  const code=localStorage.getItem('mathvoroPlayerCode')||readPlayerCookie('mv_player_code')||'';
+  if(code&&!localStorage.getItem('mathvoroPlayerCode'))localStorage.setItem('mathvoroPlayerCode',code);
+ }catch(e){console.warn('Player profile restore failed',e)}
+ return name;
+}
 function leaderboardMessage(text){const el=$('#leaderboardStatus');if(el)el.textContent=text}
 function renderLeaderboard(rows){
  const list=$('#leaderboardList');if(!list)return;list.innerHTML='';
