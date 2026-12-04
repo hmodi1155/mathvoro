@@ -123,7 +123,10 @@ async function restoreLeaderboardName(){
    renderPlayerProfile();
    return savedName.trim();
   }
- }catch(error){console.warn('Could not restore leaderboard name:',error)}
+ }catch(error){
+  console.warn('Could not restore leaderboard name:',error);
+  leaderboardMessage('تعذر استرجاع ملف اللاعب: '+(error.message||'تحقق من اتصال قاعدة البيانات'));
+ }
  return '';
 }
 function renderPlayerProfile(){
