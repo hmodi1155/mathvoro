@@ -62,3 +62,6 @@
  .tabs>.practice input{margin:0}
 }
 .language-select{appearance:auto;max-width:142px;min-width:100px;cursor:pointer;font-size:13px}.language-select:focus{outline:2px solid var(--mint);outline-offset:2px}[dir="ltr"] .practice{margin-left:auto;margin-right:0}[dir="ltr"] .profile-id{text-align:left}[dir="ltr"] blockquote{border-right:0;border-left:3px solid var(--mint)}[dir="ltr"] .rule-grid b{margin-left:0;margin-right:8px}
+
+/* Use the English guide as a readable fallback for additional locales until translated editorial pages are published. */
+html:not([lang="ar"]) .content-wrap .lang-ar{display:none!important}html:not([lang="ar"]) .content-wrap .lang-en{display:grid!important}
