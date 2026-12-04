@@ -72,23 +72,28 @@ async function recordLeaderboardWin(){
 }
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- // Capture leaderboard clicks at document level so other handlers cannot swallow them.
  document.addEventListener('click',event=>{
-  const button=event.target instanceof Element?event.target.closest('.leader-tab'):null;
-  if(!button)return;
+  const target=event.target;
+  if(!(target instanceof Element))return;
+  const tab=target.closest('.leader-tab');
+  const refreshButton=target.closest('#refreshLeaderboard');
+  if(!tab&&!refreshButton)return;
   event.preventDefault();
   event.stopPropagation();
-  leaderboardMode=button.dataset.board||'daily';
-  $('.leader-tab').forEach(tab=>{
-   const active=tab===button;
-   tab.classList.toggle('active',active);
-   tab.setAttribute('aria-selected',String(active));
+  if(refreshButton){
+   leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
+   loadLeaderboard();
+   return;
+  }
+  leaderboardMode=tab.dataset.board||'daily';
+  $$('.leader-tab').forEach(item=>{
+   const active=item===tab;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-selected',String(active));
   });
   leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
   loadLeaderboard();
  },true);
- const refresh=$('#refreshLeaderboard');
- if(refresh)refresh.onclick=()=>loadLeaderboard();
  loadLeaderboard();
 }
 
