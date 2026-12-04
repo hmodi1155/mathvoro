@@ -308,7 +308,7 @@ async function loadChallengeLeaderboard(){
    const rank=document.createElement('b');rank.className='challenge-rank-number';rank.textContent=String(index+1);
    const name=document.createElement('strong');name.className='challenge-rank-name';name.textContent=item.display_name||'لاعب';
    const stats=document.createElement('div');stats.className='challenge-rank-stats';
-   [[item.daily_solved,'يومي'],[item.genius_solved,'عباقرة'],[item.quick_solved,'سريع']].forEach(([value,label])=>{const part=document.createElement('span');part.textContent=Number(value||0)+' '+label;stats.append(part)});
+   [[item.daily_solved,'☀️','يومي','daily'],[item.genius_solved,'♛','عباقرة','genius'],[item.quick_solved,'⚡','سريع','quick']].forEach(([value,icon,label,kind])=>{const part=document.createElement('span');part.className='challenge-stat '+kind;part.title=label;part.setAttribute('aria-label',label+' '+Number(value||0));const symbol=document.createElement('i');symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');const count=document.createElement('b');count.textContent=Number(value||0);part.append(symbol,count);stats.append(part)});
    const total=document.createElement('b');total.className='challenge-rank-total';total.textContent=Number(item.total_points||0)+' نقطة';
    line.append(rank,name,stats,total);list.append(line);
   });
