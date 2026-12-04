@@ -1,6 +1,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const equations={daily:['2+3=5','4*2=8','9-4=5','8/2=4','6+1=7','3*3=9','7-2=5'],genius:['15-3*2=9','18/3+2=8','24/3+1=9','20-4*3=8','30/5+2=8','18-2*5=8','12/3+5=9']};
-const state=JSON.parse(localStorage.getItem('cipherState')||'null')||{date:'',mode:'daily',practice:false,streak:0,maxStreak:0,played:0,wins:0,dist:[0,0,0,0,0,0],games:{}};
+const defaults={date:'',mode:'daily',practice:false,streak:0,maxStreak:0,played:0,wins:0,dist:[0,0,0,0,0,0],games:{}};
+let stored={};
+try{stored=JSON.parse(localStorage.getItem('cipherState')||'{}')||{}}catch{stored={}}
+const state={...defaults,...stored,games:stored.games&&typeof stored.games==='object'?stored.games:{},dist:Array.isArray(stored.dist)?stored.dist:defaults.dist};
 let mode='daily', target='', guess='', row=0, over=false, lang='ar';
 const today=new Date(); const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'); const params=new URLSearchParams(location.search); const requestedDate=params.get('challengeDate'); const dateKey=requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate:localDate; const requestedMode=params.get('mode'); if(requestedMode==='genius'||requestedMode==='daily') mode=requestedMode; if(requestedDate) state.practice=false; const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function chooseTarget(){const list=equations[mode]; return list[hash(dateKey+mode)%list.length]}
