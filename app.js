@@ -269,6 +269,9 @@ async function recordChallengePoints(challengeMode,challengeDate,challengeKey){
    body:JSON.stringify({p_mode:challengeMode,p_challenge_date:challengeDate,p_challenge_key:challengeKey})
   });
   if(!response.ok){const detail=await response.text();throw new Error(detail.slice(0,220))}
+  const recorded=await response.json();
+  const feedback=$('#challengePointsFeedback');
+  if(recorded&&feedback){const points=challengeMode==='daily'?10:challengeMode==='genius'?5:3;feedback.textContent='أحسنت! حصلت على '+points+' نقاط في هذا التحدي.'}
   await loadChallengeLeaderboard();
  }catch(error){console.warn('Challenge score save failed:',error)}
 }
