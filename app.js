@@ -98,12 +98,18 @@ function renderLeaderboard(rows){
   const rowEl=document.createElement('div');rowEl.className='leader-row';
   const rank=document.createElement('span');rank.className='leader-rank';rank.textContent=item.rank??index+1;
   const name=document.createElement('span');name.className='leader-name';name.textContent=item.display_name||'لاعب';
-  const details=document.createElement('span');details.className='leader-wins';
+  const details=document.createElement('div');details.className='leader-metrics';
   const points=Number(item.points)||0, wins=Number(item.wins)||0;
   const attempts=item.avg_attempts==null?'—':Number(item.avg_attempts).toFixed(1);
   const seconds=Number(item.avg_time_seconds)||0;
-  const time=seconds>=60?Math.floor(seconds/60)+' د '+(seconds%60)+' ث':seconds+' ث';
-  details.textContent=points+' نقطة · '+wins+' انتصار · '+attempts+' محاولات · '+time;
+  const time=seconds>=60?Math.floor(seconds/60)+' د '+String(seconds%60).padStart(2,'0')+' ث':seconds+' ث';
+  const metrics=[['النقاط',points,'points'],['الانتصارات',wins,''],['متوسط المحاولات',attempts,''],['متوسط الوقت',time,'']];
+  metrics.forEach(([label,value,kind])=>{
+   const metric=document.createElement('div');metric.className='leader-metric'+(kind?' '+kind:'');
+   const number=document.createElement('strong');number.textContent=value;
+   const caption=document.createElement('span');caption.textContent=label;
+   metric.append(number,caption);details.append(metric);
+  });
   rowEl.append(rank,name,details);list.append(rowEl);
  });
 }
