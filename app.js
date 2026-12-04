@@ -128,7 +128,7 @@ async function getLeaderboardSession(){
  if(!response.ok||!data.access_token||!data.user?.id)throw new Error(data.msg||data.message||data.error_description||'تعذر إنشاء دخول مجهول في Supabase');
  data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
  localStorage.setItem(key,JSON.stringify(data));
- await savePlayerSessionBackup(data);
+ try{await savePlayerSessionBackup(data)}catch(e){console.warn('Session backup unavailable',e)}
  persistPlayerIdentity(data,localStorage.getItem('mathvoroDisplayName')||'');
  return data;
 }
