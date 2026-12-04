@@ -23,3 +23,7 @@
 .profile-stat{text-align:center;white-space:nowrap}.profile-stat b{display:block;font:700 24px Space Grotesk;color:var(--deep)}.profile-stat span{display:block;color:var(--muted);font-size:10px}
 @media(max-width:720px){.player-profile{margin:-28px 14px 55px;padding:16px;gap:10px;flex-wrap:wrap}.profile-avatar{width:44px;height:44px;flex-basis:44px}.profile-info h2{font-size:16px}.profile-stat{margin-right:auto}.player-profile>.secondary{width:100%}}
 
+
+/* Quick mode, score details and share grid */
+.quick-tab{background:#e7f5ef;color:var(--deep);border:1px solid #b8dfd0}.quick-tab small{display:block;font-size:10px;font-weight:500}.quick-timer{font-weight:800;color:var(--deep);background:#e7f5ef;border:1px solid #b8dfd0;border-radius:9px;padding:5px 12px;font-variant-numeric:tabular-nums}.quick-timer[hidden]{display:none}.leader-details{display:flex;flex-direction:column;min-width:0;gap:2px}.leader-meta{font-size:11px;color:var(--muted);white-space:normal}.share-pattern{white-space:pre-wrap;direction:ltr;text-align:center;font-size:21px;line-height:1.55;letter-spacing:2px;margin:12px 0 18px;background:#f5f8f6;border:1px solid var(--line);border-radius:10px;padding:10px}.summary-grid span{font-size:11px;color:var(--muted)}
+@media(max-width:720px){.tabs{gap:5px;flex-wrap:wrap}.tabs .tab{flex:1;min-width:80px;padding:8px 5px;font-size:12px}.quick-tab small{font-size:9px}.leader-meta{font-size:10px}.share-pattern{font-size:18px}}
