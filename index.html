@@ -16,7 +16,7 @@
 
 <section class="game-shell" aria-label="لعبة MathVoro"><div class="game-top"><div><p class="kicker" id="modeDate">الخميس، ٣ ديسمبر ٢٠٢٦</p><h2 id="gameTitle">MathVoro</h2></div><div class="stats"><div><b id="streak">0</b><span data-i18n="streak">السلسلة</span></div><div><b id="winRate">0%</b><span data-i18n="winRate">نسبة الفوز</span></div><button class="icon-btn" id="helpBtn" aria-label="مساعدة">?</button><button class="icon-btn" id="statsBtn" aria-label="إحصاءات">▥</button></div></div>
 <div class="tabs"><button class="tab active" data-mode="daily"><span class="tab-icon daily-icon" aria-hidden="true">☀</span><span class="tab-label">اليومي <small>5 خانات</small></span></button><button class="tab" data-mode="genius"><span class="tab-icon genius-icon" aria-hidden="true">♛</span><span class="tab-label">العباقرة <small>8 خانات</small></span></button><button class="quick-play" id="quickPlay" type="button">⚡ السريع <small>60 ثانية</small></button><label class="practice"><input type="checkbox" id="practiceToggle"> لعب حر</label></div>
-<p class="message" id="message" role="status"></p><div class="board" id="board"></div><div class="keypad" id="keypad"></div><div class="game-footer"><span id="attemptLabel">المحاولة 1 من 6</span><strong id="quickTimer" class="quick-timer" aria-live="polite"></strong><button class="secondary" id="newRound">جولة جديدة</button></div></section>
+<p class="message" id="message" role="status"></p><div class="board" id="board"></div><div class="keypad" id="keypad"></div><div class="game-footer"><span id="attemptLabel">المحاولة 1 من 6</span><strong id="quickTimer" class="quick-timer" aria-live="polite"></strong><button class="hint-btn" id="hintBtn" type="button">تلميح (اللعب الحر)</button><button class="secondary" id="newRound">جولة جديدة</button></div></section>
 
 <section class="leaderboard-shell" id="leaderboard">
   <div class="leaderboard-heading">
@@ -58,6 +58,19 @@
  <div class="achievements-panel">
   <div class="achievements-heading"><p class="eyebrow">MATHVORO MILESTONES</p><h2 id="achievementsTitle">إنجازاتك</h2></div>
   <div class="achievement-list" id="achievementList"></div>
+ </div>
+</section>
+
+<section class="progress-hub" id="progressHub" aria-labelledby="progressTitle">
+ <div class="progress-top">
+  <div><p class="eyebrow">MATHVORO PLAYER JOURNEY</p><h2 id="progressTitle">رحلتك في MathVoro</h2><p id="progressSubtitle">تقدمك ومهامك اليومية وسجل آخر جولاتك</p></div>
+  <div class="level-orb"><strong id="playerLevel">1</strong><span id="levelCaption">المستوى</span></div>
+ </div>
+ <div class="xp-track"><div class="xp-track-fill" id="xpFill"></div></div>
+ <div class="xp-meta"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP للمستوى التالي</span></div>
+ <div class="progress-columns">
+  <article class="progress-card"><h3 id="missionsTitle">مهام اليوم</h3><p id="missionsSubtitle">أنجز المهام لتحصل على نجوم مجانية</p><div id="dailyMissionList" class="mission-list"></div></article>
+  <article class="progress-card"><h3 id="historyTitle">آخر الجولات</h3><p id="historySubtitle">سجل نتائجك الأخيرة على هذا الجهاز</p><div id="gameHistoryList" class="history-list"></div></article>
  </div>
 </section>
 
