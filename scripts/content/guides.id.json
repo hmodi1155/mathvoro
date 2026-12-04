@@ -1,0 +1,598 @@
+{
+ "lang": "id",
+ "hub": {
+  "title": "Permainan Teka-Teki Matematika: Tebak Harian & Latihan Otak",
+  "desc": "Mainkan permainan teka-teki matematika gratis online. Pecahkan persamaan harian dalam enam percobaan, latih hitung mental dan pelajari strategi serta latihan otak.",
+  "h1": "Teka-Teki Matematika yang Melatih Otak Anda Setiap Hari",
+  "eyebrow": "PANDUAN MATHVORO",
+  "intro": [
+   "Permainan teka-teki matematika yang baik memberi Anda lebih dari sekadar hiburan singkat. Ia membuat Anda menyimpan angka di kepala, menguji sebuah gagasan, membaca umpan balik dan mencoba lagi dengan rencana yang lebih baik. Putaran itu sederhana, tetapi melatih keterampilan yang membuat aritmetika mental terasa lebih mudah: perhatian, memori kerja, dan berpikir fleksibel.",
+   "MathVoro adalah teka-teki matematika harian gratis yang dibangun di sekitar putaran itu. Anda mendapat enam kesempatan untuk menebak persamaan tersembunyi, dan setiap tebakan memberi petunjuk berwarna. Pusat panduan ini menjelaskan cara permainan bekerja, bagaimana menjadi lebih baik, dan cara mengubah teka-teki harian singkat menjadi kebiasaan latihan hitung mental yang berguna."
+  ],
+  "sections": [
+   {
+    "id": "what-makes-a-good-game",
+    "h2": "Apa yang membuat permainan teka-teki matematika bagus?",
+    "p": [
+     "Teka-teki angka terbaik memiliki empat kualitas. Aturannya cukup jelas untuk dipelajari dalam satu menit. Umpan baliknya jujur, sehingga tebakan yang salah tetap mengajarkan sesuatu. Tingkat kesulitan meningkat tanpa menjadi tidak adil. Dan permainan menghargai waktu Anda, itulah sebabnya format harian lima hingga sepuluh menit sangat efektif.",
+     "MathVoro mengikuti prinsip-prinsip itu. Teka-teki harian sama untuk semua pemain pada tanggal tertentu, sehingga teman dapat membandingkan hasil secara adil. Petunjuk berwarna tidak pernah menyembunyikan informasi yang telah Anda dapatkan. Dan mode Genius menambahkan persamaan yang lebih panjang untuk pemain yang menginginkan tantangan lebih sulit."
+    ]
+   },
+   {
+    "id": "how-mathvoro-works",
+    "h2": "Cara kerja MathVoro",
+    "p": [
+     "Setiap putaran menyembunyikan sebuah persamaan valid. Tebakan Anda harus sesuai panjang mode yang Anda pilih dan berisi tepat satu tanda sama dengan. Setelah dikirim, setiap kotak berubah menjadi hijau, kuning atau abu-abu. Hijau berarti simbol benar dan berada di posisi yang tepat. Kuning berarti simbol ada dalam persamaan tetapi di posisi berbeda. Abu-abu berarti simbol tidak ada dalam solusi sama sekali.",
+     "Permainan mencakup mode Daily lima kotak, mode Genius delapan kotak, Tantangan Cepat 60 detik, mode Spot the Flaw dan Latihan Bebas untuk putaran tambahan. Kemenangan, streak, pencapaian, dan papan peringkat disimpan secara lokal atau melalui profil pemain anonim. Tidak diperlukan alamat email atau kata sandi untuk bermain."
+    ],
+    "list": [
+     "Daily mode: persamaan lima kotak yang sama untuk semua pemain, enam percobaan.",
+     "Genius mode: persamaan delapan kotak yang lebih panjang untuk pemain berpengalaman.",
+     "Quick Challenge: pecahkan sebanyak mungkin teka-teki dalam 60 detik.",
+     "Spot the Flaw: temukan satu kesalahan dalam persamaan yang sudah lengkap.",
+     "Free Practice: putaran tambahan setelah teka-teki harian selesai."
+    ]
+   },
+   {
+    "id": "who-it-is-for",
+    "h2": "Untuk siapa ini?",
+    "p": [
+     "MathVoro dirancang untuk orang dewasa yang menikmati teka-teki otak singkat dengan kopi pagi mereka, untuk pelajar yang ingin berlatih aritmetika tanpa lembar kerja, dan untuk guru yang membutuhkan kegiatan pemanasan yang berjalan di ponsel, tablet atau komputer apa pun. Antarmuka tersedia dalam sepuluh bahasa, termasuk Inggris, Spanyol, Prancis, Jerman, Portugis, Turki, Hindi, Indonesia, Jepang, dan Arab.",
+     "Anda tidak perlu menjadi ahli matematika. Teka-teki harian menggunakan empat operasi dasar, dan petunjuk berwarna melakukan sebagian besar pengajaran. Jika Anda bisa menambah, mengurang, mengalikan, dan membagi angka kecil, Anda bisa bermain."
+    ]
+   },
+   {
+    "id": "start-here",
+    "h2": "Mulai dengan panduan ini",
+    "p": [
+     "Panduan di bawah ini lebih mendalam daripada tips singkat. Masing-masing ditulis agar berguna secara mandiri, baik Anda punya dua menit sebelum rapat atau dua puluh menit di kereta. Mulai dengan metode pemecahan jika Anda baru, atau langsung lompat ke strategi jika Anda sudah bermain setiap hari."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Apakah MathVoro gratis dimainkan?",
+    "a": "Ya. Permainan ini gratis, dan setiap mode dapat dimainkan tanpa berlangganan. Tidak ada pembayaran yang diperlukan untuk mengakses teka-teki harian."
+   },
+   {
+    "q": "Apakah saya perlu akun?",
+    "a": "Tidak. Anda dapat bermain tanpa mendaftar. Profil pemain anonim hanya dibuat ketika Anda menggunakan fitur papan peringkat atau tantangan."
+   },
+   {
+    "q": "Seberapa sering ada teka-teki baru?",
+    "a": "Ada teka-teki harian baru setiap hari. Persamaan harian ditentukan berdasarkan tanggal, sehingga semua pemain menerima teka-teki yang sama pada hari yang sama."
+   },
+   {
+    "q": "Apakah permainan bekerja di ponsel?",
+    "a": "Ya. Tata letaknya responsif dan bekerja di ponsel, tablet, dan komputer desktop. Anda dapat bermain dengan keypad di layar atau keyboard fisik."
+   },
+   {
+    "q": "Apakah MathVoro merupakan Wordle matematika?",
+    "a": "MathVoro mengikuti ide yang sama seperti Wordle: enam percobaan dan umpan balik berkode warna, tetapi Anda menebak sebuah persamaan lengkap alih-alih kata lima huruf. Semua orang mendapatkan teka-teki harian yang sama, dan mode Genius, Quick Challenge, dan Spot the Flaw menambah lebih banyak cara untuk bermain."
+   }
+  ],
+  "cta": {
+   "h2": "Mainkan teka-teki matematika hari ini",
+   "p": "Enam percobaan, satu persamaan tersembunyi, dan tantangan baru setiap hari. Mulai dengan teka-teki harian, lalu coba mode Genius jika Anda ingin yang lebih panjang.",
+   "button": "Mainkan MathVoro gratis"
+  }
+ },
+ "pages": {
+  "math-puzzle-strategies": {
+   "title": "10 Strategi Teka-Teki Matematika yang Efektif",
+   "desc": "Sepuluh strategi praktis: tebakan pembuka seimbang, petunjuk warna, eliminasi, aturan operasi, dan kebiasaan tinjau ulang untuk menyelesaikan lebih cepat.",
+   "h1": "10 Strategi Teka-Teki Matematika yang Efektif",
+   "eyebrow": "PANDUAN STRATEGI",
+   "intro": [
+    "Menyelesaikan teka-teki matematika dengan cepat bukan soal menjadi jenius. Ini soal memilih tebakan yang memberi informasi berguna lalu bertindak berdasarkan informasi itu tanpa emosi. Sepuluh strategi ini adalah kebiasaan yang membedakan penyelesai konsisten dari pemain yang mengandalkan keberuntungan.",
+    "Mereka berlaku untuk teka-teki persamaan MathVoro, tetapi pola pikir yang sama bekerja untuk Sudoku, teka-teki silang angka, dan permainan logika lainnya. Pilih dua atau tiga untuk dilatih minggu ini daripada mencoba semua sepuluh sekaligus."
+   ],
+   "sections": [
+    {
+     "id": "strategy-1",
+     "h2": "1. Mulai dengan tebakan yang seimbang",
+     "p": [
+      "Tebakan pertama Anda harus menguji sebaran digit dan setidaknya satu operasi. Mengulang digit yang sama memberi informasi lebih sedikit dibanding mencoba tiga atau empat digit berbeda. Tebakan pembuka yang seimbang bukanlah tebakan yang paling mungkin menang; melainkan tebakan yang paling mungkin mengajarkan sesuatu."
+     ]
+    },
+    {
+     "id": "strategy-2",
+     "h2": "2. Perlakukan setiap tebakan sebagai pengujian",
+     "p": [
+      "Sebelum Anda kirim, tanyakan apa yang akan diberitahukan setiap kemungkinan hasil. Jika setiap hasil meninggalkan Anda sama bingungnya, tebakan itu dirancang buruk. Pemain kuat kadang menggunakan tebakan yang mereka tahu salah karena itu mengeliminasi beberapa simbol sekaligus."
+     ]
+    },
+    {
+     "id": "strategy-3",
+     "h2": "3. Kunci ubin hijau segera",
+     "p": [
+      "Ubin hijau adalah informasi yang terkonfirmasi. Biarkan tetap pada posisinya di setiap tebakan berikutnya kecuali petunjuk baru menyangkalnya. Memindahkan ubin hijau mereset kemajuan dan membuat perbandingan antarputaran lebih sulit."
+     ]
+    },
+    {
+     "id": "strategy-4",
+     "h2": "4. Pindahkan ubin kuning satu per satu",
+     "p": [
+      "Kuning berarti simbol benar tapi posisi salah. Pindahkan satu simbol kuning ke posisi baru dan biarkan yang lain tetap. Jika umpan balik membaik, Anda telah mempelajari sesuatu. Jika tidak, Anda tahu posisi itu juga salah."
+     ]
+    },
+    {
+     "id": "strategy-5",
+     "h2": "5. Eliminasi simbol abu-abu sepenuhnya",
+     "p": [
+      "Simbol abu-abu tidak ada dalam jawaban. Coret dan hentikan pengujian terhadapnya. Satu-satunya pengecualian adalah pengujian terencana untuk duplikat, dan bahkan saat itu Anda harus tahu mengapa mengujinya."
+     ]
+    },
+    {
+     "id": "strategy-6",
+     "h2": "6. Hitung seberapa sering simbol bisa berulang",
+     "p": [
+      "Persamaan yang lebih panjang mungkin menggunakan digit yang sama lebih dari sekali. Jika sebuah digit muncul sekali dalam tebakan Anda dan menjadi hijau, itu tidak membuktikan digit itu hanya muncul sekali dalam jawaban. Pertahankan kemungkinan duplikat dalam pikiran, terutama di mode Genius."
+     ]
+    },
+    {
+     "id": "strategy-7",
+     "h2": "7. Hormati aturan operasi",
+     "p": [
+      "Sebuah tebakan bisa tampak valid namun masih secara matematis salah. Perkalian dan pembagian terjadi sebelum penjumlahan dan pengurangan. Kurung menimpa urutan normal. Periksa ini sebelum Anda mengirim, bukan setelahnya."
+     ]
+    },
+    {
+     "id": "strategy-8",
+     "h2": "8. Periksa kedua sisi tanda sama dengan",
+     "p": [
+      "Evaluasi sisi kiri dan sisi kanan secara terpisah. Persamaan hanya valid ketika kedua nilai cocok. Kebiasaan ini menangkap kesalahan yang umpan balik warna tidak bisa jelaskan."
+     ]
+    },
+    {
+     "id": "strategy-9",
+     "h2": "9. Bekerja mundur dari hasil",
+     "p": [
+      "Jika Anda mengetahui sisi kanan persamaan, sisi kiri menjadi masalah yang lebih kecil. Coba kombinasi yang menghasilkan nilai itu, lalu gunakan petunjuk warna untuk memilih di antara mereka. Berpikir mundur sangat berguna pada dua percobaan terakhir."
+     ]
+    },
+    {
+     "id": "strategy-10",
+     "h2": "10. Tinjau kekalahan Anda",
+     "p": [
+      "Putaran yang kalah mengandung lebih banyak informasi daripada kemenangan karena keberuntungan. Setelah permainan menampilkan jawaban, bandingkan dengan tebakan Anda. Petunjuk mana yang Anda salah baca? Simbol mana yang Anda abaikan? Tulis satu kalimat tentang itu dan gunakan pelajaran itu di putaran berikutnya."
+     ]
+    },
+    {
+     "id": "putting-it-together",
+     "h2": "Menggabungkan strategi",
+     "p": [
+      "Urutan praktis adalah: tebakan pembuka seimbang, kunci hijau, pindahkan satu kuning, eliminasi abu-abu, verifikasi aritmetika, lalu gunakan percobaan terakhir untuk menguji kombinasi paling mungkin. Jangan lewatkan langkah verifikasi; tebakan yang tampak valid tapi melanggar aturan operasi hanya membuang percobaan.",
+      "Konsistensi lebih penting daripada kecepatan. Pemain yang menggunakan proses disiplin yang sama setiap hari akan meningkat lebih cepat daripada pemain yang mengejar tebakan beruntung."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Apa tebakan pertama terbaik dalam teka-teki matematika?",
+     "a": "Tidak ada satu tebakan terbaik, tetapi tebakan seimbang yang menguji beberapa digit berbeda dan satu operasi biasanya memberikan informasi paling berguna."
+    },
+    {
+     "q": "Haruskah saya selalu mempertahankan ubin hijau?",
+     "a": "Ya, kecuali petunjuk berikutnya menunjukkan bahwa duplikat atau susunan berbeda mungkin. Ubin hijau adalah informasi terkonfirmasi dan biasanya harus tetap. "
+    },
+    {
+     "q": "Lebih baik menebak cepat atau berpikir dulu?",
+     "a": "Berpikir dulu. Beberapa detik untuk memeriksa aturan dan aritmetika mencegah sebagian besar percobaan yang terbuang. "
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "mental-math-practice",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Coba strategi di teka-teki hari ini",
+    "p": "Pilih tiga strategi dan gunakan secara sengaja selama satu putaran. Tambahkan satu lagi besok.",
+    "button": "Mainkan sekarang"
+   }
+  },
+  "how-to-solve-number-puzzles": {
+   "title": "Cara Menyelesaikan Teka-Teki Logika Angka: Panduan",
+   "desc": "Pelajari metode jelas untuk menyelesaikan teka-teki logika angka: baca aturan, daftarkan keterbatasan, gunakan umpan balik, dan periksa jawaban sebelum menebak.",
+   "h1": "Cara Menyelesaikan Teka-Teki Logika Angka: Metode Langkah demi Langkah",
+   "eyebrow": "METODE PENYELESAIAN",
+   "intro": [
+    "Teka-teki logika angka terlihat berbeda-beda, tetapi pemecah yang baik menggunakan proses dasar yang sama. Mereka melambat cukup lama untuk memahami aturan, mengubah setiap petunjuk menjadi sebuah batasan, dan menghindari menebak jika sebuah tes bisa menjawab pertanyaan.",
+    "Panduan ini menelusuri proses tersebut menggunakan teka-teki persamaan seperti MathVoro, di mana Anda harus menemukan persamaan tersembunyi dari umpan balik berwarna. Kebiasaan yang sama berlaku untuk Sudoku, KenKen, Kakuro dan permainan logika angka lainnya."
+   ],
+   "sections": [
+    {
+     "id": "step-1",
+     "h2": "Langkah 1: Baca aturan sebelum menebak",
+     "p": [
+      "Sebagian besar kesalahan terjadi sebelum langkah pertama. Periksa panjang jawaban, simbol yang boleh digunakan dan batasan pada hasil. Di MathVoro, tebakan yang valid harus cocok dengan panjang mode yang dipilih, mengandung tepat satu tanda sama dengan dan membentuk persamaan yang benar.",
+      "Tuliskan aturan itu dengan kata-kata Anda sendiri. Jika Anda tidak bisa menjelaskan apa yang membuat sebuah jawaban valid, Anda belum siap menebak. Langkah ini memakan waktu sekitar tiga puluh detik dan mencegah upaya yang sia-sia."
+     ]
+    },
+    {
+     "id": "step-2",
+     "h2": "Langkah 2: Ubah setiap petunjuk menjadi sebuah batasan",
+     "p": [
+      "Sebuah petunjuk hanya berguna ketika ia mengurangi kemungkinan. Setelah setiap tebakan, urutkan umpan balik ke dalam tiga daftar: simbol yang dikonfirmasi, simbol yang ada dalam jawaban tetapi salah posisi, dan simbol yang dikecualikan. Simpan daftar itu di kepala Anda atau di kertas.",
+      "Misalnya, jika persamaan tersembunyi adalah 12-5=7 dan Anda menebak 7+5=12, setiap digit dan tanda sama dengan menghasilkan amber, sementara tanda plus menghasilkan slate. Itu memberitahu Anda enam simbol yang benar semuanya hadir, tetapi masing-masing harus berpindah. Tanda plus bisa dicoret sepenuhnya."
+     ]
+    },
+    {
+     "id": "step-3",
+     "h2": "Langkah 3: Mulai luas, lalu persempit",
+     "p": [
+      "Tebakan pertama Anda sebaiknya menguji beberapa simbol berbeda daripada mengulangi pola favorit. Pembuka yang luas memberi Anda lebih banyak informasi, bahkan ketika salah. Simpan tebakan khusus untuk nanti, ketika Anda sudah mengetahui sebagian jawaban.",
+      "Pada percobaan berikutnya, ubah satu atau dua elemen saja. Jika Anda mengubah semuanya sekaligus, Anda tidak bisa mengetahui perubahan mana yang menghasilkan umpan balik baru."
+     ]
+    },
+    {
+     "id": "step-4",
+     "h2": "Langkah 4: Gunakan umpan balik secara sistematis",
+     "p": [
+      "Perlakukan ubin hijau sebagai tetap. Jangan pindahkan simbol yang dikonfirmasi kecuali petunjuk selanjutnya memberi alasan. Perlakukan ubin kuning sebagai bagian yang harus diatur ulang, bukan sebagai simbol yang salah. Perlakukan ubin abu-abu sebagai dieliminasi, dan jangan masukkan lagi dalam tebakan masa depan kecuali Anda punya alasan spesifik untuk menguji duplikat.",
+      "Kesalahan umum adalah melihat simbol kuning lalu menggantinya dengan simbol baru. Itu membuang informasi berguna. Simbolnya benar; hanya posisinya yang salah."
+     ]
+    },
+    {
+     "id": "step-5",
+     "h2": "Langkah 5: Periksa aritmetika sebelum mengirim",
+     "p": [
+      "Banyak hampir benar tidak valid secara matematika daripada salah dalam penalaran. Periksa aturan operasi: kurung dulu, lalu perkalian dan pembagian, lalu penjumlahan dan pengurangan. Ketika dua operasi memiliki prioritas yang sama, kerjakan dari kiri ke kanan.",
+      "Lalu hitung kedua sisi tanda sama dengan secara terpisah. Dalam 8+2×3=14, sisi kiri adalah 8+6=14, jadi persamaan itu benar. Dalam 8+2×3=30, itu salah karena perkalian terjadi sebelum penjumlahan."
+     ],
+     "example": {
+      "title": "Contoh kerja",
+      "lines": [
+       "Persamaan tersembunyi: 12-5=7",
+       "Tebakan 1: 10-3=7 → hijau di posisi 1, 3, 5 dan 6. Tanda minus dan angka 7 dikonfirmasi.",
+       "Tebakan 2: 12-7=5 → hijau di posisi 1, 2 dan 3, tetapi 7 dan 5 berada di tempat yang salah.",
+       "Tebakan 3: 12-5=7 → terpecahkan. Simbol-simbol yang tersisa masuk ke posisi yang telah dikonfirmasi."
+      ]
+     }
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Empat kesalahan yang memperlambat Anda",
+     "p": [
+      "Yang pertama adalah mengabaikan simbol abu-abu dan mengujinya lagi. Yang kedua adalah memindahkan ubin hijau tanpa alasan. Yang ketiga adalah mengubah terlalu banyak ubin dalam satu tebakan. Yang keempat adalah lupa bahwa sebuah simbol dapat muncul lebih dari sekali, yang penting pada persamaan yang lebih panjang.",
+      "Jika Anda menyadari salah satu kebiasaan ini, berhenti sejenak dan tanyakan informasi apa yang akan dihasilkan tebakan berikutnya. Tebakan yang tidak bisa mengajari apa pun adalah upaya yang terbuang."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Rencana latihan sederhana",
+     "p": [
+      "Habiskan satu minggu bermain teka-teki harian dan tulis catatan satu baris setelah setiap ronde: apa yang Anda pelajari, apa yang terlewat dan apa yang akan Anda coba lain kali. Kebiasaan kecil itu mengubah bermain menjadi latihan yang disengaja.",
+      "Ketika teka-teki harian terasa mudah, beralihlah ke mode Genius. Persamaan yang lebih panjang memaksa Anda mengelola lebih banyak simbol dan membuat langkah eliminasi lebih berharga."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Apa itu teka-teki logika angka?",
+     "a": "Teka-teki logika angka adalah permainan di mana Anda menggunakan petunjuk dan batasan untuk menemukan susunan angka atau simbol yang tersembunyi. Contohnya termasuk teka-teki persamaan, Sudoku, KenKen dan Kakuro."
+    },
+    {
+     "q": "Bolehkah saya menggunakan kalkulator saat menyelesaikan?",
+     "a": "Boleh, tetapi tujuannya adalah melatih aritmetika mental. Cobalah memperkirakan dan memverifikasi di kepala terlebih dahulu, lalu gunakan kalkulator hanya untuk memeriksa langkah yang sulit."
+    },
+    {
+     "q": "Mengapa tebakan saya yang benar secara matematis ditolak?",
+     "a": "Periksa panjang mode dan jumlah tanda sama dengan. Di MathVoro, tebakan harus cocok dengan panjang mode dan mengandung tepat satu tanda sama dengan, meskipun aritmetika itu benar."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "mental-math-practice",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Praktikkan metodenya",
+    "p": "Buka teka-teki hari ini dan coba lima langkah secara berurutan. Satu ronde yang disengaja lebih berharga daripada sepuluh yang terburu-buru.",
+    "button": "Mainkan teka-teki harian"
+   }
+  },
+  "brain-training": {
+   "title": "Latihan Otak: Apakah Teka-Teki Angka Efektif?",
+   "desc": "Apakah permainan latihan otak efektif? Pelajari apa yang dilatih teka-teki angka, temuan riset tentang transfer manfaat.",
+   "h1": "Permainan Latihan Otak: Apa yang Sebenarnya Dilatih Teka-Teki Angka",
+   "eyebrow": "LATIHAN OTAK",
+   "intro": [
+    "Permainan latihan otak menjanjikan memori lebih tajam, berpikir lebih cepat, dan fokus lebih baik. Kenyataannya lebih sederhana dan lebih menarik. Teka-teki angka bisa meningkatkan keterampilan spesifik yang Anda latih, dan membuat aritmetika terasa lebih nyaman. Apakah peningkatan itu menyebar ke tugas yang tidak terkait masih diperdebatkan oleh peneliti.",
+    "Panduan ini melihat apa yang sebenarnya dilatih oleh teka-teki angka, bagaimana memilih permainan yang menghargai waktu Anda, dan cara membangun kebiasaan singkat harian tanpa mengharapkan mukjizat."
+   ],
+   "sections": [
+    {
+     "id": "what-they-train",
+     "h2": "Apa yang sebenarnya dilatih oleh teka-teki angka",
+     "p": [
+      "Teka-teki angka meminta Anda untuk menyimpan sejumlah kecil informasi dalam ingatan kerja, membandingkannya dengan petunjuk baru dan memperbarui rencana Anda. Kombinasi itu melatih ingatan kerja, perhatian, dan fleksibilitas kognitif.",
+      "Dalam teka-teki persamaan seperti MathVoro, Anda juga melatih kelancaran aritmetika dan urutan operasi. Ini adalah keterampilan nyata, meskipun spesifik untuk tugas yang ada di depan Anda."
+     ],
+     "list": [
+      "Ingatan kerja: mengingat simbol yang sudah dikonfirmasi dan yang dikeluarkan.",
+      "Perhatian: memperhatikan petunjuk mana yang berubah antar putaran.",
+      "Fleksibilitas kognitif: mengganti strategi ketika ide pertama gagal.",
+      "Kelancaran aritmetika: memperkirakan dan memeriksa perhitungan dengan cepat.",
+      "Kesabaran: menahan tebakan sampai bukti mendukungnya."
+     ]
+    },
+    {
+     "id": "what-research-says",
+     "h2": "Apa kata riset tentang transfer",
+     "p": [
+      "Riset tentang latihan otak membedakan transfer dekat dan transfer jauh. Transfer dekat berarti menjadi lebih baik pada tugas yang mirip dengan yang Anda latih. Transfer jauh berarti meningkatnya kemampuan umum seperti kecerdasan umum atau memori dalam kehidupan sehari-hari.",
+      "Studi umumnya menemukan transfer dekat: orang menjadi lebih baik pada permainan yang mereka mainkan. Bukti untuk transfer jauh beragam, dan banyak peneliti tetap berhati-hati. Itu tidak membuat latihan otak tidak berguna. Artinya Anda harus memilih aktivitas yang Anda nikmati, berlatih secara teratur dan menilai dari keterampilan yang Anda lihat meningkat."
+     ]
+    },
+    {
+     "id": "why-daily",
+     "h2": "Kenapa teka-teki harian lebih baik daripada sesi marathon",
+     "p": [
+      "Sesi singkat harian sesuai dengan cara kebiasaan terbentuk. Lebih mudah diulang, menjaga aturan tetap segar, dan memberi Anda titik berhenti alami. Sesi panjang di akhir pekan mungkin terasa produktif, tetapi tidak membangun konsistensi yang sama.",
+      "Format harian juga menambahkan elemen sosial: semua orang memainkan teka-teki yang sama, jadi Anda dapat membandingkan pendekatan dan mendiskusikan mengapa satu tebakan bekerja lebih baik daripada yang lain."
+     ]
+    },
+    {
+     "id": "choosing-a-game",
+     "h2": "Cara memilih permainan latihan otak",
+     "p": [
+      "Carilah aturan yang jelas, umpan balik jujur, dan kurva kesulitan yang naik secara bertahap. Hindari permainan yang bergantung pada hadiah berkedip atau tekanan buatan. Teka-teki yang baik harus terasa menantang tetapi adil.",
+      "Periksa apakah permainan menghargai waktu Anda. Teka-teki harian lima menit dengan akhir yang jelas lebih mudah dipertahankan daripada loop tak berujung yang dirancang agar Anda terus menggulir."
+     ],
+     "list": [
+      "Tujuan dan aturan yang jelas yang bisa Anda pelajari dalam kurang dari satu menit.",
+      "Umpan balik yang mengajarkan sesuatu setelah kesalahan.",
+      "Sesi singkat dengan titik berhenti alami.",
+      "Tidak ada keharusan membayar untuk mengakses teka-teki dasar.",
+      "Teks yang terbaca dan kontrol yang bekerja di ponsel."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Rutinitas latihan otak sederhana 15 menit",
+     "p": [
+      "Lima menit aritmetika mental, lima menit teka-teki logika atau angka, dan lima menit tinjauan. Selama tinjauan, tanyakan strategi mana yang berhasil dan mana yang membuang-buang waktu. Refleksi itulah tempat sebagian besar pembelajaran terjadi.",
+      "Jika lima belas menit terasa lama, mulailah dengan lima. Rutinitas terbaik adalah yang akan Anda jalankan bulan depan."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Apakah permainan latihan otak membuat Anda lebih pintar?",
+     "a": "Mereka secara andal meningkatkan kinerja pada tugas yang Anda latih. Bukti bahwa mereka menaikkan kecerdasan umum atau memori sehari-hari beragam, jadi sebaiknya lihat mereka sebagai latihan fokus yang menyenangkan, bukan jaminan peningkatan IQ."
+    },
+    {
+     "q": "Seberapa sering saya harus bermain?",
+     "a": "Sesi singkat hampir setiap hari lebih berguna daripada sesi panjang seminggu sekali. Sepuluh hingga lima belas menit cukup untuk kebanyakan orang."
+    },
+    {
+     "q": "Apakah teka-teki angka baik untuk orang dewasa yang lebih tua?",
+     "a": "Mereka bisa menjadi cara menyenangkan untuk menjaga aritmetika dan perhatian tetap aktif. Siapa pun dengan kondisi medis harus menganggapnya sebagai rekreasi, bukan pengobatan."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Mulai kebiasaan latihan otak lima menit",
+    "p": "Mainkan satu teka-teki harian besok pagi dan satu lagi pagi berikutnya. Jaga agar singkat sehingga Anda ingin kembali.",
+    "button": "Mainkan MathVoro"
+   }
+  },
+  "mental-math-practice": {
+   "title": "Latihan Hitung Mental: Cara Meningkatkan Keterampilan",
+   "desc": "Tingkatkan kemampuan hitung mental dengan tujuh teknik praktis dan rutinitas harian 10 menit untuk penjumlahan, pengurangan, perkalian, dan estimasi.",
+   "h1": "Latihan Hitung Mental: Cara Meningkatkan Keterampilan Hitung Mental",
+   "eyebrow": "HITUNG MENTAL",
+   "intro": [
+    "Hitung mental adalah kemampuan menghitung tanpa menuliskan setiap langkah. Ini bukan bakat yang dimiliki atau tidak; melainkan serangkaian jalan pintas yang menjadi otomatis dengan latihan singkat dan teratur.",
+    "Panduan ini menjelaskan tujuh teknik yang bisa Anda pelajari hari ini dan rutinitas sepuluh menit yang muat dalam hari sibuk. Tujuannya bukan menjadi kalkulator manusia, melainkan menangani angka sehari-hari dengan percaya diri."
+   ],
+   "sections": [
+    {
+     "id": "why-it-matters",
+     "h2": "Mengapa hitung mental layak dilatih",
+     "p": [
+      "Aritmetika mental muncul dalam kehidupan sehari-hari: memperkirakan tagihan, memeriksa diskon, mengonversi resep, atau mendeteksi angka mencurigakan dalam laporan. Ketika Anda bisa memperkirakan cepat, Anda menyadari saat jawaban salah daripada langsung menerimanya.",
+      "Ada manfaat dari sisi percaya diri juga. Orang yang melatih hitung mental cenderung menghadapi masalah numerik dengan kecemasan lebih sedikit, karena mereka memiliki kotak peralatan daripada satu metode saja."
+     ]
+    },
+    {
+     "id": "technique-1",
+     "h2": "Teknik 1: Memecah angka menjadi bagian",
+     "p": [
+      "Pisahkan angka sulit menjadi bagian yang ramah. Untuk menambah 47 dan 38, pikirkan 47 + 40 = 87, lalu kurangi 2 sehingga menjadi 85. Untuk mengalikan 24 dengan 6, hitung 20 × 6 = 120 dan 4 × 6 = 24, lalu jumlahkan menjadi 144.",
+      "Prinsipnya adalah mengganti satu perhitungan sulit dengan dua perhitungan mudah. Dengan latihan, Anda mulai melihat pemecahan yang mudah itu secara otomatis."
+     ]
+    },
+    {
+     "id": "technique-2",
+     "h2": "Teknik 2: Bulatkan, lalu sesuaikan",
+     "p": [
+      "Bulatkan satu angka ke nilai yang nyaman, lakukan perhitungan mudah, lalu koreksi selisihnya. 63 - 28 menjadi 63 - 30 = 33, ditambah 2 karena Anda mengurangkan 2 terlalu banyak. Jawabannya 35.",
+      "Teknik ini cepat untuk harga, jarak, dan waktu, di mana angka bulat sering muncul."
+     ]
+    },
+    {
+     "id": "technique-3",
+     "h2": "Teknik 3: Gunakan gandaan dan hampir-gandaan",
+     "p": [
+      "Gandaan mudah diingat. Untuk menjumlahkan 7 + 8, pikirkan 7 + 7 = 14, lalu tambahkan 1. Untuk 39 + 41, pikirkan 40 + 40 = 80 dan sesuaikan dengan -1 + 1, yang saling meniadakan.",
+      "Hampir-gandaan mengubah dua angka berbeda menjadi satu gandaan yang familiar ditambah koreksi kecil."
+     ]
+    },
+    {
+     "id": "technique-4",
+     "h2": "Teknik 4: Mengalikan dengan 5, 10 dan 100",
+     "p": [
+      "Mengalikan dengan 10 menambahkan nol. Mengalikan dengan 5 adalah setengah dari mengalikan dengan 10. Untuk menghitung 18 × 5, lakukan 18 × 10 = 180, lalu bagi dua menjadi 90. Untuk membagi dengan 5, kalikan dengan 2 lalu bagi dengan 10."
+     ]
+    },
+    {
+     "id": "technique-5",
+     "h2": "Teknik 5: Jalan pintas untuk 9",
+     "p": [
+      "Untuk mengalikan angka dengan 9, kalikan dengan 10 lalu kurangi satu salinan angkanya. 7 × 9 menjadi 70 - 7 = 63. Ide yang sama berlaku untuk 99 dan 999: kalikan dengan 100 lalu kurangi satu salinan."
+     ]
+    },
+    {
+     "id": "technique-6",
+     "h2": "Teknik 6: Bagi dua dua kali untuk membagi 4",
+     "p": [
+      "Membagi dengan 4 sama dengan membagi dua dua kali. 76 ÷ 4 menjadi 76 ÷ 2 = 38, lalu 38 ÷ 2 = 19. Membagi dengan 8 adalah tiga pembagian dua. Ini sering lebih mudah daripada pembagian panjang."
+     ]
+    },
+    {
+     "id": "technique-7",
+     "h2": "Teknik 7: Perkirakan sebelum menghitung",
+     "p": [
+      "Bulatkan setiap angka ke nilai yang nyaman dan hitung jawaban perkiraan terlebih dahulu. Lalu lakukan perhitungan tepatnya dan bandingkan. Jika jawaban tepat jauh dari perkiraan, periksa pekerjaan Anda sebelum mempercayainya.",
+      "Estimasi juga keterampilan praktis tersendiri. Ini membantu Anda menilai apakah harga, tip, atau pengukuran masuk akal."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Rutinitas harian 10 menit",
+     "p": [
+      "Dua menit pemanasan: selesaikan lima penjumlahan atau pengurangan kecil dalam kepala. Lima menit latihan fokus: pilih satu teknik dari panduan ini dan gunakan pada sepuluh soal. Tiga menit bermain: selesaikan teka-teki harian MathVoro dan jelaskan alasan Anda pada diri sendiri.",
+      "Jaga rutinitas tetap singkat agar bisa diulang. Sepuluh menit fokus setiap hari mengalahkan satu jam seminggu, karena tujuannya adalah ingatan otomatis, bukan kelelahan."
+     ],
+     "list": [
+      "Senin: memecah angka menjadi bagian.",
+      "Selasa: membulatkan dan menyesuaikan.",
+      "Rabu: gandaan dan hampir-gandaan.",
+      "Kamis: mengalikan dengan 5, 10 dan 100.",
+      "Jumat: jalan pintas untuk 9.",
+      "Sabtu: membagi dua untuk membagi.",
+      "Minggu: latihan campuran dan teka-teki lebih panjang."
+     ]
+    },
+    {
+     "id": "tracking",
+     "h2": "Cara melacak kemajuan tanpa tekanan",
+     "p": [
+      "Catat jumlah soal yang Anda selesaikan dengan benar dalam lima menit, bukan waktu untuk menyelesaikan satu soal sulit. Lacak tren selama sebulan daripada hari ke hari. Kemajuan dalam hitung mental tidak merata, dan hari buruk bukan berarti latihannya tidak berhasil.",
+      "Jika suatu teknik masih terasa lambat setelah seminggu, kembali lagi dengan angka yang lebih kecil. Kefasihan dengan angka mudah membangun fondasi untuk angka yang lebih sulit."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Berapa lama untuk meningkatkan hitung mental?",
+     "a": "Kebanyakan orang melihat peningkatan dalam beberapa minggu latihan singkat harian. Ingatan otomatis teknik biasanya membutuhkan waktu lebih lama, jadi konsistensi lebih penting daripada intensitas."
+    },
+    {
+     "q": "Apakah hitung mental berguna untuk anak-anak?",
+     "a": "Ya. Anak-anak bisa mempelajari teknik yang sama dengan angka lebih kecil, dan permainan adalah cara bertekanan rendah untuk melatihnya."
+    },
+    {
+     "q": "Apakah saya perlu menghafal tabel perkalian?",
+     "a": "Mengetahui tabel sampai 10 membuat hitung mental jauh lebih cepat, tetapi teknik dalam panduan ini dapat mengurangi jumlah yang perlu Anda hafal."
+    }
+   ],
+   "related": [
+    "daily-math-practice",
+    "brain-training",
+    "how-to-solve-number-puzzles"
+   ],
+   "cta": {
+    "h2": "Latih hitung mental dengan teka-teki harian",
+    "p": "Gunakan teknik di atas saat Anda bermain. Teka-teki persamaan memberi Anda kesempatan alami untuk memperkirakan, memeriksa, dan menyesuaikan.",
+    "button": "Mainkan teka-teki harian"
+   }
+  },
+  "daily-math-practice": {
+   "title": "Latihan Matematika Harian untuk Pemula: Rutinitas 10 Menit",
+   "desc": "Bangun rutinitas latihan matematika harian yang sederhana untuk pemula: rencana 10 menit, jadwal satu minggu, dan cara berlatih hitung mental tanpa lembar kerja.",
+   "h1": "Latihan Matematika Harian untuk Pemula: Rutinitas 10 Menit",
+   "eyebrow": "LATIHAN HARIAN",
+   "intro": [
+    "Kebanyakan orang yang ingin lebih baik dalam matematika mencoba melakukan terlalu banyak sekaligus. Mereka membeli buku latihan, mengerjakan dua puluh soal pada hari Minggu dan tidak pernah membukanya lagi. Rutinitas harian kecil terasa kurang dramatis, tetapi jauh lebih efektif.",
+    "Panduan ini memberi Anda rencana sepuluh menit, jadwal satu minggu dan cara praktis berlatih tanpa lembar kerja. Ini ditulis untuk pemula, tetapi struktur ini cocok untuk semua tingkatan."
+   ],
+   "sections": [
+    {
+     "id": "why-daily",
+     "h2": "Mengapa latihan harian lebih baik daripada belajar mendadak",
+     "p": [
+      "Matematika adalah keterampilan, bukan fakta yang dipelajari sekali saja. Latihan berspasi, di mana Anda kembali ke ide yang sama pada beberapa hari, memperkuat ingatan dan membuat metode terasa familier. Satu sesi panjang menciptakan perasaan kemajuan yang sering hilang dalam seminggu.",
+      "Sepuluh menit sehari juga lebih mudah dilindungi. Anda bisa melakukannya saat ketel sedang mendidih, di bus atau di sela-sela rapat, yang membuatnya jauh lebih mungkin menjadi kebiasaan."
+     ]
+    },
+    {
+     "id": "the-routine",
+     "h2": "Rutinitas 10 menit",
+     "p": [
+      "Dua menit pemanasan: selesaikan lima perhitungan kecil dalam kepala Anda. Tiga menit latihan keterampilan: pilih satu operasi atau teknik dan kerjakan beberapa contoh. Tiga menit bermain teka-teki: selesaikan teka-teki harian MathVoro. Dua menit refleksi: tuliskan satu hal yang terasa lebih mudah dan satu hal yang masih sulit.",
+      "Langkah refleksi mudah untuk dilewatkan, tetapi itulah yang mengubah latihan menjadi pembelajaran. Ini memberi tahu Anda apa yang perlu difokuskan besok."
+     ]
+    },
+    {
+     "id": "week-one",
+     "h2": "Minggu pertama Anda",
+     "p": [
+      "Gunakan bilangan kecil dan sesi singkat. Tujuan minggu pertama adalah membangun kebiasaan, bukan menyelesaikan kurikulum.",
+      "Senin: penjumlahan dalam 20. Selasa: pengurangan dalam 20. Rabu: gandaan dan hampir gandaan. Kamis: tabel perkalian untuk 2, 5 dan 10. Jumat: pembagian sebagai invers perkalian. Sabtu: latihan campuran dengan teka-teki harian. Minggu: istirahat atau ulangi teka-teki yang Anda sukai."
+     ],
+     "list": [
+      "Siapkan pensil dan kertas di dekat Anda, tetapi coba selesaikan di kepala terlebih dahulu.",
+      "Berhenti saat Anda masih merasa mampu, bukan saat sudah kelelahan.",
+      "Jika Anda melewatkan satu hari, lanjutkan keesokan harinya daripada menggandakan sesi."
+     ]
+    },
+    {
+     "id": "without-worksheets",
+     "h2": "Cara berlatih tanpa lembar kerja",
+     "p": [
+      "Gunakan angka sehari-hari. Perkirakan total sebelum Anda sampai di kasir, hitung diskon di kepala, atau perkirakan berapa lama perjalanan akan berlangsung. Perhitungan kecil ini adalah latihan nyata dengan tujuan yang terlihat.",
+      "Mainkan permainan angka. Teka-teki persamaan, teka-teki silang angka dan permainan kartu semuanya membutuhkan operasi dasar yang sama. Format permainan menambah umpan balik dan alasan untuk melanjutkan, yang jarang diberikan lembar kerja."
+     ]
+    },
+    {
+     "id": "progress",
+     "h2": "Bagaimana mengetahui Anda sedang meningkat",
+     "p": [
+      "Perhatikan perubahan dalam cara Anda mendekati masalah, bukan hanya kecepatan. Anda meningkat ketika Anda dapat memilih metode sebelum memulai, menyadari kesalahan sebelum selesai dan menjelaskan alasan Anda secara lisan.",
+      "Lacak satu angka per minggu, seperti jumlah jawaban benar dalam sesi lima menit. Kenaikan lambat dan stabil merupakan tanda yang lebih baik daripada satu hari cepat."
+     ]
+    },
+    {
+     "id": "mistakes",
+     "h2": "Kesalahan pemula yang harus dihindari",
+     "p": [
+      "Jangan mulai dengan soal yang jauh di atas tingkat Anda. Jangan hanya berlatih keterampilan yang sudah Anda sukai. Jangan mengukur setiap sesi hanya dengan kecepatan. Dan jangan memperlakukan jawaban salah sebagai kegagalan; itu adalah informasi tentang apa yang harus dilatih selanjutnya.",
+      "Tujuannya adalah kebiasaan yang dapat dipertahankan, bukan catatan sempurna."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Apakah 10 menit sehari cukup untuk meningkat?",
+     "a": "Ya, jika latihannya fokus dan diulang. Sesi singkat setiap hari biasanya lebih efektif bagi pemula daripada sesi panjang yang jarang."
+    },
+    {
+     "q": "Apa yang harus dipelajari pemula terlebih dahulu?",
+     "a": "Mulailah dengan penjumlahan dan pengurangan dalam 20, lalu lanjut ke tabel perkalian dan pembagian sederhana. Bangun kepercayaan diri sebelum menambah besaran angka."
+    },
+    {
+     "q": "Bisakah saya menggunakan MathVoro untuk latihan harian?",
+     "a": "Bisa. Teka-teki harian adalah latihan singkat dan mandiri yang melatih aritmetika, logika dan urutan operasi."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "how-to-solve-number-puzzles",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Mulai rutinitas 10 menit Anda hari ini",
+    "p": "Lakukan satu pemanasan, satu teka-teki dan satu refleksi singkat. Besok, lakukan lagi.",
+    "button": "Mainkan teka-teki harian"
+   }
+  }
+ }
+}

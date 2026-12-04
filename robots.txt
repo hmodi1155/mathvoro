@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /scripts/
+
 Sitemap: https://hmodi1155.github.io/mathvoro/sitemap.xml

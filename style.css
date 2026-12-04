@@ -168,3 +168,51 @@ html[lang]:not([lang="ar"]):not([lang="en"]) .content-wrap .lang-en{display:none
  .spot-flaw-token.bracket{min-width:14px}
  .spot-flaw-controls button{font-size:11px;padding:7px 6px}
 }
+
+/* ===== MathVoro guides and SEO pages ===== */
+.guide-block{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:55px}
+.guides-promo{padding-top:10px}
+.guides-promo-head{grid-column:1/-1;max-width:780px}
+.guides-promo-head h2{font-size:30px}
+.guides-promo-head p{color:var(--muted)}
+.guide-card-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
+.guide-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,box-shadow .2s}
+.guide-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.guide-card h3{font-size:17px;line-height:1.45;margin:0;color:var(--deep)}
+.guide-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.guide-card span{color:var(--green);font-weight:700;font-size:13px;margin-top:auto;padding-top:6px}
+.guide-page{background:var(--paper)}
+.guide-main{max-width:880px;margin:0 auto;padding:44px 24px 90px}
+.breadcrumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 26px}
+.breadcrumbs a:hover{color:var(--deep);text-decoration:underline}
+.breadcrumbs span{opacity:.65}
+.guide-article h1{font-size:clamp(32px,5vw,48px);line-height:1.16;margin:0 0 20px;letter-spacing:-1px;color:var(--ink)}
+.guide-intro p{font-size:17px;line-height:1.85;color:#4f5e66;margin:0 0 16px}
+.guide-toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:28px 0 8px}
+.guide-toc strong{display:block;font-size:14px;color:var(--deep)}
+.guide-toc ol{margin:10px 0 0;padding-inline-start:20px;columns:2;column-gap:32px}
+.guide-toc li{margin:5px 0;font-size:14px;color:var(--muted)}
+.guide-toc a:hover{color:var(--green);text-decoration:underline}
+.guide-body h2{font-size:26px;line-height:1.35;margin:40px 0 12px;color:var(--deep)}
+.guide-body h3{font-size:19px;margin:26px 0 8px;color:var(--deep)}
+.guide-body p,.guide-body li{font-size:16px;line-height:1.85;color:#4f5e66}
+.guide-body p{margin:0 0 14px}
+.guide-body ul{padding-inline-start:22px;margin:0 0 18px}
+.guide-body li{margin:6px 0}
+.guide-body section{padding-top:6px}
+.guide-example{background:#eef7f3;border:1px solid #d5e9e1;border-radius:14px;padding:18px 22px;margin:20px 0}
+.guide-example strong{color:var(--deep);font-size:15px}
+.guide-example ul{margin:10px 0 0}
+.guide-example li{font-size:15px}
+.guide-faq{margin-top:46px}
+.guide-faq h2,.guide-related h2{font-size:26px;margin:0 0 16px;color:var(--deep)}
+.guide-related{margin-top:46px}
+.guide-related .guide-card-grid{margin-top:0}
+.guide-cta{background:var(--deep);color:#e4f2ed;border-radius:20px;padding:34px;margin-top:48px;text-align:center}
+.guide-cta h2{color:#fff;font-size:27px;margin:0 0 10px}
+.guide-cta p{color:#cfe3dc;margin:0 auto 18px;max-width:560px}
+.guide-cta .primary{background:var(--mint);color:var(--deep);display:inline-block;margin:4px}
+.guide-cta .secondary{background:transparent;color:#fff;border-color:#ffffff55;display:inline-block;margin:4px}
+.guide-updated{margin-top:26px;color:var(--muted);font-size:12px;text-align:center}
+body[data-page="about"] .breadcrumbs,body[data-page="contact"] .breadcrumbs,body[data-page="privacy"] .breadcrumbs,body[data-page="terms"] .breadcrumbs{max-width:820px;margin:0 auto;padding:24px 24px 0}
+@media(max-width:720px){.guide-block{grid-template-columns:1fr;gap:38px}.guide-main{padding:32px 18px 70px}.guide-toc ol{columns:1}.guide-cta{padding:26px 20px}body[data-page="about"] .breadcrumbs,body[data-page="contact"] .breadcrumbs,body[data-page="privacy"] .breadcrumbs,body[data-page="terms"] .breadcrumbs{padding:18px 18px 0}}

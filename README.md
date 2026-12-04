@@ -1,2 +1,82 @@
-# mathvoro
-MathVoro is a free daily math puzzle game where players solve number and equation challenges in 6 attempts. Play daily math puzzles, test your logic, and improve your problem-solving skills.
+# MathVoro
+
+MathVoro is a free daily math puzzle game. Players get six attempts to crack a hidden equation using colour-coded feedback. The site is available in ten languages: Arabic, English, Spanish, French, German, Portuguese, Turkish, Hindi, Indonesian and Japanese.
+
+## Live site
+
+https://hmodi1155.github.io/mathvoro/
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Arabic home page (root language) |
+| `en/`, `es/`, `fr/`, `de/`, `pt/`, `tr/`, `hi/`, `id/`, `ja/` | Localized home, legal and guide pages |
+| `guides/` | Arabic guide hub and articles; English and other languages live at `/<lang>/guides/` |
+| `app.js` | Game engine (gameplay logic is unchanged) |
+| `spot-flaw.js` | Spot the Flaw mode |
+| `i18n.js` | Runtime translations for dynamic game messages |
+| `lang.js` | Lightweight language switcher for static pages |
+| `style.css` | Shared site styles |
+| `scripts/` | Build and quality tools (excluded in robots.txt) |
+| `scripts/templates/` | Pristine HTML templates used by the build |
+| `scripts/content/` | Per-language content and metadata |
+| `sitemap.xml` | Generated sitemap with hreflang clusters |
+| `404.html` | Branded not-found page (GitHub Pages custom 404) |
+
+## Generated page set
+
+The static build produces 110 indexable pages plus `404.html`:
+
+- 10 home pages (Arabic at `/`, the other nine at `/<lang>/`)
+- 10 guide hubs (`/guides/` for Arabic, `/<lang>/guides/` for the rest)
+- 50 guide articles (five topics × ten languages)
+- 40 legal pages (About, Contact, Privacy, Terms × ten languages)
+
+## Editing content
+
+All user-facing text for the home page lives in `scripts/content/home_strings.json`. Guide articles and metadata live in `scripts/content/guides.<lang>.json`. Titles, descriptions, navigation labels, guide UI labels and legal-page metadata live in `scripts/content/site.json`.
+
+After editing content, rebuild the static pages:
+
+```bash
+python3 scripts/build.py
+```
+
+Then run the quality gates:
+
+```bash
+python3 scripts/check_site.py
+python3 scripts/test_playwright.py
+```
+
+`check_site.py` verifies titles, descriptions, canonicals, the eleven-link hreflang cluster, Open Graph/Twitter tags, one H1 per page, JSON-LD parsing, language leakage, internal links and the sitemap. `test_playwright.py` exercises the ten home pages (tiles, keyboard input, overflow, console errors), guide pages, hubs, legal pages and language switching on port 8765.
+
+## Caching and versioning
+
+Bump the relevant constant in `scripts/build.py` whenever a shared asset changes:
+
+| Constant | Asset |
+| --- | --- |
+| `CSS_VERSION` | `style.css` |
+| `I18N_VERSION` | `i18n.js` |
+| `APP_VERSION` | `app.js` |
+| `SPOT_VERSION` | `spot-flaw.js` |
+| `LANGJS_VERSION` | `lang.js` |
+
+The build appends these values as `?v=` query strings so browsers fetch the new file after a deploy.
+
+## SEO notes
+
+- Every page has a self-referencing canonical URL, a complete hreflang cluster (ten languages plus `x-default` pointing to English) and unique title/description metadata.
+- Each localized page contains fully translated static HTML. Search engines do not need to execute JavaScript to read the page body.
+- Structured data is limited to facts that appear on the page: `VideoGame`, `WebSite`, `Article`, `CollectionPage`, `BreadcrumbList` and `FAQPage`. No ratings or reviews are invented.
+- `sitemap.xml` lists every indexable page and its language alternates.
+- `robots.txt` allows public pages, blocks `/scripts/` and points to the sitemap.
+- The site does not include advertising code. `ads.txt` is a placeholder for a future Google AdSense publisher ID.
+
+## Deployment
+
+GitHub Pages publishes the `main` branch root. Pushing to `main` triggers the `pages-build-deployment` workflow automatically. No build step is required on the server because the generated HTML is committed.
+
+A pre-redesign backup is preserved on the branch `backup/pre-seo-2026-12-04`.

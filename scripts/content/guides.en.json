@@ -1,0 +1,598 @@
+{
+ "lang": "en",
+ "hub": {
+  "title": "Math Puzzle Games: Free Daily Puzzles & Brain Training",
+  "desc": "Play free math puzzle games online. Solve a new daily equation puzzle in six tries, train mental math and explore guides on strategies and brain training.",
+  "h1": "Math Puzzle Games That Train Your Brain Every Day",
+  "eyebrow": "MATHVORO GUIDES",
+  "intro": [
+   "A good math puzzle game gives you more than a few minutes of entertainment. It asks you to hold numbers in your head, test an idea, read the feedback and try again with a better plan. That loop is simple, but it exercises exactly the skills that make mental arithmetic feel easier: attention, working memory and flexible thinking.",
+   "MathVoro is a free daily math puzzle built around that loop. You get six attempts to crack a hidden equation, and every guess returns colour-coded clues. This guide hub explains how the game works, how to get better at it and how to turn a short daily puzzle into a useful mental math habit."
+  ],
+  "sections": [
+   {
+    "id": "what-makes-a-good-game",
+    "h2": "What makes a good math puzzle game?",
+    "p": [
+     "The best number puzzles share four qualities. The rules are clear enough to learn in a minute. The feedback is honest, so a wrong guess still teaches you something. The difficulty rises without becoming unfair. And the game respects your time, which is why a daily format of five to ten minutes works so well.",
+     "MathVoro follows those principles. The daily puzzle is the same for every player on a given date, so friends can compare results fairly. The colour clues never hide information you have earned. And the Genius mode adds longer equations for players who want a harder challenge."
+    ]
+   },
+   {
+    "id": "how-mathvoro-works",
+    "h2": "How MathVoro works",
+    "p": [
+     "Every round hides a valid equation. Your guess must match the length of the mode you chose and contain exactly one equals sign. After you submit, each tile turns green, amber or slate. Green means the symbol is correct and in the right position. Amber means the symbol belongs in the equation but sits in a different position. Slate means the symbol is not in the solution at all.",
+     "The game includes a five-tile Daily mode, an eight-tile Genius mode, a 60-second Quick Challenge, a Spot the Flaw mode and Free Practice for extra rounds. Wins, streaks, achievements and leaderboards are stored locally or through an anonymous player profile. No email address or password is required to play."
+    ],
+    "list": [
+     "Daily mode: a shared five-tile equation, six attempts.",
+     "Genius mode: a longer eight-tile equation for experienced players.",
+     "Quick Challenge: solve as many puzzles as you can in 60 seconds.",
+     "Spot the Flaw: find the single mistake in a completed equation.",
+     "Free Practice: extra rounds when the daily puzzle is finished."
+    ]
+   },
+   {
+    "id": "who-it-is-for",
+    "h2": "Who is it for?",
+    "p": [
+     "MathVoro is designed for adults who enjoy a short brain teaser with their morning coffee, for students who want to practise arithmetic without a worksheet, and for teachers who need a warm-up activity that works on any phone, tablet or computer. The interface is available in ten languages, including English, Spanish, French, German, Portuguese, Turkish, Hindi, Indonesian, Japanese and Arabic.",
+     "You do not need to be a math expert. The daily puzzle uses the four basic operations, and the colour clues do most of the teaching. If you can add, subtract, multiply and divide small numbers, you can play."
+    ]
+   },
+   {
+    "id": "start-here",
+    "h2": "Start with these guides",
+    "p": [
+     "The guides below go deeper than a quick tip. Each one is written to be useful on its own, whether you have two minutes before a meeting or twenty minutes on a train. Start with the solving method if you are new, or jump straight to strategies if you already play every day."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is MathVoro free to play?",
+    "a": "Yes. The game is free, and every mode can be played without a subscription. No payment is required to access the daily puzzle."
+   },
+   {
+    "q": "Do I need an account?",
+    "a": "No. You can play without signing up. An anonymous player profile is created only when you use leaderboard or challenge features."
+   },
+   {
+    "q": "How often is there a new puzzle?",
+    "a": "There is a new daily puzzle every day. The daily equation is deterministic by date, so all players receive the same puzzle on the same day."
+   },
+   {
+    "q": "Does the game work on a phone?",
+    "a": "Yes. The layout is responsive and works on phones, tablets and desktop computers. You can play with the on-screen keypad or a physical keyboard."
+   },
+   {
+    "q": "Is MathVoro a math Wordle?",
+    "a": "It follows the same six-attempt, color-coded feedback idea as Wordle, but you guess a complete equation instead of a five-letter word. Everyone gets the same daily puzzle, and Genius, Quick Challenge and Spot the Flaw add more ways to play."
+   }
+  ],
+  "cta": {
+   "h2": "Play today's math puzzle",
+   "p": "Six attempts, one hidden equation and a new challenge every day. Start with the daily puzzle, then try Genius mode when you want a longer one.",
+   "button": "Play MathVoro free"
+  }
+ },
+ "pages": {
+  "how-to-solve-number-puzzles": {
+   "title": "How to Solve Number Logic Puzzles: Step-by-Step Guide",
+   "desc": "Learn how to solve number logic puzzles with a clear, repeatable method: read the rules, list constraints, use feedback and verify your answer before guessing.",
+   "h1": "How to Solve Number Logic Puzzles: A Step-by-Step Method",
+   "eyebrow": "SOLVING METHOD",
+   "intro": [
+    "Number logic puzzles look different from one another, but strong solvers use the same basic process. They slow down long enough to understand the rules, they turn every clue into a constraint, and they avoid guessing when a test can answer the question instead.",
+    "This guide walks through that process using equation puzzles such as MathVoro, where you have to find a hidden equation from colour-coded feedback. The same habits apply to Sudoku, KenKen, Kakuro and other number logic games."
+   ],
+   "sections": [
+    {
+     "id": "step-1",
+     "h2": "Step 1: Read the rules before you guess",
+     "p": [
+      "Most mistakes happen before the first move. Check the length of the answer, the symbols you are allowed to use and any restriction on the result. In MathVoro, a valid guess must match the selected mode length, contain exactly one equals sign and form a true equation.",
+      "Write those rules down in your own words. If you cannot explain what makes an answer valid, you are not ready to guess. This step takes thirty seconds and prevents wasted attempts."
+     ]
+    },
+    {
+     "id": "step-2",
+     "h2": "Step 2: Turn every clue into a constraint",
+     "p": [
+      "A clue is only useful when it removes possibilities. After each guess, sort the feedback into three lists: symbols that are confirmed, symbols that are in the answer but misplaced, and symbols that are excluded. Keep those lists in your head or on paper.",
+      "For example, if the hidden equation is 12-5=7 and you guess 7+5=12, every digit and the equals sign returns amber, while the plus sign returns slate. That tells you the six correct symbols are all present, but every one of them needs to move. The plus sign can be crossed out completely."
+     ]
+    },
+    {
+     "id": "step-3",
+     "h2": "Step 3: Start broad, then narrow",
+     "p": [
+      "Your first guess should test several different symbols rather than repeat a favourite pattern. A broad opener gives you more information, even when it is wrong. Save specialised guesses for later, when you already know part of the answer.",
+      "On later attempts, change one or two elements at a time. If you change everything at once, you cannot tell which change produced the new feedback."
+     ]
+    },
+    {
+     "id": "step-4",
+     "h2": "Step 4: Use feedback systematically",
+     "p": [
+      "Treat green tiles as fixed. Do not move a confirmed symbol unless a later clue gives you a reason. Treat amber tiles as pieces that must be rearranged, not as wrong symbols. Treat slate tiles as eliminated, and keep them out of future guesses unless you have a specific reason to test a duplicate.",
+      "A common mistake is to see an amber symbol and replace it with a new one. That throws away useful information. The symbol is right; only its position is wrong."
+     ]
+    },
+    {
+     "id": "step-5",
+     "h2": "Step 5: Check the arithmetic before you submit",
+     "p": [
+      "Many near-misses are mathematically invalid rather than badly reasoned. Check the order of operations: parentheses first, then multiplication and division, then addition and subtraction. When two operations have the same priority, work from left to right.",
+      "Then evaluate both sides of the equals sign separately. In 8+2×3=14, the left side is 8+6=14, so the equation is true. In 8+2×3=30, it is false because the multiplication happens before the addition."
+     ],
+     "example": {
+      "title": "Worked example",
+      "lines": [
+       "Hidden equation: 12-5=7",
+       "Guess 1: 10-3=7 → green at positions 1, 3, 5 and 6. The minus sign and the 7 are confirmed.",
+       "Guess 2: 12-7=5 → green at positions 1, 2 and 3, but 7 and 5 are in the wrong places.",
+       "Guess 3: 12-5=7 → solved. The remaining symbols slot into the confirmed positions."
+      ]
+     }
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Four mistakes that slow you down",
+     "p": [
+      "The first is ignoring a grey symbol and testing it again. The second is moving a green tile for no reason. The third is changing too many tiles in one guess. The fourth is forgetting that a symbol can appear more than once, which matters in longer equations.",
+      "If you notice one of these habits, stop for a moment and ask what information the next guess will produce. A guess that cannot teach you anything is a wasted attempt."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "A simple practice plan",
+     "p": [
+      "Spend one week playing the daily puzzle and writing a one-line note after each round: what you learned, what you missed and what you will try next time. That small habit turns playing into deliberate practice.",
+      "When the daily puzzle feels easy, move to Genius mode. The longer equation forces you to manage more symbols and makes the elimination step more valuable."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is a number logic puzzle?",
+     "a": "A number logic puzzle is a game where you use clues and constraints to find a hidden arrangement of numbers or symbols. Examples include equation puzzles, Sudoku, KenKen and Kakuro."
+    },
+    {
+     "q": "Can I use a calculator while solving?",
+     "a": "You can, but the goal is to practise mental arithmetic. Try to estimate and verify in your head first, then use a calculator only to check a difficult step."
+    },
+    {
+     "q": "Why was my mathematically correct guess rejected?",
+     "a": "Check the length of the mode and the number of equals signs. In MathVoro, a guess must match the mode length and contain exactly one equals sign, even if the arithmetic is correct."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "mental-math-practice",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Put the method into practice",
+    "p": "Open today's puzzle and try the five steps in order. One deliberate round is worth more than ten rushed ones.",
+    "button": "Play the daily puzzle"
+   }
+  },
+  "math-puzzle-strategies": {
+   "title": "10 Math Puzzle Strategies That Actually Work",
+   "desc": "Ten practical math puzzle strategies: balanced openers, colour clues, elimination, order of operations and review habits that help you solve faster.",
+   "h1": "10 Math Puzzle Strategies That Actually Work",
+   "eyebrow": "STRATEGY GUIDE",
+   "intro": [
+    "Solving a math puzzle quickly is not about being a genius. It is about choosing guesses that produce useful information and then acting on that information without emotion. These ten strategies are the habits that separate consistent solvers from players who rely on luck.",
+    "They apply to MathVoro's equation puzzles, but the same thinking works for Sudoku, number crosswords and other logic games. Pick two or three to practise this week rather than trying all ten at once."
+   ],
+   "sections": [
+    {
+     "id": "strategy-1",
+     "h2": "1. Open with a balanced guess",
+     "p": [
+      "Your first guess should test a spread of digits and at least one operation. Repeating the same digit gives you less information than trying three or four different ones. A balanced opener is not the guess most likely to win; it is the guess most likely to teach you something."
+     ]
+    },
+    {
+     "id": "strategy-2",
+     "h2": "2. Treat every guess as a test",
+     "p": [
+      "Before you submit, ask what each possible result would tell you. If every outcome leaves you equally confused, the guess is poorly designed. Strong players sometimes use a guess they know is wrong because it eliminates several symbols at once."
+     ]
+    },
+    {
+     "id": "strategy-3",
+     "h2": "3. Lock green tiles immediately",
+     "p": [
+      "A green tile is confirmed information. Keep it in place in every later guess unless a new clue contradicts it. Moving a green tile resets your progress and makes it harder to compare rounds."
+     ]
+    },
+    {
+     "id": "strategy-4",
+     "h2": "4. Move amber tiles one at a time",
+     "p": [
+      "Amber means the symbol is right but the position is wrong. Move one amber symbol to a new position and leave the rest alone. If the feedback improves, you have learned something. If it does not, you know that position is also wrong."
+     ]
+    },
+    {
+     "id": "strategy-5",
+     "h2": "5. Eliminate grey symbols completely",
+     "p": [
+      "Grey symbols are not in the answer. Cross them out and stop testing them. The only exception is a deliberate test for a duplicate, and even then you should know why you are testing it."
+     ]
+    },
+    {
+     "id": "strategy-6",
+     "h2": "6. Count how often a symbol can repeat",
+     "p": [
+      "Longer equations may use the same digit more than once. If a digit appears once in your guess and comes back green, that does not prove it appears only once in the answer. Keep the possibility of duplicates in mind, especially in Genius mode."
+     ]
+    },
+    {
+     "id": "strategy-7",
+     "h2": "7. Respect the order of operations",
+     "p": [
+      "A guess can look valid and still be mathematically false. Multiplication and division happen before addition and subtraction. Parentheses override the normal order. Check this before you submit, not after."
+     ]
+    },
+    {
+     "id": "strategy-8",
+     "h2": "8. Check both sides of the equals sign",
+     "p": [
+      "Evaluate the left side and the right side separately. The equation is valid only when the two values match. This habit catches errors that colour feedback cannot explain."
+     ]
+    },
+    {
+     "id": "strategy-9",
+     "h2": "9. Work backwards from the result",
+     "p": [
+      "If you know the right-hand side of the equation, the left-hand side becomes a smaller problem. Try combinations that produce that value, then use the colour clues to choose between them. Backwards thinking is especially useful in the final two attempts."
+     ]
+    },
+    {
+     "id": "strategy-10",
+     "h2": "10. Review your losses",
+     "p": [
+      "A lost round contains more information than a lucky win. After the game reveals the answer, compare it with your guesses. Which clue did you misread? Which symbol did you ignore? Write one sentence about it and use that lesson in the next round."
+     ]
+    },
+    {
+     "id": "putting-it-together",
+     "h2": "Putting the strategies together",
+     "p": [
+      "A practical sequence is: balanced opener, lock greens, move one amber, eliminate greys, verify the arithmetic, then use the last attempts to test the most likely combinations. Do not skip the verification step; a valid-looking guess that breaks the order of operations wastes an attempt.",
+      "Consistency matters more than speed. A player who uses the same disciplined process every day will improve faster than a player who chases lucky guesses."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is the best first guess in a math puzzle?",
+     "a": "There is no single best guess, but a balanced guess that tests several different digits and one operation usually provides the most useful information."
+    },
+    {
+     "q": "Should I always keep green tiles?",
+     "a": "Yes, unless a later clue shows that a duplicate or a different arrangement is possible. Green tiles are confirmed information and should normally stay fixed."
+    },
+    {
+     "q": "Is it better to guess quickly or think first?",
+     "a": "Think first. A few seconds spent checking the rules and the arithmetic prevents most wasted attempts."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "mental-math-practice",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Try the strategies in today's puzzle",
+    "p": "Pick three strategies and use them deliberately for one round. Then add another one tomorrow.",
+    "button": "Play now"
+   }
+  },
+  "mental-math-practice": {
+   "title": "Mental Math Practice: How to Improve Mental Math Skills",
+   "desc": "Improve mental math with seven practical techniques and a 10-minute daily practice routine for addition, subtraction, multiplication and estimation.",
+   "h1": "Mental Math Practice: How to Improve Mental Math Skills",
+   "eyebrow": "MENTAL MATH",
+   "intro": [
+    "Mental math is the ability to calculate without writing every step down. It is not a talent you either have or lack. It is a set of shortcuts that become automatic with short, regular practice.",
+    "This guide explains seven techniques you can learn today and a ten-minute routine that fits into a busy day. The goal is not to become a human calculator. The goal is to handle everyday numbers with confidence."
+   ],
+   "sections": [
+    {
+     "id": "why-it-matters",
+     "h2": "Why mental math is worth practising",
+     "p": [
+      "Mental arithmetic shows up in ordinary life: estimating a bill, checking a discount, converting a recipe or spotting a suspicious number in a report. When you can estimate quickly, you notice when an answer is wrong instead of accepting it.",
+      "There is a confidence benefit too. People who practise mental math tend to approach numerical problems with less anxiety, because they have a toolkit instead of a single method."
+     ]
+    },
+    {
+     "id": "technique-1",
+     "h2": "Technique 1: Break numbers apart",
+     "p": [
+      "Split a difficult number into friendly parts. To add 47 and 38, think 47 + 40 = 87, then subtract the extra 2 to get 85. To multiply 24 by 6, calculate 20 × 6 = 120 and 4 × 6 = 24, then add 144.",
+      "The principle is to replace one hard calculation with two easy ones. With practice, you start seeing the easy split automatically."
+     ]
+    },
+    {
+     "id": "technique-2",
+     "h2": "Technique 2: Round, then adjust",
+     "p": [
+      "Round one number to a convenient value, do the easy calculation, then correct the difference. 63 - 28 becomes 63 - 30 = 33, plus 2 because you subtracted 2 too many. The answer is 35.",
+      "This technique is fast for prices, distances and times, where round numbers are common."
+     ]
+    },
+    {
+     "id": "technique-3",
+     "h2": "Technique 3: Use doubles and near-doubles",
+     "p": [
+      "Doubles are easy to remember. To add 7 + 8, think 7 + 7 = 14, then add 1. To add 39 + 41, think 40 + 40 = 80 and adjust by -1 + 1, which cancels out.",
+      "Near-doubles reduce two different numbers to one familiar double plus a small correction."
+     ]
+    },
+    {
+     "id": "technique-4",
+     "h2": "Technique 4: Multiply by 5, 10 and 100",
+     "p": [
+      "Multiplying by 10 adds a zero. Multiplying by 5 is half of multiplying by 10. To calculate 18 × 5, do 18 × 10 = 180, then halve it to 90. To divide by 5, multiply by 2 and divide by 10."
+     ]
+    },
+    {
+     "id": "technique-5",
+     "h2": "Technique 5: The 9s shortcut",
+     "p": [
+      "To multiply a number by 9, multiply it by 10 and subtract one copy of the number. 7 × 9 becomes 70 - 7 = 63. The same idea works for 99 and 999: multiply by 100 and subtract one copy."
+     ]
+    },
+    {
+     "id": "technique-6",
+     "h2": "Technique 6: Halve twice to divide by 4",
+     "p": [
+      "Dividing by 4 is the same as halving twice. 76 ÷ 4 becomes 76 ÷ 2 = 38, then 38 ÷ 2 = 19. Dividing by 8 is three halvings. This is often easier than long division."
+     ]
+    },
+    {
+     "id": "technique-7",
+     "h2": "Technique 7: Estimate before you calculate",
+     "p": [
+      "Round every number to a convenient value and calculate the approximate answer first. Then do the exact calculation and compare. If the exact answer is far from the estimate, check your work before trusting it.",
+      "Estimation is also a practical skill on its own. It helps you decide whether a price, a tip or a measurement is reasonable."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "A 10-minute daily routine",
+     "p": [
+      "Two minutes of warm-up: solve five small additions or subtractions in your head. Five minutes of focused practice: choose one technique from this guide and use it on ten problems. Three minutes of play: solve the daily MathVoro puzzle and explain your reasoning to yourself.",
+      "Keep the routine short enough to repeat. Ten focused minutes every day beats an hour once a week, because the goal is automatic recall, not exhaustion."
+     ],
+     "list": [
+      "Monday: breaking numbers apart.",
+      "Tuesday: rounding and adjusting.",
+      "Wednesday: doubles and near-doubles.",
+      "Thursday: multiplying by 5, 10 and 100.",
+      "Friday: the 9s shortcut.",
+      "Saturday: halving to divide.",
+      "Sunday: mixed practice and a longer puzzle."
+     ]
+    },
+    {
+     "id": "tracking",
+     "h2": "How to track progress without pressure",
+     "p": [
+      "Record the number of problems you solve correctly in five minutes, not the time it takes to solve one hard problem. Track the trend over a month rather than day to day. Progress in mental math is uneven, and a bad day does not mean the practice is not working.",
+      "If a technique still feels slow after a week, return to it with smaller numbers. Fluency with easy numbers builds the foundation for harder ones."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "How long does it take to improve mental math?",
+     "a": "Most people notice improvement in a few weeks of short daily practice. Automatic recall of the techniques usually takes longer, so consistency matters more than intensity."
+    },
+    {
+     "q": "Is mental math useful for children?",
+     "a": "Yes. Children can learn the same techniques with smaller numbers, and games are a low-pressure way to practise them."
+    },
+    {
+     "q": "Do I need to memorise multiplication tables?",
+     "a": "Knowing tables up to 10 makes mental math much faster, but the techniques in this guide can reduce the amount you need to memorise."
+    }
+   ],
+   "related": [
+    "daily-math-practice",
+    "brain-training",
+    "how-to-solve-number-puzzles"
+   ],
+   "cta": {
+    "h2": "Practise mental math with a daily puzzle",
+    "p": "Use the techniques above while you play. The equation puzzle gives you a natural opportunity to estimate, check and adjust.",
+    "button": "Play the daily puzzle"
+   }
+  },
+  "brain-training": {
+   "title": "Brain Training Games: Do Number Puzzles Help?",
+   "desc": "Do brain training games work? Learn what number puzzles train, what research says about transfer, and how to build a short daily brain-training habit.",
+   "h1": "Brain Training Games: What Number Puzzles Really Train",
+   "eyebrow": "BRAIN TRAINING",
+   "intro": [
+    "Brain training games promise sharper memory, faster thinking and better focus. The reality is more modest and more interesting. Number puzzles can improve the specific skills you practise, and they can make arithmetic feel more comfortable. Whether those gains spread to unrelated tasks is still debated by researchers.",
+    "This guide looks at what number puzzles actually train, how to choose a game that respects your time and how to build a short daily habit without expecting miracles."
+   ],
+   "sections": [
+    {
+     "id": "what-they-train",
+     "h2": "What number puzzles actually train",
+     "p": [
+      "A number puzzle asks you to hold a small amount of information in mind, compare it with new clues and update your plan. That combination exercises working memory, attention and cognitive flexibility.",
+      "In an equation puzzle such as MathVoro, you also practise arithmetic fluency and the order of operations. These are real skills, even if they are specific to the task in front of you."
+     ],
+     "list": [
+      "Working memory: remembering confirmed and excluded symbols.",
+      "Attention: noticing which clue changed between rounds.",
+      "Cognitive flexibility: switching strategy when the first idea fails.",
+      "Arithmetic fluency: estimating and checking calculations quickly.",
+      "Patience: resisting a guess until the evidence supports it."
+     ]
+    },
+    {
+     "id": "what-research-says",
+     "h2": "What research says about transfer",
+     "p": [
+      "Research on brain training distinguishes near transfer from far transfer. Near transfer means getting better at a task that is similar to the one you practised. Far transfer means improving a broad ability such as general intelligence or memory in everyday life.",
+      "Studies generally find near transfer: people improve at the games they play. Evidence for far transfer is mixed, and many researchers remain cautious. That does not make brain training useless. It means you should choose activities you enjoy, practise regularly and judge them by the skills you can see improving."
+     ]
+    },
+    {
+     "id": "why-daily",
+     "h2": "Why a daily puzzle beats a marathon session",
+     "p": [
+      "A short daily session fits the way habits form. It is easier to repeat, it keeps the rules fresh and it gives you a natural stopping point. A long weekend session may feel productive, but it does not build the same consistency.",
+      "The daily format also adds a social element: everyone plays the same puzzle, so you can compare approaches and discuss why one guess worked better than another."
+     ]
+    },
+    {
+     "id": "choosing-a-game",
+     "h2": "How to choose a brain training game",
+     "p": [
+      "Look for clear rules, honest feedback and a difficulty curve that rises gradually. Avoid games that rely on flashing rewards or artificial pressure. A good puzzle should feel challenging but fair.",
+      "Check whether the game respects your time. A five-minute daily puzzle with a clear ending is easier to sustain than an endless loop designed to keep you scrolling."
+     ],
+     "list": [
+      "Clear goal and rules you can learn in under a minute.",
+      "Feedback that teaches you something after a mistake.",
+      "A short session with a natural stopping point.",
+      "No requirement to pay to access the basic puzzle.",
+      "Readable text and controls that work on a phone."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "A simple 15-minute brain training routine",
+     "p": [
+      "Five minutes of mental arithmetic, five minutes of a logic or number puzzle and five minutes of review. During the review, ask which strategy worked and which one wasted time. That reflection is where most of the learning happens.",
+      "If fifteen minutes feels long, start with five. The best routine is the one you will still be doing next month."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Do brain training games make you smarter?",
+     "a": "They reliably improve performance on the tasks you practise. Evidence that they raise general intelligence or everyday memory is mixed, so it is best to see them as enjoyable, focused practice rather than a guaranteed IQ boost."
+    },
+    {
+     "q": "How often should I play?",
+     "a": "A short session most days is more useful than a long session once a week. Ten to fifteen minutes is enough for most people."
+    },
+    {
+     "q": "Are number puzzles good for older adults?",
+     "a": "They can be a pleasant way to keep arithmetic and attention active. Anyone with a medical condition should treat them as leisure, not as a treatment."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Start a five-minute brain training habit",
+    "p": "Play one daily puzzle tomorrow morning and one the morning after. Keep it short enough that you want to return.",
+    "button": "Play MathVoro"
+   }
+  },
+  "daily-math-practice": {
+   "title": "Daily Math Practice for Beginners: 10-Minute Routine",
+   "desc": "Build a simple daily math practice routine for beginners: a 10-minute plan, a one-week schedule and worksheet-free ways to practise mental arithmetic.",
+   "h1": "Daily Math Practice for Beginners: A 10-Minute Routine",
+   "eyebrow": "DAILY PRACTICE",
+   "intro": [
+    "Most people who want to get better at math try to do too much at once. They buy a workbook, solve twenty problems on Sunday and never open it again. A small daily routine is less dramatic, but it is far more effective.",
+    "This guide gives you a ten-minute plan, a one-week schedule and practical ways to practise without worksheets. It is written for beginners, but the structure works at any level."
+   ],
+   "sections": [
+    {
+     "id": "why-daily",
+     "h2": "Why daily practice beats cramming",
+     "p": [
+      "Math is a skill, not a fact to memorise once. Spaced practice, where you return to the same ideas on several days, strengthens recall and makes the methods feel familiar. One long session creates a feeling of progress that often disappears within a week.",
+      "Ten minutes a day is also easier to protect. You can do it while the kettle boils, on a bus or between meetings, which makes it much more likely to become a habit."
+     ]
+    },
+    {
+     "id": "the-routine",
+     "h2": "The 10-minute routine",
+     "p": [
+      "Two minutes of warm-up: solve five small calculations in your head. Three minutes of skill practice: choose one operation or technique and work through a few examples. Three minutes of puzzle play: solve the daily MathVoro puzzle. Two minutes of reflection: write down one thing that felt easier and one thing that still feels hard.",
+      "The reflection step is easy to skip, but it is what turns practice into learning. It tells you what to focus on tomorrow."
+     ]
+    },
+    {
+     "id": "week-one",
+     "h2": "Your first week",
+     "p": [
+      "Keep the numbers small and the sessions short. The goal of week one is to build the habit, not to finish a curriculum.",
+      "Monday: addition within 20. Tuesday: subtraction within 20. Wednesday: doubles and near-doubles. Thursday: multiplication tables for 2, 5 and 10. Friday: division as the inverse of multiplication. Saturday: mixed practice with the daily puzzle. Sunday: rest or replay a puzzle you enjoyed."
+     ],
+     "list": [
+      "Keep a pencil and paper nearby, but try to solve in your head first.",
+      "Stop while you still feel capable, not when you are exhausted.",
+      "If you miss a day, continue the next day instead of doubling the session."
+     ]
+    },
+    {
+     "id": "without-worksheets",
+     "h2": "How to practise without worksheets",
+     "p": [
+      "Use everyday numbers. Estimate the total before you reach the checkout, calculate a discount in your head, or work out how long a journey will take. These small calculations are real practice with a visible purpose.",
+      "Play a number game. Equation puzzles, number crosswords and card games all require the same basic operations. The game format adds feedback and a reason to continue, which worksheets rarely provide."
+     ]
+    },
+    {
+     "id": "progress",
+     "h2": "How to know you are improving",
+     "p": [
+      "Look for changes in how you approach a problem, not just in your speed. You are improving when you can choose a method before starting, notice an error before finishing and explain your reasoning out loud.",
+      "Track one number per week, such as the number of correct answers in a five-minute session. A slow, steady rise is a better sign than a single fast day."
+     ]
+    },
+    {
+     "id": "mistakes",
+     "h2": "Beginner mistakes to avoid",
+     "p": [
+      "Do not start with problems that are far above your level. Do not practise only the skills you already like. Do not measure every session by speed. And do not treat a wrong answer as a failure; it is information about what to practise next.",
+      "The goal is a sustainable habit, not a perfect record."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is 10 minutes a day enough to improve?",
+     "a": "Yes, if the practice is focused and repeated. Short daily sessions are usually more effective for beginners than occasional long ones."
+    },
+    {
+     "q": "What should a beginner practise first?",
+     "a": "Start with addition and subtraction within 20, then move to multiplication tables and simple division. Build confidence before increasing the size of the numbers."
+    },
+    {
+     "q": "Can I use MathVoro for daily practice?",
+     "a": "Yes. The daily puzzle is a short, self-contained exercise that practises arithmetic, logic and the order of operations."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "how-to-solve-number-puzzles",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Start your 10-minute routine today",
+    "p": "Do one warm-up, one puzzle and one short reflection. Tomorrow, do it again.",
+    "button": "Play the daily puzzle"
+   }
+  }
+ }
+}

@@ -1,0 +1,598 @@
+{
+ "lang": "de",
+ "hub": {
+  "title": "Mathe-Rätselspiele: Tägliche Gratisrätsel & Gehirntraining",
+  "desc": "Spiele kostenlose Mathe-Rätsel online. Löse täglich ein neues Gleichungsrätsel in sechs Versuchen, trainiere Kopfrechnen und entdecke Strategien und Trainingshilfen.",
+  "h1": "Mathe-Rätsel, die dein Gehirn täglich trainieren",
+  "eyebrow": "MATHVORO GUIDES",
+  "intro": [
+   "Ein gutes Mathe-Rätselspiel bietet mehr als ein paar Minuten Unterhaltung. Es fordert dich auf, Zahlen im Kopf zu behalten, eine Idee zu testen, das Feedback zu lesen und es mit einem besseren Plan erneut zu versuchen. Diese Schleife ist einfach, trainiert aber genau die Fähigkeiten, die Kopfrechnen leichter machen: Aufmerksamkeit, Arbeitsgedächtnis und flexibles Denken.",
+   "MathVoro ist ein kostenloses tägliches Mathe-Rätsel, das auf dieser Schleife basiert. Du hast sechs Versuche, eine versteckte Gleichung zu knacken, und jeder Tipp gibt farbcodierte Hinweise zurück. Dieses Guide-Portal erklärt, wie das Spiel funktioniert, wie du besser wirst und wie du ein kurzes tägliches Rätsel in eine nützliche Kopfrechen-Gewohnheit verwandelst."
+  ],
+  "sections": [
+   {
+    "id": "what-makes-a-good-game",
+    "h2": "Was macht ein gutes Mathe-Rätselspiel aus?",
+    "p": [
+     "Die besten Zahlenrätsel teilen vier Eigenschaften. Die Regeln sind so klar, dass man sie in einer Minute lernen kann. Das Feedback ist ehrlich, sodass ein falscher Tipp trotzdem etwas lehrt. Die Schwierigkeit steigt, ohne unfair zu werden. Und das Spiel respektiert deine Zeit, weshalb ein tägliches Format von fünf bis zehn Minuten so gut funktioniert.",
+     "MathVoro folgt diesen Prinzipien. Das tägliche Rätsel ist an einem Datum für alle Spieler gleich, sodass Freund:innen Ergebnisse fair vergleichen können. Die Farbhints verbergen niemals Informationen, die du dir verdient hast. Und der Genius-Modus ergänzt längere Gleichungen für Spieler:innen, die eine größere Herausforderung wollen."
+    ]
+   },
+   {
+    "id": "how-mathvoro-works",
+    "h2": "Wie MathVoro funktioniert",
+    "p": [
+     "Jede Runde verbirgt eine gültige Gleichung. Dein Tipp muss der Länge des gewählten Modus entsprechen und genau ein Gleichheitszeichen enthalten. Nachdem du abschickst, färbt sich jede Kachel grün, gelb oder grau. Grün bedeutet, dass das Symbol korrekt und an der richtigen Position ist. Gelb bedeutet, dass das Symbol in der Gleichung vorkommt, aber an einer anderen Position steht. Grau bedeutet, dass das Symbol überhaupt nicht in der Lösung vorkommt.",
+     "Das Spiel beinhaltet einen fünf-Kachel Daily-Modus, einen acht-Kachel Genius-Modus, eine 60-Sekunden-Quick-Challenge, einen Spot-the-Flaw-Modus und Free Practice für zusätzliche Runden. Siege, Serien, Erfolge und Bestenlisten werden lokal oder über ein anonymes Spielerprofil gespeichert. Es ist keine E-Mail-Adresse oder Passwort erforderlich, um zu spielen."
+    ],
+    "list": [
+     "Daily mode: eine gemeinsame fünf-Kachel-Gleichung, sechs Versuche.",
+     "Genius mode: eine längere acht-Kachel-Gleichung für erfahrene Spieler:innen.",
+     "Quick Challenge: löse so viele Rätsel wie möglich in 60 Sekunden.",
+     "Spot the Flaw: finde den einzelnen Fehler in einer abgeschlossenen Gleichung.",
+     "Free Practice: zusätzliche Runden, wenn das Tagesrätsel beendet ist."
+    ]
+   },
+   {
+    "id": "who-it-is-for",
+    "h2": "Für wen ist es geeignet?",
+    "p": [
+     "MathVoro ist für Erwachsene gedacht, die zum Morgenkaffee ein kurzes Gehirntraining mögen, für Schüler:innen, die Arithmetik ohne Arbeitsblatt üben wollen, und für Lehrkräfte, die eine Aufwärmübung brauchen, die auf jedem Handy, Tablet oder Computer funktioniert. Die Oberfläche ist in zehn Sprachen verfügbar, darunter Englisch, Spanisch, Französisch, Deutsch, Portugiesisch, Türkisch, Hindi, Indonesisch, Japanisch und Arabisch.",
+     "Du musst kein Matheexperte sein. Das tägliche Rätsel nutzt die vier Grundrechenarten, und die Farbhints übernehmen den größten Teil der Anleitung. Wenn du kleine Zahlen addieren, subtrahieren, multiplizieren und dividieren kannst, kannst du spielen."
+    ]
+   },
+   {
+    "id": "start-here",
+    "h2": "Beginne mit diesen Guides",
+    "p": [
+     "Die untenstehenden Guides gehen weiter als ein schneller Tipp. Jeder ist so geschrieben, dass er eigenständig nützlich ist, egal ob du zwei Minuten vor einem Meeting oder zwanzig Minuten im Zug hast. Beginne mit der Lösungsmethode, wenn du neu bist, oder spring direkt zu den Strategien, wenn du bereits täglich spielst."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ist MathVoro kostenlos spielbar?",
+    "a": "Ja. Das Spiel ist kostenlos, und jeder Modus kann ohne Abo gespielt werden. Es ist keine Zahlung nötig, um das Tagesrätsel zu nutzen."
+   },
+   {
+    "q": "Brauche ich ein Konto?",
+    "a": "Nein. Du kannst ohne Anmeldung spielen. Ein anonymes Spielerprofil wird nur erstellt, wenn du Bestenlisten- oder Challenge-Funktionen nutzt."
+   },
+   {
+    "q": "Wie oft gibt es ein neues Rätsel?",
+    "a": "Es gibt jeden Tag ein neues Tagesrätsel. Die tägliche Gleichung ist datumsabhängig deterministisch, sodass alle Spieler:innen am selben Tag dasselbe Rätsel erhalten."
+   },
+   {
+    "q": "Funktioniert das Spiel auf dem Handy?",
+    "a": "Ja. Das Layout ist responsiv und funktioniert auf Handys, Tablets und Desktop-Computern. Du kannst mit dem Bildschirmtastenfeld oder einer physischen Tastatur spielen."
+   },
+   {
+    "q": "Ist MathVoro ein mathematisches Wordle?",
+    "a": "Es basiert auf derselben Idee wie Wordle mit sechs Versuchen und farbcodiertem Feedback, aber du rätst eine vollständige Gleichung statt eines fünf Buchstaben langen Wortes. Alle bekommen dasselbe Tagesrätsel, und Genius, Quick Challenge und Spot the Flaw bieten zusätzliche Spielmodi."
+   }
+  ],
+  "cta": {
+   "h2": "Spiele das heutige Mathe-Rätsel",
+   "p": "Sechs Versuche, eine versteckte Gleichung und jeden Tag eine neue Herausforderung. Starte mit dem Daily-Rätsel und probiere den Genius-Modus für längere Gleichungen.",
+   "button": "MathVoro kostenlos spielen"
+  }
+ },
+ "pages": {
+  "how-to-solve-number-puzzles": {
+   "title": "Zahlenlogik-Rätsel lösen: Schritt-für-Schritt",
+   "desc": "Lernen Sie eine klare, wiederholbare Methode zum Lösen von Zahlenlogik-Rätseln: Regeln lesen, Einschränkungen notieren.",
+   "h1": "Zahlenlogik-Rätsel lösen: Eine Schritt-für-Schritt-Methode",
+   "eyebrow": "LÖSUNGSMETHODE",
+   "intro": [
+    "Zahlenlogik-Rätsel sehen unterschiedlich aus, aber gute Löser verwenden denselben grundlegenden Prozess. Sie verlangsamen sich, um die Regeln zu verstehen, wandeln jeden Hinweis in eine Einschränkung um und vermeiden Raten, wenn ein Test die Frage beantworten kann.",
+    "Dieser Leitfaden führt durch diesen Prozess anhand von Gleichungsrätseln wie MathVoro, bei denen Sie eine verborgene Gleichung anhand farbcodierten Feedbacks finden müssen. Dieselben Gewohnheiten gelten für Sudoku, KenKen, Kakuro und andere Zahlenlogik-Spiele."
+   ],
+   "sections": [
+    {
+     "id": "step-1",
+     "h2": "Schritt 1: Lesen Sie die Regeln, bevor Sie raten",
+     "p": [
+      "Die meisten Fehler passieren vor dem ersten Zug. Prüfen Sie die Länge der Lösung, welche Symbole Sie verwenden dürfen und ob es Einschränkungen für das Ergebnis gibt. In MathVoro muss ein gültiger Tipp der gewählten Moduslänge entsprechen, genau ein Gleichheitszeichen enthalten und eine wahre Gleichung bilden.",
+      "Schreiben Sie diese Regeln mit eigenen Worten auf. Wenn Sie nicht erklären können, was eine Antwort gültig macht, sind Sie nicht bereit zu raten. Dieser Schritt dauert etwa dreißig Sekunden und verhindert sinnlose Versuche."
+     ]
+    },
+    {
+     "id": "step-2",
+     "h2": "Schritt 2: Wandeln Sie jeden Hinweis in eine Einschränkung um",
+     "p": [
+      "Ein Hinweis ist nur nützlich, wenn er Möglichkeiten ausschließt. Sortieren Sie nach jedem Tipp das Feedback in drei Listen: Symbole, die bestätigt sind, Symbole, die im Ergebnis vorkommen, aber falsch platziert sind, und Symbole, die ausgeschlossen sind. Behalten Sie diese Listen im Kopf oder auf Papier.",
+      "Zum Beispiel: Wenn die versteckte Gleichung 12-5=7 ist und Sie 7+5=12 raten, liefern jede Ziffer und das Gleichheitszeichen bernsteinfarbenes Feedback, während das Pluszeichen schieferfarben zurückkommt. Das sagt Ihnen, dass die sechs richtigen Symbole alle vorhanden sind, aber jedes an eine andere Stelle muss. Das Pluszeichen kann komplett gestrichen werden."
+     ]
+    },
+    {
+     "id": "step-3",
+     "h2": "Schritt 3: Beginnen Sie breit, dann verengen",
+     "p": [
+      "Ihr erster Tipp sollte mehrere verschiedene Symbole testen, statt ein Lieblingsmuster zu wiederholen. Ein breiter Eröffner gibt mehr Informationen, auch wenn er falsch ist. Spezialisierte Tipps sparen Sie sich fürs spätere Spiel, wenn Sie bereits Teile der Lösung kennen.",
+      "Bei späteren Versuchen ändern Sie nur ein oder zwei Elemente gleichzeitig. Wenn Sie alles auf einmal ändern, können Sie nicht mehr nachvollziehen, welche Änderung das neue Feedback verursacht hat."
+     ]
+    },
+    {
+     "id": "step-4",
+     "h2": "Schritt 4: Nutzen Sie das Feedback systematisch",
+     "p": [
+      "Behandeln Sie grüne Kacheln als feststehend. Bewegen Sie ein bestätigtes Symbol nicht, es sei denn, ein späterer Hinweis gibt Ihnen einen Grund. Betrachten Sie bernsteinfarbene Kacheln als Teile, die umgeordnet werden müssen, nicht als falsche Symbole. Betrachten Sie schieferfarbene Kacheln als eliminiert und halten Sie sie aus zukünftigen Tipps heraus, sofern Sie nicht einen konkreten Grund haben, ein Duplikat zu testen.",
+      "Ein häufiger Fehler ist, ein bernsteinfarbenes Symbol zu sehen und es durch ein neues zu ersetzen. Das vernichtet nützliche Informationen. Das Symbol ist richtig; nur seine Position ist falsch."
+     ]
+    },
+    {
+     "id": "step-5",
+     "h2": "Schritt 5: Prüfen Sie die Arithmetik, bevor Sie absenden",
+     "p": [
+      "Viele Beinahe-Lösungen sind mathematisch ungültig und nicht schlecht überlegt. Prüfen Sie die Reihenfolge der Operationen: Klammern zuerst, dann Multiplikation und Division, dann Addition und Subtraktion. Haben zwei Operationen dieselbe Priorität, arbeitet man von links nach rechts.",
+      "Bewerten Sie dann beide Seiten des Gleichheitszeichens separat. Bei 8+2×3=14 ist die linke Seite 8+6=14, also ist die Gleichung wahr. Bei 8+2×3=30 ist sie falsch, weil die Multiplikation vor der Addition ausgeführt wird."
+     ],
+     "example": {
+      "title": "Beispielrechnung",
+      "lines": [
+       "Versteckte Gleichung: 12-5=7",
+       "Tipp 1: 10-3=7 → grün an den Positionen 1, 3, 5 und 6. Das Minuszeichen und die 7 sind bestätigt.",
+       "Tipp 2: 12-7=5 → grün an den Positionen 1, 2 und 3, aber 7 und 5 sind an den falschen Stellen.",
+       "Tipp 3: 12-5=7 → gelöst. Die verbleibenden Symbole fügen sich in die bestätigten Positionen ein."
+      ]
+     }
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Vier Fehler, die Sie ausbremsen",
+     "p": [
+      "Der erste ist, ein schieferfarbenes Symbol zu ignorieren und es erneut zu testen. Der zweite ist, eine grüne Kachel ohne Grund zu verschieben. Der dritte ist, in einem Tipp zu viele Kacheln zu ändern. Der vierte ist, zu vergessen, dass ein Symbol mehr als einmal vorkommen kann, was bei längeren Gleichungen wichtig ist.",
+      "Wenn Sie eine dieser Gewohnheiten bemerken, halten Sie kurz inne und fragen Sie, welche Information der nächste Tipp liefern wird. Ein Tipp, der Ihnen nichts beibringt, ist ein verschwendeter Versuch."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Ein einfacher Übungsplan",
+     "p": [
+      "Verbringen Sie eine Woche damit, das tägliche Rätsel zu spielen und nach jeder Runde eine Ein-Zeilen-Notiz zu machen: was Sie gelernt haben, was Sie übersehen haben und was Sie beim nächsten Mal versuchen werden. Diese kleine Gewohnheit verwandelt Spielen in gezieltes Üben.",
+      "Wenn das tägliche Rätsel leicht wird, wechseln Sie in den Genius-Modus. Die längere Gleichung zwingt Sie, mehr Symbole zu verwalten, und macht den Eliminationsschritt wertvoller."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Was ist ein Zahlenlogik-Rätsel?",
+     "a": "Ein Zahlenlogik-Rätsel ist ein Spiel, bei dem Sie Hinweise und Einschränkungen verwenden, um eine verborgene Anordnung von Zahlen oder Symbolen zu finden. Beispiele sind Gleichungsrätsel, Sudoku, KenKen und Kakuro."
+    },
+    {
+     "q": "Kann ich beim Lösen einen Taschenrechner verwenden?",
+     "a": "Das können Sie, aber das Ziel ist, Kopfrechnen zu üben. Versuchen Sie zuerst abzuschätzen und im Kopf zu prüfen, und verwenden Sie den Taschenrechner nur, um einen schwierigen Schritt zu kontrollieren."
+    },
+    {
+     "q": "Warum wurde mein mathematisch korrekter Tipp abgelehnt?",
+     "a": "Überprüfen Sie die Länge des Modus und die Anzahl der Gleichheitszeichen. In MathVoro muss ein Tipp der Moduslänge entsprechen und genau ein Gleichheitszeichen enthalten, selbst wenn die Arithmetik stimmt."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "mental-math-practice",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Setzen Sie die Methode in die Praxis um",
+    "p": "Öffnen Sie das heutige Rätsel und probieren Sie die fünf Schritte der Reihe nach. Eine überlegte Runde ist mehr wert als zehn gehetzte.",
+    "button": "Tägliches Rätsel spielen"
+   }
+  },
+  "math-puzzle-strategies": {
+   "title": "10 Mathe‑Rätsel‑Strategien, die wirklich wirken",
+   "desc": "Zehn praktische Strategien für Mathe‑Rätsel: ausgewogene Eröffnungen, Farbhinweise, Eliminierung, Rechenregeln und Überprüfungsgewohnheiten für schnelleres Lösen.",
+   "h1": "10 Mathe‑Rätsel‑Strategien, die wirklich wirken",
+   "eyebrow": "STRATEGIE‑LEITFADEN",
+   "intro": [
+    "Ein Mathe‑Rätsel schnell zu lösen ist keine Frage des Genies. Es geht darum, Vermutungen zu wählen, die nützliche Informationen liefern, und dann ohne Emotionen darauf zu reagieren. Diese zehn Strategien sind Gewohnheiten, die konstante Lösende von Spielern unterscheiden, die sich auf Glück verlassen.",
+    "Sie gelten für MathVoro‑Gleichungsrätsel, aber dieselbe Denkweise funktioniert auch bei Sudoku, Zahl‑Kreuzworträtseln und anderen Logikspielen. Wähle diese Woche zwei oder drei zum Üben, anstatt alle zehn auf einmal auszuprobieren."
+   ],
+   "sections": [
+    {
+     "id": "strategy-1",
+     "h2": "1. Starte mit einer ausgewogenen Vermutung",
+     "p": [
+      "Dein erster Tipp sollte eine Bandbreite an Ziffern und mindestens eine Rechenoperation testen. Das wiederholte Verwenden derselben Ziffer liefert weniger Informationen als das Ausprobieren von drei oder vier verschiedenen. Eine ausgewogene Eröffnung ist nicht die Vermutung mit der höchsten Gewinnwahrscheinlichkeit, sondern die, die am ehesten etwas lehrt."
+     ]
+    },
+    {
+     "id": "strategy-2",
+     "h2": "2. Betrachte jede Vermutung als Test",
+     "p": [
+      "Bevor du abschickst, überlege, was jedes mögliche Ergebnis dir sagen würde. Wenn jedes Ergebnis gleichermaßen verwirrend bleibt, ist die Vermutung schlecht gestaltet. Starke Spieler nutzen manchmal eine Vermutung, von der sie wissen, dass sie falsch ist, weil sie mehrere Symbole auf einmal ausschließt."
+     ]
+    },
+    {
+     "id": "strategy-3",
+     "h2": "3. Sperre grüne Kacheln sofort",
+     "p": [
+      "Eine grüne Kachel ist bestätigte Information. Behalte sie in jeder späteren Vermutung an derselben Stelle, es sei denn, ein neuer Hinweis widerspricht ihr. Das Verschieben einer grünen Kachel setzt deinen Fortschritt zurück und erschwert den Vergleich zwischen Runden."
+     ]
+    },
+    {
+     "id": "strategy-4",
+     "h2": "4. Verschiebe gelbe Kacheln einzeln",
+     "p": [
+      "Gelb bedeutet, das Symbol ist richtig, aber die Position falsch. Verschiebe ein gelbes Symbol an eine neue Position und lasse den Rest unverändert. Verbessert sich das Feedback, hast du etwas gelernt. Tut es das nicht, weißt du, dass diese Position ebenfalls falsch ist."
+     ]
+    },
+    {
+     "id": "strategy-5",
+     "h2": "5. Schließe graue Symbole vollständig aus",
+     "p": [
+      "Graue Symbole gehören nicht zur Lösung. Streich sie und teste sie nicht weiter. Die einzige Ausnahme ist ein gezielter Test auf ein Duplikat — und selbst dann solltest du wissen, warum du es testest."
+     ]
+    },
+    {
+     "id": "strategy-6",
+     "h2": "6. Zähle, wie oft ein Symbol sich wiederholen kann",
+     "p": [
+      "Längere Gleichungen können dieselbe Ziffer mehr als einmal verwenden. Erscheint eine Ziffer einmal in deiner Vermutung und wird grün zurückgemeldet, beweist das nicht, dass sie nur einmal in der Lösung vorkommt. Halte die Möglichkeit von Duplikaten im Hinterkopf, besonders im Genius‑Modus."
+     ]
+    },
+    {
+     "id": "strategy-7",
+     "h2": "7. Respektiere die Reihenfolge der Operationen",
+     "p": [
+      "Eine Vermutung kann gültig aussehen und dennoch mathematisch falsch sein. Multiplikation und Division werden vor Addition und Subtraktion ausgeführt. Klammern setzen die normale Reihenfolge außer Kraft. Prüfe das, bevor du abschickst, nicht erst danach."
+     ]
+    },
+    {
+     "id": "strategy-8",
+     "h2": "8. Prüfe beide Seiten des Gleichheitszeichens",
+     "p": [
+      "Werte die linke und die rechte Seite separat aus. Die Gleichung ist nur dann gültig, wenn beide Werte übereinstimmen. Diese Gewohnheit fängt Fehler auf, die das Farbfeedback nicht erklären kann."
+     ]
+    },
+    {
+     "id": "strategy-9",
+     "h2": "9. Arbeite rückwärts vom Ergebnis",
+     "p": [
+      "Wenn du die rechte Seite der Gleichung kennst, wird die linke Seite zu einem kleineren Problem. Probiere Kombinationen, die diesen Wert ergeben, und nutze dann die Farbhinweise, um zwischen ihnen zu wählen. Rückwärtsdenken ist besonders nützlich in den letzten zwei Versuchen."
+     ]
+    },
+    {
+     "id": "strategy-10",
+     "h2": "10. Analysiere deine Niederlagen",
+     "p": [
+      "Eine verlorene Runde enthält mehr Informationen als ein glücklicher Sieg. Nachdem das Spiel die Lösung zeigt, vergleiche sie mit deinen Vermutungen. Welchen Hinweis hast du falsch gelesen? Welches Symbol hast du ignoriert? Schreibe einen Satz dazu und nutze diese Lektion in der nächsten Runde."
+     ]
+    },
+    {
+     "id": "putting-it-together",
+     "h2": "Strategien zusammenführen",
+     "p": [
+      "Eine praktische Reihenfolge ist: ausgewogene Eröffnung, grüne Kacheln fixieren, ein gelbes verschieben, graue eliminieren, die Rechnung verifizieren und dann die letzten Versuche nutzen, um die wahrscheinlichsten Kombinationen zu testen. Überspringe nicht den Verifizierungsschritt; eine gültig aussehende Vermutung, die die Rechenregeln bricht, verschwendet einen Versuch.",
+      "Konstanz ist wichtiger als Geschwindigkeit. Ein Spieler, der jeden Tag denselben disziplinierten Prozess anwendet, verbessert sich schneller als jemand, der Glücksvermutungen hinterherjagt."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Was ist der beste erste Tipp in einem Mathe‑Rätsel?",
+     "a": "Es gibt keinen einzelnen besten Tipp, aber eine ausgewogene Vermutung, die mehrere verschiedene Ziffern und eine Operation testet, liefert meist die nützlichsten Informationen."
+    },
+    {
+     "q": "Sollte ich grüne Kacheln immer behalten?",
+     "a": "Ja, es sei denn, ein späterer Hinweis zeigt, dass ein Duplikat oder eine andere Anordnung möglich ist. Grüne Kacheln sind bestätigte Informationen und sollten normalerweise fixiert bleiben."
+    },
+    {
+     "q": "Ist es besser, schnell zu raten oder zuerst nachzudenken?",
+     "a": "Zuerst nachdenken. Ein paar Sekunden, um Regeln und Rechenwege zu prüfen, verhindern die meisten verschwendeten Versuche."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "mental-math-practice",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Probiere die Strategien im heutigen Rätsel",
+    "p": "Wähle drei Strategien und setze sie gezielt für eine Runde ein. Füge morgen eine weitere hinzu.",
+    "button": "Jetzt spielen"
+   }
+  },
+  "brain-training": {
+   "title": "Gehirntraining-Spiele: Helfen Zahlenrätsel?",
+   "desc": "Funktionieren Gehirntrainingsspiele? Erfahre, was Zahlrätsel trainieren, was die Forschung zur Übertragbarkeit sagt und wie du dir eine kurze tägliche Trainingsroutine aufbaust.",
+   "h1": "Gehirntraining-Spiele: Was Zahlenrätsel wirklich trainieren",
+   "eyebrow": "GEHIRNTRAINING",
+   "intro": [
+    "Gehirntraining-Spiele versprechen schärferes Gedächtnis, schnelleres Denken und bessere Konzentration. Die Realität ist bescheidener und interessanter: Zahlenrätsel verbessern die konkreten Fähigkeiten, die Sie üben, und machen Rechnen vertrauter. Ob diese Fortschritte auf ganz andere Aufgaben übertragbar sind, ist unter Forschern weiter umstritten.",
+    "Dieser Leitfaden erklärt, was Zahlenrätsel tatsächlich trainieren, wie Sie ein Spiel wählen, das Ihre Zeit respektiert, und wie Sie eine kurze tägliche Gewohnheit aufbauen, ohne Wunder zu erwarten."
+   ],
+   "sections": [
+    {
+     "id": "what-they-train",
+     "h2": "Was Zahlenrätsel tatsächlich trainieren",
+     "p": [
+      "Ein Zahlenrätsel verlangt, dass Sie eine kleine Menge Informationen im Kopf behalten, sie mit neuen Hinweisen vergleichen und Ihren Plan anpassen. Diese Kombination trainiert das Arbeitsgedächtnis, die Aufmerksamkeit und die kognitive Flexibilität.",
+      "Bei einem Gleichungsrätsel wie MathVoro üben Sie zudem Rechenflüssigkeit und die Reihenfolge der Operationen. Das sind reale Fertigkeiten, selbst wenn sie spezifisch für die jeweilige Aufgabe sind."
+     ],
+     "list": [
+      "Arbeitsgedächtnis: Bestätigte und ausgeschlossene Symbole merken.",
+      "Aufmerksamkeit: wahrnehmen, welcher Hinweis sich zwischen den Runden geändert hat.",
+      "Kognitive Flexibilität: die Strategie wechseln, wenn die erste Idee scheitert.",
+      "Rechenflüssigkeit: schnell schätzen und Rechnungen prüfen.",
+      "Geduld: einer Vermutung widerstehen, bis die Beweise sie stützen."
+     ]
+    },
+    {
+     "id": "what-research-says",
+     "h2": "Was die Forschung zum Transfer sagt",
+     "p": [
+      "Die Forschung zum Gehirntraining unterscheidet zwischen Nahtransfer und Ferntransfer. Nahtransfer bedeutet, dass man bei einer Aufgabe besser wird, die der geübten sehr ähnlich ist. Ferntransfer bedeutet die Verbesserung einer breiten Fähigkeit wie allgemeine Intelligenz oder Alltagsgedächtnis.",
+      "Studien finden im Allgemeinen Nahtransfer: Menschen werden besser bei den Spielen, die sie spielen. Belege für Ferntransfer sind gemischt, und viele Forschende bleiben vorsichtig. Das macht Gehirntraining nicht nutzlos, sondern bedeutet, dass Sie Aktivitäten wählen sollten, die Ihnen Spaß machen, regelmäßig üben und die Erfolge an den Fähigkeiten messen, die Sie tatsächlich sehen."
+     ]
+    },
+    {
+     "id": "why-daily",
+     "h2": "Warum ein tägliches Rätsel einem Marathon überlegen ist",
+     "p": [
+      "Eine kurze tägliche Einheit passt zur Art, wie Gewohnheiten entstehen. Sie ist leichter zu wiederholen, hält die Regeln frisch und bietet einen natürlichen Endpunkt. Eine lange Sitzung am Wochenende mag produktiv wirken, baut aber nicht die gleiche Konstanz auf.",
+      "Das tägliche Format fügt außerdem ein soziales Element hinzu: Alle spielen dasselbe Rätsel, sodass Sie Ansätze vergleichen und besprechen können, warum eine Vermutung besser war als eine andere."
+     ]
+    },
+    {
+     "id": "choosing-a-game",
+     "h2": "Wie man ein Gehirntraining-Spiel auswählt",
+     "p": [
+      "Achten Sie auf klare Regeln, ehrliches Feedback und eine Schwierigkeitskurve, die allmählich ansteigt. Vermeiden Sie Spiele, die auf aufblitzende Belohnungen oder künstlichen Druck setzen. Ein gutes Rätsel sollte herausfordernd, aber fair wirken.",
+      "Prüfen Sie, ob das Spiel Ihre Zeit respektiert. Ein fünfminütiges tägliches Rätsel mit klarem Ende lässt sich leichter durchhalten als eine endlose Schleife, die zum Weiterscrollen animiert."
+     ],
+     "list": [
+      "Klares Ziel und Regeln, die Sie in unter einer Minute lernen können.",
+      "Feedback, das Ihnen nach einem Fehler etwas beibringt.",
+      "Eine kurze Sitzung mit natürlichem Haltepunkt.",
+      "Keine Zahlungspflicht, um das Basisrätsel freizuschalten.",
+      "Gut lesbarer Text und Bedienelemente, die auf dem Telefon funktionieren."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Eine einfache 15‑Minuten‑Gehirntrainings‑Routine",
+     "p": [
+      "Fünf Minuten Kopfrechnen, fünf Minuten Logik‑ oder Zahlenrätsel und fünf Minuten Auswertung. Fragen Sie sich in der Auswertung, welche Strategie funktioniert hat und welche Zeit verschwendet hat. Genau diese Reflexion ist es, in der das meiste Lernen stattfindet.",
+      "Wenn fünfzehn Minuten zu lang erscheinen, beginnen Sie mit fünf. Die beste Routine ist die, die Sie auch nächsten Monat noch durchführen."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Machen Gehirntraining‑Spiele einen schlauer?",
+     "a": "Sie verbessern zuverlässig die Leistung bei den Aufgaben, die Sie üben. Belege dafür, dass sie die allgemeine Intelligenz oder das Alltagsgedächtnis erhöhen, sind gemischt. Am sinnvollsten ist, sie als angenehme, gezielte Übung und nicht als garantierten IQ‑Schub zu sehen."
+    },
+    {
+     "q": "Wie oft sollte ich spielen?",
+     "a": "Eine kurze Sitzung an den meisten Tagen ist nützlicher als eine lange Sitzung einmal pro Woche. Zehn bis fünfzehn Minuten reichen für die meisten Menschen aus."
+    },
+    {
+     "q": "Sind Zahlenrätsel gut für ältere Erwachsene?",
+     "a": "Sie können eine angenehme Möglichkeit sein, Rechnen und Aufmerksamkeit aktiv zu halten. Personen mit einer medizinischen Erkrankung sollten sie eher als Freizeitgestaltung denn als Behandlung sehen."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Beginnen Sie mit einer fünfminütigen Gehirntraining‑Gewohnheit",
+    "p": "Spielen Sie morgen früh ein tägliches Rätsel und noch eines am übernächsten Morgen. Halten Sie es kurz genug, dass Sie gern zurückkehren.",
+    "button": "Play MathVoro"
+   }
+  },
+  "mental-math-practice": {
+   "title": "Kopfrechnen trainieren: So verbesserst du dich",
+   "desc": "Verbessere dein Kopfrechnen mit sieben praktischen Techniken und einer 10‑minütigen Tagesroutine für Addieren, Subtrahieren, Multiplizieren und Schätzen.",
+   "h1": "Kopfrechnen trainieren: So verbesserst du deine Fähigkeiten",
+   "eyebrow": "KOPFRECHNEN",
+   "intro": [
+    "Kopfrechnen ist die Fähigkeit, ohne Niederschreiben jeden Rechenschritt zu rechnen. Es ist kein Talent, das man hat oder nicht hat. Es sind Abkürzungen, die mit kurzer, regelmäßiger Übung automatisch werden.",
+    "Dieser Leitfaden erklärt sieben Techniken, die du heute lernen kannst, und eine zehnminütige Routine, die in einen vollen Tag passt. Das Ziel ist nicht, ein menschlicher Taschenrechner zu werden. Das Ziel ist, mit Alltagszahlen sicher umzugehen."
+   ],
+   "sections": [
+    {
+     "id": "why-it-matters",
+     "h2": "Warum sich Kopfrechnen lohnt",
+     "p": [
+      "Kopfrechnen taucht im Alltag auf: eine Rechnung schätzen, einen Rabatt prüfen, ein Rezept umrechnen oder eine verdächtige Zahl in einem Bericht erkennen. Wenn du schnell schätzen kannst, merkst du, wenn eine Antwort falsch ist, statt sie einfach zu akzeptieren.",
+      "Es gibt auch einen Vertrauensvorteil. Menschen, die Kopfrechnen üben, gehen zahlenbezogene Probleme meist mit weniger Angst an, weil sie mehrere Werkzeuge statt einer einzigen Methode haben."
+     ]
+    },
+    {
+     "id": "technique-1",
+     "h2": "Technik 1: Zahlen auseinandernehmen",
+     "p": [
+      "Zerlege eine schwierige Zahl in freundliche Teile. Um 47 + 38 zu rechnen, denk 47 + 40 = 87 und ziehe dann die zu viel addierten 2 ab, sodass 85 herauskommt. Um 24 × 6 zu rechnen, berechne 20 × 6 = 120 und 4 × 6 = 24 und addiere dann zu 144.",
+      "Das Prinzip ist, eine harte Rechnung durch zwei einfache zu ersetzen. Mit Übung siehst du die einfache Zerlegung automatisch."
+     ]
+    },
+    {
+     "id": "technique-2",
+     "h2": "Technik 2: Runden und dann anpassen",
+     "p": [
+      "Runde eine Zahl auf einen bequemen Wert, mache die einfache Rechnung und korrigiere dann die Differenz. 63 - 28 wird zu 63 - 30 = 33, plus 2, weil du 2 zu viel subtrahiert hast. Die Antwort ist 35.",
+      "Diese Technik ist schnell bei Preisen, Entfernungen und Zeiten, wo runde Zahlen häufig vorkommen."
+     ]
+    },
+    {
+     "id": "technique-3",
+     "h2": "Technik 3: Verdoppeln und nahe Verdopplungen nutzen",
+     "p": [
+      "Verdopplungen sind leicht zu merken. Um 7 + 8 zu rechnen, denk 7 + 7 = 14 und addiere dann 1. Um 39 + 41 zu rechnen, denk 40 + 40 = 80 und passe mit -1 + 1 an, was sich aufhebt.",
+      "Nahe Verdopplungen reduzieren zwei verschiedene Zahlen auf eine vertraute Verdopplung plus eine kleine Korrektur."
+     ]
+    },
+    {
+     "id": "technique-4",
+     "h2": "Technik 4: Mit 5, 10 und 100 multiplizieren",
+     "p": [
+      "Mit 10 zu multiplizieren hängt eine Null an. Mit 5 zu multiplizieren ist die Hälfte von mal 10. Um 18 × 5 zu berechnen, mach 18 × 10 = 180 und halbiere es zu 90. Um durch 5 zu teilen, multipliziere mit 2 und teile durch 10."
+     ]
+    },
+    {
+     "id": "technique-5",
+     "h2": "Technik 5: Der 9er‑Trick",
+     "p": [
+      "Um eine Zahl mit 9 zu multiplizieren, multipliziere sie mit 10 und ziehe eine Kopie der Zahl ab. 7 × 9 wird zu 70 - 7 = 63. Dasselbe funktioniert für 99 und 999: mit 100 multiplizieren und eine Kopie abziehen."
+     ]
+    },
+    {
+     "id": "technique-6",
+     "h2": "Technik 6: Zweimal halbieren, um durch 4 zu teilen",
+     "p": [
+      "Durch 4 teilen ist dasselbe wie zweimal halbieren. 76 ÷ 4 wird zu 76 ÷ 2 = 38 und dann 38 ÷ 2 = 19. Durch 8 teilen sind drei Halbierungen. Das ist oft leichter als schriftliche Division."
+     ]
+    },
+    {
+     "id": "technique-7",
+     "h2": "Technik 7: Schätzen, bevor du rechnest",
+     "p": [
+      "Runde jede Zahl auf einen bequemen Wert und berechne zuerst die ungefähre Antwort. Dann mache die genaue Rechnung und vergleiche. Wenn die genaue Antwort weit von der Schätzung abweicht, überprüfe deine Rechnung, bevor du ihr vertraust.",
+      "Schätzen ist auch eine praktische Fähigkeit für sich. Es hilft zu entscheiden, ob ein Preis, ein Trinkgeld oder eine Messung vernünftig ist."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Eine 10‑minütige Tagesroutine",
+     "p": [
+      "Zwei Minuten Aufwärmen: Löse fünf kleine Additionen oder Subtraktionen im Kopf. Fünf Minuten fokussiertes Üben: Wähle eine Technik aus diesem Leitfaden und wende sie auf zehn Aufgaben an. Drei Minuten Spiel: Löse das tägliche MathVoro‑Puzzle und erkläre dir selbst deine Vorgehensweise.",
+      "Halte die Routine kurz genug, um sie zu wiederholen. Zehn konzentrierte Minuten jeden Tag schlagen eine Stunde einmal pro Woche, denn das Ziel ist automatisches Abrufen, nicht Erschöpfung."
+     ],
+     "list": [
+      "Montag: Zahlen auseinandernehmen.",
+      "Dienstag: Runden und anpassen.",
+      "Mittwoch: Verdopplungen und nahe Verdopplungen.",
+      "Donnerstag: Multiplizieren mit 5, 10 und 100.",
+      "Freitag: Der 9er‑Trick.",
+      "Samstag: Halbieren zum Teilen.",
+      "Sonntag: Gemischtes Üben und ein längeres Puzzle."
+     ]
+    },
+    {
+     "id": "tracking",
+     "h2": "Fortschritt verfolgen ohne Druck",
+     "p": [
+      "Notiere die Anzahl der Aufgaben, die du in fünf Minuten richtig löst, nicht die Zeit, die du für eine einzelne schwere Aufgabe brauchst. Verfolge den Trend über einen Monat statt Tag für Tag. Fortschritte im Kopfrechnen sind ungleichmäßig, und ein schlechter Tag bedeutet nicht, dass das Üben nichts bringt.",
+      "Wenn sich eine Technik nach einer Woche noch langsam anfühlt, kehre mit kleineren Zahlen zu ihr zurück. Flüssigkeit mit einfachen Zahlen bildet die Grundlage für schwierigere."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Wie lange dauert es, bis sich Kopfrechnen verbessert?",
+     "a": "Die meisten Menschen bemerken nach ein paar Wochen kurzer täglicher Übung Verbesserungen. Automatisches Abrufen der Techniken dauert in der Regel länger, daher ist Beständigkeit wichtiger als Intensität."
+    },
+    {
+     "q": "Ist Kopfrechnen für Kinder nützlich?",
+     "a": "Ja. Kinder können dieselben Techniken mit kleineren Zahlen lernen, und Spiele sind eine stressfreie Möglichkeit, sie zu üben."
+    },
+    {
+     "q": "Muss ich das Einmaleins auswendig lernen?",
+     "a": "Das Wissen der Tabellen bis 10 macht Kopfrechnen deutlich schneller, aber die Techniken in diesem Leitfaden können den Umfang des Auswendiglernens verringern."
+    }
+   ],
+   "related": [
+    "daily-math-practice",
+    "brain-training",
+    "how-to-solve-number-puzzles"
+   ],
+   "cta": {
+    "h2": "Kopfrechnen mit einem täglichen Puzzle üben",
+    "p": "Nutze die oben genannten Techniken beim Spielen. Das Gleichungspuzzle bietet dir eine natürliche Gelegenheit zu schätzen, zu prüfen und anzupassen.",
+    "button": "Spiele das Tages‑Puzzle"
+   }
+  },
+  "daily-math-practice": {
+   "title": "Tägliche Mathe-Praxis für Einsteiger: 10-Minuten-Routine",
+   "desc": "Etabliere eine einfache tägliche Mathe-Routine für Einsteiger: ein 10-Minuten-Plan, ein Wochenplan und werkblattfreie Wege, Kopfrechnen zu üben.",
+   "h1": "Tägliche Mathe-Praxis für Einsteiger: Eine 10-Minuten-Routine",
+   "eyebrow": "TÄGLICHE ÜBUNG",
+   "intro": [
+    "Die meisten, die besser in Mathe werden wollen, versuchen zu viel auf einmal. Sie kaufen ein Übungsheft, lösen am Sonntag zwanzig Aufgaben und öffnen es nie wieder. Eine kleine tägliche Routine ist weniger dramatisch, aber weitaus wirksamer.",
+    "Dieser Leitfaden bietet dir einen zehnminütigen Plan, einen Wochenplan und praktische Wege, ohne Arbeitsblätter zu üben. Er ist für Einsteiger geschrieben, die Struktur funktioniert aber auf jedem Niveau."
+   ],
+   "sections": [
+    {
+     "id": "why-daily",
+     "h2": "Warum tägliches Üben besser ist als Büffeln",
+     "p": [
+      "Mathe ist eine Fertigkeit, keine Tatsache, die man einmal auswendig lernen kann. Verteiltes Üben, bei dem du an mehreren Tagen zu denselben Ideen zurückkehrst, stärkt das Abrufen und lässt die Methoden vertraut wirken. Eine lange Sitzung erzeugt ein Fortschrittsgefühl, das oft innerhalb einer Woche verschwindet.",
+      "Zehn Minuten am Tag sind außerdem leichter unterzubringen. Du kannst es beim Wasserkocher, im Bus oder zwischen Meetings machen, wodurch es viel wahrscheinlicher zur Gewohnheit wird."
+     ]
+    },
+    {
+     "id": "the-routine",
+     "h2": "Die 10-Minuten-Routine",
+     "p": [
+      "Zwei Minuten Aufwärmen: Löse fünf kleine Rechnungen im Kopf. Drei Minuten Fertigkeitsübung: Wähle eine Rechenart oder Technik und bearbeite ein paar Beispiele. Drei Minuten Rätselspaß: Löse das tägliche MathVoro-Rätsel. Zwei Minuten Reflexion: Notiere eine Sache, die leichter war, und eine, die noch schwer ist.",
+      "Der Reflexionsschritt lässt sich leicht überspringen, aber er verwandelt Übung in Lernen. Er sagt dir, worauf du dich morgen konzentrieren solltest."
+     ]
+    },
+    {
+     "id": "week-one",
+     "h2": "Deine erste Woche",
+     "p": [
+      "Halte die Zahlen klein und die Einheiten kurz. Das Ziel der ersten Woche ist, die Gewohnheit aufzubauen, nicht einen Lehrplan zu beenden.",
+      "Montag: Addition bis 20. Dienstag: Subtraktion bis 20. Mittwoch: Verdoppelungen und fast-Verdoppelungen. Donnerstag: Einmaleins für 2, 5 und 10. Freitag: Division als Umkehrung der Multiplikation. Samstag: Gemischte Übungen mit dem täglichen Rätsel. Sonntag: Ausruhen oder ein Rätsel, das dir gefallen hat, noch einmal lösen."
+     ],
+     "list": [
+      "Halte einen Bleistift und Papier bereit, versuche aber zuerst im Kopf zu rechnen.",
+      "Höre auf, solange du dich noch fähig fühlst, nicht wenn du erschöpft bist.",
+      "Wenn du einen Tag verpasst, mach am nächsten Tag weiter, statt die Sitzung zu verdoppeln."
+     ]
+    },
+    {
+     "id": "without-worksheets",
+     "h2": "Wie man ohne Arbeitsblätter übt",
+     "p": [
+      "Nutze Alltagszahlen. Schätze den Gesamtbetrag, bevor du zur Kasse gehst, berechne einen Rabatt im Kopf oder rechne aus, wie lange eine Fahrt dauern wird. Diese kleinen Berechnungen sind echte Praxis mit sichtbarem Zweck.",
+      "Spiele ein Zahlenspiel. Gleichungsrätsel, Zahlenkreuzworträtsel und Kartenspiele verlangen dieselben Grundrechenarten. Das Spiel-Format bietet Rückmeldung und einen Grund weiterzumachen, den Arbeitsblätter selten liefern."
+     ]
+    },
+    {
+     "id": "progress",
+     "h2": "Woran du merkst, dass du dich verbesserst",
+     "p": [
+      "Achte auf Veränderungen in deiner Herangehensweise an ein Problem, nicht nur auf die Geschwindigkeit. Du verbesserst dich, wenn du eine Methode wählen kannst, bevor du beginnst, einen Fehler bemerkst, bevor du fertig bist, und dein Vorgehen laut erklären kannst.",
+      "Verfolge eine Zahl pro Woche, zum Beispiel die Anzahl richtiger Antworten in einer fünfminütigen Sitzung. Ein langsamer, stetiger Anstieg ist ein besseres Zeichen als ein einzelner schneller Tag."
+     ]
+    },
+    {
+     "id": "mistakes",
+     "h2": "Fehler für Einsteiger, die man vermeiden sollte",
+     "p": [
+      "Fange nicht mit Aufgaben an, die weit über deinem Niveau liegen. Übe nicht nur die Fertigkeiten, die du bereits magst. Miss jede Sitzung nicht nur an der Geschwindigkeit. Und behandle eine falsche Antwort nicht als Scheitern; sie liefert Informationen darüber, was als Nächstes zu üben ist.",
+      "Das Ziel ist eine nachhaltige Gewohnheit, kein perfekter Rekord."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Reichen 10 Minuten am Tag, um sich zu verbessern?",
+     "a": "Ja, wenn die Übung fokussiert und wiederholt ist. Kurze tägliche Sitzungen sind für Anfänger meist wirkungsvoller als gelegentliche lange."
+    },
+    {
+     "q": "Womit sollte ein Anfänger zuerst üben?",
+     "a": "Beginne mit Addition und Subtraktion innerhalb von 20, dann mit den Einmaleins-Reihen und einfacher Division. Baue Selbstvertrauen auf, bevor du die Zahlen vergrößerst."
+    },
+    {
+     "q": "Kann ich MathVoro für die tägliche Praxis nutzen?",
+     "a": "Ja. Das tägliche Rätsel ist eine kurze, in sich geschlossene Übung, die Arithmetik, Logik und Reihenfolge der Operationen trainiert."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "how-to-solve-number-puzzles",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Beginne noch heute deine 10-Minuten-Routine",
+    "p": "Mach ein Aufwärmübung, ein Rätsel und eine kurze Reflexion. Morgen machst du es wieder.",
+    "button": "Löse das Tagesrätsel"
+   }
+  }
+ }
+}

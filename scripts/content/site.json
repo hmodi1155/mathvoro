@@ -1,0 +1,577 @@
+{
+  "base": "https://hmodi1155.github.io/mathvoro",
+  "brand": "MathVoro",
+  "defaultLang": "ar",
+  "xDefaultLang": "en",
+  "lastmod": "2026-12-04",
+  "languages": [
+    {
+      "code": "ar",
+      "name": "العربية",
+      "dir": "rtl",
+      "ogLocale": "ar_SA"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "dir": "ltr",
+      "ogLocale": "en_US"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "dir": "ltr",
+      "ogLocale": "es_ES"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "dir": "ltr",
+      "ogLocale": "fr_FR"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "dir": "ltr",
+      "ogLocale": "de_DE"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "dir": "ltr",
+      "ogLocale": "pt_BR"
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "dir": "ltr",
+      "ogLocale": "tr_TR"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "dir": "ltr",
+      "ogLocale": "hi_IN"
+    },
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia",
+      "dir": "ltr",
+      "ogLocale": "id_ID"
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "dir": "ltr",
+      "ogLocale": "ja_JP"
+    }
+  ],
+  "nav": {
+    "ar": {
+      "play": "العب",
+      "guides": "الأدلة",
+      "about": "من نحن",
+      "privacy": "الخصوصية",
+      "terms": "الشروط",
+      "contact": "اتصل بنا",
+      "home": "الرئيسية",
+      "language": "اختر اللغة",
+      "footerTagline": "فكرة صغيرة. تمرين يومي. عقل أكثر يقظة."
+    },
+    "en": {
+      "play": "Play",
+      "guides": "Guides",
+      "about": "About",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "contact": "Contact",
+      "home": "Home",
+      "language": "Choose language",
+      "footerTagline": "A small idea. A daily workout. A sharper mind."
+    },
+    "es": {
+      "play": "Jugar",
+      "guides": "Guías",
+      "about": "Acerca de",
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "contact": "Contacto",
+      "home": "Inicio",
+      "language": "Elegir idioma",
+      "footerTagline": "Una pequeña idea. Un entrenamiento diario. Una mente más ágil."
+    },
+    "fr": {
+      "play": "Jouer",
+      "guides": "Guides",
+      "about": "À propos",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "contact": "Contact",
+      "home": "Accueil",
+      "language": "Choisir la langue",
+      "footerTagline": "Une petite idée. Un entraînement quotidien. Un esprit plus vif."
+    },
+    "de": {
+      "play": "Spielen",
+      "guides": "Guides",
+      "about": "Über uns",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "contact": "Kontakt",
+      "home": "Startseite",
+      "language": "Sprache wählen",
+      "footerTagline": "Eine kleine Idee. Ein tägliches Training. Ein klareres Denken."
+    },
+    "pt": {
+      "play": "Jogar",
+      "guides": "Guias",
+      "about": "Sobre",
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "contact": "Contato",
+      "home": "Início",
+      "language": "Escolher idioma",
+      "footerTagline": "Uma pequena ideia. Um treino diário. Uma mente mais afiada."
+    },
+    "tr": {
+      "play": "Oyna",
+      "guides": "Rehberler",
+      "about": "Hakkımızda",
+      "privacy": "Gizlilik",
+      "terms": "Koşullar",
+      "contact": "İletişim",
+      "home": "Ana sayfa",
+      "language": "Dil seç",
+      "footerTagline": "Küçük bir fikir. Günlük bir antrenman. Daha keskin bir zihin."
+    },
+    "hi": {
+      "play": "खेलें",
+      "guides": "गाइड",
+      "about": "हमारे बारे में",
+      "privacy": "गोपनीयता",
+      "terms": "शर्तें",
+      "contact": "संपर्क",
+      "home": "होम",
+      "language": "भाषा चुनें",
+      "footerTagline": "छोटा विचार। रोज़ाना अभ्यास। तेज़ दिमाग।"
+    },
+    "id": {
+      "play": "Main",
+      "guides": "Panduan",
+      "about": "Tentang",
+      "privacy": "Privasi",
+      "terms": "Ketentuan",
+      "contact": "Kontak",
+      "home": "Beranda",
+      "language": "Pilih bahasa",
+      "footerTagline": "Ide kecil. Latihan harian. Pikiran yang lebih tajam."
+    },
+    "ja": {
+      "play": "プレイ",
+      "guides": "ガイド",
+      "about": "概要",
+      "privacy": "プライバシー",
+      "terms": "利用規約",
+      "contact": "お問い合わせ",
+      "home": "ホーム",
+      "language": "言語を選択",
+      "footerTagline": "小さなアイデア。毎日の練習。もっと鋭い頭脳。"
+    }
+  },
+  "home": {
+    "ar": {
+      "title": "MathVoro — لغز الرياضيات اليومي وألعاب الأرقام",
+      "desc": "العب MathVoro مجاناً: لغز معادلات يومي جديد كل يوم، ست محاولات، ألغاز أرقام، تدريب الحساب الذهني، وعشر لغات على الهاتف أو الحاسوب."
+    },
+    "en": {
+      "title": "MathVoro – Daily Math Puzzle Game (Wordle-Style)",
+      "desc": "Play MathVoro free: a new daily math equation puzzle in six tries. Train mental math and logic with quick challenges, Genius mode and ten languages."
+    },
+    "es": {
+      "title": "MathVoro – Puzzle matemático diario estilo Wordle",
+      "desc": "Juega gratis a MathVoro: un nuevo puzzle de ecuaciones cada día en seis intentos. Entrena cálculo mental y lógica con retos rápidos y diez idiomas."
+    },
+    "fr": {
+      "title": "MathVoro – Casse-tête mathématique quotidien",
+      "desc": "Jouez gratuitement à MathVoro : une nouvelle énigme d’équations chaque jour en six essais. Entraînez calcul mental et logique en dix langues."
+    },
+    "de": {
+      "title": "MathVoro – Tägliches Mathe-Rätsel im Wordle-Stil",
+      "desc": "Spiele MathVoro kostenlos: jeden Tag ein neues Gleichungsrätsel in sechs Versuchen. Trainiere Kopfrechnen und Logik in zehn Sprachen."
+    },
+    "pt": {
+      "title": "MathVoro – Jogo diário de enigmas matemáticos",
+      "desc": "Jogue MathVoro grátis: um novo enigma de equações todos os dias em seis tentativas. Treine cálculo mental e lógica em dez idiomas."
+    },
+    "tr": {
+      "title": "MathVoro – Günlük Matematik Bulmacası Oyunu",
+      "desc": "MathVoro’yu ücretsiz oynayın: her gün altı denemede yeni bir denklem bulmacası. Hızlı modlar ve on dilde zihinsel matematik pratiği yapın."
+    },
+    "hi": {
+      "title": "MathVoro – रोज़ाना गणित पहेली गेम खेलें",
+      "desc": "MathVoro मुफ़्त खेलें: हर दिन छह प्रयासों में नई गणित पहेली। दस भाषाओं में मानसिक गणित और तर्क का अभ्यास करें।"
+    },
+    "id": {
+      "title": "MathVoro – Game Teka-teki Matematika Harian",
+      "desc": "Main MathVoro gratis: teka-teki persamaan baru setiap hari dalam enam percobaan. Latih mental matematika dan logika dalam sepuluh bahasa."
+    },
+    "ja": {
+      "title": "MathVoro – 毎日の数学パズルゲーム（無料）",
+      "desc": "MathVoroを無料でプレイ。毎日変わる数式パズルを6回の挑戦で解き、暗算力と論理思考を鍛えましょう。10言語に対応しています。"
+    }
+  },
+  "legal": {
+    "about": {
+      "ar": {
+        "title": "عن MathVoro — مهمتنا في ألغاز الرياضيات المجانية",
+        "desc": "تعرّف على MathVoro: منصة تعليمية وترفيهية مستقلة تقدم ألغاز معادلات يومية مجانية بعشر لغات لتنمية التفكير المنطقي والحساب الذهني."
+      },
+      "en": {
+        "title": "About MathVoro — Free Daily Math Puzzle Game",
+        "desc": "Learn about MathVoro, our mission and how our free daily equation puzzles work in ten languages to build logical thinking and mental math."
+      },
+      "es": {
+        "title": "Sobre MathVoro — Juego de puzzles matemáticos gratis",
+        "desc": "Conoce MathVoro, nuestra misión y cómo funcionan nuestros puzzles de ecuaciones diarios y gratuitos en diez idiomas para entrenar la lógica."
+      },
+      "fr": {
+        "title": "À propos de MathVoro — Puzzles mathématiques gratuits",
+        "desc": "Découvrez MathVoro, notre mission et le fonctionnement de nos énigmes d’équations quotidiennes et gratuites en dix langues pour stimuler la logique."
+      },
+      "de": {
+        "title": "Über MathVoro — Kostenlose tägliche Mathe-Rätsel",
+        "desc": "Erfahre mehr über MathVoro, unsere Mission und wie unsere kostenlosen täglichen Gleichungsrätsel in zehn Sprachen logisches Denken fördern."
+      },
+      "pt": {
+        "title": "Sobre o MathVoro — Puzzles matemáticos grátis",
+        "desc": "Conheça o MathVoro, nossa missão e como nossos enigmas de equações diários e gratuitos funcionam em dez idiomas para treinar a lógica."
+      },
+      "tr": {
+        "title": "MathVoro Hakkında — Ücretsiz Günlük Matematik Bulmacası",
+        "desc": "MathVoro’nun misyonunu ve ücretsiz günlük denklem bulmacalarının on dilde mantıksal düşünmeyi nasıl geliştirdiğini öğrenin."
+      },
+      "hi": {
+        "title": "MathVoro के बारे में — मुफ़्त दैनिक गणित पहेली",
+        "desc": "MathVoro का मिशन जानें और देखें कि दस भाषाओं में मुफ़्त दैनिक समीकरण पहेलियाँ तार्किक सोच को कैसे बढ़ाती हैं।"
+      },
+      "id": {
+        "title": "Tentang MathVoro — Teka-teki Matematika Harian Gratis",
+        "desc": "Kenali MathVoro, misi kami, dan cara teka-teki persamaan harian gratis kami bekerja dalam sepuluh bahasa untuk melatih pemikiran logis."
+      },
+      "ja": {
+        "title": "MathVoroについて — 無料の毎日数学パズル",
+        "desc": "MathVoroの使命と、10言語で提供する無料の毎日数式パズルが論理的思考をどう育てるかをご紹介します。"
+      }
+    },
+    "contact": {
+      "ar": {
+        "title": "اتصل بنا — MathVoro | اقتراحات وبلاغات",
+        "desc": "تواصل مع فريق MathVoro لإرسال اقتراح أو الإبلاغ عن مشكلة عبر صفحة Issues في مستودع GitHub. نرحب بملاحظات اللاعبين والمعلمين."
+      },
+      "en": {
+        "title": "Contact MathVoro — Feedback & Bug Reports",
+        "desc": "Contact the MathVoro team with a suggestion, a bug report or feedback about the game. Send your message through our public GitHub Issues page."
+      },
+      "es": {
+        "title": "Contacto — MathVoro | Sugerencias y errores",
+        "desc": "Contacta con el equipo de MathVoro para enviar sugerencias, informar de un error o compartir tu opinión mediante la página de Issues de GitHub."
+      },
+      "fr": {
+        "title": "Contact MathVoro — Suggestions et rapports de bugs",
+        "desc": "Contactez l’équipe MathVoro pour une suggestion, un rapport de bug ou un avis sur le jeu via la page Issues publique de GitHub."
+      },
+      "de": {
+        "title": "Kontakt — MathVoro | Feedback und Fehlerberichte",
+        "desc": "Kontaktiere das MathVoro-Team mit Vorschlägen, Fehlerberichten oder Feedback zum Spiel über unsere öffentliche GitHub-Issues-Seite."
+      },
+      "pt": {
+        "title": "Contato — MathVoro | Sugestões e relatos de erros",
+        "desc": "Fale com a equipe do MathVoro para enviar sugestões, relatar um erro ou compartilhar feedback por meio da página pública de Issues no GitHub."
+      },
+      "tr": {
+        "title": "İletişim — MathVoro | Öneri ve Hata Bildirimi",
+        "desc": "Öneri, hata bildirimi veya oyun hakkında geri bildirim için MathVoro ekibine GitHub’daki herkese açık Issues sayfamızdan ulaşın."
+      },
+      "hi": {
+        "title": "संपर्क — MathVoro | सुझाव और बग रिपोर्ट",
+        "desc": "सुझाव, बग रिपोर्ट या गेम पर फ़ीडबैक के लिए MathVoro टीम से GitHub की सार्वजनिक Issues पेज के ज़रिए संपर्क करें।"
+      },
+      "id": {
+        "title": "Kontak — MathVoro | Saran dan Laporan Bug",
+        "desc": "Hubungi tim MathVoro untuk memberikan saran, melaporkan bug, atau berbagi masukan melalui halaman Issues publik kami di GitHub."
+      },
+      "ja": {
+        "title": "お問い合わせ — MathVoro | ご意見・不具合報告",
+        "desc": "ご提案、不具合の報告、ゲームへのご意見は、GitHubの公開IssuesページからMathVoroチームまでお送りください。"
+      }
+    },
+    "privacy": {
+      "ar": {
+        "title": "سياسة الخصوصية — MathVoro | البيانات والخصوصية",
+        "desc": "اقرأ سياسة خصوصية MathVoro: كيف نتعامل مع بيانات اللاعب المجهولة والتخزين المحلي وSupabase وملفات تعريف الارتباط والإعلانات."
+      },
+      "en": {
+        "title": "MathVoro Privacy Policy — Data, Cookies & Ads",
+        "desc": "Read the MathVoro privacy policy: how anonymous player data, local storage, Supabase, cookies and future advertising are handled, and your choices."
+      },
+      "es": {
+        "title": "Política de privacidad de MathVoro — Datos y cookies",
+        "desc": "Consulta la política de privacidad de MathVoro: datos anónimos de jugador, almacenamiento local, Supabase, cookies, publicidad futura y tus opciones."
+      },
+      "fr": {
+        "title": "Politique de confidentialité MathVoro — Données et cookies",
+        "desc": "Consultez la politique de confidentialité de MathVoro : données de joueur anonymes, stockage local, Supabase, cookies, publicité future et vos choix."
+      },
+      "de": {
+        "title": "MathVoro Datenschutzerklärung — Daten, Cookies & Werbung",
+        "desc": "Lies die MathVoro-Datenschutzerklärung: anonyme Spielerdaten, lokaler Speicher, Supabase, Cookies, künftige Werbung und deine Wahlmöglichkeiten."
+      },
+      "pt": {
+        "title": "Política de privacidade do MathVoro — Dados e cookies",
+        "desc": "Leia a política de privacidade do MathVoro: dados anônimos de jogador, armazenamento local, Supabase, cookies, publicidade futura e suas escolhas."
+      },
+      "tr": {
+        "title": "MathVoro Gizlilik Politikası — Veriler ve Çerezler",
+        "desc": "MathVoro gizlilik politikasını okuyun: anonim oyuncu verileri, yerel depolama, Supabase, çerezler, gelecekteki reklamlar ve seçimleriniz."
+      },
+      "hi": {
+        "title": "MathVoro गोपनीयता नीति — डेटा, कुकीज़ और विज्ञापन",
+        "desc": "MathVoro की गोपनीयता नीति पढ़ें: अनाम खिलाड़ी डेटा, स्थानीय स्टोरेज, Supabase, कुकीज़, भविष्य के विज्ञापन और आपके विकल्प।"
+      },
+      "id": {
+        "title": "Kebijakan Privasi MathVoro — Data, Cookie & Iklan",
+        "desc": "Baca kebijakan privasi MathVoro: data pemain anonim, penyimpanan lokal, Supabase, cookie, iklan di masa depan, dan pilihan Anda."
+      },
+      "ja": {
+        "title": "MathVoro プライバシーポリシー — データ・Cookie・広告",
+        "desc": "MathVoroのプライバシーポリシー：匿名プレイヤーデータ、ローカルストレージ、Supabase、Cookie、将来の広告、およびお客様の選択について。"
+      }
+    },
+    "terms": {
+      "ar": {
+        "title": "شروط الاستخدام — MathVoro | قواعد وإخلاء مسؤولية",
+        "desc": "راجع شروط استخدام MathVoro: قواعد الاستخدام المقبول، حدود المسؤولية، التحديثات، وحقوق المحتوى والعلامة التجارية."
+      },
+      "en": {
+        "title": "MathVoro Terms of Use — Rules & Disclaimer",
+        "desc": "Read the MathVoro terms of use: acceptable use rules, intellectual property, disclaimers, changes to the service and how the free game may evolve."
+      },
+      "es": {
+        "title": "Términos de uso de MathVoro — Reglas y aviso legal",
+        "desc": "Consulta los términos de uso de MathVoro: reglas de uso aceptable, propiedad intelectual, aviso legal y cambios en el servicio gratuito."
+      },
+      "fr": {
+        "title": "Conditions d’utilisation de MathVoro — Règles et avertissement",
+        "desc": "Consultez les conditions d’utilisation de MathVoro : règles d’usage, propriété intellectuelle, avertissement et évolution du service gratuit."
+      },
+      "de": {
+        "title": "MathVoro Nutzungsbedingungen — Regeln & Haftung",
+        "desc": "Lies die MathVoro-Nutzungsbedingungen: Regeln zur zulässigen Nutzung, geistiges Eigentum, Haftungsausschluss und Änderungen am kostenlosen Spiel."
+      },
+      "pt": {
+        "title": "Termos de uso do MathVoro — Regras e isenção",
+        "desc": "Leia os termos de uso do MathVoro: regras de uso aceitável, propriedade intelectual, isenção de responsabilidade e mudanças no serviço gratuito."
+      },
+      "tr": {
+        "title": "MathVoro Kullanım Koşulları — Kurallar ve Sorumluluk",
+        "desc": "MathVoro kullanım koşullarını okuyun: kabul edilebilir kullanım kuralları, fikri mülkiyet, sorumluluk reddi ve ücretsiz hizmette değişiklikler."
+      },
+      "hi": {
+        "title": "MathVoro उपयोग की शर्तें — नियम और अस्वीकरण",
+        "desc": "MathVoro की उपयोग शर्तें पढ़ें: स्वीकार्य उपयोग के नियम, बौद्धिक संपदा, अस्वीकरण और मुफ़्त सेवा में बदलाव।"
+      },
+      "id": {
+        "title": "Ketentuan Penggunaan MathVoro — Aturan & Penafian",
+        "desc": "Baca ketentuan penggunaan MathVoro: aturan penggunaan yang dapat diterima, kekayaan intelektual, penafian, dan perubahan pada layanan gratis."
+      },
+      "ja": {
+        "title": "MathVoro 利用規約 — ルールと免責事項",
+        "desc": "MathVoroの利用規約：許容される利用のルール、知的財産、免責事項、無料サービスの変更についてご確認ください。"
+      }
+    }
+  },
+  "notFound": {
+    "ar": {
+      "title": "الصفحة غير موجودة — MathVoro",
+      "h1": "لم نعثر على هذه الصفحة",
+      "p": "قد يكون الرابط قديماً أو مكتوباً بشكل خاطئ. عد إلى اللعبة أو تصفح الأدلة.",
+      "play": "العودة إلى اللعبة",
+      "guides": "تصفح الأدلة"
+    },
+    "en": {
+      "title": "Page not found — MathVoro",
+      "h1": "We couldn’t find that page",
+      "p": "The link may be old or mistyped. Return to the game or browse the guides.",
+      "play": "Back to the game",
+      "guides": "Browse the guides"
+    },
+    "es": {
+      "title": "Página no encontrada — MathVoro",
+      "h1": "No encontramos esa página",
+      "p": "Es posible que el enlace sea antiguo o esté mal escrito. Vuelve al juego o consulta las guías.",
+      "play": "Volver al juego",
+      "guides": "Ver las guías"
+    },
+    "fr": {
+      "title": "Page introuvable — MathVoro",
+      "h1": "Cette page est introuvable",
+      "p": "Le lien est peut-être ancien ou mal saisi. Revenez au jeu ou consultez les guides.",
+      "play": "Retour au jeu",
+      "guides": "Voir les guides"
+    },
+    "de": {
+      "title": "Seite nicht gefunden — MathVoro",
+      "h1": "Diese Seite wurde nicht gefunden",
+      "p": "Der Link ist möglicherweise veraltet oder falsch geschrieben. Kehre zum Spiel zurück oder lies die Guides.",
+      "play": "Zurück zum Spiel",
+      "guides": "Guides ansehen"
+    },
+    "pt": {
+      "title": "Página não encontrada — MathVoro",
+      "h1": "Não encontramos essa página",
+      "p": "O link pode estar antigo ou incorreto. Volte ao jogo ou veja os guias.",
+      "play": "Voltar ao jogo",
+      "guides": "Ver os guias"
+    },
+    "tr": {
+      "title": "Sayfa bulunamadı — MathVoro",
+      "h1": "Bu sayfayı bulamadık",
+      "p": "Bağlantı eski veya yanlış yazılmış olabilir. Oyuna dönün veya rehberlere göz atın.",
+      "play": "Oyuna dön",
+      "guides": "Rehberleri gör"
+    },
+    "hi": {
+      "title": "पेज नहीं मिला — MathVoro",
+      "h1": "हमें यह पेज नहीं मिला",
+      "p": "लिंक पुराना या गलत लिखा हो सकता है। गेम पर लौटें या गाइड देखें।",
+      "play": "गेम पर लौटें",
+      "guides": "गाइड देखें"
+    },
+    "id": {
+      "title": "Halaman tidak ditemukan — MathVoro",
+      "h1": "Halaman itu tidak ditemukan",
+      "p": "Tautannya mungkin lama atau salah ketik. Kembali ke permainan atau lihat panduan.",
+      "play": "Kembali ke permainan",
+      "guides": "Lihat panduan"
+    },
+    "ja": {
+      "title": "ページが見つかりません — MathVoro",
+      "h1": "このページは見つかりませんでした",
+      "p": "リンクが古いか、入力が間違っている可能性があります。ゲームに戻るか、ガイドをご覧ください。",
+      "play": "ゲームに戻る",
+      "guides": "ガイドを見る"
+    }
+  },
+  "guideUi": {
+    "ar": {
+      "toc": "في هذه الصفحة",
+      "faq": "الأسئلة الشائعة",
+      "related": "أدلة ذات صلة",
+      "read": "اقرأ الدليل",
+      "updated": "آخر تحديث",
+      "brandTagline": "لغز رياضي يومي",
+      "rights": "جميع الحقوق محفوظة.",
+      "guidesEyebrow": "أدلة MathVoro",
+      "mainNav": "التنقل الرئيسي"
+    },
+    "en": {
+      "toc": "On this page",
+      "faq": "Frequently asked questions",
+      "related": "Related guides",
+      "read": "Read guide",
+      "updated": "Updated",
+      "brandTagline": "DAILY MATH PUZZLE",
+      "rights": "All rights reserved.",
+      "guidesEyebrow": "MATHVORO GUIDES",
+      "mainNav": "Main"
+    },
+    "es": {
+      "toc": "En esta página",
+      "faq": "Preguntas frecuentes",
+      "related": "Guías relacionadas",
+      "read": "Leer guía",
+      "updated": "Actualizado",
+      "brandTagline": "ACERTIJO MATEMÁTICO DIARIO",
+      "rights": "Todos los derechos reservados.",
+      "guidesEyebrow": "GUÍAS DE MATHVORO",
+      "mainNav": "Principal"
+    },
+    "fr": {
+      "toc": "Sur cette page",
+      "faq": "Questions fréquentes",
+      "related": "Guides associés",
+      "read": "Lire le guide",
+      "updated": "Mis à jour",
+      "brandTagline": "ÉNIGME MATHÉMATIQUE QUOTIDIENNE",
+      "rights": "Tous droits réservés.",
+      "guidesEyebrow": "GUIDES MATHVORO",
+      "mainNav": "Navigation principale"
+    },
+    "de": {
+      "toc": "Auf dieser Seite",
+      "faq": "Häufige Fragen",
+      "related": "Ähnliche Guides",
+      "read": "Guide lesen",
+      "updated": "Aktualisiert",
+      "brandTagline": "TÄGLICHES MATHE-RÄTSEL",
+      "rights": "Alle Rechte vorbehalten.",
+      "guidesEyebrow": "MATHVORO-RATGEBER",
+      "mainNav": "Hauptnavigation"
+    },
+    "pt": {
+      "toc": "Nesta página",
+      "faq": "Perguntas frequentes",
+      "related": "Guias relacionadas",
+      "read": "Ler guia",
+      "updated": "Atualizado",
+      "brandTagline": "DESAFIO MATEMÁTICO DIÁRIO",
+      "rights": "Todos os direitos reservados.",
+      "guidesEyebrow": "GUIA MATHVORO",
+      "mainNav": "Navegação principal"
+    },
+    "tr": {
+      "toc": "Bu sayfada",
+      "faq": "Sık sorulan sorular",
+      "related": "İlgili rehberler",
+      "read": "Rehberi oku",
+      "updated": "Güncellendi",
+      "brandTagline": "GÜNLÜK MATEMATİK BULMACASI",
+      "rights": "Tüm hakları saklıdır.",
+      "guidesEyebrow": "MATHVORO REHBERLERİ",
+      "mainNav": "Ana gezinme"
+    },
+    "hi": {
+      "toc": "इस पेज पर",
+      "faq": "अक्सर पूछे जाने वाले प्रश्न",
+      "related": "संबंधित गाइड",
+      "read": "गाइड पढ़ें",
+      "updated": "अपडेट किया गया",
+      "brandTagline": "दैनिक गणित पहेली",
+      "rights": "सर्वाधिकार सुरक्षित।",
+      "guidesEyebrow": "MATHVORO गाइड",
+      "mainNav": "मुख्य नेविगेशन"
+    },
+    "id": {
+      "toc": "Di halaman ini",
+      "faq": "Pertanyaan umum",
+      "related": "Panduan terkait",
+      "read": "Baca panduan",
+      "updated": "Diperbarui",
+      "brandTagline": "TEKA-TEKI MATEMATIKA HARIAN",
+      "rights": "Hak cipta dilindungi.",
+      "guidesEyebrow": "PANDUAN MATHVORO",
+      "mainNav": "Navigasi utama"
+    },
+    "ja": {
+      "toc": "このページの内容",
+      "faq": "よくある質問",
+      "related": "関連ガイド",
+      "read": "ガイドを読む",
+      "updated": "更新日",
+      "brandTagline": "毎日の数学パズル",
+      "rights": "無断転載を禁じます。",
+      "guidesEyebrow": "MATHVORO ガイド",
+      "mainNav": "メインナビゲーション"
+    }
+  }
+}

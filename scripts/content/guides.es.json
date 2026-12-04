@@ -1,0 +1,598 @@
+{
+ "lang": "es",
+ "hub": {
+  "title": "Juegos matemáticos: acertijos diarios gratis",
+  "desc": "Juega gratis a juegos de acertijos matemáticos en línea. Resuelve un nuevo rompecabezas de ecuaciones diario en seis intentos.",
+  "h1": "Juegos de acertijos matemáticos que entrenan tu mente cada día",
+  "eyebrow": "MATHVORO GUIDES",
+  "intro": [
+   "Un buen juego de acertijos matemáticos te ofrece más que unos minutos de entretenimiento. Te pide mantener números en la cabeza, probar una idea, leer la retroalimentación y volver a intentarlo con un plan mejor. Ese ciclo es simple, pero ejercita exactamente las habilidades que hacen que la aritmética mental resulte más fácil: atención, memoria de trabajo y pensamiento flexible.",
+   "MathVoro es un acertijo matemático diario gratuito construido alrededor de ese ciclo. Tienes seis intentos para descifrar una ecuación oculta, y cada conjetura devuelve pistas codificadas por color. Este centro de guías explica cómo funciona el juego, cómo mejorar y cómo convertir un acertijo diario corto en un hábito útil de cálculo mental."
+  ],
+  "sections": [
+   {
+    "id": "what-makes-a-good-game",
+    "h2": "¿Qué hace a un buen juego de acertijos matemáticos?",
+    "p": [
+     "Los mejores acertijos numéricos comparten cuatro cualidades. Las reglas son lo bastante claras para aprenderlas en un minuto. La retroalimentación es honesta, así que una conjetura equivocada aún te enseña algo. La dificultad aumenta sin volverse injusta. Y el juego respeta tu tiempo, por eso un formato diario de cinco a diez minutos funciona tan bien.",
+     "MathVoro sigue esos principios. El acertijo diario es el mismo para todos los jugadores en una fecha determinada, de modo que los amigos pueden comparar resultados de forma justa. Las pistas por color nunca ocultan información que ya hayas ganado. Y el modo Genius añade ecuaciones más largas para quienes buscan un reto mayor."
+    ]
+   },
+   {
+    "id": "how-mathvoro-works",
+    "h2": "Cómo funciona MathVoro",
+    "p": [
+     "Cada partida oculta una ecuación válida. Tu conjetura debe coincidir con la longitud del modo que elegiste y contener exactamente un signo de igualdad. Después de enviar, cada casilla se vuelve verde, ámbar o pizarra. Verde significa que el símbolo es correcto y está en la posición adecuada. Ámbar significa que el símbolo pertenece a la ecuación pero está en una posición distinta. Pizarra significa que el símbolo no está en la solución en absoluto.",
+     "El juego incluye un modo Daily de cinco casillas, un modo Genius de ocho casillas, un Desafío Rápido de 60 segundos, un modo Spot the Flaw y Práctica Libre para rondas adicionales. Victorias, rachas, logros y tablas de clasificación se almacenan localmente o mediante un perfil de jugador anónimo. No se requiere dirección de correo ni contraseña para jugar."
+    ],
+    "list": [
+     "Modo diario: una ecuación compartida de cinco fichas, seis intentos.",
+     "Modo genio: una ecuación más larga de ocho fichas para jugadores experimentados.",
+     "Desafío rápido: resuelve tantos acertijos como puedas en 60 segundos.",
+     "Detecta el error: encuentra el único fallo en una ecuación completada.",
+     "Práctica libre: rondas adicionales cuando el rompecabezas diario esté terminado."
+    ]
+   },
+   {
+    "id": "who-it-is-for",
+    "h2": "¿Para quién es?",
+    "p": [
+     "MathVoro está diseñado para adultos que disfrutan de un rompecabezas breve con su café matutino, para estudiantes que quieren practicar aritmética sin una hoja de ejercicios y para docentes que necesitan una actividad de calentamiento que funcione en cualquier teléfono, tableta u ordenador. La interfaz está disponible en diez idiomas, incluidos Inglés, Español, Francés, Alemán, Portugués, Turco, Hindi, Indonesio, Japonés y Árabe.",
+     "No necesitas ser un experto en matemáticas. El acertijo diario usa las cuatro operaciones básicas, y las pistas de color hacen la mayor parte de la enseñanza. Si puedes sumar, restar, multiplicar y dividir números pequeños, puedes jugar."
+    ]
+   },
+   {
+    "id": "start-here",
+    "h2": "Empieza con estas guías",
+    "p": [
+     "Las guías siguientes profundizan más que un consejo rápido. Cada una está escrita para ser útil por sí sola, tanto si tienes dos minutos antes de una reunión como veinte minutos en un tren. Comienza con el método de resolución si eres nuevo, o salta directamente a las estrategias si ya juegas todos los días."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿MathVoro es gratis?",
+    "a": "Sí. El juego es gratuito y todos los modos se pueden jugar sin suscripción. No se requiere pago para acceder al acertijo diario."
+   },
+   {
+    "q": "¿Necesito una cuenta?",
+    "a": "No. Puedes jugar sin registrarte. Se crea un perfil de jugador anónimo solo cuando usas funciones de tabla de clasificación o desafíos."
+   },
+   {
+    "q": "¿Con qué frecuencia hay un nuevo acertijo?",
+    "a": "Hay un nuevo acertijo diario cada día. La ecuación diaria es determinista por fecha, por lo que todos los jugadores reciben el mismo acertijo el mismo día."
+   },
+   {
+    "q": "¿El juego funciona en un teléfono?",
+    "a": "Sí. El diseño es adaptable y funciona en teléfonos, tabletas y ordenadores de sobremesa. Puedes jugar con el teclado en pantalla o con un teclado físico."
+   },
+   {
+    "q": "¿Es MathVoro un Wordle matemático?",
+    "a": "Sigue la misma idea de seis intentos y retroalimentación por colores que Wordle, pero adivinas una ecuación completa en lugar de una palabra de cinco letras. Todos reciben el mismo rompecabezas diario, y Genius, Quick Challenge y Spot the Flaw añaden más formas de jugar."
+   }
+  ],
+  "cta": {
+   "h2": "Juega el acertijo matemático de hoy",
+   "p": "Seis intentos, una ecuación oculta y un nuevo reto cada día. Empieza con el acertijo diario y prueba el modo Genius cuando quieras uno más largo.",
+   "button": "Jugar MathVoro gratis"
+  }
+ },
+ "pages": {
+  "math-puzzle-strategies": {
+   "title": "10 estrategias para resolver acertijos matemáticos",
+   "desc": "Diez estrategias prácticas: aperturas equilibradas, pistas de color, eliminación, orden de operaciones y hábitos de revisión que te ayudan a resolver más rápido.",
+   "h1": "10 estrategias para resolver acertijos matemáticos",
+   "eyebrow": "GUÍA DE ESTRATEGIAS",
+   "intro": [
+    "Resolver un acertijo matemático rápidamente no es cuestión de ser un genio. Es cuestión de elegir conjeturas que generen información útil y luego actuar con esa información sin emociones. Estas diez estrategias son los hábitos que separan a los solucionadores consistentes de los jugadores que dependen de la suerte.",
+    "Se aplican a los acertijos de ecuaciones de MathVoro, pero el mismo razonamiento funciona para Sudoku, crucigramas numéricos y otros juegos lógicos. Elige dos o tres para practicar esta semana en lugar de intentar las diez a la vez."
+   ],
+   "sections": [
+    {
+     "id": "strategy-1",
+     "h2": "1. Empieza con una conjetura equilibrada",
+     "p": [
+      "Tu primera conjetura debe probar una variedad de dígitos y al menos una operación. Repetir el mismo dígito te da menos información que probar tres o cuatro diferentes. Una apertura equilibrada no es la conjetura con más probabilidades de ganar; es la conjetura con más probabilidades de enseñarte algo."
+     ]
+    },
+    {
+     "id": "strategy-2",
+     "h2": "2. Trata cada conjetura como una prueba",
+     "p": [
+      "Antes de enviar, pregúntate qué te diría cada posible resultado. Si cada resultado te deja igual de confundido, la conjetura está mal diseñada. Los jugadores fuertes a veces usan una conjetura que saben que es incorrecta porque elimina varios símbolos a la vez."
+     ]
+    },
+    {
+     "id": "strategy-3",
+     "h2": "3. Bloquea las casillas verdes inmediatamente",
+     "p": [
+      "Una casilla verde es información confirmada. Mantenla en su lugar en cada conjetura posterior a menos que una nueva pista la contradiga. Mover una casilla verde restablece tu progreso y dificulta comparar rondas."
+     ]
+    },
+    {
+     "id": "strategy-4",
+     "h2": "4. Mueve las casillas ámbar una a la vez",
+     "p": [
+      "Ámbar significa que el símbolo es correcto pero la posición es incorrecta. Mueve un símbolo ámbar a una nueva posición y deja el resto intacto. Si la retroalimentación mejora, has aprendido algo. Si no, sabes que esa posición también está equivocada."
+     ]
+    },
+    {
+     "id": "strategy-5",
+     "h2": "5. Elimina los símbolos grises por completo",
+     "p": [
+      "Los símbolos grises no están en la respuesta. Táchalos y deja de probarlos. La única excepción es una prueba deliberada para detectar duplicados, y aun así debes saber por qué la estás haciendo."
+     ]
+    },
+    {
+     "id": "strategy-6",
+     "h2": "6. Cuenta cuántas veces puede repetirse un símbolo",
+     "p": [
+      "Las ecuaciones más largas pueden usar el mismo dígito más de una vez. Si un dígito aparece una vez en tu conjetura y vuelve verde, eso no prueba que aparezca solo una vez en la respuesta. Mantén la posibilidad de duplicados en mente, especialmente en el modo Genius."
+     ]
+    },
+    {
+     "id": "strategy-7",
+     "h2": "7. Respeta el orden de las operaciones",
+     "p": [
+      "Una conjetura puede parecer válida y aun así ser matemáticamente falsa. La multiplicación y la división ocurren antes que la suma y la resta. Los paréntesis anulan el orden normal. Compruébalo antes de enviar, no después."
+     ]
+    },
+    {
+     "id": "strategy-8",
+     "h2": "8. Revisa ambos lados del signo igual",
+     "p": [
+      "Evalúa el lado izquierdo y el derecho por separado. La ecuación solo es válida cuando los dos valores coinciden. Este hábito detecta errores que la retroalimentación de color no puede explicar."
+     ]
+    },
+    {
+     "id": "strategy-9",
+     "h2": "9. Trabaja hacia atrás desde el resultado",
+     "p": [
+      "Si conoces el lado derecho de la ecuación, el lado izquierdo se convierte en un problema más pequeño. Prueba combinaciones que produzcan ese valor y luego usa las pistas de color para elegir entre ellas. Pensar al revés es especialmente útil en los dos intentos finales."
+     ]
+    },
+    {
+     "id": "strategy-10",
+     "h2": "10. Revisa tus derrotas",
+     "p": [
+      "Una ronda perdida contiene más información que una victoria afortunada. Después de que el juego revele la respuesta, compárala con tus conjeturas. ¿Qué pista leíste mal? ¿Qué símbolo ignoraste? Escribe una frase sobre ello y aplica esa lección en la siguiente ronda."
+     ]
+    },
+    {
+     "id": "putting-it-together",
+     "h2": "Combinando las estrategias",
+     "p": [
+      "Una secuencia práctica es: apertura equilibrada, bloquear verdes, mover un ámbar, eliminar grises, verificar la aritmética y luego usar los últimos intentos para probar las combinaciones más probables. No te saltes el paso de verificación; una conjetura que parece válida pero rompe el orden de operaciones desperdicia un intento.",
+      "La consistencia importa más que la velocidad. Un jugador que usa el mismo proceso disciplinado todos los días mejorará más rápido que uno que persigue conjeturas afortunadas."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Cuál es la mejor primera conjetura en un acertijo matemático?",
+     "a": "No existe una única mejor conjetura, pero una conjetura equilibrada que pruebe varios dígitos diferentes y una operación suele proporcionar la información más útil."
+    },
+    {
+     "q": "¿Debería conservar siempre las casillas verdes?",
+     "a": "Sí, a menos que una pista posterior muestre que un duplicado o una disposición diferente sea posible. Las casillas verdes son información confirmada y normalmente deben permanecer fijas."
+    },
+    {
+     "q": "¿Es mejor adivinar rápido o pensar primero?",
+     "a": "Piensa primero. Unos segundos revisando las reglas y la aritmética evitan la mayoría de los intentos desperdiciados."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "mental-math-practice",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Prueba las estrategias en el acertijo de hoy",
+    "p": "Elige tres estrategias y úsalas deliberadamente durante una ronda. Luego añade otra mañana.",
+    "button": "Jugar ahora"
+   }
+  },
+  "how-to-solve-number-puzzles": {
+   "title": "Cómo resolver acertijos numéricos: guía paso a paso",
+   "desc": "Aprende a resolver acertijos numéricos con un método claro: lee las reglas, enumera las restricciones, usa la retroalimentación y verifica antes de adivinar.",
+   "h1": "Cómo resolver acertijos numéricos: un método paso a paso",
+   "eyebrow": "MÉTODO DE RESOLUCIÓN",
+   "intro": [
+    "Los acertijos de lógica numérica pueden parecer distintos entre sí, pero los buenos solucionadores usan el mismo proceso básico. Se toman el tiempo para entender las reglas, convierten cada pista en una restricción y evitan adivinar cuando una prueba puede responder la pregunta.",
+    "Esta guía recorre ese proceso usando acertijos de ecuaciones como MathVoro, donde debes encontrar una ecuación oculta a partir de retroalimentación por colores. Los mismos hábitos sirven para Sudoku, KenKen, Kakuro y otros juegos numéricos."
+   ],
+   "sections": [
+    {
+     "id": "step-1",
+     "h2": "Paso 1: Lee las reglas antes de adivinar",
+     "p": [
+      "La mayoría de los errores ocurren antes del primer movimiento. Comprueba la longitud de la respuesta, los símbolos que puedes usar y cualquier restricción sobre el resultado. En MathVoro, una suposición válida debe coincidir con la longitud del modo seleccionado, contener exactamente un signo igual y formar una ecuación verdadera.",
+      "Anota esas reglas con tus propias palabras. Si no puedes explicar qué hace válida una respuesta, no estás listo para adivinar. Este paso toma treinta segundos y evita intentos desperdiciados."
+     ]
+    },
+    {
+     "id": "step-2",
+     "h2": "Paso 2: Convierte cada pista en una restricción",
+     "p": [
+      "Una pista solo es útil cuando elimina posibilidades. Tras cada intento, ordena la retroalimentación en tres listas: símbolos confirmados, símbolos que están en la respuesta pero mal colocados y símbolos excluidos. Mantén esas listas en la cabeza o en papel.",
+      "Por ejemplo, si la ecuación oculta es 12-5=7 y tu suposición es 7+5=12, cada dígito y el signo igual devuelven ámbar, mientras que el signo más devuelve pizarra. Eso te dice que los seis símbolos correctos están presentes, pero cada uno debe moverse. El signo más puede descartarse por completo."
+     ]
+    },
+    {
+     "id": "step-3",
+     "h2": "Paso 3: Empieza amplio y luego reduce",
+     "p": [
+      "Tu primera suposición debería probar varios símbolos diferentes en lugar de repetir un patrón favorito. Un inicio amplio te da más información, incluso si está equivocado. Reserva las suposiciones especializadas para más adelante, cuando ya conozcas parte de la respuesta.",
+      "En intentos posteriores, cambia una o dos cosas a la vez. Si cambias todo de una vez, no podrás saber qué cambio produjo la nueva retroalimentación."
+     ]
+    },
+    {
+     "id": "step-4",
+     "h2": "Paso 4: Usa la retroalimentación de forma sistemática",
+     "p": [
+      "Trata las casillas verdes como fijas. No muevas un símbolo confirmado a menos que una pista posterior te dé una razón. Trata las casillas ámbar como piezas que deben reordenarse, no como símbolos incorrectos. Trata las casillas pizarra como eliminadas y mantenlas fuera de las suposiciones futuras a menos que tengas una razón específica para probar un duplicado.",
+      "Un error común es ver un símbolo ámbar y sustituirlo por uno nuevo. Eso desecha información útil. El símbolo es correcto; solo su posición está equivocada."
+     ]
+    },
+    {
+     "id": "step-5",
+     "h2": "Paso 5: Revisa la aritmética antes de enviar",
+     "p": [
+      "Muchos aciertos fallidos son inválidos matemáticamente más que mal razonados. Revisa el orden de operaciones: paréntesis primero, luego multiplicación y división, y después suma y resta. Cuando dos operaciones tienen la misma prioridad, trabaja de izquierda a derecha.",
+      "Luego evalúa ambos lados del signo igual por separado. En 8+2×3=14, el lado izquierdo es 8+6=14, así que la ecuación es verdadera. En 8+2×3=30, es falsa porque la multiplicación ocurre antes de la suma."
+     ],
+     "example": {
+      "title": "Ejemplo resuelto",
+      "lines": [
+       "Ecuación oculta: 12-5=7",
+       "Adivinanza 1: 10-3=7 → verde en las posiciones 1, 3, 5 y 6. El signo menos y el 7 están confirmados.",
+       "Adivinanza 2: 12-7=5 → verde en las posiciones 1, 2 y 3, pero el 7 y el 5 están en lugares equivocados.",
+       "Adivinanza 3: 12-5=7 → resuelto. Los símbolos restantes encajan en las posiciones confirmadas."
+      ]
+     }
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Cuatro errores que te retrasan",
+     "p": [
+      "El primero es ignorar un símbolo gris y volver a probarlo. El segundo es mover una casilla verde sin motivo. El tercero es cambiar demasiadas casillas en una sola suposición. El cuarto es olvidar que un símbolo puede aparecer más de una vez, lo cual importa en ecuaciones más largas.",
+      "Si notas uno de estos hábitos, detente un momento y pregúntate qué información producirá la siguiente suposición. Una suposición que no puede enseñarte nada es un intento desperdiciado."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Un plan de práctica simple",
+     "p": [
+      "Pasa una semana jugando el acertijo diario y escribe una nota de una línea después de cada partida: lo que aprendiste, lo que fallaste y lo que intentarás la próxima vez. Ese pequeño hábito convierte el juego en práctica deliberada.",
+      "Cuando el acertijo diario te resulte fácil, pasa al modo Genius. La ecuación más larga te obliga a gestionar más símbolos y hace que el paso de eliminación sea más valioso."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Qué es un acertijo de lógica numérica?",
+     "a": "Un acertijo de lógica numérica es un juego en el que usas pistas y restricciones para encontrar una disposición oculta de números o símbolos. Ejemplos incluyen acertijos de ecuaciones, Sudoku, KenKen y Kakuro."
+    },
+    {
+     "q": "¿Puedo usar calculadora mientras resuelvo?",
+     "a": "Puedes, pero el objetivo es practicar aritmética mental. Intenta estimar y verificar en tu cabeza primero, y usa la calculadora solo para comprobar un paso difícil."
+    },
+    {
+     "q": "¿Por qué se rechazó mi suposición matemáticamente correcta?",
+     "a": "Revisa la longitud del modo y el número de signos iguales. En MathVoro, una suposición debe coincidir con la longitud del modo y contener exactamente un signo igual, incluso si la aritmética es correcta."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "mental-math-practice",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Pon el método en práctica",
+    "p": "Abre el acertijo de hoy y prueba los cinco pasos en orden. Una ronda deliberada vale más que diez apresuradas.",
+    "button": "Jugar el acertijo diario"
+   }
+  },
+  "brain-training": {
+   "title": "Juegos para entrenar la mente: ¿ayudan los acertijos numéricos?",
+   "desc": "¿Funcionan los juegos de entrenamiento cerebral? Descubre qué entrenan los acertijos numéricos.",
+   "h1": "Juegos para entrenar la mente: qué entrenan realmente los acertijos numéricos",
+   "eyebrow": "ENTRENAMIENTO CEREBRAL",
+   "intro": [
+    "Los juegos de entrenamiento cerebral prometen memoria más aguda, pensamiento más rápido y mejor concentración. La realidad es más modesta y a la vez más interesante. Los acertijos numéricos pueden mejorar las habilidades específicas que practicas y hacer que la aritmética resulte más cómoda. Si esas mejoras se extienden a tareas no relacionadas sigue siendo objeto de debate entre los investigadores.",
+    "Esta guía analiza qué entrenan realmente los acertijos numéricos, cómo elegir un juego que respete tu tiempo y cómo crear un hábito diario breve sin esperar milagros."
+   ],
+   "sections": [
+    {
+     "id": "what-they-train",
+     "h2": "Qué entrenan realmente los acertijos numéricos",
+     "p": [
+      "Un acertijo numérico te pide mantener una pequeña cantidad de información en la mente, compararla con nuevas pistas y actualizar tu plan. Esa combinación ejercita la memoria de trabajo, la atención y la flexibilidad cognitiva.",
+      "En un acertijo de ecuaciones como MathVoro, también practicas la fluidez aritmética y el orden de las operaciones. Son habilidades reales, aunque específicas de la tarea delante de ti."
+     ],
+     "list": [
+      "Memoria de trabajo: recordar símbolos confirmados y excluidos.",
+      "Atención: notar qué pista cambió entre rondas.",
+      "Flexibilidad cognitiva: cambiar de estrategia cuando la primera idea falla.",
+      "Fluidez aritmética: estimar y comprobar cálculos con rapidez.",
+      "Paciencia: resistir la tentación de adivinar hasta que la evidencia lo respalde."
+     ]
+    },
+    {
+     "id": "what-research-says",
+     "h2": "Qué dice la investigación sobre la transferencia",
+     "p": [
+      "La investigación sobre el entrenamiento cerebral distingue la transferencia cercana de la lejana. La transferencia cercana significa mejorar en una tarea similar a la que practicaste. La transferencia lejana implica mejorar una capacidad amplia, como la inteligencia general o la memoria en la vida diaria.",
+      "Los estudios suelen encontrar transferencia cercana: las personas mejoran en los juegos que practican. La evidencia de transferencia lejana es mixta y muchos investigadores siguen siendo cautelosos. Eso no hace inútil el entrenamiento cerebral; significa que debes elegir actividades que disfrutes, practicarlas con regularidad y evaluarlas por las habilidades que realmente notas mejorar."
+     ]
+    },
+    {
+     "id": "why-daily",
+     "h2": "Por qué un acertijo diario vence a una sesión maratón",
+     "p": [
+      "Una sesión corta diaria encaja con la forma en que se forman los hábitos. Es más fácil de repetir, mantiene las reglas frescas y te da un punto natural para parar. Una sesión larga de fin de semana puede resultar productiva, pero no crea la misma consistencia.",
+      "El formato diario también añade un elemento social: todos juegan el mismo acertijo, así que puedes comparar enfoques y discutir por qué una suposición funcionó mejor que otra."
+     ]
+    },
+    {
+     "id": "choosing-a-game",
+     "h2": "Cómo elegir un juego de entrenamiento cerebral",
+     "p": [
+      "Busca reglas claras, retroalimentación honesta y una curva de dificultad que suba gradualmente. Evita juegos que dependan de recompensas intermitentes llamativas o presión artificial. Un buen acertijo debe sentirse desafiante pero justo.",
+      "Comprueba si el juego respeta tu tiempo. Un acertijo diario de cinco minutos con un final claro es más fácil de sostener que un bucle sin fin diseñado para mantenerte deslizando."
+     ],
+     "list": [
+      "Objetivo y reglas claras que puedas aprender en menos de un minuto.",
+      "Retroalimentación que te enseñe algo tras un error.",
+      "Una sesión corta con un punto natural para detenerte.",
+      "Sin obligación de pagar para acceder al acertijo básico.",
+      "Texto legible y controles que funcionen en el teléfono."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Una rutina simple de entrenamiento cerebral de 15 minutos",
+     "p": [
+      "Cinco minutos de aritmética mental, cinco minutos de un acertijo lógico o numérico y cinco minutos de repaso. Durante el repaso, pregúntate qué estrategia funcionó y cuál hizo perder tiempo. Esa reflexión es donde ocurre la mayor parte del aprendizaje.",
+      "Si quince minutos te parecen mucho, empieza con cinco. La mejor rutina es la que seguirás practicando el próximo mes."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Los juegos de entrenamiento cerebral te vuelven más inteligente?",
+     "a": "Mejoran de forma fiable el rendimiento en las tareas que practicas. La evidencia de que aumenten la inteligencia general o la memoria cotidiana es mixta, así que es mejor verlos como práctica dirigida y placentera, no como un aumento garantizado del CI."
+    },
+    {
+     "q": "¿Con qué frecuencia debería jugar?",
+     "a": "Una sesión corta la mayoría de los días es más útil que una sesión larga una vez por semana. Diez a quince minutos son suficientes para la mayoría de las personas."
+    },
+    {
+     "q": "¿Son los acertijos numéricos buenos para adultos mayores?",
+     "a": "Pueden ser una forma agradable de mantener la aritmética y la atención activas. Quienes tengan una condición médica deben considerarlos ocio, no un tratamiento."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Empieza un hábito de entrenamiento cerebral de cinco minutos",
+    "p": "Juega un acertijo diario mañana por la mañana y otro la mañana siguiente. Mantén la sesión lo bastante corta como para que quieras volver.",
+    "button": "Jugar MathVoro"
+   }
+  },
+  "mental-math-practice": {
+   "title": "Práctica de cálculo mental: cómo mejorar tus habilidades",
+   "desc": "Mejora el cálculo mental con siete técnicas prácticas y una rutina diaria de 10 minutos para suma, resta, multiplicación y estimación.",
+   "h1": "Práctica de cálculo mental: cómo mejorar tus habilidades",
+   "eyebrow": "CÁLCULO MENTAL",
+   "intro": [
+    "El cálculo mental es la habilidad de calcular sin escribir cada paso. No es un don que se tiene o no; son atajos que se vuelven automáticos con práctica breve y regular.",
+    "Esta guía explica siete técnicas que puedes aprender hoy y una rutina de diez minutos que cabe en un día ocupado. El objetivo no es convertirse en una calculadora humana, sino manejar los números cotidianos con confianza."
+   ],
+   "sections": [
+    {
+     "id": "why-it-matters",
+     "h2": "Por qué vale la pena practicar el cálculo mental",
+     "p": [
+      "El cálculo aritmético aparece en la vida cotidiana: estimar una cuenta, comprobar un descuento, convertir una receta o detectar un número sospechoso en un informe. Cuando puedes estimar rápido, notas cuando una respuesta es errónea en lugar de aceptarla.",
+      "También hay un beneficio de confianza. Las personas que practican cálculo mental tienden a afrontar problemas numéricos con menos ansiedad porque tienen un conjunto de herramientas en vez de un único método."
+     ]
+    },
+    {
+     "id": "technique-1",
+     "h2": "Técnica 1: Descomponer los números",
+     "p": [
+      "Divide un número difícil en partes amigables. Para sumar 47 y 38, piensa 47 + 40 = 87, luego resta los 2 de más para obtener 85. Para multiplicar 24 por 6, calcula 20 × 6 = 120 y 4 × 6 = 24, luego suma 144.",
+      "El principio es reemplazar un cálculo duro por dos fáciles. Con práctica, empiezas a ver la descomposición fácil automáticamente."
+     ]
+    },
+    {
+     "id": "technique-2",
+     "h2": "Técnica 2: Redondear y luego ajustar",
+     "p": [
+      "Redondea un número a un valor conveniente, haz el cálculo fácil y corrige la diferencia. 63 - 28 se convierte en 63 - 30 = 33, más 2 porque restaste 2 de más. La respuesta es 35.",
+      "Esta técnica es rápida para precios, distancias y tiempos, donde los números redondos son comunes."
+     ]
+    },
+    {
+     "id": "technique-3",
+     "h2": "Técnica 3: Usar dobles y casi-dobles",
+     "p": [
+      "Los dobles son fáciles de recordar. Para sumar 7 + 8, piensa 7 + 7 = 14 y luego suma 1. Para sumar 39 + 41, piensa 40 + 40 = 80 y ajusta por -1 + 1, que se anula.",
+      "Los casi-dobles reducen dos números distintos a un doble familiar más una pequeña corrección."
+     ]
+    },
+    {
+     "id": "technique-4",
+     "h2": "Técnica 4: Multiplicar por 5, 10 y 100",
+     "p": [
+      "Multiplicar por 10 añade un cero. Multiplicar por 5 es la mitad de multiplicar por 10. Para calcular 18 × 5, haz 18 × 10 = 180 y luego divídelo entre 2 para obtener 90. Para dividir entre 5, multiplica por 2 y divide entre 10."
+     ]
+    },
+    {
+     "id": "technique-5",
+     "h2": "Técnica 5: El atajo del 9",
+     "p": [
+      "Para multiplicar un número por 9, multiplícalo por 10 y réstale una copia del número. 7 × 9 se vuelve 70 - 7 = 63. La misma idea funciona para 99 y 999: multiplica por 100 y réstale una copia."
+     ]
+    },
+    {
+     "id": "technique-6",
+     "h2": "Técnica 6: Halvar dos veces para dividir entre 4",
+     "p": [
+      "Dividir entre 4 es lo mismo que halvar dos veces. 76 ÷ 4 se convierte en 76 ÷ 2 = 38, luego 38 ÷ 2 = 19. Dividir entre 8 son tres mitades. Esto suele ser más fácil que la división larga."
+     ]
+    },
+    {
+     "id": "technique-7",
+     "h2": "Técnica 7: Estimar antes de calcular",
+     "p": [
+      "Redondea cada número a un valor conveniente y calcula primero la respuesta aproximada. Luego haz el cálculo exacto y compáralo. Si la respuesta exacta está lejos de la estimación, revisa tu trabajo antes de confiar en él.",
+      "La estimación también es una habilidad práctica por sí sola. Te ayuda a decidir si un precio, una propina o una medida son razonables."
+     ]
+    },
+    {
+     "id": "routine",
+     "h2": "Una rutina diaria de 10 minutos",
+     "p": [
+      "Dos minutos de calentamiento: resuelve cinco sumas o restas pequeñas en la cabeza. Cinco minutos de práctica enfocada: elige una técnica de esta guía y úsala en diez problemas. Tres minutos de juego: resuelve el rompecabezas diario de MathVoro y explica tu razonamiento en voz baja.",
+      "Mantén la rutina lo suficientemente corta para repetirla. Diez minutos enfocados cada día superan una hora una vez por semana, porque la meta es el recuerdo automático, no el agotamiento."
+     ],
+     "list": [
+      "Lunes: descomponer números.",
+      "Martes: redondear y ajustar.",
+      "Miércoles: dobles y casi-dobles.",
+      "Jueves: multiplicar por 5, 10 y 100.",
+      "Viernes: el atajo del 9.",
+      "Sábado: halvar para dividir.",
+      "Domingo: práctica mixta y un rompecabezas más largo."
+     ]
+    },
+    {
+     "id": "tracking",
+     "h2": "Cómo seguir el progreso sin presión",
+     "p": [
+      "Registra la cantidad de problemas que resuelves correctamente en cinco minutos, no el tiempo que tarda un problema difícil. Sigue la tendencia durante un mes en lugar de día a día. El progreso en cálculo mental es desigual y un mal día no significa que la práctica no funcione.",
+      "Si una técnica sigue siendo lenta después de una semana, regresa a ella con números más pequeños. La fluidez con números fáciles construye la base para los más difíciles."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Cuánto tiempo tarda en mejorar el cálculo mental?",
+     "a": "La mayoría nota mejoría en unas semanas de práctica diaria corta. El recuerdo automático de las técnicas suele tardar más, así que la constancia importa más que la intensidad."
+    },
+    {
+     "q": "¿Es útil el cálculo mental para los niños?",
+     "a": "Sí. Los niños pueden aprender las mismas técnicas con números más pequeños, y los juegos son una forma de practicar sin presión."
+    },
+    {
+     "q": "¿Necesito memorizar las tablas de multiplicar?",
+     "a": "Conocer las tablas hasta el 10 hace el cálculo mental mucho más rápido, pero las técnicas de esta guía pueden reducir lo que necesitas memorizar."
+    }
+   ],
+   "related": [
+    "daily-math-practice",
+    "brain-training",
+    "how-to-solve-number-puzzles"
+   ],
+   "cta": {
+    "h2": "Practica cálculo mental con un rompecabezas diario",
+    "p": "Usa las técnicas anteriores mientras juegas. El rompecabezas de ecuaciones te da una oportunidad natural para estimar, comprobar y ajustar.",
+    "button": "Jugar el rompecabezas diario"
+   }
+  },
+  "daily-math-practice": {
+   "title": "Rutina diaria de matemáticas: 10 minutos",
+   "desc": "Construye una rutina diaria de matemáticas para principiantes: un plan de 10 minutos, un calendario de una semana y formas sin hojas de ejercicios para…",
+   "h1": "Práctica matemática diaria para principiantes: una rutina de 10 minutos",
+   "eyebrow": "PRÁCTICA DIARIA",
+   "intro": [
+    "La mayoría de las personas que quieren mejorar en matemáticas intentan hacer demasiado a la vez. Compran un cuaderno de ejercicios, resuelven veinte problemas el domingo y nunca lo vuelven a abrir. Una pequeña rutina diaria es menos espectacular, pero mucho más eficaz.",
+    "Esta guía te ofrece un plan de diez minutos, un calendario de una semana y formas prácticas de practicar sin hojas de ejercicios. Está escrita para principiantes, pero la estructura funciona en cualquier nivel."
+   ],
+   "sections": [
+    {
+     "id": "why-daily",
+     "h2": "Por qué la práctica diaria supera al empollamiento",
+     "p": [
+      "Las matemáticas son una habilidad, no un dato para memorizar una vez. La práctica espaciada, en la que vuelves a las mismas ideas en varios días, fortalece el recuerdo y hace que los métodos resulten familiares. Una sesión larga crea una sensación de progreso que a menudo desaparece en una semana.",
+      "Diez minutos al día también son más fáciles de reservar. Puedes hacerlo mientras hierve la tetera, en un autobús o entre reuniones, lo que hace que sea mucho más probable que se convierta en un hábito."
+     ]
+    },
+    {
+     "id": "the-routine",
+     "h2": "La rutina de 10 minutos",
+     "p": [
+      "Dos minutos de calentamiento: resuelve cinco pequeños cálculos en tu cabeza. Tres minutos de práctica de habilidades: elige una operación o técnica y trabaja algunos ejemplos. Tres minutos de juego de acertijos: resuelve el acertijo diario de MathVoro. Dos minutos de reflexión: escribe una cosa que te resultó más fácil y una que todavía te cuesta.",
+      "El paso de la reflexión es fácil de saltarse, pero es lo que convierte la práctica en aprendizaje. Te dice en qué centrarte mañana."
+     ]
+    },
+    {
+     "id": "week-one",
+     "h2": "Tu primera semana",
+     "p": [
+      "Mantén los números pequeños y las sesiones cortas. El objetivo de la semana uno es crear el hábito, no terminar un currículo.",
+      "Lunes: suma dentro de 20. Martes: resta dentro de 20. Miércoles: dobles y casi-dobles. Jueves: tablas de multiplicar del 2, 5 y 10. Viernes: división como inversa de la multiplicación. Sábado: práctica mixta con el acertijo diario. Domingo: descanso o repite un acertijo que te haya gustado."
+     ],
+     "list": [
+      "Ten un lápiz y papel a mano, pero procura resolver primero en la cabeza.",
+      "Para cuando aún te sientas capaz, no cuando estés agotado.",
+      "Si pierdes un día, continúa al día siguiente en lugar de duplicar la sesión."
+     ]
+    },
+    {
+     "id": "without-worksheets",
+     "h2": "Cómo practicar sin hojas de ejercicios",
+     "p": [
+      "Usa números cotidianos. Estima el total antes de llegar a la caja, calcula un descuento en la cabeza o averigua cuánto tardará un viaje. Estos pequeños cálculos son práctica real con un propósito visible.",
+      "Juega a un juego de números. Acertijos de ecuaciones, crucigramas numéricos y juegos de cartas requieren las mismas operaciones básicas. El formato de juego añade retroalimentación y una razón para continuar, que las hojas de ejercicios raramente proporcionan."
+     ]
+    },
+    {
+     "id": "progress",
+     "h2": "Cómo saber que estás mejorando",
+     "p": [
+      "Busca cambios en cómo abordas un problema, no sólo en tu velocidad. Estás mejorando cuando puedes elegir un método antes de empezar, notar un error antes de terminar y explicar tu razonamiento en voz alta.",
+      "Registra un número por semana, como la cantidad de respuestas correctas en una sesión de cinco minutos. Un aumento lento y constante es mejor señal que un día rápido aislado."
+     ]
+    },
+    {
+     "id": "mistakes",
+     "h2": "Errores de principiantes que evitar",
+     "p": [
+      "No empieces con problemas muy por encima de tu nivel. No practiques solo las habilidades que ya te gustan. No midas cada sesión por la velocidad. Y no trates una respuesta equivocada como un fracaso; es información sobre qué practicar después.",
+      "La meta es un hábito sostenible, no un registro perfecto."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Son suficientes 10 minutos al día para mejorar?",
+     "a": "Sí, si la práctica es enfocada y repetida. Las sesiones cortas diarias suelen ser más efectivas para principiantes que las sesiones largas ocasionales."
+    },
+    {
+     "q": "¿Qué debe practicar un principiante primero?",
+     "a": "Empieza con suma y resta dentro de 20, luego pasa a las tablas de multiplicar y divisiones sencillas. Construye confianza antes de aumentar el tamaño de los números."
+    },
+    {
+     "q": "¿Puedo usar MathVoro para la práctica diaria?",
+     "a": "Sí. El acertijo diario es un ejercicio corto y autocontenido que practica aritmética, lógica y el orden de las operaciones."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "how-to-solve-number-puzzles",
+    "brain-training"
+   ],
+   "cta": {
+    "h2": "Empieza tu rutina de 10 minutos hoy",
+    "p": "Haz un calentamiento, un acertijo y una breve reflexión. Mañana, repítelo.",
+    "button": "Jugar el acertijo diario"
+   }
+  }
+ }
+}
