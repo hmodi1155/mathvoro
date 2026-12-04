@@ -247,8 +247,8 @@ Object.assign(extraDict,{
 "مثال":["Example","Ejemplo","Exemple","Beispiel","Exemplo","Örnek","उदाहरण","Contoh","例"],
 "المستوى التالي":["Next level","Siguiente nivel","Niveau suivant","Nächstes Level","Próximo nível","Sonraki seviye","अगला स्तर","Level berikutnya","次のレベル"],
 "نقاط الخبرة":["Experience points","Puntos de experiencia","Points d’expérience","Erfahrungspunkte","Pontos de experiência","Deneyim puanı","अनुभव अंक","Poin pengalaman","経験値"],
-"رحلتك في MathVoro":["Your MathVoro journey","Tu recorrido en MathVoro","Votre parcours MathVoro","Deine MathVoro-Reise","Sua jornada no MathVoro","MathVoro yolculuğun","MathVoro में आपकी यात्रा","Perjalanan MathVoro Anda","MathVoroでの歩み"],
-"العربية":["العربية","العárabe","Arabe","Arabisch","Árabe","Arapça","अरबी","Arab","アラビア語"]
+"رحلتك في MathVoro":["Your MathVoro journey","Tu recorrido en MathVoro","Votre parcours MathVoro","Deine MathVoro-Reise","Sua jornada MathVoro","MathVoro yolculuğun","MathVoro में आपकी यात्रा","Perjalanan MathVoro Anda","MathVoroでの歩み"],
+"العربية":["Arabic","Árabe","Arabe","Arabisch","Árabe","Arapça","अरबी","Arab","アラビア語"]
 });
 
 function tr(s,l){if(l==='ar')return s;let m;
