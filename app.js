@@ -5,7 +5,7 @@ let stored={};
 try{stored=JSON.parse(localStorage.getItem('cipherState')||'{}')||{}}catch{stored={}}
 const state={...defaults,...stored,games:stored.games&&typeof stored.games==='object'?stored.games:{},dist:Array.isArray(stored.dist)?stored.dist:defaults.dist};
 let mode='daily', target='', guess='', row=0, over=false, lang='ar';
-let quickMode=false,quickStartedAt=0,quickTimerHandle=null,quickSolved=0,quickFailed=0,quickLastTarget='';
+let quickMode=false,quickStartedAt=0,quickTimerHandle=null,quickSolved=0,quickFailed=0,quickLastTarget='',quickSessionKey='';
 const today=new Date(); const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'); const params=new URLSearchParams(location.search); const requestedDate=params.get('challengeDate'); const dateKey=requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate:localDate; const requestedMode=params.get('mode'); if(requestedMode==='genius'||requestedMode==='daily') mode=requestedMode; if(requestedDate) state.practice=false; const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function chooseTarget(){const list=equations[mode]; return list[hash(dateKey+mode)%list.length]}
 function gameKey(){return dateKey+mode+(state.practice?'p':'')}
@@ -258,6 +258,44 @@ window.mathvoroEditProfile=async function(){
   leaderboardMessage('تعذر تحديث الاسم: '+(error.message||'خطأ غير معروف'));
  }
 };
+async function recordChallengePoints(challengeMode,challengeDate,challengeKey){
+ try{
+  const session=await getLeaderboardSession();
+  const displayName=(localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||'').trim();
+  if(displayName)await ensureLeaderboardUser(displayName);
+  const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/record_mathvoro_challenge',{
+   method:'POST',
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},
+   body:JSON.stringify({p_mode:challengeMode,p_challenge_date:challengeDate,p_challenge_key:challengeKey})
+  });
+  if(!response.ok){const detail=await response.text();throw new Error(detail.slice(0,220))}
+  await loadChallengeLeaderboard();
+ }catch(error){console.warn('Challenge score save failed:',error)}
+}
+async function loadChallengeLeaderboard(){
+ const list=$('#challengeLeaderboardList');if(!list)return;
+ const status=$('#challengeLeaderboardStatus');
+ if(status)status.textContent='جارٍ تحميل منافسة التحديات...';
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/leaderboard_challenges_v1?select=display_name,daily_solved,genius_solved,quick_solved,total_points&order=total_points.desc,daily_solved.desc&limit=10',{
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Accept':'application/json'}
+  });
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const rows=await response.json();list.innerHTML='';
+  if(!rows.length){if(status)status.textContent='لا توجد تحديات محلولة مسجلة حتى الآن.';return}
+  if(status)status.textContent='';
+  rows.forEach((item,index)=>{
+   const line=document.createElement('div');line.className='challenge-rank-row';
+   const rank=document.createElement('b');rank.className='challenge-rank-number';rank.textContent=String(index+1);
+   const name=document.createElement('strong');name.className='challenge-rank-name';name.textContent=item.display_name||'لاعب';
+   const stats=document.createElement('div');stats.className='challenge-rank-stats';
+   [[item.daily_solved,'يومي'],[item.genius_solved,'عباقرة'],[item.quick_solved,'سريع']].forEach(([value,label])=>{const part=document.createElement('span');part.textContent=Number(value||0)+' '+label;stats.append(part)});
+   const total=document.createElement('b');total.className='challenge-rank-total';total.textContent=Number(item.total_points||0)+' نقطة';
+   line.append(rank,name,stats,total);list.append(line);
+  });
+ }catch(error){console.warn('Challenge leaderboard load failed:',error);if(status)status.textContent='تعذر تحميل منافسة التحديات. اضغط تحديث.'}
+}
+window.mathvoroChallengeRefresh=loadChallengeLeaderboard;
 async function recordLeaderboardWin(winMode=mode,winDate=dateKey,attempts=6,elapsedSeconds=0,points=0){
  if(winDate!==localDate)return;
  try{
@@ -341,12 +379,12 @@ async function setupLeaderboard(){
  }
 }
 
-function submit(){if(quickMode&&quickRemaining()<=0){finishQuickGame();return}if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();const previous=quickMode?{}:(state.games[key]||{});if(!quickMode)state.games[key]={...previous,guesses:[...(previous.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(quickMode){if(solved)quickSolved++;else quickFailed++;guess='';setTimeout(()=>{if(quickMode&&quickRemaining()>0){row=0;over=false;init()}else if(quickMode)finishQuickGame()},420);return}if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++;const elapsedSeconds=Math.max(0,Math.floor((Date.now()-(previous.startedAt||Date.now()))/1000));const attempts=row;const points=Math.max(10,100-Math.max(0,attempts-1)*10-Math.min(30,Math.floor(elapsedSeconds/10)));recordLeaderboardWin(mode,dateKey,attempts,elapsedSeconds,points)}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
+function submit(){if(quickMode&&quickRemaining()<=0){finishQuickGame();return}if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();const previous=quickMode?{}:(state.games[key]||{});if(!quickMode)state.games[key]={...previous,guesses:[...(previous.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(quickMode){if(solved){quickSolved++;recordChallengePoints('quick',localDate,'quick:'+quickSessionKey+':'+quickSolved)}else quickFailed++;guess='';setTimeout(()=>{if(quickMode&&quickRemaining()>0){row=0;over=false;init()}else if(quickMode)finishQuickGame()},420);return}if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++;if(dateKey===localDate)recordChallengePoints(mode,dateKey,mode+':'+dateKey);const elapsedSeconds=Math.max(0,Math.floor((Date.now()-(previous.startedAt||Date.now()))/1000));const attempts=row;const points=Math.max(10,100-Math.max(0,attempts-1)*10-Math.min(30,Math.floor(elapsedSeconds/10)));recordLeaderboardWin(mode,dateKey,attempts,elapsedSeconds,points)}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Copy failed');return true}
 function msg(t){$('#message').textContent=t;setTimeout(()=>$('#message').textContent='',2800)}
 function quickRemaining(){return Math.max(0,60-Math.floor((Date.now()-quickStartedAt)/1000))}
 function updateQuickTimerDisplay(){const el=$('#quickTimer');if(!el)return;const remaining=quickRemaining();el.textContent=quickMode?'الوقت: '+remaining+' ث':'';el.classList.toggle('urgent',quickMode&&remaining<=10)}
-function startQuickGame(){clearInterval(quickTimerHandle);quickMode=true;state.practice=false;$('#practiceToggle').checked=false;quickSolved=0;quickFailed=0;quickLastTarget='';quickStartedAt=Date.now();guess='';row=0;over=false;$('#modal').classList.add('hidden');$$('.tab').forEach(x=>x.classList.remove('active'));$('#quickPlay').classList.add('active');init();updateQuickTimerDisplay();quickTimerHandle=setInterval(()=>{updateQuickTimerDisplay();if(quickRemaining()<=0)finishQuickGame()},250)}
+function startQuickGame(){clearInterval(quickTimerHandle);quickMode=true;state.practice=false;$('#practiceToggle').checked=false;quickSolved=0;quickFailed=0;quickLastTarget='';quickSessionKey=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);quickStartedAt=Date.now();guess='';row=0;over=false;$('#modal').classList.add('hidden');$$('.tab').forEach(x=>x.classList.remove('active'));$('#quickPlay').classList.add('active');init();updateQuickTimerDisplay();quickTimerHandle=setInterval(()=>{updateQuickTimerDisplay();if(quickRemaining()<=0)finishQuickGame()},250)}
 function finishQuickGame(){if(!quickMode||over&&quickRemaining()<=0&&$('#modal').classList.contains('hidden')===false)return;clearInterval(quickTimerHandle);quickTimerHandle=null;over=true;$('#quickTimer').textContent='انتهى الوقت';$('#modalBody').innerHTML=`<p class="eyebrow">QUICK CHALLENGE</p><h2>انتهى التحدي السريع!</h2><p>حللت <strong>${quickSolved}</strong> ألغاز خلال 60 ثانية.</p><div class="summary-grid"><div><b>${quickSolved}</b><span>ألغاز محلولة</span></div><div><b>${quickFailed}</b><span>ألغاز لم تُحل</span></div></div><div class="share-row"><button class="primary" id="quickAgain">العب مرة أخرى</button><button class="secondary" id="quickBack">العودة لليومي</button></div>`;$('#modal').classList.remove('hidden');$('#quickAgain').onclick=startQuickGame;$('#quickBack').onclick=()=>{$('#modal').classList.add('hidden');quickMode=false;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));init();$('#quickTimer').textContent=''}}
 function save(){localStorage.setItem('cipherState',JSON.stringify(state));saveNamedPlayerStats(localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName'));updateStats()}
 function updateStats(){$('#streak').textContent=state.streak;$('#winRate').textContent=state.played?Math.round(state.wins/state.played*100)+'%':'0%'}
@@ -371,4 +409,4 @@ restoreLocalPlayerProfile();
 window.addEventListener('load',restoreLocalPlayerProfile);
 window.addEventListener('pageshow',restoreLocalPlayerProfile);
 restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>{console.warn('Player profile startup restore failed:',error);restoreLocalPlayerProfile()});
-setupLeaderboard();
+setupLeaderboard();loadChallengeLeaderboard();
