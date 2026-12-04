@@ -102,6 +102,33 @@ def main():
                 failures.append(f"{lang} guide: console errors {ce[:3]}")
             page.close()
 
+        # new SEO articles: one page per language and topic
+        new_slugs = [
+            "math-brain-teasers",
+            "mental-math-tricks",
+            "number-puzzle-games-for-kids",
+            "logic-puzzles-for-adults",
+            "equation-puzzles",
+        ]
+        for lang in LANGS:
+            for slug in new_slugs:
+                page = ctx.new_page()
+                errs = []
+                page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: errs.append(str(e)))
+                path = path_for(lang, f"guides/{slug}.html")
+                page.goto(f"http://localhost:{PORT}{path}", wait_until="networkidle", timeout=30000)
+                page.wait_for_timeout(150)
+                if page.locator("h1").count() != 1:
+                    failures.append(f"{path}: h1 count {page.locator('h1').count()}")
+                canon = page.locator("link[rel=canonical]").get_attribute("href") or ""
+                if f"/guides/{slug}.html" not in canon:
+                    failures.append(f"{path}: bad canonical {canon}")
+                ce = clean_errors(errs)
+                if ce:
+                    failures.append(f"{path}: console errors {ce[:3]}")
+                page.close()
+
         # hubs and legal
         for path in ["/guides/", "/en/guides/", "/en/about.html", "/en/privacy-policy.html", "/en/contact.html", "/en/terms.html"]:
             page = ctx.new_page()

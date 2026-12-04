@@ -23,6 +23,11 @@ GUIDE_SLUGS = [
     "mental-math-practice",
     "brain-training",
     "daily-math-practice",
+    "math-brain-teasers",
+    "mental-math-tricks",
+    "number-puzzle-games-for-kids",
+    "logic-puzzles-for-adults",
+    "equation-puzzles",
 ]
 GUIDES = {}
 for lang in LANGS:

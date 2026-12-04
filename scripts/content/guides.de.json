@@ -171,7 +171,8 @@
    "related": [
     "math-puzzle-strategies",
     "mental-math-practice",
-    "daily-math-practice"
+    "daily-math-practice",
+    "equation-puzzles"
    ],
    "cta": {
     "h2": "Setzen Sie die Methode in die Praxis um",
@@ -285,7 +286,8 @@
    "related": [
     "how-to-solve-number-puzzles",
     "mental-math-practice",
-    "brain-training"
+    "brain-training",
+    "logic-puzzles-for-adults"
    ],
    "cta": {
     "h2": "Probiere die Strategien im heutigen Rätsel",
@@ -375,7 +377,8 @@
    "related": [
     "mental-math-practice",
     "daily-math-practice",
-    "math-puzzle-strategies"
+    "math-puzzle-strategies",
+    "math-brain-teasers"
    ],
    "cta": {
     "h2": "Beginnen Sie mit einer fünfminütigen Gehirntraining‑Gewohnheit",
@@ -497,7 +500,8 @@
    "related": [
     "daily-math-practice",
     "brain-training",
-    "how-to-solve-number-puzzles"
+    "how-to-solve-number-puzzles",
+    "mental-math-tricks"
    ],
    "cta": {
     "h2": "Kopfrechnen mit einem täglichen Puzzle üben",
@@ -586,12 +590,572 @@
    "related": [
     "mental-math-practice",
     "how-to-solve-number-puzzles",
-    "brain-training"
+    "brain-training",
+    "number-puzzle-games-for-kids"
    ],
    "cta": {
     "h2": "Beginne noch heute deine 10-Minuten-Routine",
     "p": "Mach ein Aufwärmübung, ein Rätsel und eine kurze Reflexion. Morgen machst du es wieder.",
     "button": "Löse das Tagesrätsel"
+   }
+  },
+  "math-brain-teasers": {
+   "title": "Mathe-Rätsel mit Lösungen: 15 Logikaufgaben",
+   "desc": "Fünfzehn Mathe-Rätsel mit klaren Lösungen, von kurzen Aufwärmübungen bis zu kniffligen Logikaufgaben für Erwachsene und Kinder. Erklärt wird das Vorgehen hinter jeder Lösung.",
+   "h1": "Mathe-Rätsel mit Lösungen: 15 Aufgaben, die Logik schulen",
+   "eyebrow": "DENKRÄTSEL",
+   "intro": [
+    "Ein gutes Mathe-Rätsel ist keine Fangfrage. Es gibt eine kleine Menge Fakten vor und fordert dich auf, eine Beschränkung zu erkennen, die leicht übersehen wird. Die Freude kommt in dem Moment, in dem die verborgene Annahme sichtbar wird.",
+    "Diese Sammlung enthält fünfzehn Aufgaben, geordnet von schnellen Aufwärmübungen bis zu längeren Logikproblemen. Jede Aufgabe enthält eine Antwort und eine kurze Erklärung, damit du die Methode lernst und nicht nur eine Zahl überprüfst."
+   ],
+   "sections": [
+    {
+     "id": "how-to-approach",
+     "h2": "Wie man ein Mathe-Rätsel angeht",
+     "p": [
+      "Lies das Rätsel zweimal, bevor du rechnest. Die meisten falschen Antworten entstehen durch falsches Erfassen einer Beziehung, nicht durch Arithmetik. Schreib auf, was bekannt ist, was unbekannt ist und was die Frage wirklich verlangt. Beschreibt das Rätsel Personen, Objekte oder Alter, macht eine kleine Tabelle die Beziehungen oft leichter sichtbar.",
+      "Wenn eine direkte Rechnung unordentlich wirkt, teste einen kleinen Fall, arbeite vom Ergebnis zurück oder übertrage die Worte in eine Gleichung. Frag dich, welche Annahme du unbewusst getroffen hast. Denksportaufgaben hängen oft an einem Wort, das die Bedeutung des gesamten Problems verändert."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Aufwärmaufgaben 1 bis 5",
+     "p": [
+      "Diese fünf Aufgaben dauern jeweils ein bis drei Minuten. Sie sind ein guter Start, wenn du vor Arbeit oder Schule ein kurzes mentales Aufwärmen möchtest."
+     ],
+     "list": [
+      "Rätsel 1: Ein Schläger und ein Ball kosten zusammen $1.10. Der Schläger kostet $1.00 mehr als der Ball. Wie viel kostet der Ball? Antwort: $0.05. Wenn der Ball $0.10 kosten würde, wäre der Schläger $1.10 und die Summe $1.20. Die Gleichung ist x + (x + 1) = 1.10, also x = 0.05.",
+      "Rätsel 2: Wann ist 9 + 5 gleich 2? Antwort: Auf einer Uhr. Neun Uhr plus fünf Stunden ist zwei Uhr.",
+      "Rätsel 3: Verwende vier 4er und beliebige Standardoperationen, um 20 zu machen. Antwort: 4 × (4 + 4 ÷ 4) = 4 × 5 = 20. Es gibt auch andere Lösungen; es geht darum, das Ziel aus vertrauten Teilen aufzubauen.",
+      "Rätsel 4: Ich bin eine zweistellige Zahl. Meine Ziffern ergeben zusammen 9, und das Umkehren meiner Ziffern erhöht mich um 27. Welche Zahl bin ich? Antwort: 36. Umgekehrt ergibt das 63, und 63 − 36 = 27.",
+      "Rätsel 5: Eine Schnecke klettert tagsüber 3 Fuß und rutscht nachts 2 Fuß zurück. Die Mauer ist 10 Fuß hoch. Wie viele Tage braucht sie, um hinaufzukommen? Antwort: 8 Tage. Nach sieben Tagen ist sie bei 7 Fuß; am achten Tag klettert sie die letzten 3 Fuß und rutscht nicht zurück."
+     ]
+    },
+    {
+     "id": "logic-puzzles",
+     "h2": "Logikaufgaben für Erwachsene 6 bis 10",
+     "p": [
+      "Die nächsten fünf Aufgaben verlangen etwas mehr Geduld. Sie belohnen sorgfältiges Lesen und die Bereitschaft, eine Möglichkeit nach der anderen zu prüfen."
+     ],
+     "list": [
+      "Rätsel 6: In einem Raum sind drei Lichtschalter außen und eine Glühbirne innen. Du darfst den Raum nur einmal betreten. Wie findest du heraus, welcher Schalter die Birne steuert? Antwort: Schalte Schalter A für mehrere Minuten an, dann aus. Schalte Schalter B an und betrete den Raum. Die leuchtende Birne gehört zu B, die warme zu A und die kalte zu C. Das setzt voraus, dass die Birne fühlbare Wärme erzeugt; bei einer kühlen LED funktioniert es möglicherweise nicht.",
+      "Rätsel 7: Zwei Seile brennen jeweils genau 60 Minuten, aber ungleichmäßig. Wie misst du 45 Minuten? Antwort: Zünde beide Enden von Seil A und ein Ende von Seil B an. Wenn A abgebrannt ist, sind 30 Minuten vergangen. Zünde dann das andere Ende von B an. Der verbleibende Teil von B brennt in 15 Minuten, insgesamt also 45 Minuten.",
+      "Rätsel 8: Du hast acht Münzen und eine Balkenwaage. Eine Münze ist schwerer. Wie findest du sie mit zwei Wägungen? Antwort: Wiege drei Münzen gegen drei. Gleichen sie aus, wiege die verbleibenden zwei gegeneinander. Wenn sie nicht ausgleichen, nimm die schwerere Gruppe von drei und wiege eine Münze gegen eine andere; gleichen sie aus, ist die dritte Münze die schwere.",
+      "Rätsel 9: Ein Vater ist viermal so alt wie sein Sohn. In 20 Jahren wird er doppelt so alt sein. Wie alt sind sie jetzt? Antwort: Der Sohn ist 10 und der Vater 40. Kontrolle: in 20 Jahren sind sie 30 und 60.",
+      "Rätsel 10: Verwende 3, 3, 8 und 8 jeweils genau einmal mit +, −, × und ÷, um 24 zu erhalten. Antwort: 8 ÷ (3 − 8 ÷ 3) = 8 ÷ (1 ÷ 3) = 24. Diese Aufgabe ist schwierig, weil die nützliche Division einen Bruch vor dem letzten Schritt erzeugt."
+     ]
+    },
+    {
+     "id": "number-patterns",
+     "h2": "Zahlen- und Musteraufgaben 11 bis 15",
+     "p": [
+      "Musteraufgaben fordern dich auf, die Regel hinter einer Folge oder Anordnung zu finden. Teste eine Regel immer an mindestens zwei Schritten, bevor du ihr vertraust."
+     ],
+     "list": [
+      "Rätsel 11: Was kommt als Nächstes: 2, 6, 12, 20, 30, ? Antwort: 42. Die Terme sind 1×2, 2×3, 3×4, 4×5, 5×6 und 6×7.",
+      "Rätsel 12: Was kommt als Nächstes: 1, 11, 21, 1211, 111221, ? Antwort: 312211. Das ist die Look-and-say-Folge: jeder Term beschreibt die Ziffern des vorherigen Terms.",
+      "Rätsel 13: Finde zwei Zahlen, deren Summe 20 und deren Produkt 96 ist. Antwort: 8 und 12. Die Gleichung x(20 − x) = 96 ergibt x² − 20x + 96 = 0, was sich als (x − 8)(x − 12) = 0 faktorisiert.",
+      "Rätsel 14: Ordne die Ziffern 1, 2 und 3 jeweils einmal, um eine dreistellige Zahl zu bilden, die durch 4 teilbar ist. Antwort: 132 oder 312. Eine Zahl ist durch 4 teilbar, wenn ihre letzten beiden Ziffern ein Vielfaches von 4 bilden; 12 und 32 erfüllen beide diese Bedingung.",
+      "Rätsel 15: Um 3:15, welchen Winkel bilden Stunden- und Minutenzeiger einer Uhr? Antwort: 7,5 Grad. Der Minutenzeiger steht bei 90 Grad. Der Stundenzeiger hat 15 Minuten nach 3 bewegt, also steht er bei 3 × 30 + 15 × 0.5 = 97.5 Grad. Die Differenz ist 7.5 Grad."
+     ]
+    },
+    {
+     "id": "what-they-teach",
+     "h2": "Was diese Rätsel tatsächlich trainieren",
+     "p": [
+      "Denksportaufgaben trainieren dich darin, ein Problem klar darzustellen, verborgene Beschränkungen zu bemerken und ein Ergebnis am ursprünglichen Wortlaut zu prüfen. Das sind dieselben Gewohnheiten, die Textaufgaben und alltägliche Schätzungen erleichtern. Sie geben außerdem Übung darin, mehrere Informationsstücke im Arbeitsgedächtnis zu halten, während du Möglichkeiten vergleichst.",
+      "Sie ersetzen nicht das Erlernen von Arithmetik oder Algebra. Ein Rätsel kann ein Konzept einprägsam machen, aber es kann strukturierten Unterricht nicht ersetzen. Die beste Nutzung eines Denksportproblems ist als kurzes, wiederholbares Aufwärmtraining, das die Argumentationsfähigkeiten aktiv hält."
+     ]
+    },
+    {
+     "id": "daily-habit",
+     "h2": "Mache Denksport zur täglichen Gewohnheit",
+     "p": [
+      "Wähle statt des Durchhetzens der ganzen Liste eine Aufwärmübung und eine längere Aufgabe. Setz dir eine Zeitbegrenzung und lies dann die Erklärung, selbst wenn du richtig geantwortet hast. Erkläre die Lösung laut mit eigenen Worten; so treten Lücken zutage, die eine schnelle Kontrolle verbergen kann.",
+      "Führe ein kleines Protokoll der Rätsel, die dich überrascht haben. Versuche einmal pro Woche zwei davon erneut, ohne die Antwort anzusehen. Ein tägliches Gleichungsspiel wie MathVoro ist eine weitere Möglichkeit, dieselbe Gewohnheit beizubehalten: eine kurze Runde, eine Überprüfung der Hinweise und eine Lektion für morgen."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Sind diese Mathe-Rätsel für Kinder geeignet?",
+     "a": "Die Aufwärmaufgaben eignen sich für ältere Kinder, die addieren, subtrahieren, multiplizieren und dividieren können. Die Logikaufgaben sind eher für Jugendliche und Erwachsene geeignet, obwohl jüngere Spieler mit Anleitung Spaß daran haben können."
+    },
+    {
+     "q": "Brauche ich fortgeschrittene Mathematik, um sie zu lösen?",
+     "a": "Nein. Die meisten Aufgaben verwenden grundlegende Arithmetik, etwas Algebra und sorgfältiges Lesen. Die Schwierigkeit liegt im Denken, nicht in fortgeschrittenen Formeln."
+    },
+    {
+     "q": "Warum erhalte ich immer wieder die falsche Antwort?",
+     "a": "Die häufigste Ursache ist das Missverstehen einer Beziehung oder das Hinzufügen einer Annahme, die das Rätsel nicht genannt hat. Schreib die Fakten auf und überprüfe die Antwort am ursprünglichen Wortlaut."
+    },
+    {
+     "q": "Wo finde ich mehr Rätsel wie diese?",
+     "a": "Probiere die anderen MathVoro-Guides für Strategien, Gleichungsrätsel und Logikübungen oder spiel das tägliche Gleichungsrätsel, um dieselbe Denkweise in einem zeitlich begrenzten Format anzuwenden."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Setze dein Denkvermögen ein",
+    "p": "Spiele das heutige MathVoro-Gleichungsrätsel und nutze die Farbhinweise, um deine Logik Schritt für Schritt zu prüfen.",
+    "button": "MathVoro spielen"
+   }
+  },
+  "number-puzzle-games-for-kids": {
+   "title": "Zahlenrätsel für Kinder: Gratis & lehrreich",
+   "desc": "Entdecken Sie Zahlenrätsel für Kinder nach Alter, wie sie mathematisches Selbstvertrauen stärken und wie Sie kostenlose Bildschirmaktivitäten wählen, die wirklich lehren.",
+   "h1": "Zahlenrätsel für Kinder, die echtes Mathe-Vertrauen aufbauen",
+   "eyebrow": "FÜR ELTERN",
+   "intro": [
+    "Kinder entwickeln Zahlverständnis, indem sie Zahlen anfassen, Muster bemerken und Rückmeldung erhalten, solange eine Idee noch frisch ist. Ein gut gestaltetes Zahlenrätsel bündelt diesen Zyklus in wenigen Minuten Spielzeit.",
+    "Dieser Leitfaden erklärt, worauf man achten sollte, welche Spiele zu welcher Altersgruppe passen und wie Bildschirmzeit zielgerichtet bleibt. Er enthält kostenlose und wenig vorbereitende Optionen, mit MathVoro als täglicher Wahl für ältere Kinder und Familien."
+   ],
+   "sections": [
+    {
+     "id": "what-makes-good",
+     "h2": "Was macht ein Zahlenrätsel für Kinder gut?",
+     "p": [
+      "Die Regeln sollten in unter einer Minute erlernbar sein, und jede Runde sollte ein oder zwei Fähigkeiten üben, statt alles zugleich. Rückmeldung sollte erklären, was passiert ist, und nicht nur ankündigen, dass eine Antwort falsch ist. Die Schwierigkeit sollte stufenweise steigen, und das Spiel sollte dem Kind erlauben, aufzuhören, ohne Fortschritt zu verlieren.",
+      "Für Eltern sind die praktischen Prüfungen einfach: kein erzwungenes Autoplay, keine Lootboxen, keine Bezahlschranke mitten in einer Lerneinheit und eine klare Datenschutzerklärung. Eine kurze Sitzung, die endet, während das Kind noch neugierig ist, ist wertvoller als eine lange Sitzung, die in Erschöpfung endet."
+     ]
+    },
+    {
+     "id": "ages-four-to-six",
+     "h2": "Alter 4 bis 6: Zählen, Zuordnen und Vergleichen",
+     "p": [
+      "In diesem Alter geht es nicht um Schnelligkeit. Es geht um die Idee, dass eine Zahl eine Menge repräsentiert und dass Mengen kombiniert oder verglichen werden können. Zehnerrahmen-Karten, Zahlen-Paare zum Zuordnen, Stapeltürme mit nummerierten Blöcken und einfache \"Mach 10\"-Spiele passen alle zu dieser Phase.",
+      "Spielen Sie neben Ihrem Kind und kommentieren Sie, was Sie bemerken: ‚Du hast drei und ich habe zwei; wie viele sind das zusammen?‘ Fünf bis zehn Minuten sind genug. Hören Sie auf, bevor die Aufmerksamkeit nachlässt, und wiederholen Sie dasselbe Spiel an einem anderen Tag, statt viele neue zu sammeln."
+     ]
+    },
+    {
+     "id": "ages-seven-to-nine",
+     "h2": "Alter 7 bis 9: Faktenflüssigkeit und Stellenwert",
+     "p": [
+      "Kinder in diesem Stadium profitieren von Lückengleichungen, Hunderterfeld-Rätseln und einfachen 24-Spiel-Varianten. Die nützliche Frage ist nicht nur ‚Was ist die Antwort?‘, sondern ‚Wie hast du sie gefunden?‘ Bitten Sie Ihr Kind, die Strategie zu erklären, auch wenn die Antwort stimmt.",
+      "MathVoro's Daily-Modus kann hier mit elterlicher Unterstützung funktionieren. Die Fünf-Kachel-Gleichung und Farbhilfen geben sofortige Rückmeldung, und die sechs Versuche ermutigen ein Kind, eine Idee zu überarbeiten, statt aufzugeben. Halten Sie die Sitzung kurz und behandeln Sie das Rätsel als Gesprächsanstoss, nicht als Test."
+     ]
+    },
+    {
+     "id": "ages-ten-to-twelve",
+     "h2": "Alter 10 bis 12: Mehrschrittige Logik",
+     "p": [
+      "Ältere Kinder können längere Gleichungen, mehrere Einschränkungen und etwas produktive Frustration verarbeiten. MathVoro's Genius-Modus, KenKen, Kreuzzahl-Rätsel und Gleichungs-Bauaufgaben verlangen, mehr als eine Regel im Kopf zu behalten.",
+      "Ermutigen Sie einen schriftlichen oder gesprochenen Plan vor dem ersten Tipp. Fragen Sie nach der Runde, welcher Hinweis ihr Denken verändert hat. Das verwandelt ein Spielergebnis in eine übertragbare Strategie: eine Hypothese bilden, testen, die Beweise lesen und überarbeiten."
+     ]
+    },
+    {
+     "id": "screen-time",
+     "h2": "Bildschirmzeit-Regeln, die die Gewohnheit gesund halten",
+     "p": [
+      "Fünfzehn bis zwanzig Minuten zielgerichtetes Spiel sind für viele Familien ein vernünftiger Anfang, aber die richtige Menge hängt vom Kind, vom Tag und von den Alternativen ab. Spielen Sie mit, wenn Sie können, besonders bei jüngeren Kindern, und halten Sie das Gerät in einem gemeinsamen Raum.",
+      "Vermeiden Sie Spiele, die ständige Benachrichtigungen oder endloses Scrollen belohnen. Ein tägliches Rätsel mit klarem Ende ist leichter auszuschalten als ein unendlicher Feed. Kombinieren Sie Bildschirmrätsel mit Offline-Rätseln: Würfel, Karten, ein Hunderterfeld und ein paar geschriebene Gleichungen reichen aus."
+     ]
+    },
+    {
+     "id": "weekly-plan",
+     "h2": "Ein einfacher wöchentlicher Rätselplan",
+     "p": [
+      "Ein wiederkehrender Plan erspart die tägliche Verhandlung darüber, was gespielt wird. Am Montag ein Zähl- oder Zuordnungsspiel. Am Dienstag ein Mach-10-Kartenspiel. Am Mittwoch drei Lückengleichungen. Am Donnerstag zusammen eine MathVoro Daily-Runde. Am Freitag soll Ihr Kind ein Rätsel für Sie erfinden und die Regel erklären.",
+      "Begrenzen Sie jede Sitzung auf zehn bis fünfzehn Minuten und schreiben Sie eine Sache auf, die Ihr Kind gut erklärt hat. Die Aufzeichnung ist nützlicher als eine Punktzahl, weil sie zeigt, welche Ideen stabil werden. Rotieren Sie den Plan alle paar Wochen, statt ständig neue Apps hinzuzufügen."
+     ]
+    },
+    {
+     "id": "red-flags",
+     "h2": "Warnsignale, die man vermeiden sollte",
+     "p": [
+      "Seien Sie vorsichtig bei Spielen, die auf jede Antwort einen Countdown setzen, Hinweise mitten in einer Lerneinheit verkaufen oder Kettenbelohnungen über Verständnis stellen. Eine Bestenliste kann ein älteres Kind motivieren, aber sie kann ein Rätsel auch in einen Vergleich mit Fremden verwandeln.",
+      "Vermeiden Sie Spiele, die die Antwort geben, bevor das Kind Zeit zum Nachdenken hatte, und lange Autoplay-Videos, die als Matheübung getarnt sind. Ein gutes Rätsel lässt Raum für eine falsche erste Idee, einen Hinweis und einen zweiten Versuch."
+     ]
+    },
+    {
+     "id": "math-conversation",
+     "h2": "Verwandeln Sie ein Rätsel in ein Mathe-Gespräch",
+     "p": [
+      "Das Lernen passiert in der Erklärung. Fragen Sie: ‚Wie wusstest du das?‘, ‚Was würde passieren, wenn wir diese Zahl ändern?‘ und ‚Kannst du einen anderen Weg finden?‘ Diese Fragen lehren ein Kind, das eigene Denken zu überwachen.",
+      "Loben Sie die Strategie statt der Schnelligkeit. Eine langsame, gut erklärte Antwort ist wertvoller als ein glücklicher Treffer. Wenn das Kind nicht weiterkommt, geben Sie einen kleinen Hinweis und lassen Sie es die Lösung behalten."
+     ]
+    },
+    {
+     "id": "free-options",
+     "h2": "Kostenlose Optionen, die sich lohnen",
+     "p": [
+      "MathVoro ist kostenlos, funktioniert in zehn Sprachen und benötigt kein Konto. Es bietet eine tägliche Gleichung, einen längeren Genius-Modus, eine 60-Sekunden-Herausforderung und einen Spot-the-Flaw-Modus. Für eine Familie ist das tägliche Rätsel die einfachste Routine zum Teilen.",
+      "Offline-Optionen sind genauso nützlich: ein Hunderterfeld mit fehlenden Zahlen, Würfelspiele, die auf eine Summe abzielen, Zahlenkarten für ‚Mach 10‘ oder ‚Mach 24‘ und einfache Logikrätsel aus einem Bibliotheksbuch. Rotieren Sie eine kleine Auswahl statt jeder neuen App hinterherzujagen."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Für welches Alter ist MathVoro geeignet?",
+     "a": "Der Daily-Modus kann von Kindern ab etwa sieben Jahren mit elterlicher Hilfe genutzt werden. Der Genius-Modus eignet sich besser für Zehnjährige und älter, und auch Erwachsene können beide Modi genießen."
+    },
+    {
+     "q": "Sind Zahlenrätsel besser als Arbeitsblätter?",
+     "a": "Sie sind unterschiedliche Werkzeuge. Rätsel fügen Rückmeldung und Motivation hinzu, während Arbeitsblätter strukturierte Wiederholung bieten. Eine Mischung aus beidem ist am besten."
+    },
+    {
+     "q": "Wie viel Bildschirmzeit ist angemessen?",
+     "a": "Viele Familien streben fünfzehn bis zwanzig Minuten zielgerichtetes Spiel an, aber die richtige Menge hängt vom Kind und vom Tag ab. Gemeinsames Spielen und klare Stopp-Punkte sind wichtiger als eine exakte Zahl."
+    },
+    {
+     "q": "Verbessern Rätselspiele die Schulnoten?",
+     "a": "Sie können Flüssigkeit, Argumentation und Selbstvertrauen unterstützen, sind aber kein Ersatz für Unterricht oder Übung mit einer Lehrkraft. Verwenden Sie sie als einen Teil einer ausgewogenen Routine."
+    }
+   ],
+   "related": [
+    "brain-training",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Probieren Sie zusammen ein tägliches Rätsel",
+    "p": "Öffnen Sie MathVoro mit Ihrem Kind, lesen Sie die Farbhilfen gemeinsam und besprechen Sie jeweils einen Tipp.",
+    "button": "MathVoro spielen"
+   }
+  },
+  "mental-math-tricks": {
+   "title": "Kopfrechnen-Tricks für Multiplikation und Prozente",
+   "desc": "Praktische Kopfrechentricks: Malnehmen mit 5, 9, 11 und 25, Prozente abschätzen und quadrieren von Zahlen, inklusive Rechenbeispiele.",
+   "h1": "Kopfrechentricks, die wirklich funktionieren",
+   "eyebrow": "MENTALES RECHNEN",
+   "intro": [
+    "Kopfrechentricks sind keine Magie. Sie sind Abkürzungen, die auf Zahlbeziehungen beruhen, die Sie bereits kennen, besonders Beziehungen um 10, 100 und Hälften. Wenn Sie verstehen, warum ein Trick funktioniert, können Sie ihn anpassen statt eine Regel auswendig zu lernen.",
+    "Dieser Leitfaden behandelt die Tricks mit dem besten Aufwand-Ertrag-Verhältnis: Malnehmen mit 5, 9, 11 und 25, Prozente schätzen, Quadrieren von Zahlen, die auf 5 enden, und Addieren von links nach rechts. Jeder Abschnitt enthält Rechenbeispiele und einen kurzen Übungsvorschlag."
+   ],
+   "sections": [
+    {
+     "id": "number-sense",
+     "h2": "Beginnen Sie mit Zahlgefühl, nicht mit Auswendiglernen",
+     "p": [
+      "Jede Abkürzung in diesem Leitfaden entsteht durch Zerlegung einer Zahl, das Ausgleichen einer Änderung oder die Verwendung des Distributivgesetzes. Zum Beispiel ist 47 × 5 leichter zu rechnen, wenn Sie es als 47 × 10 ÷ 2 sehen. Die Rechenform ändert sich, aber der Wert bleibt gleich.",
+      "Wenn sich ein Trick jemals wie ein rätselhaftes Mantra anfühlt, halten Sie inne und schreiben Sie die zugrunde liegende Algebra auf. Das Verständnis des Grundes macht den Trick leichter merkbar und viel leichter zu reparieren, wenn Sie einen Schritt vergessen."
+     ]
+    },
+    {
+     "id": "times-five",
+     "h2": "Malnehmen mit 5: mit 10 multiplizieren, dann halbieren",
+     "p": [
+      "Weil 5 die Hälfte von 10 ist, entspricht das Multiplizieren mit 5 dem Multiplizieren mit 10 und anschließenden Teilen durch 2. Bei 18 × 5 rechnen Sie 18 × 10 = 180 und halbieren dann zu 90. Bei 47 × 5 ist 470 ÷ 2 = 235.",
+      "Die gleiche Idee funktioniert mit Dezimalzahlen. 3.6 × 5 wird nach Verschieben des Dezimalpunkts zu 36 ÷ 2 = 18. Ist die Zahl ungerade, ergibt das Halbieren ein .5, das oft einfacher zu handhaben ist als eine lange Multiplikation."
+     ]
+    },
+    {
+     "id": "times-nine",
+     "h2": "Malnehmen mit 9: eine Gruppe abziehen",
+     "p": [
+      "Neun ist eins weniger als zehn, daher ist n × 9 gleich n × 10 minus n. Bei 14 × 9 rechnen Sie 140 − 14 = 126. Bei 23 × 9 rechnen Sie 230 − 23 = 207.",
+      "Eine nützliche Kontrolle für ganze Zahlen ist, dass die Ziffern eines Vielfachen von 9 zu einer Summe führen, die durch 9 teilbar ist. Die Ziffern von 126 ergeben 9, und die Ziffern von 207 ergeben 9. Die Kontrolle beweist die Antwort nicht, fängt aber viele Fehler auf."
+     ]
+    },
+    {
+     "id": "times-eleven",
+     "h2": "Malnehmen mit 11: Ziffern addieren",
+     "p": [
+      "Bei einer zweistelligen Zahl behalten Sie die äußeren Ziffern und setzen deren Summe in die Mitte. 43 × 11 wird zu 4, 4 + 3, 3, also 473. 52 × 11 wird zu 5, 7, 2, also 572.",
+      "Ist die mittlere Summe 10 oder mehr, wird die zusätzliche 1 nach links übertragen. 78 × 11: 7 + 8 = 15, also ist die mittlere Ziffer 5 und die 1 wird links hinzugerechnet, sodass 858 entsteht. Bei größeren Zahlen verwenden Sie die sichere Form: n × 11 = 10n + n. Bei 135 × 11: 1,350 + 135 = 1,485."
+     ]
+    },
+    {
+     "id": "times-twenty-five",
+     "h2": "Malnehmen mit 25: durch 4 teilen, mit 100 multiplizieren",
+     "p": [
+      "Fünfundzwanzig ist ein Viertel von 100. Um mit 25 zu multiplizieren, teilen Sie die Zahl durch 4 und multiplizieren dann mit 100. 16 × 25 wird zu 4 × 100 = 400. 28 × 25 wird zu 7 × 100 = 700.",
+      "Ist die Zahl nicht durch 4 teilbar, zerlegen Sie sie in ein Vielfaches von 4 und einen Rest. Bei 15 × 25 verwenden Sie 12 × 25 = 300 und 3 × 25 = 75, dann addieren Sie zu 375. Der Rest trägt immer 25, 50 oder 75 bei."
+     ]
+    },
+    {
+     "id": "percentages",
+     "h2": "Prozentabkürzungen: von 10%, 5% und 1% aufbauen",
+     "p": [
+      "Prozente sind leichter, wenn Sie sie aus vertrauten Bausteinen zusammensetzen. Zehn Prozent sind ein Zehntel, fünf Prozent sind die Hälfte von zehn Prozent und ein Prozent ist ein Hundertstel. Bei 15% von $48 nehmen Sie 10% = $4.80 und 5% = $2.40, dann addieren Sie zu $7.20.",
+      "Verwenden Sie dieselbe Methode für Rabatte und Trinkgelder. Ein Rabatt von 35% ist 30% plus 5%. Eine Steuer von 12.5% ist ein Achtel, also durch 8 teilen. Wenn Sie nur eine Schätzung brauchen, runden Sie die Basiszahl zuerst und passen Sie am Ende an."
+     ]
+    },
+    {
+     "id": "squares-ending-five",
+     "h2": "Quadrat von Zahlen, die auf 5 enden",
+     "p": [
+      "Um eine auf 5 endende Zahl zu quadrieren, multiplizieren Sie den führenden Teil mit der nächsten ganzen Zahl und hängen 25 an. Für 35² rechnen Sie 3 × 4 = 12 und hängen 25 an, sodass 1,225 entsteht. Für 65² rechnen Sie 6 × 7 = 42 und hängen 25 an, sodass 4,225 entsteht.",
+      "Die Algebra erklärt warum: (10n + 5)² = 100n² + 100n + 25 = 100n(n + 1) + 25. Der erste Teil der Antwort ist n(n + 1) in den Hundertern, und die letzten beiden Ziffern sind immer 25."
+     ]
+    },
+    {
+     "id": "left-to-right",
+     "h2": "Addieren und Subtrahieren von links nach rechts",
+     "p": [
+      "Den meisten Leuten wird beigebracht, von rechts nach links zu addieren, aber mentales Rechnen ist oft schneller von links nach rechts, weil Sie die ungefähre Antwort früher hören. Bei 47 + 38 addieren Sie 47 + 30 = 77 und fügen dann 8 hinzu, um 85 zu erhalten. Bei 83 − 47 subtrahieren Sie 40 und erhalten 43, dann 7, sodass 36 übrig bleibt.",
+      "Diese Methode macht auch Schätzen natürlich. Sie wissen immer, ob die Antwort in den Zehnern, Hunderten oder Tausenden liegt, bevor Sie die Einer fertiggerechnet haben. Diese frühe Schätzung ist nützlich, wenn sich eine Endziffer falsch anfühlt."
+     ]
+    },
+    {
+     "id": "division-shortcuts",
+     "h2": "Durch 5 und 25 teilen ohne lange Division",
+     "p": [
+      "Auch die Division hat solche Abkürzungen. Um durch 5 zu teilen, multiplizieren Sie mit 2 und teilen durch 10. Bei 36 ÷ 5 rechnen Sie 36 × 2 = 72, dann 72 ÷ 10 = 7.2. Um durch 25 zu teilen, multiplizieren Sie mit 4 und teilen durch 100. Bei 300 ÷ 25 rechnen Sie 1,200 ÷ 100 = 12.",
+      "Die Methode funktioniert, weil 5 und 25 Faktoren von 10 und 100 sind. Sie ist besonders nützlich für Stückpreise und Durchschnitte, wo die Zahlen oft unhandlich sind, aber das Ergebnis nur eine oder zwei Dezimalstellen braucht."
+     ]
+    },
+    {
+     "id": "estimate-or-exact",
+     "h2": "Zuerst schätzen, genau rechnen wenn es zählt",
+     "p": [
+      "Nicht jede Rechnung braucht ein exaktes Ergebnis. Eine grobe Schätzung reicht, um eine Restaurantrechnung zu prüfen, zu entscheiden, ob sich ein Rabatt lohnt, oder zwischen zwei Produkten auszuwählen. Runden Sie die Zahlen auf praktische Werte, führen Sie die einfache Rechnung aus und korrigieren Sie für das Runden.",
+      "Verwenden Sie eine exakte Methode, wenn das Ergebnis eine Zahlung, eine Messung oder eine nicht umkehrbare Entscheidung beeinflusst. Die nützliche Gewohnheit ist, zuerst zu schätzen und dann genau zu rechnen, sodass Sie bemerken, wenn das Endergebnis um eine Zehnerpotenz danebenliegt."
+     ]
+    },
+    {
+     "id": "practice-routine",
+     "h2": "Eine 10-minütige Übungsroutine",
+     "p": [
+      "Verbringen Sie drei Minuten mit einem Aufwärmprogramm, das Sie bereits kennen, fünf Minuten mit einem neuen Trick und zwei Minuten damit, Ihre Antworten zu prüfen und eine davon laut zu erklären. Genauigkeit kommt vor Geschwindigkeit; eine schnelle falsche Antwort bringt nichts.",
+      "Verwenden Sie reale Zahlen aus Ihrem Alltag: eine Restaurantrechnung, einen Rabatt, ein Rezept oder einen Spielstand. Einmal pro Woche spielen Sie eine kurze zeitbegrenzte Runde wie MathVoro's Quick Challenge, um zu sehen, welche Tricks Sie unter Druck abrufen können. Notieren Sie sich den Trick, der versagt hat, und üben Sie beim nächsten Mal nur diesen."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Lohnt es sich, Kopfrechentricks zu lernen?",
+     "a": "Ja, wenn Sie die Begründung dahinter verstehen. Sie verbessern die Routine und das Selbstvertrauen im Umgang mit Alltagszahlen, ersetzen aber nicht ein solides Verständnis der Arithmetik."
+    },
+    {
+     "q": "Welchen Trick sollte ich zuerst lernen?",
+     "a": "Beginnen Sie mit dem Multiplizieren mit 5 und 9, dann mit 11 und 25. Diese vier decken viele Alltagsrechnungen ab und machen die zugrunde liegenden Stellenwertideen sichtbar."
+    },
+    {
+     "q": "Wie kann ich täglich Kopfrechnen üben?",
+     "a": "Verwenden Sie eine zehnminütige Routine mit einem Aufwärmprogramm, einem neuen Trick und einer kurzen Überprüfung. Reale Gesamtsummen, Rabatte und ein tägliches Rätselspiel bieten natürliche Übungsmöglichkeiten."
+    },
+    {
+     "q": "Funktionieren diese Tricks mit Dezimalzahlen?",
+     "a": "Ja. Dieselbe Stellenwertlogik gilt; Sie verfolgen einfach den Dezimalpunkt. Multiplizieren mit 10 verschiebt ihn eine Stelle, und Halbieren oder Teilen durch 4 funktioniert auf die gleiche Weise."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "math-puzzle-strategies",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Üben Sie unter leichtem Druck",
+    "p": "Probieren Sie das heutige MathVoro-Rätsel und nutzen Sie die Farbhinweise, um zu entscheiden, welche Rechnung Sie als Nächstes testen.",
+    "button": "Play MathVoro"
+   }
+  },
+  "logic-puzzles-for-adults": {
+   "title": "Logikrätsel für Erwachsene: 10 Matheaufgaben mit Antworten",
+   "desc": "Zehn Logik- und Zahlrätsel für Erwachsene mit Schritt-für-Schritt-Antworten. Trainiere Deduktion, Mustererkennung und Kopfrechnen in kurzen Einheiten.",
+   "h1": "Logikrätsel für Erwachsene: 10 Aufgaben mit Schritt-für-Schritt-Antworten",
+   "eyebrow": "LOGIK-TRAINING",
+   "intro": [
+    "Logikrätsel für Erwachsene sind eine entspannte Möglichkeit, an anhaltender Aufmerksamkeit, Schlussfolgerungen und numerischem Denken zu üben. Im Gegensatz zu Trivia belohnen sie genaues Lesen und die Bereitschaft, eine Idee zu prüfen statt zu raten.",
+    "Die zehn Rätsel unten reichen von zwei Minuten Aufwärmübungen bis zu längeren Deduktionen. Jede Antwort enthält die Begründung, sodass du deine Methode sowie dein Ergebnis vergleichen kannst."
+   ],
+   "sections": [
+    {
+     "id": "systematic-solving",
+     "h2": "Wie man Logikrätsel systematisch löst",
+     "p": [
+      "Beginne damit, die Kategorien, die bekannten Fakten und die Frage aufzuschreiben. Eine Tabelle, eine kurze Liste oder eine Gleichung reicht meist aus. Dann schließe Möglichkeiten aus, die einem Fakt widersprechen, und teste die verbleibenden Optionen nacheinander.",
+      "Widerstehe dem Drang, alles im Kopf zu behalten. Eine äußere Struktur reduziert die Belastung des Arbeitsgedächtnisses und macht es leichter zu bemerken, wenn zwei Hinweise im Widerspruch stehen. Wenn du denkst, die Lösung gefunden zu haben, prüfe sie an jedem Hinweis, nicht nur an dem, der dich auf die Idee gebracht hat."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Aufwärmrätsel 1 bis 3",
+     "p": [
+      "Diese Rätsel sind kurz genug für eine Kaffeepause. Zeit dich nur, wenn dir das hilft; das Ziel ist genaues Denken, nicht Geschwindigkeit."
+     ],
+     "list": [
+      "Rätsel 1: Eine Schublade enthält 10 schwarze Socken und 10 weiße Socken. Ohne hinzusehen, wie viele musst du mindestens herausnehmen, um ein passendes Paar sicher zu haben? Antwort: 3. Bei zwei Socken könntest du je eine in jeder Farbe haben; die dritte muss zu einer der beiden passen.",
+      "Rätsel 2: Ein Würfel wird auf allen sechs Flächen bemalt und dann in 27 gleich große kleine Würfel geschnitten. Wie viele kleine Würfel haben genau zwei bemalte Flächen? Antwort: 12. Das sind die Würfel in der Mitte jeder Kante; ein Würfel hat 12 Kanten.",
+      "Rätsel 3: Welche Zahl kommt als Nächstes: 3, 7, 15, 31, ? Antwort: 63. Jeder Term ist das Doppelte des vorherigen Terms plus eins."
+     ]
+    },
+    {
+     "id": "deduction",
+     "h2": "Deduktionsrätsel 4 bis 6",
+     "p": [
+      "Deduktionsrätsel geben Aussagen, die wahr oder falsch sein können. Entscheidend ist, eine konsistente Zuordnung von Wahrheitswerten zu testen und zu prüfen, ob sie alle Aussagen übersteht."
+     ],
+     "list": [
+      "Rätsel 4: A sagt ‚B ist ein Lügner.‘ B sagt ‚C ist ein Lügner.‘ C sagt ‚A und B sind beide Lügner.‘ Wenn genau eine Person die Wahrheit sagt, wer ist es? Antwort: B. Wäre A wahrhaftig, wäre B ein Lügner, also wäre C wahrhaftig, aber C sagt, A sei ein Lügner, ein Widerspruch. Wäre C wahrhaftig, wäre A ein Lügner, aber dann wäre A's Aussage über B wahr, ein weiterer Widerspruch. Nur B's Aussage bleibt bestehen.",
+      "Rätsel 5: Drei Kisten sind mit Äpfel, Orangen und Gemischt beschriftet, aber jedes Etikett ist falsch. Du darfst eine Frucht aus einer Kiste ziehen, ohne hinein zu sehen. Welche Kiste wählst du und wie beschriftest du alle drei? Antwort: Ziehe aus der Kiste mit dem Etikett Gemischt. Ziehst du einen Apfel, ist diese Kiste Äpfel; die Kiste mit dem Etikett Orangen kann nicht Orangen sein, also ist sie Gemischt; die mit dem Etikett Äpfel ist Orangen. Ziehst du eine Orange, kehre die Argumentation um.",
+      "Rätsel 6: Zwei Türen führen zur Freiheit bzw. zur Gefahr. Ein Wächter sagt immer die Wahrheit und einer lügt immer, du weißt nicht, welcher welcher ist. Du darfst einem Wächter eine Frage stellen. Was fragst du? Antwort: Frage einen der Wächter: ‚Welche Tür würde der andere Wächter sagen, führt zur Freiheit?‘ Wähle dann die entgegengesetzte Tür. Beide Wächter zeigen auf die gefährliche Tür."
+     ]
+    },
+    {
+     "id": "number-arrangement",
+     "h2": "Zahlen- und Anordnungsrätsel 7 bis 10",
+     "p": [
+      "Diese Rätsel kombinieren Arithmetik mit räumlichem oder algebraischem Denken. Schreibe die Nebenbedingungen auf, bevor du Zahlen verschiebst."
+     ],
+     "list": [
+      "Rätsel 7: Setze die Zahlen 1 bis 9 in ein 3×3-Gitter, sodass jede Reihe, Spalte und Diagonale 15 ergibt. Antwort: 8 1 6 in der obersten Reihe, 3 5 7 in der Mitte, 4 9 2 unten. Die Mitte muss 5 sein, und gegenüberliegende Paare um sie herum summieren zu 10.",
+      "Rätsel 8: Verwende die Zahlen 1, 2, 3 und 4 jeweils einmal, um 24 zu erhalten. Antwort: (1 + 3) × (2 + 4) = 4 × 6 = 24. Eine weitere Lösung ist 1 × 2 × 3 × 4 = 24.",
+      "Rätsel 9: Eine vierstellige Zahl ABCD, multipliziert mit 4, ergibt die Umkehrung DCBA. Finde die Zahl. Antwort: 2,178. Kontrolle: 2,178 × 4 = 8,712.",
+      "Rätsel 10: Du hast einen 5-Liter-Krug und einen 3-Liter-Krug, ohne Markierungen dazwischen. Wie misst du genau 4 Liter? Antwort: Fülle den 5-Liter-Krug, gieße in den 3-Liter-Krug, bis er voll ist; es bleiben 2 Liter im großen Krug. Leere den kleinen Krug, gieße die 2 Liter hinein, fülle den großen Krug erneut und gieße vom großen in den kleinen Krug, bis der kleine voll ist. Ein Liter verlässt den großen Krug, es bleiben also 4 Liter."
+     ]
+    },
+    {
+     "id": "benefits",
+     "h2": "Warum Erwachsene von Logikrätseln profitieren",
+     "p": [
+      "Logikrätsel geben dir ein abgegrenztes Problem mit einem klaren Ende. Diese Struktur ist nach einem Tag offener Arbeit nützlich: Du siehst Fortschritt, triffst eine Entscheidung und kannst aufhören. Die Übung im Schlussfolgern überträgt sich auch auf Planung, Fehlersuche und Bewertung von Argumenten.",
+      "Sie sind kein Wundermittel für den IQ. Der ehrliche Nutzen liegt im Training von Aufmerksamkeit, Arbeitsgedächtnis und Metakognition: zu bemerken, wann man eine Annahme gemacht hat, und zu entscheiden, sie zu überprüfen. Kurze, regelmäßige Einheiten sind hilfreicher als gelegentliche Marathon-Sessions."
+     ]
+    },
+    {
+     "id": "ten-minute-habit",
+     "h2": "Baue eine zehnminütige Logik-Gewohnheit auf",
+     "p": [
+      "Wähle pro Tag einen Rätseltyp und wechsle zwischen Deduktion, Zahlenmustern und räumlichem Denken. Verwende zwei Minuten zum Lesen und Darstellen des Problems, fünf Minuten zum Lösen und drei Minuten zum Prüfen der Antwort an jedem Hinweis.",
+      "Führe eine Liste der Rätsel, die dich besiegt haben, und versuche eines nach einer Woche erneut. Wenn du eine tägliche numerische Variante willst, bietet MathVoro's Gleichungsrätsel- und Spot-the-Flaw-Modus denselben Zyklus von Hypothese, Rückmeldung und Überarbeitung in einem viel kürzeren Format."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Sind diese Logikrätsel für Anfänger geeignet?",
+     "a": "Ja. Beginne mit den drei Aufwärmaufgaben und lies die Erklärungen, selbst wenn du richtig geantwortet hast. Die längeren Rätsel werden leichter, wenn du daran gewöhnt bist, die Nebenbedingungen aufzuschreiben."
+    },
+    {
+     "q": "Brauche ich Mathematik über grundlegende Arithmetik hinaus?",
+     "a": "Nein. Etwas Algebra hilft bei Alters- und Zahlenrätseln, aber die Hauptfähigkeit ist sorgfältige Deduktion."
+    },
+    {
+     "q": "Können Logikrätsel den IQ steigern?",
+     "a": "Es gibt keine verlässlichen Belege dafür, dass ein bestimmtes Rätsel den IQ erhöht. Sie bieten jedoch Übung in Aufmerksamkeit, Schlussfolgern und Arbeitsgedächtnis, was nützliche Fähigkeiten sind."
+    },
+    {
+     "q": "Wie lange sollte ich an einem Rätsel verbringen?",
+     "a": "Zehn bis zwanzig Minuten sind eine vernünftige Grenze. Wenn du feststeckst, schreibe auf, was du weißt, mach eine Pause und kehre mit frischem Ansatz zurück."
+    }
+   ],
+   "related": [
+    "math-brain-teasers",
+    "math-puzzle-strategies",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Trainiere täglich deine Deduktion",
+    "p": "Spiele MathVoro's tägliches Gleichungsrätsel und behandle jeden Farbhinweis als neuen zu prüfenden Fakt.",
+    "button": "Spiele MathVoro"
+   }
+  },
+  "equation-puzzles": {
+   "title": "Gleichungsrätsel mit Lösungen: Zahlen & Streichhölzer",
+   "desc": "Löse Gleichungsrätsel sicher: fehlende Zahlen, Streichholzrätsel, Rechenregeln und die Fehler, die die meisten machen.",
+   "h1": "Gleichungsrätsel mit Lösungen: Ein praktischer Lösungsleitfaden",
+   "eyebrow": "GLEICHUNGSRÄTSEL",
+   "intro": [
+    "Gleichungsrätsel wirken einfach, weil sie vertraute Symbole verwenden. Die Schwierigkeit liegt darin, dass eine Zahl fehlen, ein Operator falsch sein oder ein Streichholz verschoben werden kann.",
+    "Dieser Leitfaden behandelt vier gängige Typen, ausgearbeitete Lösungen und eine Fünf-Schritte-Checkliste. Das Ziel ist nicht, Antworten auswendig zu lernen, sondern die Struktur eines Rätsels zu erkennen und eine passende Methode zu wählen."
+   ],
+   "sections": [
+    {
+     "id": "four-types",
+     "h2": "Vier Typen von Gleichungsrätseln",
+     "p": [
+      "Fehlende-Zahl-Rätsel fordern dich auf, eine Gleichung zu vervollständigen. Falsche-Operator-Rätsel liefern eine vollständige, aber falsche Gleichung und verlangen, dass du sie reparierst. Streichholzrätsel fügen eine physische Einschränkung hinzu: Du darfst nur eine begrenzte Anzahl von Streichhölzern bewegen. Alphametik-Rätsel ersetzen Ziffern durch Buchstaben und verlangen, dass jeder Buchstabe für genau eine Ziffer steht.",
+      "Jeder Typ belohnt eine andere Gewohnheit. Fehlende-Zahl-Rätsel erfordern Umkehroperationen, falsche-Operator-Rätsel systematisches Testen, Streichholzrätsel räumliches Vorstellungsvermögen und Alphametiken spaltenweise Logik mit Überträgen."
+     ]
+    },
+    {
+     "id": "missing-number",
+     "h2": "Typ 1: Gleichungen mit fehlender Zahl",
+     "p": [
+      "Arbeite rückwärts mit Umkehroperationen. Bei 4x − 6 = 18 addiere 6 auf beiden Seiten, um 4x = 24 zu erhalten, und teile dann durch 4, also x = 6. Bei 7 + ? = 15 ziehe 7 von 15 ab und erhältst 8.",
+      "Beachte stets die Reihenfolge der Operationen. Bei 3 + 2x = 11 ziehe zuerst 3 ab, bevor du durch 2 teilst, also x = 4. Wenn du zuerst die gesamte linke Seite durch 2 teilst, veränderst du die Gleichung und erhältst die falsche Antwort."
+     ]
+    },
+    {
+     "id": "wrong-operator",
+     "h2": "Typ 2: Finde das falsche Zeichen",
+     "p": [
+      "Teste jeweils nur eine Änderung und werte nach jeder Änderung beide Seiten aus. Beginne mit 8 − 3 + 2 = 3. Die linke Seite ergibt 7, also ist die Gleichung falsch. Ersetze das Plus durch ein Minus: 8 − 3 − 2 = 3, was wahr ist. Eine Änderung reicht.",
+      "Wenn mehr als ein Symbol falsch sein könnte, liste die Möglichkeiten auf und schließe diejenigen aus, die die Gleichung zu stark verändern. Eine Änderung, die ein Ergebnis von 7 auf 3 bringt, ist aussichtsreicher als eine, die 30 ergibt."
+     ]
+    },
+    {
+     "id": "matchstick",
+     "h2": "Typ 3: Streichholz-Gleichungsrätsel",
+     "p": [
+      "Streichholzrätsel fügen eine Einschränkung hinzu, die reine Arithmetik nicht hat: Eine Bewegung muss physisch möglich sein und gültige Symbole hinterlassen. Beginne mit 6 + 4 = 4. Bewege das vertikale Streichholz vom Pluszeichen zur 6, so wird das Plus zu einem Minus und die 6 zu einer 8. Die Gleichung lautet dann 8 − 4 = 4.",
+      "Bevor du etwas bewegst, liste auf, welche Ziffern und Operatoren sich mit einem Streichholz bilden lassen. Prüfe dann beide Seiten. Eine Veränderung, die ein elegant aussehendes Symbol erzeugt, aber eine falsche Gleichung ergibt, ist trotzdem falsch."
+     ]
+    },
+    {
+     "id": "alphametic",
+     "h2": "Typ 4: Alphametik-Rätsel",
+     "p": [
+      "Bei einer Alphametik steht jeder Buchstabe für eine andere Ziffer und führende Buchstaben dürfen nicht null sein. Beginne in der Einerstelle und arbeite nach links, wobei du Überträge verfolgst. Für das einfachere Rätsel AB + BA = 99 schreibe 10A + B + 10B + A = 99, also 11(A + B) = 99 und A + B = 9. Jedes Paar verschiedener, nicht nuller Ziffern, das 9 ergibt, funktioniert: 18 + 81, 27 + 72, 36 + 63 und 45 + 54.",
+      "Das berühmte SEND + MORE = MONEY nutzt dieselbe Methode, hat aber mehr Spalten. Schreibe die Spaltengleichungen auf, merke, dass M 1 sein muss, weil die Summe eine neue führende Ziffer erzeugt, und propagriere den Übertrag Spalte für Spalte."
+     ]
+    },
+    {
+     "id": "order-of-operations",
+     "h2": "Reihenfolge der Operationen: die versteckte Falle",
+     "p": [
+      "Viele Gleichungsrätsel prüfen tatsächlich Konventionen. Multiplikation und Division werden vor Addition und Subtraktion ausgewertet, und Klammern überschreiben die normale Reihenfolge. Also ist 5 + 2 × 3 = 11, nicht 21. Wenn du die Addition zuerst willst, schreibe (5 + 2) × 3 = 21.",
+      "Ausdrücke wie 8 ÷ 2(2 + 2) sind in üblicher Notation mehrdeutig, weil manche Leser die implizite Multiplikation als Teil der Klammer behandeln. In einem gut gestalteten Rätsel füge Klammern hinzu, um die Mehrdeutigkeit zu beseitigen. Wenn ein Rätsel die Mehrdeutigkeit für seinen Trick nutzt, erkläre die Konvention, die du anwendest."
+     ]
+    },
+    {
+     "id": "checklist",
+     "h2": "Eine Fünf-Schritte-Lösungs-Checkliste",
+     "p": [
+      "Erstens, schreibe die Gleichung exakt ab und markiere, was fehlt oder falsch ist. Zweitens, liste die erlaubten Änderungen auf: eine Zahl, ein Operator, ein Streichholz oder ein Ziffernaustausch. Drittens, teste Änderungen einzeln und werte beide Seiten aus. Viertens, prüfe die Reihenfolge der Operationen. Fünftens, setze deine Lösung in die ursprüngliche Gleichung ein und bestätige, dass jedes Symbol gültig ist.",
+      "Wenn das Rätsel immer noch nicht funktioniert, lies die Formulierung erneut. Eine Einschränkung wie 'bewege genau ein Streichholz' oder 'verwende jede Ziffer einmal' gehört zur Aufgabe, nicht zu ignorierenden Details."
+     ]
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Häufige Fehler und wie man sie entdeckt",
+     "p": [
+      "Der erste Fehler ist, zwei Dinge auf einmal zu ändern. Wenn ein Rätsel eine Bewegung oder eine Substitution erlaubt, macht das gleichzeitige Ändern einer Zahl und eines Operators es unmöglich nachzuvollziehen, welche Änderung das Ergebnis bewirkt hat. Teste eine Variable nach der anderen.",
+      "Der zweite Fehler ist, eine Einschränkung zu ignorieren. 'Verwende jede Ziffer einmal', 'bewege genau ein Streichholz' und 'führende Ziffer darf nicht null sein' sind Teil des Rätsels. Der dritte Fehler ist, einem plausiblen Muster zu vertrauen, ohne jede Spalte oder jeden Hinweis zu prüfen. Eine schnelle Einsetzung am Ende fängt die meisten dieser Fehler auf."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Übe mit einem täglichen Gleichungsspiel",
+     "p": [
+      "MathVoro gibt dir eine verdeckte Gleichung und farbkodiertes Feedback für jede Vermutung. Der Tagesmodus verwendet fünf Felder und sechs Versuche; der Genius-Modus verwendet acht Felder. Spot the Flaw zeigt dir eine vollständige Gleichung mit einem Fehler und fordert dich auf, ihn zu finden.",
+      "Das Spiel ersetzt keinen Unterricht in Algebra, aber es trainiert die Gewohnheit, eine Hypothese zu testen und Beweise zu lesen. Nutze die Leitfäden, wenn eine Runde eine Lücke offenbart, und wende dann die Korrektur am Rätsel an."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Was ist ein Gleichungsrätsel?",
+     "a": "Ein Gleichungsrätsel ist eine Aufgabe, bei der du eine Gleichung mit einer begrenzten Menge erlaubter Züge vervollständigst, reparierst oder neu anordnest."
+    },
+    {
+     "q": "Sind Streichholzrätsel wirklich Mathematik?",
+     "a": "Sie kombinieren Arithmetik mit räumlichem Denken. Die Mathematik steckt in der Gleichung; das Rätsel liegt in der physischen Einschränkung."
+    },
+    {
+     "q": "Warum mache ich immer wieder Fehler bei der Reihenfolge der Operationen?",
+     "a": "Es ist eine Konvention, keine Intuition. Klammern kommen zuerst, dann Multiplikation und Division, dann Addition und Subtraktion. Schreibe die Schritte auf, bis die Reihenfolge automatisch wird."
+    },
+    {
+     "q": "Lehrt MathVoro das Lösen von Gleichungen?",
+     "a": "Es bietet Übung mit gültigen Gleichungen und Feedback zu jeder Vermutung. Die Leitfäden erklären Strategien, aber das Spiel ersetzt keinen strukturierten Mathematikkurs."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults"
+   ],
+   "cta": {
+    "h2": "Löse eine Gleichung nach der anderen",
+    "p": "Spiele das heutige MathVoro-Rätsel und nutze die Hinweise, um zu erklären, warum jede Vermutung nah oder weit daneben war.",
+    "button": "Play MathVoro"
    }
   }
  }

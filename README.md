@@ -26,12 +26,14 @@ https://hmodi1155.github.io/mathvoro/
 
 ## Generated page set
 
-The static build produces 110 indexable pages plus `404.html`:
+The static build produces 160 indexable pages plus `404.html`:
 
 - 10 home pages (Arabic at `/`, the other nine at `/<lang>/`)
 - 10 guide hubs (`/guides/` for Arabic, `/<lang>/guides/` for the rest)
-- 50 guide articles (five topics × ten languages)
+- 100 guide articles (ten topics × ten languages)
 - 40 legal pages (About, Contact, Privacy, Terms × ten languages)
+
+Guide topics: solving number puzzles, puzzle strategies, mental math practice, brain training, daily practice, math brain teasers, mental math tricks, number puzzles for kids, logic puzzles for adults and equation puzzles.
 
 ## Editing content
 
@@ -47,10 +49,11 @@ Then run the quality gates:
 
 ```bash
 python3 scripts/check_site.py
+python3 scripts/check_translations.py
 python3 scripts/test_playwright.py
 ```
 
-`check_site.py` verifies titles, descriptions, canonicals, the eleven-link hreflang cluster, Open Graph/Twitter tags, one H1 per page, JSON-LD parsing, language leakage, internal links and the sitemap. `test_playwright.py` exercises the ten home pages (tiles, keyboard input, overflow, console errors), guide pages, hubs, legal pages and language switching on port 8765.
+`check_site.py` verifies titles, descriptions, canonicals, the eleven-link hreflang cluster, Open Graph/Twitter tags, one H1 per page, JSON-LD parsing, language leakage, internal links and the sitemap. `check_translations.py` compares every guide against the English source shape and flags copied English sentences. `test_playwright.py` exercises the ten home pages (tiles, keyboard input, overflow, console errors), guide pages, hubs, legal pages and language switching on port 8765.
 
 ## Caching and versioning
 

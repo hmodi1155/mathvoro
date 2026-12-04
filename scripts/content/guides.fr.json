@@ -171,7 +171,8 @@
    "related": [
     "math-puzzle-strategies",
     "mental-math-practice",
-    "daily-math-practice"
+    "daily-math-practice",
+    "equation-puzzles"
    ],
    "cta": {
     "h2": "Mettez la méthode en pratique",
@@ -285,7 +286,8 @@
    "related": [
     "how-to-solve-number-puzzles",
     "mental-math-practice",
-    "brain-training"
+    "brain-training",
+    "logic-puzzles-for-adults"
    ],
    "cta": {
     "h2": "Essayez ces stratégies dans le puzzle d’aujourd’hui",
@@ -375,7 +377,8 @@
    "related": [
     "mental-math-practice",
     "daily-math-practice",
-    "math-puzzle-strategies"
+    "math-puzzle-strategies",
+    "math-brain-teasers"
    ],
    "cta": {
     "h2": "Commencez une habitude d'entraînement cérébral de cinq minutes",
@@ -497,7 +500,8 @@
    "related": [
     "daily-math-practice",
     "brain-training",
-    "how-to-solve-number-puzzles"
+    "how-to-solve-number-puzzles",
+    "mental-math-tricks"
    ],
    "cta": {
     "h2": "Entraînez votre calcul mental avec un puzzle quotidien",
@@ -586,12 +590,572 @@
    "related": [
     "mental-math-practice",
     "how-to-solve-number-puzzles",
-    "brain-training"
+    "brain-training",
+    "number-puzzle-games-for-kids"
    ],
    "cta": {
     "h2": "Commencez votre routine de 10 minutes aujourd’hui",
     "p": "Faites un échauffement, un puzzle et une courte réflexion. Recommencez demain.",
     "button": "Jouer au puzzle quotidien"
+   }
+  },
+  "math-brain-teasers": {
+   "title": "Casse-têtes mathématiques avec réponses : 15 énigmes",
+   "desc": "Quinze casse-têtes mathématiques avec réponses claires, des échauffements rapides aux problèmes logiques complexes pour adultes et enfants.",
+   "h1": "Casse-têtes mathématiques avec réponses : 15 énigmes pour développer la logique",
+   "eyebrow": "CASSE-TÊTES",
+   "intro": [
+    "Un bon casse-tête mathématique n'est pas une question piège. Il vous donne un petit ensemble de faits et vous demande de remarquer une contrainte facile à manquer. Le plaisir vient au moment où l'hypothèse cachée apparaît.",
+    "Cette sélection contient quinze énigmes classées des échauffements rapides aux problèmes logiques plus longs. Chaque énigme inclut une réponse et une courte explication, pour apprendre la méthode plutôt que de simplement vérifier un nombre."
+   ],
+   "sections": [
+    {
+     "id": "how-to-approach",
+     "h2": "Comment aborder un casse-tête mathématique",
+     "p": [
+      "Lisez l'énigme deux fois avant de calculer. La plupart des erreurs viennent d'une mauvaise lecture d'une relation, pas de l'arithmétique. Notez ce qui est connu, ce qui est inconnu et ce que la question demande réellement. Si l'énigme décrit des personnes, des objets ou des âges, un petit tableau facilite souvent la visualisation des relations.",
+      "Quand un calcul direct paraît emmêlé, testez un petit cas, travaillez à rebours depuis la réponse ou traduisez les mots en une équation. Demandez-vous quelle hypothèse vous avez faite sans le remarquer. Les casse-têtes reposent souvent sur un mot qui change le sens de tout le problème."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Échauffements 1 à 5",
+     "p": [
+      "Ces cinq énigmes prennent une à trois minutes chacune. Elles sont un bon point de départ si vous voulez un court échauffement mental avant le travail ou l'école."
+     ],
+     "list": [
+      "Énigme 1: Une batte et une balle coûtent ensemble $1.10. La batte coûte $1.00 de plus que la balle. Combien coûte la balle ? Réponse : $0.05. Si la balle coûtait $0.10, la batte coûterait $1.10 et le total serait $1.20. L'équation est x + (x + 1) = 1.10, donc x = 0.05.",
+      "Énigme 2: Quand 9 + 5 fait-il 2 ? Réponse : Sur une horloge. Neuf heures plus cinq heures donne deux heures.",
+      "Énigme 3: Utilisez quatre 4 et des opérations standards pour obtenir 20. Réponse : 4 × (4 + 4 ÷ 4) = 4 × 5 = 20. D'autres solutions existent ; l'objectif est de construire la cible à partir de parties familières.",
+      "Énigme 4: Je suis un nombre à deux chiffres. Mes chiffres s'additionnent à 9, et l'inversion de mes chiffres m'augmente de 27. Quel nombre suis-je ? Réponse : 36. L'inversion donne 63, et 63 − 36 = 27.",
+      "Énigme 5: Un escargot grimpe 3 pieds chaque jour et glisse de 2 pieds chaque nuit. Le mur fait 10 pieds de haut. Combien de jours met-il pour atteindre le sommet ? Réponse : 8 jours. Après sept jours il est à 7 pieds ; le huitième jour il grimpe les 3 derniers pieds et ne redescend pas."
+     ]
+    },
+    {
+     "id": "logic-puzzles",
+     "h2": "Énigmes logiques pour adultes 6 à 10",
+     "p": [
+      "Les cinq énigmes suivantes demandent un peu plus de patience. Elles récompensent une lecture attentive et la volonté de tester une possibilité à la fois."
+     ],
+     "list": [
+      "Énigme 6: Une pièce a trois interrupteurs à l'extérieur et une ampoule à l'intérieur. Vous ne pouvez entrer qu'une seule fois. Comment identifiez-vous quel interrupteur commande l'ampoule ? Réponse : Allumez l'interrupteur A pendant plusieurs minutes, puis éteignez-le. Allumez l'interrupteur B et entrez. L'ampoule allumée appartient à B, l'ampoule chaude appartient à A, et l'ampoule froide appartient à C. Cela suppose que l'ampoule dégage une chaleur notable ; cela peut ne pas fonctionner avec une LED froide.",
+      "Énigme 7: Deux cordes brûlent chacune exactement 60 minutes, mais elles brûlent de façon irrégulière. Comment mesurer 45 minutes ? Réponse : Allumez les deux extrémités de la corde A et une extrémité de la corde B. Quand A est consumée, 30 minutes se sont écoulées. Allumez l'autre extrémité de B. La partie restante de B brûle en 15 minutes, donnant 45 minutes au total.",
+      "Énigme 8: Vous avez huit pièces et une balance à plateaux. Une pièce est plus lourde. Comment la trouver en deux pesées ? Réponse : Pesez trois pièces contre trois autres. Si elles sont en équilibre, pesez les deux restantes l'une contre l'autre. Si elles ne sont pas en équilibre, prenez le groupe de trois plus lourd et pesez une pièce contre une autre ; si elles s'équilibrent, la troisième est la plus lourde.",
+      "Énigme 9: Un père a quatre fois l'âge de son fils. Dans 20 ans il aura le double de son âge. Quel âge ont-ils maintenant ? Réponse : Le fils a 10 ans et le père 40 ans. Vérification : dans 20 ans ils auront 30 et 60 ans.",
+      "Énigme 10: En utilisant 3, 3, 8 et 8 une seule fois chacun, avec +, −, × et ÷, obtenez 24. Réponse : 8 ÷ (3 − 8 ÷ 3) = 8 ÷ (1 ÷ 3) = 24. Celle-ci est difficile car la division utile crée une fraction avant l'étape finale."
+     ]
+    },
+    {
+     "id": "number-patterns",
+     "h2": "Puzzles de nombres et de motifs 11 à 15",
+     "p": [
+      "Les puzzles de motifs vous demandent de trouver la règle derrière une suite ou un agencement. Testez toujours une règle sur au moins deux termes avant de lui faire confiance."
+     ],
+     "list": [
+      "Énigme 11: Quel est le terme suivant : 2, 6, 12, 20, 30, ? Réponse : 42. Les termes sont 1×2, 2×3, 3×4, 4×5, 5×6 et 6×7.",
+      "Énigme 12: Quel est le terme suivant : 1, 11, 21, 1211, 111221, ? Réponse : 312211. C'est la suite look-and-say : chaque terme décrit les chiffres du terme précédent.",
+      "Énigme 13: Trouvez deux nombres dont la somme est 20 et le produit est 96. Réponse : 8 et 12. L'équation x(20 − x) = 96 donne x² − 20x + 96 = 0, qui se factorise en (x − 8)(x − 12) = 0.",
+      "Énigme 14: Disposez les chiffres 1, 2 et 3 une fois chacun pour former un nombre à trois chiffres divisible par 4. Réponse : 132 ou 312. Un nombre est divisible par 4 lorsque ses deux derniers chiffres forment un multiple de 4 ; 12 et 32 conviennent tous les deux.",
+      "Énigme 15: À 3:15, quel est l'angle entre les aiguilles des heures et des minutes d'une horloge ? Réponse : 7.5 degrés. L'aiguille des minutes est à 90 degrés. L'aiguille des heures a avancé de 15 minutes après 3, donc elle est à 3 × 30 + 15 × 0.5 = 97.5 degrés. La différence est de 7.5 degrés."
+     ]
+    },
+    {
+     "id": "what-they-teach",
+     "h2": "Ce que ces énigmes entraînent réellement",
+     "p": [
+      "Les casse-têtes vous entraînent à représenter clairement un problème, remarquer des contraintes cachées et vérifier un résultat par rapport à l'énoncé original. Ce sont les mêmes habitudes qui facilitent les problèmes en texte et les estimations quotidiennes. Ils donnent aussi l'entraînement de conserver plusieurs informations en mémoire de travail pendant que vous comparez des possibilités.",
+      "Ils ne remplacent pas l'apprentissage de l'arithmétique ou de l'algèbre. Une énigme peut rendre un concept mémorable, mais elle ne peut se substituer à un enseignement structuré. La meilleure utilisation d'un casse-tête est comme un court échauffement répétable qui maintient les compétences de raisonnement actives."
+     ]
+    },
+    {
+     "id": "daily-habit",
+     "h2": "Faites des casse-têtes une habitude quotidienne",
+     "p": [
+      "Choisissez un échauffement et une énigme plus longue plutôt que de tout enchaîner. Donnez-vous une limite de temps, puis lisez l'explication même si vous avez répondu correctement. Expliquez la solution à voix haute avec vos propres mots ; cela met en lumière des lacunes qu'une vérification rapide peut cacher.",
+      "Tenez un petit journal des énigmes qui vous ont surpris. Une fois par semaine, réessayez-en deux sans regarder la réponse. Un jeu quotidien d'équations comme MathVoro est une autre façon de maintenir la même habitude : une courte manche, une révision des indices et une leçon pour demain."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Ces casse-têtes mathématiques conviennent-ils aux enfants ?",
+     "a": "Les échauffements conviennent aux enfants plus âgés qui savent additionner, soustraire, multiplier et diviser. Les énigmes logiques sont mieux adaptées aux adolescents et aux adultes, bien que les plus jeunes puissent en profiter avec un accompagnement."
+    },
+    {
+     "q": "Ai-je besoin de mathématiques avancées pour les résoudre ?",
+     "a": "Non. La plupart des énigmes utilisent l'arithmétique de base, un peu d'algèbre et une lecture attentive. La difficulté vient du raisonnement, pas de formules avancées."
+    },
+    {
+     "q": "Pourquoi je donne toujours la mauvaise réponse ?",
+     "a": "La cause la plus fréquente est une mauvaise lecture d'une relation ou l'ajout d'une hypothèse non spécifiée par l'énigme. Notez les faits et vérifiez la réponse par rapport à l'énoncé original."
+    },
+    {
+     "q": "Où puis-je trouver d'autres énigmes comme celles-ci ?",
+     "a": "Essayez les autres guides MathVoro pour des stratégies, des puzzles d'équations et des exercices logiques, ou jouez au puzzle d'équation quotidien pour appliquer le même raisonnement en temps limité."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Mettez votre raisonnement en action",
+    "p": "Jouez au puzzle d'équation du jour sur MathVoro et utilisez les indices en couleur pour tester votre logique étape par étape.",
+    "button": "Jouer à MathVoro"
+   }
+  },
+  "number-puzzle-games-for-kids": {
+   "title": "Jeux numériques pour enfants — gratuits et éducatifs",
+   "desc": "Découvrez des jeux de nombres par âge, comment ils renforcent la confiance en maths et comment choisir des activités écrans gratuites qui enseignent vraiment.",
+   "h1": "Jeux de nombres pour enfants qui développent une vraie confiance en maths",
+   "eyebrow": "POUR LES PARENTS",
+   "intro": [
+    "Les enfants développent le sens des nombres en manipulant des nombres, en repérant des motifs et en recevant un retour pendant qu’une idée est encore fraîche. Un bon jeu de nombres bien conçu condense ce cycle en quelques minutes de jeu.",
+    "Ce guide explique quoi rechercher, quels jeux conviennent à chaque tranche d’âge et comment garder le temps d’écran intentionnel. Il inclut des options gratuites et peu préparatoires, avec MathVoro comme choix quotidien pour les enfants plus âgés et les familles."
+   ],
+   "sections": [
+    {
+     "id": "what-makes-good",
+     "h2": "Qu’est-ce qui rend un jeu de nombres adapté aux enfants ?",
+     "p": [
+      "Les règles doivent pouvoir s’apprendre en moins d’une minute, et chaque manche doit entraîner une ou deux compétences plutôt que tout à la fois. Le retour doit expliquer ce qui s’est passé, pas seulement annoncer qu’une réponse est incorrecte. La difficulté doit augmenter par paliers, et le jeu doit permettre à un enfant d’arrêter sans perdre sa progression.",
+      "Pour un parent, les vérifications pratiques sont simples : pas d’autoplay forcé, pas de boîtes à butin, pas de mur payant au milieu d’une activité d’apprentissage, et une politique de confidentialité claire. Une courte session qui se termine alors que l’enfant est encore curieux vaut mieux qu’une longue session qui finit en fatigue."
+     ]
+    },
+    {
+     "id": "ages-four-to-six",
+     "h2": "4 à 6 ans : compter, associer et comparer",
+     "p": [
+      "À cet âge, l’objectif n’est pas la rapidité. Il s’agit de comprendre qu’un nombre représente une quantité et que les quantités peuvent être combinées ou comparées. Les cartes à tableau de dix, les paires d’associations de nombres, les tours empilées avec blocs numérotés et les jeux simples « faire 10 » conviennent à cette étape.",
+      "Jouez aux côtés de votre enfant et commentez ce que vous observez : « Tu as trois et j’en ai deux ; combien en avons-nous au total ? » Cinq à dix minutes suffisent. Arrêtez avant que l’attention ne faiblisse et reprenez le même jeu un autre jour plutôt que d’accumuler beaucoup de nouveaux jeux."
+     ]
+    },
+    {
+     "id": "ages-seven-to-nine",
+     "h2": "7 à 9 ans : fluidité des faits et valeur de position",
+     "p": [
+      "Les enfants à cet âge profitent d’équations avec nombre manquant, de puzzles sur la table des centaines et de variations simples du jeu 24. La question utile n’est pas seulement « quelle est la réponse ? » mais « comment l’as-tu trouvée ? » Demandez à votre enfant d’expliquer la stratégie, même lorsque la réponse est correcte.",
+      "Le mode Daily de MathVoro peut fonctionner ici avec le soutien d’un adulte. L’équation à cinq tuiles et les indices de couleur donnent un retour immédiat, et les six tentatives encouragent l’enfant à réviser une idée plutôt qu’à abandonner. Gardez la session courte et traitez le puzzle comme un point de départ pour une conversation, pas comme un test."
+     ]
+    },
+    {
+     "id": "ages-ten-to-twelve",
+     "h2": "10 à 12 ans : logique à plusieurs étapes",
+     "p": [
+      "Les enfants plus âgés peuvent gérer des équations plus longues, plusieurs contraintes et un peu de frustration productive. Le mode Genius de MathVoro, le KenKen, les mots-croisés numériques et les défis de construction d’équations leur demandent de garder plusieurs règles en tête.",
+      "Encouragez un plan écrit ou oral avant la première tentative. Après la manche, demandez quel indice a fait évoluer leur réflexion. Cela transforme le résultat du jeu en une stratégie transférable : formuler une hypothèse, la tester, lire les preuves et réviser."
+     ]
+    },
+    {
+     "id": "screen-time",
+     "h2": "Règles pour un temps d’écran sain",
+     "p": [
+      "Quinze à vingt minutes de jeu intentionnel est un point de départ raisonnable pour de nombreuses familles, mais la durée appropriée dépend de l’enfant, du jour et des alternatives. Jouez ensemble quand vous le pouvez, surtout avec les plus jeunes, et gardez l’appareil dans une pièce commune.",
+      "Évitez les jeux qui récompensent les notifications constantes ou le défilement sans fin. Un puzzle quotidien avec une fin claire se désactive plus facilement qu’un flux infini. Associez les puzzles à l’écran à des activités hors ligne : dés, cartes, une table des centaines et quelques équations écrites suffisent."
+     ]
+    },
+    {
+     "id": "weekly-plan",
+     "h2": "Un plan hebdomadaire simple",
+     "p": [
+      "Un plan répétitif élimine la négociation quotidienne sur ce qu’il faut jouer. Le lundi, utilisez un jeu de comptage ou d’association. Le mardi, jouez à un jeu de cartes « faire 10 ». Le mercredi, essayez trois équations avec un nombre manquant. Le jeudi, faites ensemble une manche Daily de MathVoro. Le vendredi, demandez à votre enfant d’inventer un puzzle pour vous et d’expliquer la règle.",
+      "Limitez chaque session à dix ou quinze minutes et notez une chose que votre enfant a bien expliquée. Le registre est plus utile qu’un score car il montre quelles idées deviennent stables. Faites tourner le plan toutes les quelques semaines plutôt que d’ajouter plus d’applications."
+     ]
+    },
+    {
+     "id": "red-flags",
+     "h2": "Signaux d’alerte à éviter",
+     "p": [
+      "Soyez prudent avec les jeux qui mettent un compte à rebours sur chaque réponse, vendent des indices au milieu d’une tâche d’apprentissage ou valorisent la pression des séries au détriment de la compréhension. Un classement peut motiver un enfant plus âgé, mais il peut aussi transformer un puzzle en comparaison avec des inconnus.",
+      "Évitez les jeux qui donnent la réponse avant que l’enfant n’ait eu le temps de penser, et évitez les longues vidéos en lecture automatique déguisées en pratique de maths. Un bon puzzle laisse de la place pour une première idée erronée, un indice et une seconde tentative."
+     ]
+    },
+    {
+     "id": "math-conversation",
+     "h2": "Transformer un puzzle en conversation mathématique",
+     "p": [
+      "L’apprentissage se produit dans l’explication. Demandez « Comment as-tu su cela ? », « Que se passerait-il si nous changions ce nombre ? » et « Peux-tu trouver une autre façon ? » Ces questions apprennent à l’enfant à surveiller sa propre pensée.",
+      "Félicitez la stratégie plutôt que la rapidité. Une réponse lente et bien expliquée vaut plus qu’un coup de chance. Si l’enfant est bloqué, offrez un petit indice et laissez-le garder la propriété de la solution."
+     ]
+    },
+    {
+     "id": "free-options",
+     "h2": "Options gratuites à essayer",
+     "p": [
+      "MathVoro est gratuit, fonctionne en dix langues et ne nécessite pas de compte. Il propose une équation quotidienne, un mode Genius plus long, un défi de 60 secondes et un mode Repérer l’erreur. Pour une famille, le puzzle quotidien est la routine la plus facile à partager.",
+      "Les options hors ligne sont tout aussi utiles : une table des centaines avec des nombres manquants, des jeux de dés visant un total, des cartes numériques pour « faire 10 » ou « faire 24 », et de simples casse-tête logiques tirés d’un livre de bibliothèque. Faites tourner un petit ensemble au lieu de courir après chaque nouvelle application."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "À quel âge MathVoro convient-il ?",
+     "a": "Le mode Daily peut être utilisé par des enfants d’environ sept ans et plus avec l’aide d’un adulte. Le mode Genius convient mieux aux 10 ans et plus, et les adultes peuvent apprécier les deux modes."
+    },
+    {
+     "q": "Les puzzles numériques sont-ils meilleurs que les fiches d’exercices ?",
+     "a": "Ce sont des outils différents. Les puzzles ajoutent du retour et de la motivation, tandis que les fiches offrent une répétition structurée. Un mélange des deux est optimal."
+    },
+    {
+     "q": "Quel est le temps d’écran approprié ?",
+     "a": "Beaucoup de familles visent quinze à vingt minutes de jeu intentionnel à la fois, mais la durée dépend de l’enfant et du jour. Jouer ensemble et fixer des points d’arrêt clairs est plus important qu’un nombre exact."
+    },
+    {
+     "q": "Les jeux de puzzle améliorent-ils les notes scolaires ?",
+     "a": "Ils peuvent soutenir la fluidité, le raisonnement et la confiance, mais ils ne remplacent pas l’instruction ou la pratique avec un enseignant. Utilisez-les comme une partie d’une routine équilibrée."
+    }
+   ],
+   "related": [
+    "brain-training",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Essayez un puzzle quotidien ensemble",
+    "p": "Ouvrez MathVoro avec votre enfant, lisez ensemble les indices de couleur et discutez d’une tentative à la fois.",
+    "button": "Jouer à MathVoro"
+   }
+  },
+  "mental-math-tricks": {
+   "title": "Astuces de calcul mental : multiplications et pourcentages",
+   "desc": "Astuces pratiques de calcul mental pour multiplier par 5, 9, 11 et 25, estimer des pourcentages et mettre au carré, avec exemples détaillés.",
+   "h1": "Astuces de calcul mental qui fonctionnent vraiment",
+   "eyebrow": "CALCUL MENTAL",
+   "intro": [
+    "Les astuces de calcul mental ne sont pas de la magie. Ce sont des raccourcis fondés sur des relations numériques que vous connaissez déjà, en particulier autour de 10, 100 et des moitiés. Une fois que vous comprenez pourquoi une astuce marche, vous pouvez l'adapter au lieu de mémoriser une règle.",
+    "Ce guide couvre les astuces au meilleur rapport effort/rendement : multiplier par 5, 9, 11 et 25, estimer des pourcentages, mettre au carré les nombres finissant par 5 et additionner de gauche à droite. Chaque section inclut des exemples détaillés et une courte suggestion d'entraînement."
+   ],
+   "sections": [
+    {
+     "id": "number-sense",
+     "h2": "Commencez par le sens des nombres, pas la mémorisation",
+     "p": [
+      "Chaque raccourci de ce guide vient de la décomposition d'un nombre, de la compensation d'un changement ou de l'utilisation de la distributivité. Par exemple, 47 × 5 est plus facile quand on le voit comme 47 × 10 ÷ 2. La forme du calcul change, mais la valeur reste la même.",
+      "Si une astuce vous semble être un chant mystérieux, arrêtez-vous et écrivez l'algèbre qui la sous-tend. Comprendre la raison rend l'astuce plus facile à retenir et bien plus simple à réparer quand on oublie une étape."
+     ]
+    },
+    {
+     "id": "times-five",
+     "h2": "Multiplier par 5 : multiplier par 10, puis diviser par 2",
+     "p": [
+      "Parce que 5 est la moitié de 10, multiplier par 5 revient à multiplier par 10 puis diviser par 2. Pour 18 × 5, calculez 18 × 10 = 180, puis coupez en deux pour obtenir 90. Pour 47 × 5, 470 ÷ 2 = 235.",
+      "La même idée fonctionne avec les décimales. 3.6 × 5 devient 36 ÷ 2 = 18 après le déplacement de la virgule. Si le nombre est impair, la division par deux produit un .5, souvent plus simple à gérer qu'une multiplication longue."
+     ]
+    },
+    {
+     "id": "times-nine",
+     "h2": "Multiplier par 9 : soustraire un groupe",
+     "p": [
+      "Neuf est un de moins que dix, donc n × 9 = n × 10 − n. Pour 14 × 9, calculez 140 − 14 = 126. Pour 23 × 9, calculez 230 − 23 = 207.",
+      "Un contrôle utile pour les entiers est que les chiffres d'un multiple de 9 s'additionnent pour donner un multiple de 9. Les chiffres de 126 font 9, et ceux de 207 font 9. Ce contrôle ne prouve pas la réponse, mais il détecte beaucoup d'erreurs."
+     ]
+    },
+    {
+     "id": "times-eleven",
+     "h2": "Multiplier par 11 : additionnez les chiffres",
+     "p": [
+      "Pour un nombre à deux chiffres, conservez les chiffres extérieurs et placez leur somme au milieu. 43 × 11 devient 4, 4 + 3, 3, soit 473. 52 × 11 devient 5, 7, 2, soit 572.",
+      "Si la somme du milieu est 10 ou plus, retenez le 1 vers la gauche. 78 × 11 : 7 + 8 = 15, donc le chiffre du milieu est 5 et le 1 porte pour donner 858. Pour des nombres plus grands, utilisez la forme plus sûre : n × 11 = 10n + n. Pour 135 × 11, 1,350 + 135 = 1,485."
+     ]
+    },
+    {
+     "id": "times-twenty-five",
+     "h2": "Multiplier par 25 : diviser par 4, multiplier par 100",
+     "p": [
+      "Vingt-cinq est un quart de 100. Pour multiplier par 25, divisez le nombre par 4 puis multipliez par 100. 16 × 25 devient 4 × 100 = 400. 28 × 25 devient 7 × 100 = 700.",
+      "Si le nombre n'est pas divisible par 4, séparez-le en un multiple de 4 et un reste. Pour 15 × 25, utilisez 12 × 25 = 300 et 3 × 25 = 75, puis ajoutez pour obtenir 375. Le reste contribue toujours 25, 50 ou 75."
+     ]
+    },
+    {
+     "id": "percentages",
+     "h2": "Astuces pour les pourcentages : construisez à partir de 10%, 5% et 1%",
+     "p": [
+      "Les pourcentages sont plus faciles si vous les construisez à partir de parties familières. Dix pour cent est un dixième, cinq pour cent est la moitié de dix pour cent, et un pour cent est un centième. Pour 15% de $48, prenez 10% = $4,80 et 5% = $2,40, puis ajoutez pour obtenir $7,20.",
+      "Utilisez la même méthode pour les réductions et les pourboires. Une réduction de 35% = 30% plus 5%. Une taxe de 12.5% est un huitième, donc divisez par 8. Si vous avez seulement besoin d'une estimation, arrondissez d'abord le nombre de base et ajustez ensuite."
+     ]
+    },
+    {
+     "id": "squares-ending-five",
+     "h2": "Carrés des nombres finissant par 5",
+     "p": [
+      "Pour élever au carré un nombre qui finit par 5, multipliez la partie de tête par l'entier suivant et ajoutez 25 à la fin. Pour 35², calculez 3 × 4 = 12 et ajoutez 25 pour obtenir 1,225. Pour 65², calculez 6 × 7 = 42 et ajoutez 25 pour obtenir 4,225.",
+      "L'algèbre explique pourquoi : (10n + 5)² = 100n² + 100n + 25 = 100n(n + 1) + 25. La première partie de la réponse est n(n + 1) dans les centaines, et les deux derniers chiffres sont toujours 25."
+     ]
+    },
+    {
+     "id": "left-to-right",
+     "h2": "Additionner et soustraire de gauche à droite",
+     "p": [
+      "La plupart des gens apprennent à additionner de droite à gauche, mais le calcul mental est souvent plus rapide de gauche à droite parce que vous entendez la réponse approximative plus tôt. Pour 47 + 38, faites 47 + 30 = 77, puis ajoutez 8 pour obtenir 85. Pour 83 − 47, soustrayez 40 pour obtenir 43, puis 7 pour obtenir 36.",
+      "Cette méthode rend aussi l'estimation naturelle. Vous savez toujours si la réponse est dans les dizaines, centaines ou milliers avant d'avoir fini les unités. Cette estimation précoce est utile quand un chiffre final semble faux."
+     ]
+    },
+    {
+     "id": "division-shortcuts",
+     "h2": "Diviser par 5 et 25 sans division longue",
+     "p": [
+      "La division possède le même type de raccourci. Pour diviser par 5, multipliez par 2 puis divisez par 10. Pour 36 ÷ 5, calculez 36 × 2 = 72, puis 72 ÷ 10 = 7.2. Pour diviser par 25, multipliez par 4 puis divisez par 100. Pour 300 ÷ 25, calculez 1,200 ÷ 100 = 12.",
+      "La méthode marche parce que 5 et 25 sont des facteurs de 10 et 100. Elle est particulièrement utile pour les prix à l'unité et les moyennes, où les nombres sont souvent gênants mais la réponse ne nécessite qu'une ou deux décimales."
+     ]
+    },
+    {
+     "id": "estimate-or-exact",
+     "h2": "Estimez d'abord, calculez exactement quand cela compte",
+     "p": [
+      "Toutes les opérations ne demandent pas une réponse exacte. Une estimation grossière suffit pour vérifier une note de restaurant, décider si une réduction vaut le détour ou choisir entre deux produits. Arrondissez les nombres à des valeurs pratiques, faites le calcul facile et ajustez pour l'arrondi.",
+      "Utilisez une méthode exacte quand le résultat affecte un paiement, une mesure ou une décision irréversible. L'habitude utile est d'estimer d'abord puis de calculer exactement, ainsi vous remarquez quand une réponse finale est erronée d'un facteur dix."
+     ]
+    },
+    {
+     "id": "practice-routine",
+     "h2": "Une routine d'entraînement de 10 minutes",
+     "p": [
+      "Consacrez trois minutes à un échauffement que vous connaissez, cinq minutes à une nouvelle astuce, et deux minutes à vérifier vos réponses et expliquer une d'entre elles à voix haute. La précision vient avant la vitesse ; une réponse rapide et erronée n'apprend rien.",
+      "Utilisez des nombres réels de votre journée : une addition de restaurant, une réduction, une recette ou un score de jeu. Une fois par semaine, faites une courte ronde chronométrée comme le Quick Challenge de MathVoro pour voir quelles astuces vous retrouvez sous pression. Notez l'astuce qui a échoué et entraînez seulement celle-là la fois suivante."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Les astuces de calcul mental valent-elles la peine ?",
+     "a": "Oui, quand vous comprenez leur raisonnement. Elles améliorent la fluidité et la confiance avec les nombres du quotidien, mais ne remplacent pas une solide compréhension de l'arithmétique."
+    },
+    {
+     "q": "Quelle astuce apprendre en premier ?",
+     "a": "Commencez par multiplier par 5 et 9, puis par 11 et 25. Ces quatre couvrent de nombreux calculs quotidiens et rendent visibles les idées de valeur de position."
+    },
+    {
+     "q": "Comment m'entraîner au calcul mental chaque jour ?",
+     "a": "Utilisez une routine de dix minutes avec un échauffement, une nouvelle astuce et une courte révision. Les totaux réels, les réductions et un jeu quotidien fournissent un entraînement naturel."
+    },
+    {
+     "q": "Ces astuces fonctionnent-elles avec les décimales ?",
+     "a": "Oui. La même logique de valeur de position s'applique ; il faut simplement suivre la position de la virgule. Multiplier par 10 la déplace d'un rang, et la division par deux ou par quatre fonctionne de la même façon."
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "math-puzzle-strategies",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Entraînez-vous sous une légère pression",
+    "p": "Essayez le puzzle du jour de MathVoro et utilisez les indices de couleur pour décider quel calcul tester ensuite.",
+    "button": "Jouer à MathVoro"
+   }
+  },
+  "logic-puzzles-for-adults": {
+   "title": "Énigmes logiques pour adultes : 10 défis avec réponses",
+   "desc": "Dix énigmes logiques et numériques pour adultes avec réponses détaillées. Entraînez le raisonnement déductif, la détection de motifs et le calcul mental en sessions courtes.",
+   "h1": "Énigmes logiques pour adultes : 10 défis avec réponses détaillées",
+   "eyebrow": "EXERCICE DE LOGIQUE",
+   "intro": [
+    "Les énigmes logiques pour adultes sont un moyen sans pression de pratiquer l'attention soutenue, la déduction et le raisonnement numérique. Contrairement aux quiz de culture générale, elles récompensent la lecture attentive et la volonté de tester une idée plutôt que de deviner.",
+    "Les dix énigmes ci‑dessous vont des échauffements de deux minutes à des déductions plus longues. Chaque réponse inclut le raisonnement, afin que vous puissiez comparer votre méthode et votre résultat."
+   ],
+   "sections": [
+    {
+     "id": "systematic-solving",
+     "h2": "Comment résoudre les énigmes logiques systématiquement",
+     "p": [
+      "Commencez par noter les catégories, les faits connus et la question. Un tableau, une courte liste ou une équation suffit généralement. Ensuite, éliminez les possibilités qui contredisent un fait, et testez les options restantes une à une.",
+      "Résistez à l'envie de tout garder en tête. Une structure externe réduit la charge de la mémoire de travail et facilite la détection d'un conflit entre deux indices. Quand vous pensez avoir la réponse, vérifiez‑la par rapport à chaque indice, pas seulement celui qui vous a inspiré."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Échauffements 1 à 3",
+     "p": [
+      "Ces énigmes sont assez courtes pour une pause café. Chronométrez‑vous seulement si cela vous aide ; l'objectif est un raisonnement précis, pas la vitesse."
+     ],
+     "list": [
+      "Énigme 1 : Un tiroir contient 10 chaussettes noires et 10 chaussettes blanches. Sans regarder, quel est le nombre minimum que vous devez prendre pour garantir une paire assortie ? Réponse : 3. Avec deux chaussettes vous pourriez avoir une de chaque couleur ; la troisième doit correspondre à l'une d'elles.",
+      "Énigme 2 : Un cube est peint sur ses six faces puis découpé en 27 petits cubes égaux. Combien de petits cubes ont exactement deux faces peintes ? Réponse : 12. Ce sont les cubes au milieu de chaque arête ; un cube a 12 arêtes.",
+      "Énigme 3 : Quel nombre vient ensuite : 3, 7, 15, 31, ? Réponse : 63. Chaque terme est le double du précédent plus un."
+     ]
+    },
+    {
+     "id": "deduction",
+     "h2": "Énigmes de déduction 4 à 6",
+     "p": [
+      "Les énigmes de déduction vous donnent des affirmations qui peuvent être vraies ou fausses. L'essentiel est de tester une affectation cohérente de valeurs de vérité et de voir si elle résiste à toutes les affirmations."
+     ],
+     "list": [
+      "Énigme 4 : A dit « B est un menteur. » B dit « C est un menteur. » C dit « A et B sont tous les deux des menteurs. » Si exactement une personne dit la vérité, qui est-ce ? Réponse : B. Si A était véridique, B serait menteur, donc C serait véridique, mais C dit qu'A est menteur, contradiction. Si C était véridique, A serait menteur, mais alors la déclaration d'A sur B serait vraie, autre contradiction. Seule l'affirmation de B tient.",
+      "Énigme 5 : Trois boîtes sont étiquetées Pommes, Oranges et Mixte, mais chaque étiquette est fausse. Vous pouvez tirer un fruit d'une boîte sans regarder à l'intérieur. Quelle boîte choisissez‑vous et comment étiquetez‑vous les trois ? Réponse : Prenez un fruit dans la boîte étiquetée Mixte. Si vous obtenez une pomme, cette boîte est Pommes ; la boîte étiquetée Oranges ne peut pas être Oranges, donc elle est Mixte ; la boîte étiquetée Pommes est Oranges. Si vous obtenez une orange, inversez le raisonnement.",
+      "Énigme 6 : Deux portes mènent à la liberté et au danger. Un gardien dit toujours la vérité et l'autre ment toujours, mais vous ne savez pas qui est qui. Vous pouvez poser une question à un seul gardien. Que demandez‑vous ? Réponse : Demandez à n'importe quel gardien « Quelle porte l'autre gardien dirait‑il mener à la liberté ? » Puis choisissez la porte opposée. Les deux gardiens indiquent la porte dangereuse."
+     ]
+    },
+    {
+     "id": "number-arrangement",
+     "h2": "Énigmes de nombres et d'agencement 7 à 10",
+     "p": [
+      "Ces énigmes combinent arithmétique avec raisonnement spatial ou algébrique. Notez les contraintes avant de commencer à déplacer les nombres."
+     ],
+     "list": [
+      "Énigme 7 : Placez les nombres 1 à 9 dans une grille 3 par 3 de sorte que chaque ligne, colonne et diagonale totalise 15. Réponse : 8 1 6 sur la rangée du haut, 3 5 7 au milieu, 4 9 2 en bas. Le centre doit être 5, et les paires opposées autour de lui font 10.",
+      "Énigme 8 : Utilisez une seule fois chacun des nombres 1, 2, 3 et 4 pour obtenir 24. Réponse : (1 + 3) × (2 + 4) = 4 × 6 = 24. Une autre solution est 1 × 2 × 3 × 4 = 24.",
+      "Énigme 9 : Un nombre à quatre chiffres ABCD, multiplié par 4, donne l'inverse DCBA. Trouvez le nombre. Réponse : 2,178. Vérification : 2,178 × 4 = 8,712.",
+      "Énigme 10 : Vous avez une cruche de 5 litres et une cruche de 3 litres, sans repères intermédiaires. Comment mesurer exactement 4 litres ? Réponse : Remplissez la cruche de 5 litres, versez dans la cruche de 3 litres jusqu'à ce qu'elle soit pleine, il reste 2 litres dans la grande cruche. Videz la petite cruche, versez les 2 litres dedans, remplissez de nouveau la grande cruche, puis versez de la grande dans la petite jusqu'à ce qu'elle soit pleine. Un litre quitte la grande cruche, il reste donc 4 litres."
+     ]
+    },
+    {
+     "id": "benefits",
+     "h2": "Pourquoi les adultes bénéficient des énigmes logiques",
+     "p": [
+      "Les énigmes logiques vous donnent un problème contenu avec une fin claire. Cette structure est utile après une journée de travail ouvert : vous voyez des progrès, prenez une décision et pouvez arrêter. L'entraînement au raisonnement se transpose aussi à la planification, au débogage et à l'évaluation d'un argument.",
+      "Ce n'est pas une solution miracle pour le QI. Le vrai avantage est l'entraînement de l'attention, de la mémoire de travail et de la métacognition : remarquer quand vous avez fait une hypothèse et choisir de la vérifier. Des séances courtes et régulières sont plus utiles que des marathons occasionnels."
+     ]
+    },
+    {
+     "id": "ten-minute-habit",
+     "h2": "Construire une habitude de logique de dix minutes",
+     "p": [
+      "Choisissez un type d'énigme par jour et alternez déduction, motifs numériques et raisonnement spatial. Passez deux minutes à lire et représenter le problème, cinq minutes à résoudre et trois minutes à vérifier la réponse par rapport à chaque indice.",
+      "Tenez une liste des énigmes qui vous ont résisté et réessayez‑en une après une semaine. Si vous voulez une version numérique quotidienne, le mode équations et le mode Repérez l'erreur de MathVoro offrent le même cycle d'hypothèse, de rétroaction et de révision en beaucoup moins de temps."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Ces énigmes logiques conviennent‑elles aux débutants ?",
+     "a": "Oui. Commencez par les trois échauffements et lisez les explications même si vous avez répondu correctement. Les énigmes plus longues deviennent plus faciles une fois que vous avez pris l'habitude de noter les contraintes."
+    },
+    {
+     "q": "Ai‑je besoin de mathématiques au‑delà de l'arithmétique de base ?",
+     "a": "Non. Un peu d'algèbre aide pour les problèmes d'âge et de nombres, mais la compétence principale est la déduction attentive."
+    },
+    {
+     "q": "Les énigmes logiques peuvent‑elles augmenter le QI ?",
+     "a": "Il n'existe pas de preuve fiable qu'une énigme particulière augmente le QI. Elles offrent cependant de l'entraînement à l'attention, au raisonnement et à la mémoire de travail, qui sont des compétences utiles."
+    },
+    {
+     "q": "Combien de temps devrais‑je passer sur une énigme ?",
+     "a": "Dix à vingt minutes est une limite raisonnable. Si vous êtes bloqué, notez ce que vous savez, faites une pause et revenez avec une approche fraîche."
+    }
+   ],
+   "related": [
+    "math-brain-teasers",
+    "math-puzzle-strategies",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Exercez la déduction chaque jour",
+    "p": "Jouez à l'énigme d'équations quotidienne de MathVoro et considérez chaque indice de couleur comme un nouveau fait à tester.",
+    "button": "Jouer à MathVoro"
+   }
+  },
+  "equation-puzzles": {
+   "title": "Énigmes d'équations : nombres et allumettes",
+   "desc": "Résolvez les énigmes d'équations avec assurance : nombres manquants, allumettes, priorité des opérations et erreurs courantes.",
+   "h1": "Énigmes d'équations avec solutions : guide pratique",
+   "eyebrow": "ÉNIGMES D'ÉQUATIONS",
+   "intro": [
+    "Les énigmes d'équations paraissent simples parce qu'elles utilisent des symboles familiers. La difficulté vient du fait qu'un nombre peut manquer, qu'un opérateur peut être faux ou qu'il faut déplacer une allumette.",
+    "Ce guide couvre quatre types courants, des solutions détaillées et une checklist en cinq étapes. L'objectif n'est pas de mémoriser des réponses mais de reconnaître la structure d'une énigme et de choisir la méthode adaptée."
+   ],
+   "sections": [
+    {
+     "id": "four-types",
+     "h2": "Quatre types d'énigmes d'équations",
+     "p": [
+      "Les énigmes à nombre manquant vous demandent de compléter une équation. Les énigmes à opérateur faux proposent une équation complète mais fausse et vous demandent de la réparer. Les énigmes d'allumettes ajoutent une contrainte physique : vous pouvez déplacer un nombre limité d'allumettes. Les alphamétiques remplacent les chiffres par des lettres et exigent que chaque lettre représente un chiffre différent.",
+      "Chaque type récompense une habitude différente. Les énigmes à nombre manquant nécessitent les opérations inverses, les énigmes à opérateur faux demandent des tests systématiques, les énigmes d'allumettes exigent une perception spatiale, et les alphamétiques demandent une logique colonne par colonne avec reports."
+     ]
+    },
+    {
+     "id": "missing-number",
+     "h2": "Type 1 : équations à nombre manquant",
+     "p": [
+      "Travaillez à rebours en utilisant les opérations inverses. Pour 4x − 6 = 18, ajoutez 6 des deux côtés pour obtenir 4x = 24, puis divisez par 4 pour obtenir x = 6. Pour 7 + ? = 15, soustrayez 7 de 15 pour obtenir 8.",
+      "Respectez toujours la priorité des opérations. Dans 3 + 2x = 11, soustrayez 3 avant de diviser par 2, donc x = 4. Si vous divisez d'abord tout le côté gauche par 2, vous modifiez l'équation et obtenez la mauvaise réponse."
+     ]
+    },
+    {
+     "id": "wrong-operator",
+     "h2": "Type 2 : trouver le symbole faux",
+     "p": [
+      "Testez un changement à la fois et évaluez les deux côtés après chaque modification. Commencez par 8 − 3 + 2 = 3. Le côté gauche vaut 7, donc l'équation est fausse. Changez le plus en moins : 8 − 3 − 2 = 3, ce qui est vrai. Un seul changement suffit.",
+      "Lorsque plusieurs symboles peuvent être faux, dressez la liste des possibilités et éliminez celles qui modifient trop le résultat. Un changement qui transforme 7 en 3 est plus prometteur qu'un qui donne 30."
+     ]
+    },
+    {
+     "id": "matchstick",
+     "h2": "Type 3 : énigmes d'équations avec allumettes",
+     "p": [
+      "Les énigmes d'allumettes ajoutent une contrainte que l'arithmétique pure n'a pas : un déplacement doit être physiquement possible et doit laisser des symboles valides. Commencez par 6 + 4 = 4. Déplacez la tige verticale du signe plus vers le 6, transformant le plus en moins et le 6 en 8. L'équation devient 8 − 4 = 4.",
+      "Avant de déplacer quoi que ce soit, listez quels chiffres et opérateurs peuvent être formés avec une allumette. Vérifiez ensuite les deux côtés. Un déplacement qui crée un symbole esthétique mais une équation fausse reste incorrect."
+     ]
+    },
+    {
+     "id": "alphametic",
+     "h2": "Type 4 : alphamétiques",
+     "p": [
+      "Dans une alphamétique, chaque lettre correspond à un chiffre différent et les lettres en tête ne peuvent pas valoir zéro. Commencez par la colonne des unités et progressez vers la gauche en suivant les reports. Pour l'énigme simple AB + BA = 99, écrivez 10A + B + 10B + A = 99, donc 11(A + B) = 99 et A + B = 9. Toute paire de chiffres différents non nuls qui s'additionne à 9 fonctionne : 18 + 81, 27 + 72, 36 + 63 et 45 + 54.",
+      "La célèbre énigme SEND + MORE = MONEY utilise la même méthode mais avec plus de colonnes. Écrivez les équations de colonne, notez que M doit valoir 1 car la somme crée un nouveau chiffre de tête, et propagez le report colonne par colonne."
+     ]
+    },
+    {
+     "id": "order-of-operations",
+     "h2": "Priorité des opérations : le piège caché",
+     "p": [
+      "Beaucoup d'énigmes d'équations sont en réalité des tests de convention. La multiplication et la division se calculent avant l'addition et la soustraction, et les parenthèses passent avant tout. Ainsi 5 + 2 × 3 = 11, pas 21. Si vous voulez l'addition d'abord, écrivez (5 + 2) × 3 = 21.",
+      "Des expressions comme 8 ÷ 2(2 + 2) sont ambiguës en notation ordinaire parce que certains lecteurs considèrent la multiplication implicite comme liée aux parenthèses. Dans une énigme bien conçue, ajoutez des crochets pour lever l'ambiguïté. Si une énigme joue sur l'ambiguïté pour son astuce, expliquez la convention que vous utilisez."
+     ]
+    },
+    {
+     "id": "checklist",
+     "h2": "Checklist de résolution en cinq étapes",
+     "p": [
+      "D'abord, recopiez l'équation exactement et marquez ce qui manque ou ce qui est faux. Deuxièmement, énumérez les changements autorisés : un nombre, un opérateur, une allumette ou une substitution de chiffre. Troisièmement, testez les changements un à un et évaluez les deux côtés. Quatrièmement, vérifiez la priorité des opérations. Cinquièmement, remplacez votre réponse dans l'équation d'origine et confirmez que chaque symbole est valide.",
+      "Si l'énigme ne fonctionne toujours pas, retournez au libellé. Une contrainte telle que « déplacer exactement une allumette » ou « utiliser chaque chiffre une fois » fait partie du problème, pas un détail à ignorer."
+     ]
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Erreurs courantes et comment les repérer",
+     "p": [
+      "La première erreur est de changer deux choses à la fois. Quand une énigme autorise un mouvement ou une substitution, modifier un nombre et un opérateur ensemble empêche de savoir quel changement a produit le résultat. Testez une variable à la fois.",
+      "La deuxième erreur est d'ignorer une contrainte. « Utiliser chaque chiffre une fois », « déplacer exactement une allumette » et « le chiffre de tête ne peut pas être zéro » font partie de l'énigme. La troisième erreur est de faire confiance à un motif plausible sans vérifier chaque colonne ou chaque indice. Une substitution rapide à la fin rattrape la plupart de ces erreurs."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Exercez-vous avec un jeu d'équations quotidien",
+     "p": [
+      "MathVoro vous propose une équation cachée et un retour coloré pour chaque essai. Le mode Daily utilise cinq tuiles et six tentatives ; le mode Genius utilise huit tuiles. Spot the Flaw vous donne une équation complétée avec une erreur et vous demande de la trouver.",
+      "Le jeu ne remplace pas un cours d'algèbre, mais il crée l'habitude de tester une hypothèse et d'interpréter les preuves. Consultez les guides quand une manche révèle une lacune, puis revenez à l'énigme et appliquez la correction."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Qu'est-ce qu'une énigme d'équation ?",
+     "a": "Une énigme d'équation est un problème où vous complétez, réparez ou réarrangez une équation en utilisant un ensemble limité de mouvements autorisés."
+    },
+    {
+     "q": "Les énigmes d'allumettes sont-elles vraiment des maths ?",
+     "a": "Elles combinent l'arithmétique avec le raisonnement spatial. Les maths se trouvent dans l'équation ; l'énigme vient de la contrainte physique."
+    },
+    {
+     "q": "Pourquoi je me trompe toujours sur la priorité des opérations ?",
+     "a": "C'est une convention, pas une intuition. Les parenthèses passent en premier, puis la multiplication et la division, puis l'addition et la soustraction. Notez les étapes jusqu'à ce que l'ordre devienne automatique."
+    },
+    {
+     "q": "MathVoro enseigne-t-il la résolution d'équations ?",
+     "a": "Il vous propose des exercices avec des équations valides et un retour sur chaque essai. Les guides expliquent les stratégies, mais le jeu ne remplace pas un cours structuré de mathématiques."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults"
+   ],
+   "cta": {
+    "h2": "Résolvez une équation à la fois",
+    "p": "Jouez à l'énigme du jour sur MathVoro, puis utilisez les indices pour expliquer pourquoi chaque essai était proche ou loin.",
+    "button": "Jouer à MathVoro"
    }
   }
  }

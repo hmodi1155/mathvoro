@@ -27,8 +27,11 @@ Rules:
 - Preserve the JSON structure exactly: same keys, same array lengths, same nesting.
 - Translate every string value naturally and idiomatically for native readers. Never translate keys.
 - Translate every field, including "h1", "title", "desc" and "eyebrow". Never leave an English sentence in the output.
+- Translate every item inside "list" arrays completely. They are full sentences, not keywords.
+- The "list" field is a JSON array of complete sentences, including puzzle questions and answers. Translate every item into the target language; never copy a list item from the source and never treat it as code or an example.
+- Translate every "faq" question and answer. Do not leave FAQ questions in English.
 - Keep the brand name "MathVoro" unchanged.
-- Keep numbers, equations (for example 12-5=7 or 8+2×3=14), mathematical symbols and list markers unchanged.
+- Keep numbers, equations (for example 12-5=7 or 8+2×3=14) and mathematical symbols unchanged, but translate all surrounding words.
 - Keep SEO titles concise (roughly 30-60 characters) and meta descriptions roughly 120-160 characters when the target language allows; natural phrasing is more important than exact counts.
 - Do not add, remove or summarise content. Do not add commentary.
 - Return only one valid JSON object, with no markdown fences."""
@@ -55,7 +58,7 @@ def translate(obj, lang_name):
                     {"role": "system", "content": SYSTEM},
                     {"role": "user", "content": prompt},
                 ],
-                max_completion_tokens=4096,
+                max_completion_tokens=8192,
                 extra_body={"reasoning": {"effort": "low"}},
             )
             if not resp.choices:
@@ -77,6 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--pilot", default="")
+    ap.add_argument("--pilots", default="")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
@@ -84,7 +88,13 @@ def main():
     langs = [l.strip() for l in args.langs.split(",") if l.strip()]
 
     jobs = []
-    if args.pilot:
+    if args.pilots:
+        # translate a comma-separated set of page keys into every requested language
+        keys = [k.strip() for k in args.pilots.split(",") if k.strip()]
+        for lang in langs:
+            for key in keys:
+                jobs.append((lang, key, en["pages"][key]))
+    elif args.pilot:
         # pilot: one page key, all requested langs
         key = args.pilot
         for lang in langs:

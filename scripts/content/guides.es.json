@@ -184,7 +184,8 @@
    "related": [
     "how-to-solve-number-puzzles",
     "mental-math-practice",
-    "brain-training"
+    "brain-training",
+    "logic-puzzles-for-adults"
    ],
    "cta": {
     "h2": "Prueba las estrategias en el acertijo de hoy",
@@ -285,7 +286,8 @@
    "related": [
     "math-puzzle-strategies",
     "mental-math-practice",
-    "daily-math-practice"
+    "daily-math-practice",
+    "equation-puzzles"
    ],
    "cta": {
     "h2": "Pon el método en práctica",
@@ -375,7 +377,8 @@
    "related": [
     "mental-math-practice",
     "daily-math-practice",
-    "math-puzzle-strategies"
+    "math-puzzle-strategies",
+    "math-brain-teasers"
    ],
    "cta": {
     "h2": "Empieza un hábito de entrenamiento cerebral de cinco minutos",
@@ -497,7 +500,8 @@
    "related": [
     "daily-math-practice",
     "brain-training",
-    "how-to-solve-number-puzzles"
+    "how-to-solve-number-puzzles",
+    "mental-math-tricks"
    ],
    "cta": {
     "h2": "Practica cálculo mental con un rompecabezas diario",
@@ -586,12 +590,572 @@
    "related": [
     "mental-math-practice",
     "how-to-solve-number-puzzles",
-    "brain-training"
+    "brain-training",
+    "number-puzzle-games-for-kids"
    ],
    "cta": {
     "h2": "Empieza tu rutina de 10 minutos hoy",
     "p": "Haz un calentamiento, un acertijo y una breve reflexión. Mañana, repítelo.",
     "button": "Jugar el acertijo diario"
+   }
+  },
+  "math-brain-teasers": {
+   "title": "Adivinanzas matemáticas con respuestas: 15 acertijos",
+   "desc": "Quince acertijos matemáticos con respuestas claras, desde ejercicios rápidos hasta problemas lógicos para adultos y niños. Aprende el razonamiento detrás de cada uno.",
+   "h1": "Adivinanzas matemáticas con respuestas: 15 acertijos que desarrollan la lógica",
+   "eyebrow": "ACERTIJOS MENTALES",
+   "intro": [
+    "Un buen acertijo matemático no es una pregunta trampa. Te da un pequeño conjunto de hechos y te pide que notes una restricción que es fácil pasar por alto. El placer surge en el momento en que la suposición oculta se hace visible.",
+    "Esta colección contiene quince acertijos ordenados desde calentamientos rápidos hasta problemas lógicos más largos. Cada acertijo incluye una respuesta y una breve explicación, para que aprendas el método en lugar de limitarte a comprobar un número."
+   ],
+   "sections": [
+    {
+     "id": "how-to-approach",
+     "h2": "Cómo abordar un acertijo matemático",
+     "p": [
+      "Lee el acertijo dos veces antes de calcular. La mayoría de las respuestas erróneas provienen de interpretar mal una relación, no de la aritmética. Anota lo que se sabe, lo que se desconoce y qué pregunta se hace realmente. Si el acertijo describe personas, objetos o edades, una pequeña tabla suele facilitar ver las relaciones.",
+      "Cuando un cálculo directo resulta enredado, prueba un caso pequeño, trabaja desde la respuesta hacia atrás o traduce las palabras a una ecuación. Pregunta qué suposición has hecho sin darte cuenta. Los acertijos suelen depender de una palabra que cambia el significado de todo el problema."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Acertijos de calentamiento 1 a 5",
+     "p": [
+      "Estos cinco acertijos toman de uno a tres minutos cada uno. Son un buen punto de partida si quieres un breve calentamiento mental antes del trabajo o la escuela."
+     ],
+     "list": [
+      "Acertijo 1: Un bate y una pelota cuestan $1.10 en total. El bate cuesta $1.00 más que la pelota. ¿Cuánto cuesta la pelota? Respuesta: $0.05. Si la pelota costara $0.10, el bate costaría $1.10 y el total sería $1.20. La ecuación es x + (x + 1) = 1.10, así que x = 0.05.",
+      "Acertijo 2: ¿Cuándo 9 + 5 es igual a 2? Respuesta: En un reloj. Las nueve en punto más cinco horas son las dos.",
+      "Acertijo 3: Usa cuatro 4 y cualquier operación estándar para obtener 20. Respuesta: 4 × (4 + 4 ÷ 4) = 4 × 5 = 20. Existen otras soluciones; la idea es construir el objetivo a partir de partes familiares.",
+      "Acertijo 4: Soy un número de dos cifras. Mis dígitos suman 9, y invertir mis dígitos me aumenta en 27. ¿Qué número soy? Respuesta: 36. Al invertir se obtiene 63, y 63 − 36 = 27.",
+      "Acertijo 5: Un caracol sube 3 pies cada día y se desliza 2 pies cada noche. El muro tiene 10 pies de alto. ¿Cuántos días tarda en llegar a la cima? Respuesta: 8 días. Después de siete días está a 7 pies; en el día ocho sube los últimos 3 pies y no se desliza hacia atrás."
+     ]
+    },
+    {
+     "id": "logic-puzzles",
+     "h2": "Acertijos lógicos para adultos 6 a 10",
+     "p": [
+      "Los siguientes cinco acertijos requieren un poco más de paciencia. Premian la lectura cuidadosa y la disposición a probar una posibilidad a la vez."
+     ],
+     "list": [
+      "Acertijo 6: Una habitación tiene tres interruptores afuera y una bombilla dentro. Solo puedes entrar a la habitación una vez. ¿Cómo identificas qué interruptor controla la bombilla? Respuesta: Enciende el interruptor A durante varios minutos y luego apágalo. Enciende el interruptor B y entra. La bombilla encendida pertenece a B, la bombilla caliente pertenece a A y la bombilla fría pertenece a C. Esto asume que la bombilla produce calor perceptible; puede no funcionar con una LED fría.",
+      "Acertijo 7: Dos cuerdas se consumen exactamente en 60 minutos cada una, pero se queman de forma desigual. ¿Cómo mides 45 minutos? Respuesta: Enciende ambos extremos de la cuerda A y un extremo de la cuerda B. Cuando A se acaba, han pasado 30 minutos. Enciende el otro extremo de B. La parte restante de B se quema en 15 minutos, dando 45 minutos en total.",
+      "Acertijo 8: Tienes ocho monedas y una balanza de equilibrio. Una moneda es más pesada. ¿Cómo la encuentras en dos pesadas? Respuesta: Pesa tres monedas contra tres. Si equilibran, pesa las dos restantes entre sí. Si no equilibran, toma el grupo más pesado de tres y pesa una moneda contra otra; si equilibran, la tercera moneda es la más pesada.",
+      "Acertijo 9: Un padre tiene cuatro veces la edad de su hijo. Dentro de 20 años será el doble de su edad. ¿Qué edades tienen ahora? Respuesta: El hijo tiene 10 y el padre 40. Comprobación: en 20 años tendrán 30 y 60.",
+      "Acertijo 10: Usando 3, 3, 8 y 8 exactamente una vez, con +, −, × y ÷, haz 24. Respuesta: 8 ÷ (3 − 8 ÷ 3) = 8 ÷ (1 ÷ 3) = 24. Este es difícil porque la división útil crea una fracción antes del paso final."
+     ]
+    },
+    {
+     "id": "number-patterns",
+     "h2": "Acertijos de números y patrones 11 a 15",
+     "p": [
+      "Los acertijos de patrones te piden encontrar la regla detrás de una secuencia o arreglo. Siempre prueba una regla en al menos dos pasos antes de confiar en ella."
+     ],
+     "list": [
+      "Acertijo 11: ¿Qué sigue: 2, 6, 12, 20, 30, ? Respuesta: 42. Los términos son 1×2, 2×3, 3×4, 4×5, 5×6 y 6×7.",
+      "Acertijo 12: ¿Qué sigue: 1, 11, 21, 1211, 111221, ? Respuesta: 312211. Esta es la secuencia look-and-say: cada término describe los dígitos del término anterior.",
+      "Acertijo 13: Encuentra dos números cuya suma sea 20 y cuyo producto sea 96. Respuesta: 8 y 12. La ecuación x(20 − x) = 96 da x² − 20x + 96 = 0, que factoriza como (x − 8)(x − 12) = 0.",
+      "Acertijo 14: Ordena los dígitos 1, 2 y 3 una vez cada uno para formar un número de tres cifras divisible por 4. Respuesta: 132 o 312. Un número es divisible por 4 cuando sus dos últimas cifras forman un múltiplo de 4; 12 y 32 califican.",
+      "Acertijo 15: A las 3:15, ¿cuál es el ángulo entre las agujas de la hora y del minuto de un reloj? Respuesta: 7.5 grados. La aguja del minuto está en 90 grados. La aguja de la hora se ha movido 15 minutos pasado el 3, así que está en 3 × 30 + 15 × 0.5 = 97.5 grados. La diferencia es 7.5 grados."
+     ]
+    },
+    {
+     "id": "what-they-teach",
+     "h2": "Qué entrenan en realidad estos acertijos",
+     "p": [
+      "Los acertijos mentales te entrenan para representar un problema con claridad, notar restricciones ocultas y comprobar un resultado frente al enunciado original. Esos son los mismos hábitos que facilitan los problemas de palabras y las estimaciones cotidianas. También te dan práctica en mantener varias piezas de información en la memoria de trabajo mientras comparas posibilidades.",
+      "No son un sustituto del aprendizaje de aritmética o álgebra. Un acertijo puede hacer que un concepto sea memorable, pero no puede reemplazar la instrucción estructurada. El mejor uso de un acertijo es como un calentamiento corto y repetible que mantiene activas las habilidades de razonamiento."
+     ]
+    },
+    {
+     "id": "daily-habit",
+     "h2": "Convierte los acertijos en un hábito diario",
+     "p": [
+      "Elige un calentamiento y un acertijo más largo en vez de apresurarte por toda la lista. Ponte un límite de tiempo y luego lee la explicación incluso cuando hayas respondido correctamente. Explica la solución en voz alta con tus propias palabras; esto expone vacíos que una comprobación rápida puede ocultar.",
+      "Lleva un pequeño registro de los acertijos que te sorprendieron. Una vez a la semana, reintenta dos de ellos sin mirar la respuesta. Un juego diario de ecuaciones como MathVoro es otra forma de mantener el mismo hábito: una ronda corta, una revisión de las pistas y una lección para mañana."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Estos acertijos matemáticos son adecuados para niños?",
+     "a": "Los acertijos de calentamiento son adecuados para niños mayores que sepan sumar, restar, multiplicar y dividir. Los acertijos lógicos son mejores para adolescentes y adultos, aunque los jugadores más jóvenes pueden disfrutarlos con orientación."
+    },
+    {
+     "q": "¿Necesito matemáticas avanzadas para resolverlos?",
+     "a": "No. La mayoría de los acertijos usan aritmética básica, un poco de álgebra y lectura cuidadosa. La dificultad proviene del razonamiento, no de fórmulas avanzadas."
+    },
+    {
+     "q": "¿Por qué sigo obteniendo la respuesta incorrecta?",
+     "a": "La causa más común es interpretar mal una relación o añadir una suposición que el acertijo no enunció. Escribe los datos y comprueba la respuesta frente al enunciado original."
+    },
+    {
+     "q": "¿Dónde puedo encontrar más acertijos como estos?",
+     "a": "Prueba las otras guías de MathVoro para estrategias, acertijos de ecuaciones y práctica lógica, o juega el rompecabezas diario de ecuaciones para aplicar el mismo razonamiento en un formato cronometrado."
+    }
+   ],
+   "related": [
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Pon tu razonamiento a prueba",
+    "p": "Juega el rompecabezas de ecuaciones de hoy en MathVoro y usa las pistas de color para probar tu lógica paso a paso.",
+    "button": "Jugar MathVoro"
+   }
+  },
+  "number-puzzle-games-for-kids": {
+   "title": "Juegos de rompecabezas numéricos para niños: gratis y educativos",
+   "desc": "Descubre juegos de rompecabezas numéricos por edad, cómo fortalecen la confianza matemática y cómo elegir actividades gratuitas para pantalla que realmente enseñen.",
+   "h1": "Juegos de rompecabezas numéricos para niños que generan verdadera confianza matemática",
+   "eyebrow": "PARA PADRES",
+   "intro": [
+    "Los niños desarrollan sentido numérico manipulando números, observando patrones y recibiendo retroalimentación mientras la idea aún está fresca. Un buen juego de rompecabezas numérico empaqueta ese ciclo en unos minutos de juego.",
+    "Esta guía explica qué buscar, qué juegos encajan con cada grupo de edad y cómo mantener el tiempo de pantalla con propósito. Incluye opciones gratuitas y de baja preparación, con MathVoro como una opción diaria para niños mayores y familias."
+   ],
+   "sections": [
+    {
+     "id": "what-makes-good",
+     "h2": "¿Qué hace que un rompecabezas numérico sea bueno para los niños?",
+     "p": [
+      "Las reglas deben aprenderse en menos de un minuto, y cada ronda debería practicar una o dos habilidades en vez de todo a la vez. La retroalimentación debe explicar lo que pasó, no limitarse a anunciar que una respuesta es incorrecta. La dificultad debe aumentar por pasos y el juego debe permitir que el niño pare sin perder su progreso.",
+      "Para un padre, las comprobaciones prácticas son simples: sin reproducción automática forzada, sin cajas de botín, sin muro de pago en medio de una actividad de aprendizaje y con una política de privacidad clara. Una sesión breve que termine mientras el niño aún tenga curiosidad vale más que una larga que termine en fatiga."
+     ]
+    },
+    {
+     "id": "ages-four-to-six",
+     "h2": "Edades 4 a 6: contar, emparejar y comparar",
+     "p": [
+      "A esta edad, el objetivo no es la velocidad. Es la idea de que un número representa una cantidad y que las cantidades pueden combinarse o compararse. Tarjetas de diez marcos, pares de emparejar números, torres apilables con bloques numerados y juegos simples de 'hacer 10' encajan en esta etapa.",
+      "Juega junto a tu hijo y narra lo que observas: 'Tienes tres y yo tengo dos; ¿cuántos en total?' Cinco a diez minutos son suficientes. Para antes de que baje la atención y repite el mismo juego otro día en lugar de acumular muchos nuevos."
+     ]
+    },
+    {
+     "id": "ages-seven-to-nine",
+     "h2": "Edades 7 a 9: fluidez en hechos y valor posicional",
+     "p": [
+      "Los niños en esta etapa se benefician de ecuaciones con número faltante, rompecabezas con la tabla del 100 y variaciones simples del juego 24. La pregunta útil no es solo '¿cuál es la respuesta?' sino '¿cómo la encontraste?' Pide a tu hijo que explique la estrategia, incluso cuando la respuesta sea correcta.",
+      "El modo Daily de MathVoro puede funcionar aquí con apoyo adulto. La ecuación de cinco fichas y las pistas de color dan retroalimentación inmediata, y los seis intentos animan al niño a revisar una idea en vez de rendirse. Mantén la sesión corta y trata el rompecabezas como un iniciador de conversación, no como una prueba."
+     ]
+    },
+    {
+     "id": "ages-ten-to-twelve",
+     "h2": "Edades 10 a 12: lógica de varios pasos",
+     "p": [
+      "Los niños mayores pueden manejar ecuaciones más largas, varias restricciones y una pequeña frustración productiva. El modo Genius de MathVoro, KenKen, rompecabezas tipo crucigrama numérico y desafíos de construcción de ecuaciones les piden mantener más de una regla en mente.",
+      "Fomenta un plan escrito u oral antes del primer intento. Después de la ronda, pregunta qué pista cambió su forma de pensar. Esto convierte el resultado del juego en una estrategia transferible: formar una hipótesis, probarla, leer la evidencia y revisarla."
+     ]
+    },
+    {
+     "id": "screen-time",
+     "h2": "Reglas de tiempo de pantalla que mantienen el hábito sano",
+     "p": [
+      "Quince a veinte minutos de juego con propósito es un punto de partida razonable para muchas familias, pero la cantidad correcta depende del niño, del día y de las alternativas. Juega junto cuando puedas, especialmente con los más pequeños, y mantén el dispositivo en una habitación compartida.",
+      "Evita juegos que recompensen notificaciones constantes o desplazamiento interminable. Un rompecabezas diario con un final claro es más fácil de apagar que un feed infinito. Combina rompecabezas en pantalla con actividades fuera de ella: dados, cartas, una tabla del 100 y algunas ecuaciones escritas son suficientes."
+     ]
+    },
+    {
+     "id": "weekly-plan",
+     "h2": "Un plan semanal simple de rompecabezas",
+     "p": [
+      "Un plan repetitivo elimina la negociación diaria sobre qué jugar. El lunes, usa un juego de conteo o emparejar. El martes, juega a un juego de cartas de hacer-10. El miércoles, prueba tres ecuaciones con número faltante. El jueves, juega una ronda Daily de MathVoro juntos. El viernes, pide a tu hijo que invente un rompecabezas para ti y explique la regla.",
+      "Mantén cada sesión en diez o quince minutos y anota una cosa que tu hijo haya explicado bien. El registro es más útil que una puntuación porque muestra qué ideas se están volviendo estables. Rota el plan cada pocas semanas en vez de añadir más aplicaciones."
+     ]
+    },
+    {
+     "id": "red-flags",
+     "h2": "Señales de alerta a evitar",
+     "p": [
+      "Ten precaución con juegos que ponen una cuenta regresiva en cada respuesta, venden pistas en medio de una tarea de aprendizaje o premian la presión por mantener rachas en vez de la comprensión. Una tabla de clasificación puede motivar a un niño mayor, pero también puede convertir un rompecabezas en una comparación con desconocidos.",
+      "Evita juegos que den la respuesta antes de que el niño haya tenido tiempo de pensar y evita videos de reproducción automática larga disfrazados de práctica matemática. Un buen rompecabezas deja espacio para una primera idea equivocada, una pista y un segundo intento."
+     ]
+    },
+    {
+     "id": "math-conversation",
+     "h2": "Convierte un rompecabezas en una conversación matemática",
+     "p": [
+      "El aprendizaje ocurre en la explicación. Pregunta '¿Cómo lo supiste?', '¿Qué pasaría si cambiamos este número?' y '¿Puedes encontrar otra forma?' Estas preguntas enseñan al niño a monitorizar su propio pensamiento.",
+      "Elogia la estrategia más que la rapidez. Una respuesta lenta y bien explicada vale más que una suposición afortunada. Si el niño está bloqueado, ofrece una pista pequeña y deja que conserve la propiedad de la solución."
+     ]
+    },
+    {
+     "id": "free-options",
+     "h2": "Opciones gratuitas que vale la pena probar",
+     "p": [
+      "MathVoro es gratuito, funciona en diez idiomas y no requiere cuenta. Ofrece una ecuación diaria, un modo Genius más largo, un desafío de 60 segundos y un modo Spot the Flaw. Para una familia, el rompecabezas diario es la rutina más fácil de compartir.",
+      "Las opciones fuera de línea son igual de útiles: una tabla del 100 con números faltantes, juegos con dados que apunten a un total, cartas numeradas para 'hacer 10' o 'hacer 24' y rompecabezas lógicos simples de un libro de la biblioteca. Rota un conjunto pequeño en lugar de perseguir cada nueva app."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Para qué edad es adecuada MathVoro?",
+     "a": "El modo Daily puede ser usado por niños de alrededor de siete años en adelante con ayuda de un adulto. El modo Genius es mejor para edades de diez años en adelante, y los adultos también pueden disfrutar ambos modos."
+    },
+    {
+     "q": "¿Son mejores los rompecabezas numéricos que las hojas de ejercicios?",
+     "a": "Son herramientas diferentes. Los rompecabezas añaden retroalimentación y motivación, mientras que las hojas de ejercicios ofrecen repetición estructurada. Una mezcla de ambos funciona mejor."
+    },
+    {
+     "q": "¿Cuánto tiempo de pantalla es apropiado?",
+     "a": "Muchas familias apuntan a quince o veinte minutos de juego con propósito a la vez, pero la cantidad correcta depende del niño y del día. Jugar juntos y tener puntos claros para parar importa más que un número exacto."
+    },
+    {
+     "q": "¿Los juegos de rompecabezas mejoran las notas escolares?",
+     "a": "Pueden apoyar la fluidez, el razonamiento y la confianza, pero no sustituyen la instrucción o la práctica con un profesor. Úsalos como parte de una rutina equilibrada."
+    }
+   ],
+   "related": [
+    "brain-training",
+    "daily-math-practice",
+    "math-puzzle-strategies"
+   ],
+   "cta": {
+    "h2": "Prueben un rompecabezas diario juntos",
+    "p": "Abre MathVoro con tu hijo, lean las pistas de color juntos y hablen sobre una suposición a la vez.",
+    "button": "Jugar MathVoro"
+   }
+  },
+  "logic-puzzles-for-adults": {
+   "title": "Acertijos lógicos para adultos: 10 retos matemáticos con respuestas",
+   "desc": "Diez acertijos lógicos y numéricos para adultos con respuestas paso a paso. Practica la deducción, detectar patrones y cálculo mental en sesiones breves.",
+   "h1": "Acertijos lógicos para adultos: 10 retos con respuestas paso a paso",
+   "eyebrow": "PRÁCTICA LÓGICA",
+   "intro": [
+    "Los acertijos lógicos para adultos son una forma de baja presión para practicar la atención sostenida, la deducción y el razonamiento numérico. A diferencia del trivia, recompensan la lectura atenta y la disposición a probar una idea en lugar de adivinar.",
+    "Los diez acertijos de abajo van desde calentamientos de dos minutos hasta deducciones más largas. Cada respuesta incluye el razonamiento, para que puedas comparar tu método además del resultado."
+   ],
+   "sections": [
+    {
+     "id": "systematic-solving",
+     "h2": "Cómo resolver acertijos lógicos de forma sistemática",
+     "p": [
+      "Comienza escribiendo las categorías, los hechos conocidos y la pregunta. Una tabla, una lista corta o una ecuación suelen ser suficientes. Luego elimina las posibilidades que contradigan un hecho y prueba las opciones restantes una por una.",
+      "Resiste la tentación de guardar todo en la cabeza. Una estructura externa reduce la carga de la memoria de trabajo y facilita notar cuando dos pistas entran en conflicto. Cuando creas tener la respuesta, compárala con cada pista, no solo con la que la inspiró."
+     ]
+    },
+    {
+     "id": "warm-ups",
+     "h2": "Acertijos de calentamiento 1 a 3",
+     "p": [
+      "Estos acertijos son lo bastante cortos para una pausa de café. Cronométrate solo si te resulta útil; el objetivo es razonar correctamente, no la velocidad."
+     ],
+     "list": [
+      "Acertijo 1: Un cajón contiene 10 calcetines negros y 10 blancos. Sin mirar, ¿cuál es el número mínimo que debes sacar para garantizar un par que haga juego? Respuesta: 3. Con dos calcetines podrías tener uno de cada color; el tercero debe coincidir con uno de ellos.",
+      "Acertijo 2: Un cubo se pinta en sus seis caras y luego se corta en 27 cubos más pequeños iguales. ¿Cuántos cubos pequeños tienen exactamente dos caras pintadas? Respuesta: 12. Son los cubos en el centro de cada arista; un cubo tiene 12 aristas.",
+      "Acertijo 3: ¿Qué número sigue: 3, 7, 15, 31, ? Respuesta: 63. Cada término es el doble del anterior más uno."
+     ]
+    },
+    {
+     "id": "deduction",
+     "h2": "Acertijos de deducción 4 a 6",
+     "p": [
+      "Los acertijos de deducción te dan afirmaciones que pueden ser verdaderas o falsas. La clave es probar una asignación consistente de valores de verdad y ver si sobrevive a todas las afirmaciones."
+     ],
+     "list": [
+      "Acertijo 4: A dice 'B es un mentiroso.' B dice 'C es un mentiroso.' C dice 'A y B son ambos mentirosos.' Si exactamente una persona dice la verdad, ¿quién es? Respuesta: B. Si A fuera veraz, B sería mentiroso, por lo que C sería veraz, pero C dice que A es mentiroso, una contradicción. Si C fuera veraz, A sería mentiroso, pero entonces la afirmación de A sobre B sería verdadera, otra contradicción. Solo la afirmación de B sobrevive.",
+      "Acertijo 5: Tres cajas están etiquetadas Manzanas, Naranjas y Mixta, pero cada etiqueta está equivocada. Puedes sacar una fruta de una caja sin mirar dentro. ¿De cuál caja sacas y cómo etiquetas las tres? Respuesta: Saca de la caja etiquetada Mixta. Si obtienes una manzana, esa caja es Manzanas; la caja etiquetada Naranjas no puede ser Naranjas, así que es Mixta; la caja etiquetada Manzanas es Naranjas. Si obtienes una naranja, invierte el razonamiento.",
+      "Acertijo 6: Dos puertas conducen a la libertad y al peligro. Un guardia siempre dice la verdad y otro siempre miente, pero no sabes cuál es cuál. Puedes hacer una pregunta a un guardia. ¿Qué preguntas? Respuesta: Pregunta a cualquiera de los guardias, '¿Qué puerta diría el otro guardia que conduce a la libertad?' Entonces elige la puerta opuesta. Ambos guardias señalarán la puerta peligrosa."
+     ]
+    },
+    {
+     "id": "number-arrangement",
+     "h2": "Acertijos de números y disposiciones 7 a 10",
+     "p": [
+      "Estos acertijos combinan aritmética con razonamiento espacial o algebraico. Anota las restricciones antes de comenzar a mover números."
+     ],
+     "list": [
+      "Acertijo 7: Coloca los números del 1 al 9 en una cuadrícula de 3 por 3 de modo que cada fila, columna y diagonal sume 15. Respuesta: 8 1 6 en la fila superior, 3 5 7 en la del medio, 4 9 2 en la inferior. El centro debe ser 5, y los pares opuestos alrededor de él suman 10.",
+      "Acertijo 8: Usa los números 1, 2, 3 y 4 una vez cada uno para obtener 24. Respuesta: (1 + 3) × (2 + 4) = 4 × 6 = 24. Otra solución es 1 × 2 × 3 × 4 = 24.",
+      "Acertijo 9: Un número de cuatro cifras ABCD, multiplicado por 4, da el reverso DCBA. Encuentra el número. Respuesta: 2,178. Comprobación: 2,178 × 4 = 8,712.",
+      "Acertijo 10: Tienes una jarra de 5 litros y una de 3 litros, sin marcas intermedias. ¿Cómo mides exactamente 4 litros? Respuesta: Llena la jarra de 5 litros, vierte en la de 3 litros hasta llenarla, dejando 2 litros en la grande. Vacía la pequeña, vierte los 2 litros en ella, llena de nuevo la grande y vierte de la grande a la pequeña hasta que la pequeña se llene. Un litro sale de la grande, por lo que quedan 4 litros."
+     ]
+    },
+    {
+     "id": "benefits",
+     "h2": "Por qué los adultos se benefician de los acertijos lógicos",
+     "p": [
+      "Los acertijos lógicos te dan un problema contenido con un final claro. Esa estructura es útil después de un día de trabajo abierto: puedes ver progreso, tomar una decisión y detenerte. La práctica del razonamiento también se traslada a planificar, depurar y evaluar un argumento.",
+      "No son un tratamiento mágico para el cociente intelectual. El beneficio real es la práctica en atención, memoria de trabajo y metacognición: notar cuando has hecho una suposición y elegir verificarla. Sesiones cortas y regulares son más útiles que maratones ocasionales."
+     ]
+    },
+    {
+     "id": "ten-minute-habit",
+     "h2": "Construye un hábito lógico de diez minutos",
+     "p": [
+      "Elige un tipo de acertijo por día y alterna entre deducción, patrones numéricos y razonamiento espacial. Dedica dos minutos a leer y representar el problema, cinco minutos a resolverlo y tres minutos a comprobar la respuesta contra cada pista.",
+      "Mantén una lista de los acertijos que te derrotaron y vuelve a intentarlos tras una semana. Si quieres una versión numérica diaria, el modo de ecuaciones y el modo 'Encuentra el error' de MathVoro ofrecen el mismo ciclo de hipótesis, retroalimentación y revisión en un formato mucho más corto."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Son estos acertijos lógicos adecuados para principiantes?",
+     "a": "Sí. Empieza con los tres calentamientos y lee las explicaciones incluso cuando aciertes. Los acertijos más largos se vuelven más fáciles una vez que te acostumbras a anotar las restricciones."
+    },
+    {
+     "q": "¿Necesito matemáticas más allá de la aritmética básica?",
+     "a": "No. Un poco de álgebra ayuda con los acertijos de edades y números, pero la habilidad principal es la deducción cuidadosa."
+    },
+    {
+     "q": "¿Pueden los acertijos lógicos mejorar el coeficiente intelectual?",
+     "a": "No hay evidencia fiable de que un acertijo en particular aumente el CI. Sí ofrecen práctica en atención, razonamiento y memoria de trabajo, que son habilidades útiles."
+    },
+    {
+     "q": "¿Cuánto tiempo debería dedicar a un acertijo?",
+     "a": "Diez a veinte minutos es un límite razonable. Si estás atascado, escribe lo que sabes, da un descanso y vuelve con un enfoque fresco."
+    }
+   ],
+   "related": [
+    "math-brain-teasers",
+    "math-puzzle-strategies",
+    "equation-puzzles"
+   ],
+   "cta": {
+    "h2": "Practica la deducción cada día",
+    "p": "Juega el acertijo diario de ecuaciones de MathVoro y trata cada pista de color como un nuevo hecho para comprobar.",
+    "button": "Jugar MathVoro"
+   }
+  },
+  "equation-puzzles": {
+   "title": "Acertijos de ecuaciones con soluciones",
+   "desc": "Resuelve acertijos de ecuaciones con confianza: números faltantes, palillos, orden de operaciones y los errores que más confunden.",
+   "h1": "Acertijos de ecuaciones con soluciones: una guía práctica",
+   "eyebrow": "ACERTIJOS DE ECUACIONES",
+   "intro": [
+    "Los acertijos de ecuaciones parecen sencillos porque usan símbolos familiares. La dificultad es que puede faltar un número, un operador puede ser incorrecto o puede ser necesario mover un palillo.",
+    "Esta guía cubre cuatro tipos comunes, soluciones desarrolladas y una lista de verificación de cinco pasos. La meta no es memorizar respuestas sino reconocer la estructura del acertijo y elegir el método adecuado."
+   ],
+   "sections": [
+    {
+     "id": "four-types",
+     "h2": "Cuatro tipos de acertijos de ecuaciones",
+     "p": [
+      "Los acertijos de número faltante te piden completar una ecuación. Los acertijos de operador equivocado presentan una ecuación completa pero falsa y te piden repararla. Los acertijos de palillos añaden una restricción física: puedes mover un número limitado de palillos. Los acertijos alfabéticos sustituyen dígitos por letras y exigen que cada letra represente un dígito distinto.",
+      "Cada tipo recompensa un hábito diferente. Los de número faltante requieren operaciones inversas, los de operador equivocado necesitan pruebas sistemáticas, los de palillos exigen sentido espacial y los alfabéticos requieren razonamiento columna por columna con llevadas."
+     ]
+    },
+    {
+     "id": "missing-number",
+     "h2": "Tipo 1: ecuaciones con número faltante",
+     "p": [
+      "Trabaja hacia atrás usando operaciones inversas. Para 4x − 6 = 18, suma 6 a ambos lados para obtener 4x = 24, luego divide por 4 para obtener x = 6. Para 7 + ? = 15, resta 7 de 15 para obtener 8.",
+      "Siempre respeta el orden de operaciones. En 3 + 2x = 11, resta 3 antes de dividir por 2, así que x = 4. Si divides todo el lado izquierdo por 2 primero, cambias la ecuación y obtienes la respuesta equivocada."
+     ]
+    },
+    {
+     "id": "wrong-operator",
+     "h2": "Tipo 2: encuentra el símbolo equivocado",
+     "p": [
+      "Prueba un cambio a la vez y evalúa ambos lados después de cada modificación. Empieza con 8 − 3 + 2 = 3. El lado izquierdo es 7, así que la ecuación es falsa. Cambia el + por un −: 8 − 3 − 2 = 3, que es verdadera. Un solo cambio basta.",
+      "Cuando más de un símbolo podría estar mal, lista las posibilidades y elimina las que alteran demasiado la ecuación. Un cambio que convierte un resultado de 7 en 3 es más prometedor que uno que produce 30."
+     ]
+    },
+    {
+     "id": "matchstick",
+     "h2": "Tipo 3: acertijos de ecuaciones con palillos",
+     "p": [
+      "Los acertijos de palillos añaden una restricción que la aritmética pura no tiene: un movimiento debe ser físicamente posible y debe dejar símbolos válidos. Comienza con 6 + 4 = 4. Mueve el palillo vertical del signo más al 6, convirtiendo el + en − y el 6 en 8. La ecuación queda 8 − 4 = 4.",
+      "Antes de mover nada, haz una lista de qué dígitos y operadores se pueden formar con un palillo. Luego comprueba ambos lados. Un movimiento que crea un símbolo atractivo pero una ecuación falsa sigue estando mal."
+     ]
+    },
+    {
+     "id": "alphametic",
+     "h2": "Tipo 4: acertijos alfabéticos",
+     "p": [
+      "En un alfabético, cada letra representa un dígito diferente y las letras iniciales no pueden ser cero. Empieza por la columna de las unidades y avanza hacia la izquierda, siguiendo las llevadas. Para el acertijo más simple AB + BA = 99, escribe 10A + B + 10B + A = 99, así 11(A + B) = 99 y A + B = 9. Cualquier par de dígitos diferentes no nulos que sume 9 funciona: 18 + 81, 27 + 72, 36 + 63 y 45 + 54.",
+      "El famoso SEND + MORE = MONEY usa el mismo método pero tiene más columnas. Escribe las ecuaciones por columna, observa que M debe ser 1 porque la suma gana un nuevo dígito inicial, y propaga la llevada columna por columna."
+     ]
+    },
+    {
+     "id": "order-of-operations",
+     "h2": "Orden de operaciones: la trampa oculta",
+     "p": [
+      "Muchos acertijos de ecuaciones son en realidad pruebas de convención. Multiplicación y división se evalúan antes que suma y resta, y los paréntesis anulan el orden normal. Así 5 + 2 × 3 = 11, no 21. Si quieres la suma primero, escribe (5 + 2) × 3 = 21.",
+      "Expresiones como 8 ÷ 2(2 + 2) son ambiguas en la notación habitual porque algunos lectores tratan la multiplicación implícita como parte de los paréntesis. En un acertijo bien diseñado, añade corchetes para eliminar la ambigüedad. Si un acertijo depende de la ambigüedad para su truco, explica la convención que estás usando."
+     ]
+    },
+    {
+     "id": "checklist",
+     "h2": "Una lista de verificación de cinco pasos",
+     "p": [
+      "Primero, copia la ecuación exactamente y marca lo que falta o está mal. Segundo, lista los cambios permitidos: un número, un operador, un palillo o una sustitución de dígito. Tercero, prueba cambios uno a la vez y evalúa ambos lados. Cuarto, comprueba el orden de operaciones. Quinto, sustituye tu respuesta en la ecuación original y confirma que cada símbolo es válido.",
+      "Si el acertijo sigue sin funcionar, vuelve al enunciado. Una restricción como 'mueve exactamente un palillo' o 'usa cada dígito una vez' forma parte del problema, no es un detalle para ignorar."
+     ]
+    },
+    {
+     "id": "common-mistakes",
+     "h2": "Errores comunes y cómo detectarlos",
+     "p": [
+      "El primer error es cambiar dos cosas a la vez. Cuando un acertijo permite un movimiento o una sustitución, cambiar un número y un operador simultáneamente hace imposible saber qué cambio produjo el resultado. Prueba una variable a la vez.",
+      "El segundo error es ignorar una restricción. 'Usa cada dígito una vez', 'mueve exactamente un palillo' y 'la cifra inicial no puede ser cero' forman parte del acertijo. El tercer error es confiar en un patrón plausible sin comprobar cada columna o cada pista. Una sustitución rápida al final detecta la mayoría de estos fallos."
+     ]
+    },
+    {
+     "id": "practice",
+     "h2": "Practica con un juego diario de ecuaciones",
+     "p": [
+      "MathVoro te da una ecuación oculta y retroalimentación con códigos de color por cada intento. El modo Diario usa cinco casillas y seis intentos; el modo Genio usa ocho casillas. Spot the Flaw te da una ecuación completa con un error y te pide encontrarlo.",
+      "El juego no sustituye una lección de álgebra, pero crea el hábito de probar una hipótesis y leer la evidencia. Usa las guías cuando una ronda revele una laguna, luego vuelve al acertijo y aplica la corrección."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Qué es un acertijo de ecuaciones?",
+     "a": "Un acertijo de ecuaciones es un problema en el que completas, reparas o reorganizas una ecuación usando un conjunto limitado de movimientos permitidos."
+    },
+    {
+     "q": "¿Los acertijos de palillos son realmente matemáticas?",
+     "a": "Combinan aritmética con razonamiento espacial. La matemática está en la ecuación; el reto está en la restricción física."
+    },
+    {
+     "q": "¿Por qué sigo fallando en el orden de operaciones?",
+     "a": "Es una convención, no un instinto. Los paréntesis van primero, luego multiplicación y división, luego suma y resta. Escribe los pasos hasta que el orden se vuelva automático."
+    },
+    {
+     "q": "¿MathVoro enseña a resolver ecuaciones?",
+     "a": "Ofrece práctica con ecuaciones válidas y retroalimentación por cada intento. Las guías explican las estrategias, pero el juego no reemplaza un curso estructurado de matemáticas."
+    }
+   ],
+   "related": [
+    "how-to-solve-number-puzzles",
+    "math-puzzle-strategies",
+    "logic-puzzles-for-adults"
+   ],
+   "cta": {
+    "h2": "Resuelve una ecuación a la vez",
+    "p": "Juega el acertijo de hoy en MathVoro y usa las pistas para explicar por qué cada intento estuvo cerca o lejos.",
+    "button": "Jugar MathVoro"
+   }
+  },
+  "mental-math-tricks": {
+   "title": "Trucos de cálculo mental para multiplicar y porcentajes",
+   "desc": "Aprende trucos prácticos de cálculo mental para multiplicar por 5, 9, 11 y 25, estimar porcentajes y elevar al cuadrado, con ejemplos resueltos.",
+   "h1": "Trucos de cálculo mental que realmente funcionan",
+   "eyebrow": "CÁLCULO MENTAL",
+   "intro": [
+    "Los trucos de cálculo mental no son magia. Son atajos basados en relaciones numéricas que ya conoces, especialmente las relaciones alrededor de 10, 100 y las mitades. Una vez que entiendes por qué funciona un truco, puedes adaptarlo en lugar de memorizar una regla.",
+    "Esta guía cubre los trucos con la mejor relación esfuerzo-beneficio: multiplicar por 5, 9, 11 y 25, estimar porcentajes, elevar al cuadrado números que terminan en 5 y sumar de izquierda a derecha. Cada sección incluye ejemplos resueltos y una breve sugerencia de práctica."
+   ],
+   "sections": [
+    {
+     "id": "number-sense",
+     "h2": "Comienza con sentido numérico, no con memorización",
+     "p": [
+      "Cada atajo en esta guía proviene de descomponer un número, compensar un cambio o usar la propiedad distributiva. Por ejemplo, 47 × 5 es más fácil cuando lo ves como 47 × 10 ÷ 2. El cálculo cambia de forma, pero el valor no.",
+      "Si alguna vez un truco se siente como un canto misterioso, detente y escribe el álgebra detrás. Entender la razón hace que el truco sea más fácil de recordar y mucho más sencillo de arreglar cuando olvidas un paso."
+     ]
+    },
+    {
+     "id": "times-five",
+     "h2": "Multiplicar por 5: multiplica por 10 y luego divide entre 2",
+     "p": [
+      "Como 5 es la mitad de 10, multiplicar por 5 es lo mismo que multiplicar por 10 y dividir entre 2. Para 18 × 5, calcula 18 × 10 = 180 y luego divídelo por 2 para obtener 90. Para 47 × 5, 470 ÷ 2 = 235.",
+      "La misma idea funciona con decimales. 3.6 × 5 se convierte en 36 ÷ 2 = 18 después de desplazar la coma. Si el número es impar, la mitad produce .5, que a menudo es más fácil de manejar que una multiplicación larga."
+     ]
+    },
+    {
+     "id": "times-nine",
+     "h2": "Multiplicar por 9: resta un grupo",
+     "p": [
+      "Nueve es uno menos que diez, así que n × 9 es n × 10 menos n. Para 14 × 9, calcula 140 − 14 = 126. Para 23 × 9, calcula 230 − 23 = 207.",
+      "Una comprobación útil para enteros es que las cifras de un múltiplo de 9 suman otro múltiplo de 9. Las cifras de 126 suman 9, y las cifras de 207 suman 9. La comprobación no prueba la respuesta, pero detecta muchos errores."
+     ]
+    },
+    {
+     "id": "times-eleven",
+     "h2": "Multiplicar por 11: suma las cifras",
+     "p": [
+      "Para un número de dos cifras, conserva las cifras exteriores y pon su suma en el medio. 43 × 11 se convierte en 4, 4 + 3, 3, que es 473. 52 × 11 se convierte en 5, 7, 2, que es 572.",
+      "Si la suma del medio es 10 o más, lleva el 1 sobrante a la izquierda. 78 × 11: 7 + 8 = 15, así que la cifra central es 5 y el 1 se lleva para hacer 858. Para números más grandes, usa la forma más segura: n × 11 = 10n + n. Para 135 × 11, 1,350 + 135 = 1,485."
+     ]
+    },
+    {
+     "id": "times-twenty-five",
+     "h2": "Multiplicar por 25: divide entre 4 y multiplica por 100",
+     "p": [
+      "Veinticinco es un cuarto de 100. Para multiplicar por 25, divide el número entre 4 y luego multiplícalo por 100. 16 × 25 se convierte en 4 × 100 = 400. 28 × 25 se convierte en 7 × 100 = 700.",
+      "Si el número no es divisible por 4, divídelo en un múltiplo de 4 y un resto. Para 15 × 25, usa 12 × 25 = 300 y 3 × 25 = 75, luego suma para obtener 375. El resto siempre contribuye 25, 50 o 75."
+     ]
+    },
+    {
+     "id": "percentages",
+     "h2": "Atajos de porcentajes: construye desde 10%, 5% y 1%",
+     "p": [
+      "Los porcentajes son más fáciles cuando los construyes a partir de piezas familiares. Diez por ciento es una décima, cinco por ciento es la mitad de diez por ciento y uno por ciento es una centésima. Para 15% de $48, toma 10% = $4.80 y 5% = $2.40, luego suma para obtener $7.20.",
+      "Usa el mismo método para descuentos y propinas. Un descuento del 35% es 30% más 5%. Un impuesto del 12.5% es un octavo, así que divide entre 8. Si solo necesitas una estimación, redondea el número base primero y ajusta al final."
+     ]
+    },
+    {
+     "id": "squares-ending-five",
+     "h2": "Elevar al cuadrado números que terminan en 5",
+     "p": [
+      "Para elevar al cuadrado un número que termina en 5, multiplica la parte anterior por el siguiente entero y añade 25. Para 35², calcula 3 × 4 = 12 y añade 25 para obtener 1,225. Para 65², calcula 6 × 7 = 42 y añade 25 para obtener 4,225.",
+      "El álgebra explica por qué: (10n + 5)² = 100n² + 100n + 25 = 100n(n + 1) + 25. La primera parte de la respuesta es n(n + 1) en las centenas, y los dos últimos dígitos son siempre 25."
+     ]
+    },
+    {
+     "id": "left-to-right",
+     "h2": "Sumar y restar de izquierda a derecha",
+     "p": [
+      "A la mayoría de la gente le enseñan a sumar de derecha a izquierda, pero la aritmética mental suele ser más rápida de izquierda a derecha porque escuchas la respuesta aproximada antes. Para 47 + 38, suma 47 + 30 = 77 y luego añade 8 para obtener 85. Para 83 − 47, resta 40 para obtener 43 y luego resta 7 para obtener 36.",
+      "Este método también hace que la estimación sea natural. Siempre sabes si la respuesta está en las decenas, centenas o unidades de mil antes de terminar las unidades. Esa estimación temprana es útil cuando un dígito final parece incorrecto."
+     ]
+    },
+    {
+     "id": "division-shortcuts",
+     "h2": "Dividir entre 5 y 25 sin división larga",
+     "p": [
+      "La división tiene el mismo tipo de atajo. Para dividir entre 5, multiplica por 2 y divide entre 10. Para 36 ÷ 5, calcula 36 × 2 = 72 y luego 72 ÷ 10 = 7.2. Para dividir entre 25, multiplica por 4 y divide entre 100. Para 300 ÷ 25, calcula 1,200 ÷ 100 = 12.",
+      "El método funciona porque 5 y 25 son factores de 10 y 100. Es especialmente útil para precios unitarios y promedios, donde los números suelen ser incómodos pero la respuesta solo necesita uno o dos decimales."
+     ]
+    },
+    {
+     "id": "estimate-or-exact",
+     "h2": "Estima primero, calcula exactamente cuando importa",
+     "p": [
+      "No todos los cálculos requieren una respuesta exacta. Una estimación aproximada es suficiente para comprobar la cuenta de un restaurante, decidir si un descuento merece el desvío o elegir entre dos productos. Redondea los números a valores convenientes, haz el cálculo fácil y ajusta por el redondeo.",
+      "Usa un método exacto cuando el resultado afecta un pago, una medida o una decisión que no puedes revertir. El hábito útil es estimar primero y luego calcular exactamente, para que notes cuando una respuesta final está equivocada por un factor de diez."
+     ]
+    },
+    {
+     "id": "practice-routine",
+     "h2": "Una rutina de práctica de 10 minutos",
+     "p": [
+      "Dedica tres minutos a un calentamiento que ya conozcas, cinco minutos a un truco nuevo y dos minutos a comprobar tus respuestas y explicar uno en voz alta. La precisión viene antes de la rapidez; una respuesta rápida y errónea no enseña nada.",
+      "Usa números reales de tu día: la cuenta de un restaurante, un descuento, una receta o la puntuación de un juego. Una vez a la semana, juega una ronda cronometrada corta como el Desafío Rápido de MathVoro para ver qué trucos puedes recuperar bajo presión. Toma nota del truco que falló y practica solo ese la próxima vez."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Vale la pena aprender trucos de cálculo mental?",
+     "a": "Sí, cuando entiendes el razonamiento detrás de ellos. Mejoran la fluidez y la confianza con los números cotidianos, pero no reemplazan una comprensión sólida de la aritmética."
+    },
+    {
+     "q": "¿Qué truco debo aprender primero?",
+     "a": "Empieza por multiplicar por 5 y por 9, luego por 11 y 25. Estos cuatro cubren muchas operaciones diarias y hacen visibles las ideas subyacentes del valor posicional."
+    },
+    {
+     "q": "¿Cómo puedo practicar cálculo mental cada día?",
+     "a": "Usa una rutina de diez minutos con un calentamiento, un truco nuevo y una breve revisión. Totales reales, descuentos y un juego diario de acertijos proporcionan práctica natural."
+    },
+    {
+     "q": "¿Estos trucos funcionan con decimales?",
+     "a": "Sí. La misma lógica de valor posicional se aplica; solo tienes que seguir la coma decimal. Multiplicar por 10 la desplaza un puesto, y partir por la mitad o dividir entre 4 funciona igual. "
+    }
+   ],
+   "related": [
+    "mental-math-practice",
+    "math-puzzle-strategies",
+    "daily-math-practice"
+   ],
+   "cta": {
+    "h2": "Practica bajo una presión suave",
+    "p": "Prueba el acertijo de hoy de MathVoro y usa las pistas de color para decidir qué cálculo probar a continuación.",
+    "button": "Jugar MathVoro"
    }
   }
  }
