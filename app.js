@@ -9,15 +9,28 @@ let quickMode=false,quickStartedAt=0,quickTimerHandle=null,quickSolved=0,quickFa
 const today=new Date(); const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'); const params=new URLSearchParams(location.search); const requestedDate=params.get('challengeDate'); const dateKey=requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate:localDate; const requestedMode=params.get('mode'); if(requestedMode==='genius'||requestedMode==='daily') mode=requestedMode; if(requestedDate) state.practice=false; const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function buildEquationPools(){
  const daily=new Set(),genius=new Set(),ops=['+','-','*','/'];
+ const evaluate=expression=>{
+  try{return Function('return '+expression)()}catch{return NaN}
+ };
+ // Daily puzzles keep their five-tile format.
  for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(const op of ops){
-  const value=Function('return '+a+op+b)();
+  const value=evaluate(a+op+b);
   if(Number.isInteger(value)&&value>=0&&value<=9)daily.add(a+op+b+'='+value);
  }
+ // Genius: two-digit first operand, then two one-digit operands.
  for(let a=10;a<=99;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++)for(const op1 of ops)for(const op2 of ops){
-  const expression=a+op1+b+op2+c;
-  let value;
-  try{value=Function('return '+expression)()}catch{continue}
+  const expression=a+op1+b+op2+c,value=evaluate(expression);
   if(Number.isInteger(value)&&value>=0&&value<=9)genius.add(expression+'='+value);
+ }
+ // Genius: two two-digit operands and a two-digit answer (8 tiles).
+ for(let a=10;a<=99;a++)for(let b=10;b<=99;b++)for(const op of ops){
+  const expression=a+op+b,value=evaluate(expression);
+  if(Number.isInteger(value)&&value>=10&&value<=99)genius.add(expression+'='+value);
+ }
+ // Genius: three one-digit operands with a two-digit answer (8 tiles).
+ for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++)for(const op1 of ops)for(const op2 of ops){
+  const expression=a+op1+b+op2+c,value=evaluate(expression);
+  if(Number.isInteger(value)&&value>=10&&value<=99)genius.add(expression+'='+value);
  }
  equations.daily=[...daily];
  equations.genius=[...genius];
@@ -287,7 +300,7 @@ async function recordChallengePoints(challengeMode,challengeDate,challengeKey){
   if(!response.ok){const detail=await response.text();throw new Error(detail.slice(0,220))}
   const recorded=await response.json();
   const feedback=$('#challengePointsFeedback');
-  if(recorded&&feedback){const points=challengeMode==='daily'?10:challengeMode==='genius'?5:3;feedback.textContent='أحسنت! حصلت على '+points+' نقاط في هذا التحدي.'}
+  if(recorded&&feedback){const points=challengeMode==='daily'?10:challengeMode==='genius'?15:5;feedback.textContent='أحسنت! حصلت على '+points+' نقاط في هذا التحدي.'}
   await loadChallengeLeaderboard();
  }catch(error){console.warn('Challenge score save failed:',error)}
 }
