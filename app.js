@@ -111,7 +111,7 @@ window.mathvoroEditProfile=async function(){
  }
 };
 async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
- if(dateKey!==localDate)return;
+ if(winDate!==localDate)return;
  try{
   let displayName=localStorage.getItem('mathvoroDisplayName');
   if(!displayName){
