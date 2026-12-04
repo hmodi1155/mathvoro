@@ -111,3 +111,60 @@ html[lang="en"] .content-wrap .lang-ar{display:none!important}
 html[lang="en"] .content-wrap .lang-en{display:grid!important}
 html[lang]:not([lang="ar"]):not([lang="en"]) .content-wrap .lang-ar{display:grid!important}
 html[lang]:not([lang="ar"]):not([lang="en"]) .content-wrap .lang-en{display:none!important}
+
+
+/* Independent Spot the Flaw mode */
+.tabs{flex-wrap:wrap}
+.spot-flaw-mode{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px 12px;border:1px solid #d9d5f1;border-radius:9px;background:#f3f0ff;color:#544391;font-weight:800;white-space:nowrap}
+.spot-flaw-mode:hover{background:#ebe6ff}
+.spot-flaw-icon{font-size:18px;line-height:1}
+.spot-flaw-mode.active{background:#6252a5;border-color:#6252a5;color:#fff}
+.game-shell.spot-flaw-active .game-top,.game-shell.spot-flaw-active #message,.game-shell.spot-flaw-active #board,.game-shell.spot-flaw-active #keypad,.game-shell.spot-flaw-active .game-footer{display:none!important}
+.game-shell.spot-flaw-active .tabs{margin-top:0}
+.spot-flaw-panel{display:none;margin-top:18px;padding:20px;border:1px solid #e4def9;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#faf8ff 100%)}
+.game-shell.spot-flaw-active .spot-flaw-panel{display:block}
+.spot-flaw-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spot-flaw-heading .eyebrow{margin-bottom:4px;color:#7568ae;font-size:10px}
+.spot-flaw-heading h3{margin:0;color:var(--deep);font-size:22px}
+.spot-flaw-description{margin:4px 0 0;color:var(--muted);font-size:12px}
+.spot-flaw-level{display:grid;place-content:center;min-width:66px;height:62px;padding:5px 9px;border-radius:17px;background:#6252a5;color:#fff;text-align:center}
+.spot-flaw-level span{font-size:9px;color:#e1dcff;line-height:1.2}
+.spot-flaw-level b{font:800 16px Space Grotesk;direction:ltr;unicode-bidi:isolate}
+.spot-flaw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0}
+.spot-flaw-stats>div{padding:9px 7px;border:1px solid #ece8f7;border-radius:12px;background:#fff;text-align:center}
+.spot-flaw-stats strong{display:block;color:var(--deep);font:800 20px Space Grotesk;line-height:1.2}
+.spot-flaw-stats span{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.spot-flaw-round{padding:15px 12px;border:1px solid #e8e6ef;border-radius:15px;background:#fff}
+.spot-flaw-attempts{margin:0 0 12px;color:var(--muted);font-size:12px;font-weight:700;text-align:center}
+.spot-flaw-equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:54px;margin:0 auto;direction:ltr;unicode-bidi:isolate}
+.spot-flaw-token{min-width:39px;height:48px;padding:0 8px;border:1px solid #dfe5e2;border-radius:10px;background:#f8faf9;color:var(--ink);font:800 20px Space Grotesk;transition:transform .12s,border-color .12s,background .12s}
+.spot-flaw-token.operator{background:#edf7f2;color:#17694e}
+.spot-flaw-token.bracket{min-width:19px;padding:0;border:0;background:transparent;color:var(--muted)}
+.spot-flaw-token:not(:disabled):hover{transform:translateY(-2px);border-color:#a9c6ba}
+.spot-flaw-token[aria-pressed="true"]{outline:3px solid #c9bff4;border-color:#7568ae;background:#f2efff;color:#544391}
+.spot-flaw-token:disabled{cursor:default}
+.spot-flaw-instruction{margin:12px 0 8px;color:var(--muted);font-size:12px;text-align:center}
+.spot-flaw-choice-wrap[hidden],.spot-flaw-solution[hidden],.spot-flaw-new-round[hidden]{display:none!important}
+.spot-flaw-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;direction:ltr}
+.spot-flaw-choice{min-width:43px;height:42px;padding:0 10px;border:1px solid #d8e3dd;border-radius:9px;background:#f4f8f5;color:var(--deep);font:800 17px Space Grotesk}
+.spot-flaw-choice:hover{border-color:#98c9b2;background:#eaf6f0}
+.spot-flaw-choice.selected{border-color:#6252a5;background:#6252a5;color:#fff;box-shadow:0 4px 12px #6252a533}
+.spot-flaw-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.spot-flaw-controls button{min-height:44px;padding:8px 10px;font-size:12px}
+.spot-flaw-controls button:disabled{opacity:.45;cursor:not-allowed}
+.spot-flaw-feedback{min-height:24px;margin:11px 0 0;color:#b57424;font-size:12px;font-weight:800;text-align:center}
+.spot-flaw-solution{margin-top:10px;padding:12px;border:1px solid #cfe7dc;border-radius:12px;background:#f1faf5;color:var(--deep);font-size:12px}
+.spot-flaw-correct-equation{margin:6px 0 9px;padding:8px 5px;border-radius:8px;background:#fff;color:#17694e;font:800 20px Space Grotesk;text-align:center;unicode-bidi:isolate}
+.spot-flaw-solution p{margin:4px 0 0;color:#52635d}
+.spot-flaw-new-round{display:block;width:100%;margin-top:11px}
+[dir="ltr"] .spot-flaw-heading{text-align:left}
+@media(max-width:720px){
+ .tabs>.spot-flaw-mode{width:100%;min-width:0;min-height:46px;margin:0;padding:7px 8px;white-space:normal}
+ .spot-flaw-panel{padding:15px 12px}
+ .spot-flaw-heading h3{font-size:20px}
+ .spot-flaw-round{padding:12px 8px}
+ .spot-flaw-equation{gap:5px}
+ .spot-flaw-token{min-width:34px;height:43px;padding:0 6px;border-radius:8px;font-size:18px}
+ .spot-flaw-token.bracket{min-width:14px}
+ .spot-flaw-controls button{font-size:11px;padding:7px 6px}
+}
