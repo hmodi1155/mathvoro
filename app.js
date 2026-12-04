@@ -35,13 +35,20 @@ function renderLeaderboard(rows){
  });
 }
 async function loadLeaderboard(){
- if(!sb){leaderboardMessage('تعذر الاتصال بخدمة المتصدرين.');return}
+ if(!sb){leaderboardMessage('تعذر الاتصال بخدمة المتصدرين: مكتبة الاتصال غير متاحة.');return}
  const viewName=leaderboardMode==='all_time'?'leaderboard_all_time':leaderboardMode==='weekly'?'leaderboard_weekly':'leaderboard_daily';
  leaderboardMessage('جارٍ تحميل المتصدرين...');
+ let timer;
  try{
-  const {data,error}=await sb.from(viewName).select('*').order('wins',{ascending:false}).limit(10);
-  if(error)throw error;renderLeaderboard(data||[]);
- }catch(error){console.error('Leaderboard load failed:',error);leaderboardMessage('تعذر تحميل المتصدرين الآن. حاول التحديث لاحقًا.')}
+  const request=sb.from(viewName).select('display_name,wins').order('wins',{ascending:false}).limit(10);
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('انتهت مهلة الاتصال بعد 10 ثوانٍ')),10000)});
+  const {data,error}=await Promise.race([request,timeout]);
+  if(error)throw error;
+  renderLeaderboard(data||[]);
+ }catch(error){
+  console.error('Leaderboard load failed:',error);
+  leaderboardMessage(error.message?.includes('مهلة')?'الاتصال بـ Supabase تأخر أكثر من 10 ثوانٍ. اضغط تحديث وحاول مرة أخرى.':'تعذر تحميل المتصدرين: '+(error.message||'خطأ غير معروف'));
+ }finally{clearTimeout(timer)}
 }
 async function ensureLeaderboardUser(){
  if(!sb)throw new Error('Supabase unavailable');
