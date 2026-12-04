@@ -7,6 +7,22 @@ const state={...defaults,...stored,games:stored.games&&typeof stored.games==='ob
 let mode='daily', target='', guess='', row=0, over=false, lang='ar';
 let quickMode=false,quickStartedAt=0,quickTimerHandle=null,quickSolved=0,quickFailed=0,quickLastTarget='',quickSessionKey='';
 const today=new Date(); const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-'); const params=new URLSearchParams(location.search); const requestedDate=params.get('challengeDate'); const dateKey=requestedDate&&/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate:localDate; const requestedMode=params.get('mode'); if(requestedMode==='genius'||requestedMode==='daily') mode=requestedMode; if(requestedDate) state.practice=false; const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function buildEquationPools(){
+ const daily=new Set(),genius=new Set(),ops=['+','-','*','/'];
+ for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(const op of ops){
+  const value=Function('return '+a+op+b)();
+  if(Number.isInteger(value)&&value>=0&&value<=9)daily.add(a+op+b+'='+value);
+ }
+ for(let a=10;a<=99;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++)for(const op1 of ops)for(const op2 of ops){
+  const expression=a+op1+b+op2+c;
+  let value;
+  try{value=Function('return '+expression)()}catch{continue}
+  if(Number.isInteger(value)&&value>=0&&value<=9)genius.add(expression+'='+value);
+ }
+ equations.daily=[...daily];
+ equations.genius=[...genius];
+}
+buildEquationPools();
 function chooseTarget(){const list=equations[mode]; return list[hash(dateKey+mode)%list.length]}
 function gameKey(){return dateKey+mode+(state.practice?'p':'')}
 function sharePattern(){const saved=state.games[gameKey()];const guesses=saved?.guesses||[];return guesses.map(g=>feedback(g).map(x=>x==='correct'?'🟩':x==='present'?'🟨':'⬛').join('')).join('\n')}
