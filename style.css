@@ -19,7 +19,7 @@
 /* Player profile */
 .player-profile{max-width:760px;margin:-42px auto 70px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
 .profile-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:var(--deep);color:#fff;font:700 24px Space Grotesk}
-.profile-info{min-width:0;flex:1}.profile-info .eyebrow{margin:0 0 4px}.profile-info h2{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-id{margin:4px 0 0;color:var(--muted);font-size:11px;direction:rtl;text-align:right;overflow-wrap:anywhere}.profile-id bdi{display:inline-block;direction:ltr;unicode-bidi:isolate;letter-spacing:.08em}
+.profile-info{min-width:0;flex:1}.profile-info .eyebrow{margin:0 0 4px}.profile-info h2{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-id{margin:4px 0 0;color:var(--muted);font-size:11px;direction:rtl;text-align:right;overflow-wrap:anywhere}.profile-id .player-code{display:block;margin-top:5px;direction:ltr;unicode-bidi:isolate;text-align:left;letter-spacing:2px;font-family:monospace;font-size:14px;font-weight:700;white-space:nowrap}
 .profile-stat{text-align:center;white-space:nowrap}.profile-stat b{display:block;font:700 24px Space Grotesk;color:var(--deep)}.profile-stat span{display:block;color:var(--muted);font-size:10px}
 @media(max-width:720px){.player-profile{margin:-28px 14px 55px;padding:16px;gap:10px;flex-wrap:wrap}.profile-avatar{width:44px;height:44px;flex-basis:44px}.profile-info h2{font-size:16px}.profile-stat{margin-right:auto}.player-profile>.secondary{width:100%}}
 
