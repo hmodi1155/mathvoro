@@ -72,28 +72,23 @@ async function recordLeaderboardWin(){
 }
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- document.addEventListener('click',event=>{
-  const target=event.target;
-  if(!(target instanceof Element))return;
-  const tab=target.closest('.leader-tab');
-  const refreshButton=target.closest('#refreshLeaderboard');
-  if(!tab&&!refreshButton)return;
-  event.preventDefault();
-  event.stopPropagation();
-  if(refreshButton){
-   leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
+ $$('.leader-tab').forEach(button=>{
+  button.onclick=function(){
+   leaderboardMode=this.dataset.board||'daily';
+   $$('.leader-tab').forEach(tab=>{
+    const active=tab===this;
+    tab.classList.toggle('active',active);
+    tab.setAttribute('aria-selected',String(active));
+   });
+   leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
    loadLeaderboard();
-   return;
-  }
-  leaderboardMode=tab.dataset.board||'daily';
-  $$('.leader-tab').forEach(item=>{
-   const active=item===tab;
-   item.classList.toggle('active',active);
-   item.setAttribute('aria-selected',String(active));
-  });
-  leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
+  };
+ });
+ const refresh=$('#refreshLeaderboard');
+ if(refresh)refresh.onclick=function(){
+  leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
   loadLeaderboard();
- },true);
+ };
  loadLeaderboard();
 }
 
