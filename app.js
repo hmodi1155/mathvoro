@@ -65,9 +65,12 @@ async function getLeaderboardSession(){
    const data=await refreshed.json();
    data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
    localStorage.setItem(key,JSON.stringify(data));
+   localStorage.setItem('mathvoroPlayerCode',data.user.id.slice(0,8).toUpperCase());
    return data;
   }
+  throw new Error('تعذر استعادة جلسة اللاعب الحالية. لم ننشئ حسابًا جديدًا حتى لا يتغير رمزك.');
  }
+ if(session)throw new Error('بيانات جلسة اللاعب غير مكتملة. لم ننشئ حسابًا جديدًا حتى لا يتغير رمزك.');
  const response=await fetch(SUPABASE_URL+'/auth/v1/signup',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({data:{}})});
  const data=await response.json();
  if(!response.ok||!data.access_token||!data.user?.id)throw new Error(data.msg||data.message||data.error_description||'تعذر إنشاء دخول مجهول في Supabase');
@@ -83,12 +86,16 @@ async function ensureLeaderboardUser(displayName){
   body:JSON.stringify({user_id:session.user.id,display_name:displayName})
  });
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
+ localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
  return {userId:session.user.id,accessToken:session.access_token};
 }
 async function restoreLeaderboardName(){
- if(localStorage.getItem('mathvoroDisplayName'))return localStorage.getItem('mathvoroDisplayName');
+ const localName=localStorage.getItem('mathvoroDisplayName');
+ if(localName)return localName;
+ if(!localStorage.getItem('mathvoroAuthSession'))return '';
  try{
   const session=await getLeaderboardSession();
+  localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
   const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?select=display_name&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{
    method:'GET',
    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
@@ -110,7 +117,8 @@ function renderPlayerProfile(){
  try{session=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
  const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
  if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
- if(idEl)idEl.innerHTML=session?.user?.id?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+session.user.id.slice(0,8).toUpperCase()+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
+ const playerCode=session?.user?.id?session.user.id.slice(0,8).toUpperCase():(localStorage.getItem('mathvoroPlayerCode')||'');
+ if(idEl)idEl.innerHTML=playerCode?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+playerCode+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
  if(winsEl)winsEl.textContent=String(state.wins||0);
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
 }
