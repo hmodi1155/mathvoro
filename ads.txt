@@ -1,0 +1,1 @@
+# Add authorized Google AdSense publisher ID here before enabling ads.
