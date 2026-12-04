@@ -124,7 +124,7 @@ async function recordLeaderboardWin(){
   const response=await fetch(SUPABASE_URL+'/rest/v1/player_wins',{
    method:'POST',
    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+auth.accessToken,'Content-Type':'application/json','Prefer':'return=minimal'},
-   body:JSON.stringify({user_id:auth.userId,puzzle_date:dateKey,mode})
+   body:JSON.stringify({user_id:auth.userId,puzzle_date:winDate,mode:winMode})
   });
   if(!response.ok){
    const detail=await response.text();
@@ -138,6 +138,24 @@ async function recordLeaderboardWin(){
   leaderboardMessage('تعذر تسجيل الفوز: '+(error.message||'خطأ غير معروف'));
  }
 }
+
+window.mathvoroSyncDailyWin=async function(){
+ const dailyTarget=equations.daily[hash(localDate+'daily')%equations.daily.length];
+ const dailyGame=state.games[localDate+'daily'];
+ if(!dailyGame?.guesses?.includes(dailyTarget)){
+  leaderboardMessage('لم نعثر على فوز يومي محفوظ لهذا اليوم على هذا المتصفح.');
+  return;
+ }
+ leaderboardMode='daily';
+ $('.leader-tab').forEach(tab=>{
+  const active=tab.dataset.board==='daily';
+  tab.classList.toggle('active',active);
+  tab.setAttribute('aria-selected',String(active));
+ });
+ leaderboardMessage('جارٍ مزامنة فوزك اليومي مع المتصدرين...');
+ await recordLeaderboardWin('daily',localDate);
+};
+
 window.mathvoroLeaderboard=function(modeName){
  leaderboardMode=modeName==='weekly'?'weekly':modeName==='all_time'?'all_time':'daily';
  $$('.leader-tab').forEach(tab=>{
