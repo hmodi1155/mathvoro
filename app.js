@@ -16,7 +16,61 @@ function press(k){if(over)return;if(k==='back'){guess=guess.slice(0,-1)}else if(
 function syncCurrent(){const tiles=$$('.tile').filter(t=>+t.dataset.r===row);tiles.forEach((t,i)=>{t.textContent=guess[i]||'';t.classList.toggle('filled',!!guess[i])})}
 function feedback(g){let out=Array(g.length).fill('absent'), counts={};[...target].forEach(c=>counts[c]=(counts[c]||0)+1);[...g].forEach((c,i)=>{if(c===target[i]){out[i]='correct';counts[c]--}});[...g].forEach((c,i)=>{if(out[i]==='absent'&&counts[c]>0){out[i]='present';counts[c]--}});return out}
 function paint(g,r){const f=feedback(g);[...g].forEach((c,i)=>{$(`.tile[data-r="${r}"][data-i="${i}"]`).textContent=c;setTimeout(()=>{const t=$(`.tile[data-r="${r}"][data-i="${i}"]`);t.classList.add(f[i]);const k=$(`.key[data-key="${CSS.escape(c)}"]`);if(k&&!k.classList.contains('correct'))k.classList.add(f[i])},i*35)})}
-function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
+
+/* Supabase leaderboard */
+const SUPABASE_URL='https://ugnjnsgtssecwgrjnzor.supabase.co';
+const SUPABASE_KEY='sb_publishable_U_Z_rSMxFKZeBzWAWVVBqQ_BnmCrJKl';
+let sb=null, leaderboardMode='daily';
+function leaderboardMessage(text){const el=$('#leaderboardStatus');if(el)el.textContent=text}
+function renderLeaderboard(rows){
+ const list=$('#leaderboardList');if(!list)return;list.innerHTML='';
+ if(!rows||!rows.length){leaderboardMessage('لا توجد نتائج مسجلة حتى الآن.');return}
+ leaderboardMessage('');
+ rows.forEach((item,index)=>{
+  const rowEl=document.createElement('div');rowEl.className='leader-row';
+  const rank=document.createElement('span');rank.className='leader-rank';rank.textContent=item.rank??index+1;
+  const name=document.createElement('span');name.className='leader-name';name.textContent=item.display_name||'لاعب';
+  const wins=document.createElement('span');wins.className='leader-wins';wins.textContent=(item.wins??0)+' انتصار';
+  rowEl.append(rank,name,wins);list.append(rowEl);
+ });
+}
+async function loadLeaderboard(){
+ if(!sb){leaderboardMessage('تعذر الاتصال بخدمة المتصدرين.');return}
+ const viewName=leaderboardMode==='all_time'?'leaderboard_all_time':leaderboardMode==='weekly'?'leaderboard_weekly':'leaderboard_daily';
+ leaderboardMessage('جارٍ تحميل المتصدرين...');
+ try{
+  const {data,error}=await sb.from(viewName).select('*').order('wins',{ascending:false}).limit(10);
+  if(error)throw error;renderLeaderboard(data||[]);
+ }catch(error){console.error('Leaderboard load failed:',error);leaderboardMessage('تعذر تحميل المتصدرين الآن. حاول التحديث لاحقًا.')}
+}
+async function ensureLeaderboardUser(){
+ if(!sb)throw new Error('Supabase unavailable');
+ let {data:{session}}=await sb.auth.getSession();
+ if(!session){const result=await sb.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session}
+ const user=session.user;
+ let displayName=localStorage.getItem('mathvoroDisplayName');
+ if(!displayName){displayName=prompt('اختر اسمًا يظهر في قائمة المتصدرين (من 2 إلى 20 حرفًا):')||'لاعب';displayName=displayName.trim().slice(0,20);if(displayName.length<2)displayName='لاعب';localStorage.setItem('mathvoroDisplayName',displayName)}
+ const {error}=await sb.from('player_profiles').upsert({user_id:user.id,display_name:displayName},{onConflict:'user_id'});
+ if(error)throw error;
+ return user.id;
+}
+async function recordLeaderboardWin(){
+ if(dateKey!==localDate)return;
+ try{
+  const userId=await ensureLeaderboardUser();
+  const {error}=await sb.from('player_wins').insert({user_id:userId,puzzle_date:dateKey,mode});
+  if(error&&error.code!=='23505')throw error;
+  await loadLeaderboard();
+ }catch(error){console.error('Leaderboard win save failed:',error);msg('تعذر تسجيل الفوز في المتصدرين.')}
+}
+function setupLeaderboard(){
+ if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
+ $('.leader-tab').forEach(button=>button.onclick=()=>{$('.leader-tab').forEach(b=>b.classList.remove('active'));button.classList.add('active');leaderboardMode=button.dataset.board;loadLeaderboard()});
+ $('#refreshLeaderboard')?.addEventListener('click',loadLeaderboard);
+ loadLeaderboard();
+}
+
+function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}if(solved)recordLeaderboardWin();else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Copy failed');return true}
 function msg(t){$('#message').textContent=t;setTimeout(()=>$('#message').textContent='',2800)}
 function save(){localStorage.setItem('cipherState',JSON.stringify(state));updateStats()}
@@ -27,4 +81,5 @@ window.onkeydown=e=>{if(e.key==='Enter')press('enter');else if(e.key==='Backspac
 $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie').remove()};if(localStorage.getItem('cookieOk'))$('#cookie').remove();
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
-init();$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+setupLeaderboard();
