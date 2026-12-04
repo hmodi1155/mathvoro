@@ -84,9 +84,22 @@ window.mathvoroLeaderboardRefresh=function(){
  leaderboardMessage('جارٍ تحديث قائمة المتصدرين...');
  loadLeaderboard();
 };
-function setupLeaderboard(){
- if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- loadLeaderboard();
+async function setupLeaderboard(){
+ leaderboardMessage('جارٍ تجهيز خدمة المتصدرين...');
+ try{
+  let library;
+  try{
+   library=await import('https://esm.sh/@supabase/supabase-js@2');
+  }catch(firstError){
+   library=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  }
+  if(typeof library.createClient!=='function')throw new Error('تعذر تحميل دالة الاتصال');
+  sb=library.createClient(SUPABASE_URL,SUPABASE_KEY);
+  loadLeaderboard();
+ }catch(error){
+  console.error('Supabase library loading failed:',error);
+  leaderboardMessage('تعذر تحميل مكتبة الاتصال. حدّث الصفحة أو جرّب بعد قليل.');
+ }
 }
 
 function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}if(solved)recordLeaderboardWin();else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
