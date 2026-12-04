@@ -72,16 +72,16 @@ async function recordLeaderboardWin(){
 }
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- document.addEventListener('click',event=>{
-  const button=event.target.closest('.leader-tab');
-  if(!button)return;
-  event.preventDefault();
-  event.stopPropagation();
-  $$('.leader-tab').forEach(b=>b.classList.toggle('active',b===button));
-  leaderboardMode=button.dataset.board||'daily';
-  loadLeaderboard();
- },true);
- $('#refreshLeaderboard')?.addEventListener('click',loadLeaderboard);
+ $$('.leader-tab').forEach(button=>{
+  button.onclick=()=>{
+   leaderboardMode=button.dataset.board||'daily';
+   $$('.leader-tab').forEach(tab=>tab.classList.toggle('active',tab===button));
+   leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
+   loadLeaderboard();
+  };
+ });
+ const refresh=$('#refreshLeaderboard');
+ if(refresh)refresh.onclick=()=>loadLeaderboard();
  loadLeaderboard();
 }
 
