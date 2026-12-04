@@ -178,6 +178,16 @@ const dict={
 "تحقق من اتصال قاعدة البيانات":["Check the database connection","Comprueba la conexión a la base de datos","Vérifiez la connexion à la base de données","Überprüfe die Datenbankverbindung","Verifique a conexão com o banco de dados","Veritabanı bağlantısını kontrol edin","डेटाबेस कनेक्शन जाँचें","Periksa koneksi database","データベース接続を確認してください"],
 "خطأ غير معروف":["Unknown error","Error desconocido","Erreur inconnue","Unbekannter Fehler","Erro desconhecido","Bilinmeyen hata","अज्ञात त्रुटि","Kesalahan tidak diketahui","不明なエラー"],
 "لا توجد نتائج مسجلة حتى الآن.":["No results have been recorded yet.","Todavía no hay resultados registrados.","Aucun résultat n’a encore été enregistré.","Bisher wurden keine Ergebnisse aufgezeichnet.","Ainda não há resultados registrados.","Henüz sonuç kaydedilmedi.","अभी तक कोई परिणाम दर्ज नहीं हुआ है।","Belum ada hasil yang tercatat.","まだ結果は記録されていません。"]
+,
+"⚡ السريع":["⚡ Quick","⚡ Rápido","⚡ Rapide","⚡ Schnell","⚡ Rápido","⚡ Hızlı","⚡ तेज़","⚡ Cepat","⚡ スピード"],
+"الرمادي":["Gray","Gris","Gris","Grau","Cinza","Gri","धूसर","Abu-abu","灰色"],
+"01 / الدليل":["01 / GUIDE","01 / GUÍA","01 / GUIDE","01 / ANLEITUNG","01 / GUIA","01 / REHBER","01 / मार्गदर्शिका","01 / PANDUAN","01 / ガイド"],
+"02 / الاستراتيجية":["02 / STRATEGY","02 / ESTRATEGIA","02 / STRATÉGIE","02 / STRATEGIE","02 / ESTRATÉGIA","02 / STRATEJİ","02 / रणनीति","02 / STRATEGI","02 / 戦略"],
+"03 / الفائدة":["03 / BENEFITS","03 / BENEFICIOS","03 / AVANTAGES","03 / VORTEILE","03 / BENEFÍCIOS","03 / FAYDALAR","03 / लाभ","03 / MANFAAT","03 / メリット"],
+"كيف ألعب؟":["How do I play?","¿Cómo juego?","Comment jouer ?","Wie spiele ich?","Como jogar?","Nasıl oynanır?","मैं कैसे खेलूँ?","Bagaimana cara bermain?","遊び方は？"],
+"خمّن معادلة صحيحة في ست محاولات.":["Guess a valid equation in six attempts.","Adivina una ecuación válida en seis intentos.","Devinez une équation correcte en six essais.","Errate eine gültige Gleichung in sechs Versuchen.","Adivinhe uma equação válida em seis tentativas.","Altı denemede geçerli bir denklem tahmin edin.","छह प्रयासों में सही समीकरण का अनुमान लगाएँ।","Tebak persamaan yang benar dalam enam percobaan.","6回以内に正しい数式を当てましょう。"],
+"هل اللعبة مجانية؟":["Is the game free?","¿El juego es gratis?","Le jeu est-il gratuit ?","Ist das Spiel kostenlos?","O jogo é gratuito?","Oyun ücretsiz mi?","क्या खेल मुफ़्त है?","Apakah game ini gratis?","ゲームは無料ですか？"],
+"نعم، اللعبة مجانية بالكامل.":["Yes, the game is completely free.","Sí, el juego es completamente gratuito.","Oui, le jeu est entièrement gratuit.","Ja, das Spiel ist vollständig kostenlos.","Sim, o jogo é totalmente gratuito.","Evet, oyun tamamen ücretsizdir.","हाँ, यह खेल पूरी तरह मुफ़्त है।","Ya, game ini sepenuhnya gratis.","はい、ゲームは完全無料です。"]
 };
 function tr(s,l){if(l==='ar')return s;let m;
 if((m=s.match(/^حللت (\\d+) ألغاز خلال 60 ثانية\\.$/)))return ({en:'You solved '+m[1]+' puzzles in 60 seconds.',es:'Resolviste '+m[1]+' acertijos en 60 segundos.',fr:'Vous avez résolu '+m[1]+' énigmes en 60 secondes.',de:'Du hast '+m[1]+' Rätsel in 60 Sekunden gelöst.',pt:'Você resolveu '+m[1]+' enigmas em 60 segundos.',tr:'60 saniyede '+m[1]+' bulmaca çözdün.',hi:'आपने 60 सेकंड में '+m[1]+' पहेलियाँ हल कीं।',id:'Anda menyelesaikan '+m[1]+' teka-teki dalam 60 detik.',ja:'60秒で'+m[1]+'問のパズルを解きました。'})[l];
