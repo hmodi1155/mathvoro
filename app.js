@@ -91,7 +91,7 @@ function renderPlayerProfile(){
  try{session=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
  const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
  if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
- if(idEl)idEl.innerHTML=session?.user?.id?'رمز اللاعب: <bdi dir="ltr">'+session.user.id.slice(0,8).toUpperCase()+'</bdi>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
+ if(idEl)idEl.innerHTML=session?.user?.id?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+session.user.id.slice(0,8).toUpperCase()+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
  if(winsEl)winsEl.textContent=String(state.wins||0);
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
 }
