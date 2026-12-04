@@ -86,7 +86,15 @@ async function ensureLeaderboardUser(displayName){
   body:JSON.stringify({user_id:session.user.id,display_name:displayName})
  });
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
+ localStorage.setItem('mathvoroDisplayName',displayName);
  localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
+ try{
+  await fetch(SUPABASE_URL+'/auth/v1/user',{
+   method:'PUT',
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},
+   body:JSON.stringify({data:{display_name:displayName}})
+  });
+ }catch(error){console.warn('Could not save player name to auth profile:',error)}
  return {userId:session.user.id,accessToken:session.access_token};
 }
 async function restoreLeaderboardName(){
@@ -96,15 +104,22 @@ async function restoreLeaderboardName(){
  try{
   const session=await getLeaderboardSession();
   localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
+  const metadataName=session.user.user_metadata?.display_name;
+  if(typeof metadataName==='string'&&metadataName.trim()){
+   localStorage.setItem('mathvoroDisplayName',metadataName.trim());
+   renderPlayerProfile();
+   return metadataName.trim();
+  }
   const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?select=display_name&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{
    method:'GET',
    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
   });
-  if(!response.ok)return '';
+  if(!response.ok)throw new Error('تعذر قراءة ملف اللاعب من قاعدة البيانات (HTTP '+response.status+'). قد تحتاج صلاحية قراءة ملفك الشخصي.');
   const rows=await response.json();
   const savedName=rows?.[0]?.display_name;
   if(typeof savedName==='string'&&savedName.trim()){
    localStorage.setItem('mathvoroDisplayName',savedName.trim());
+   try{await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({data:{display_name:savedName.trim()}})})}catch{}
    renderPlayerProfile();
    return savedName.trim();
   }
