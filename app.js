@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const equations={daily:['9+8=17','4*7=28','25-6=19','6/2=3','8+7=15','12-3=9','5*6=30'],genius:['12*3+4=40','15+24-9=30','18/3+7=13','25-6*2=13','14+8*2=30','36/4+15=24']};
+const equations={daily:['2+3=5','4*2=8','9-4=5','8/2=4','6+1=7','3*3=9','7-2=5'],genius:['12+4=16','12+8=20','25-9=16','14+7=21','18-6=12','32/4=8']};
 const state=JSON.parse(localStorage.getItem('cipherState')||'null')||{date:'',mode:'daily',practice:false,streak:0,maxStreak:0,played:0,wins:0,dist:[0,0,0,0,0,0],games:{}};
 let mode='daily', target='', guess='', row=0, over=false, lang='ar';
 const today=new Date(); const dateKey=today.toISOString().slice(0,10); const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
