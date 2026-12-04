@@ -54,14 +54,36 @@ async function loadLeaderboard(){
   leaderboardMessage(error.message?.includes('مهلة')?'الاتصال بـ Supabase تأخر أكثر من 10 ثوانٍ. اضغط تحديث وحاول مرة أخرى.':'تعذر تحميل المتصدرين: '+(error.message||'خطأ غير معروف'));
  }finally{clearTimeout(timer)}
 }
+async function getLeaderboardSession(){
+ const key='mathvoroAuthSession';
+ let session=null;
+ try{session=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+ if(session?.access_token&&session?.refresh_token&&session.expires_at>Date.now()/1000+60)return session;
+ if(session?.refresh_token){
+  const refreshed=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
+  if(refreshed.ok){
+   const data=await refreshed.json();
+   data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
+   localStorage.setItem(key,JSON.stringify(data));
+   return data;
+  }
+ }
+ const response=await fetch(SUPABASE_URL+'/auth/v1/signup',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({data:{}})});
+ const data=await response.json();
+ if(!response.ok||!data.access_token||!data.user?.id)throw new Error(data.msg||data.message||data.error_description||'تعذر إنشاء دخول مجهول في Supabase');
+ data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
+ localStorage.setItem(key,JSON.stringify(data));
+ return data;
+}
 async function ensureLeaderboardUser(displayName){
- if(!sb)throw new Error('Supabase unavailable');
- let {data:{session}}=await sb.auth.getSession();
- if(!session){const result=await sb.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session}
- const user=session.user;
- const {error}=await sb.from('player_profiles').upsert({user_id:user.id,display_name:displayName},{onConflict:'user_id'});
- if(error)throw error;
- return user.id;
+ const session=await getLeaderboardSession();
+ const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?on_conflict=user_id',{
+  method:'POST',
+  headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+  body:JSON.stringify({user_id:session.user.id,display_name:displayName})
+ });
+ if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
+ return {userId:session.user.id,accessToken:session.access_token};
 }
 async function recordLeaderboardWin(){
  if(dateKey!==localDate)return;
@@ -73,11 +95,22 @@ async function recordLeaderboardWin(){
    if(displayName.length<2)displayName='لاعب';
    localStorage.setItem('mathvoroDisplayName',displayName);
   }
-  const userId=await ensureLeaderboardUser(displayName);
-  const {error}=await sb.from('player_wins').insert({user_id:userId,puzzle_date:dateKey,mode});
-  if(error&&error.code!=='23505')throw error;
+  const auth=await ensureLeaderboardUser(displayName);
+  const response=await fetch(SUPABASE_URL+'/rest/v1/player_wins',{
+   method:'POST',
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+auth.accessToken,'Content-Type':'application/json','Prefer':'return=minimal'},
+   body:JSON.stringify({user_id:auth.userId,puzzle_date:dateKey,mode})
+  });
+  if(!response.ok){
+   const detail=await response.text();
+   if(response.status!==409&&!detail.includes('23505'))throw new Error('حفظ الفوز: '+detail.slice(0,240));
+  }
+  leaderboardMessage('تم إرسال فوزك إلى المتصدرين. جارٍ تحديث القائمة...');
   await loadLeaderboard();
- }catch(error){console.error('Leaderboard win save failed:',error);msg('تعذر تسجيل الفوز في المتصدرين: '+(error.message||'خطأ غير معروف'))}
+ }catch(error){
+  console.error('Leaderboard win save failed:',error);
+  leaderboardMessage('تعذر تسجيل الفوز: '+(error.message||'خطأ غير معروف'));
+ }
 }
 window.mathvoroLeaderboard=function(modeName){
  leaderboardMode=modeName==='weekly'?'weekly':modeName==='all_time'?'all_time':'daily';
