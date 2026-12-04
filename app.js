@@ -72,14 +72,21 @@ async function recordLeaderboardWin(){
 }
 function setupLeaderboard(){
  if(window.supabase?.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
- $$('.leader-tab').forEach(button=>{
-  button.onclick=()=>{
-   leaderboardMode=button.dataset.board||'daily';
-   $$('.leader-tab').forEach(tab=>tab.classList.toggle('active',tab===button));
-   leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
-   loadLeaderboard();
-  };
- });
+ // Capture leaderboard clicks at document level so other handlers cannot swallow them.
+ document.addEventListener('click',event=>{
+  const button=event.target instanceof Element?event.target.closest('.leader-tab'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  leaderboardMode=button.dataset.board||'daily';
+  $('.leader-tab').forEach(tab=>{
+   const active=tab===button;
+   tab.classList.toggle('active',active);
+   tab.setAttribute('aria-selected',String(active));
+  });
+  leaderboardMessage('جارٍ تحميل '+(leaderboardMode==='daily'?'نتائج اليوم':leaderboardMode==='weekly'?'النتائج الأسبوعية':'النتائج الإجمالية')+'...');
+  loadLeaderboard();
+ },true);
  const refresh=$('#refreshLeaderboard');
  if(refresh)refresh.onclick=()=>loadLeaderboard();
  loadLeaderboard();
