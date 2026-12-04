@@ -132,11 +132,17 @@ function renderLeaderboard(rows){
   const points=Number(item.points)||0, wins=Number(item.wins)||0;
   const attempts=item.avg_attempts==null?'—':Number(item.avg_attempts).toFixed(1);
   const seconds=Number(item.avg_time_seconds)||0;
-  const time=seconds>=60?Math.floor(seconds/60)+' د '+String(seconds%60).padStart(2,'0')+' ث':seconds+' ث';
+  const locale=window.mathvoroLanguage||document.documentElement.lang||'ar';
+   const timeUnits={
+    ar:{min:'د',sec:'ث'},en:{min:'min',sec:'s'},es:{min:'min',sec:'s'},fr:{min:'min',sec:'s'},de:{min:'Min.',sec:'Sek.'},pt:{min:'min',sec:'s'},tr:{min:'dk',sec:'sn'},hi:{min:'मि.',sec:'से.',},id:{min:'mnt',sec:'dtk'},ja:{min:'分',sec:'秒'}
+   };
+   const unit=timeUnits[locale]||timeUnits.en;
+   const mins=Math.floor(seconds/60),secs=seconds%60;
+   const time=mins>0?mins+' '+unit.min+' '+String(secs).padStart(2,'0')+' '+unit.sec:seconds+' '+unit.sec;
   const metrics=[['النقاط',points,'points'],['الانتصارات',wins,''],['متوسط المحاولات',attempts,''],['متوسط الوقت',time,'']];
   metrics.forEach(([label,value,kind])=>{
    const metric=document.createElement('div');metric.className='leader-metric'+(kind?' '+kind:'');
-   const number=document.createElement('strong');number.textContent=value;
+   const number=document.createElement('strong');number.textContent=value;if(kind===''&&label==='متوسط الوقت'){number.dir='ltr';number.style.unicodeBidi='isolate';}
    const caption=document.createElement('span');caption.textContent=label;
    metric.append(number,caption);details.append(metric);
   });
