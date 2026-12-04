@@ -71,3 +71,19 @@ html:not([lang="ar"]) .content-wrap .lang-ar{display:none!important}html:not([la
 
 /* Override legacy English-only guide fallback now that all locales have full guide translations. */
 html[lang]:not([lang="ar"]) .content-wrap .lang-ar{display:grid!important}html[lang]:not([lang="ar"]) .content-wrap .lang-en{display:none!important}
+
+
+/* Daily rewards and achievements */
+.extras-shell{max-width:760px;margin:-38px auto 65px;padding:0 0}
+.daily-reward-card,.achievements-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.daily-reward-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.daily-reward-copy{flex:1;min-width:170px}.daily-reward-copy h2,.achievements-heading h2{margin:0;font-size:22px}.daily-reward-copy p:last-child{margin:5px 0 0;color:var(--muted);font-size:13px}
+.daily-reward-stars{text-align:center;min-width:66px}.daily-reward-stars strong{display:block;font:700 25px Space Grotesk;color:var(--green)}.daily-reward-stars span{font-size:11px;color:var(--muted)}
+#claimDailyReward{white-space:nowrap}#claimDailyReward:disabled{opacity:.65;cursor:default;background:#71808a}.achievements-heading{margin-bottom:16px}
+.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.achievement-card{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#f7f9f7;min-width:0}
+.achievement-card.unlocked{background:#edf8f2;border-color:#b9dfcb}
+.achievement-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#e8eeeb;font-size:22px;filter:grayscale(1);opacity:.65}
+.achievement-card.unlocked .achievement-icon{filter:none;opacity:1;background:#d8f0e3}
+.achievement-copy{min-width:0;display:grid;gap:2px}.achievement-copy strong{font-size:13px}.achievement-copy span{font-size:11px;color:var(--muted);line-height:1.4}.achievement-copy small{font-size:10px;color:var(--green);font-weight:700}
+@media(max-width:800px){.extras-shell{margin:0 14px 50px}.daily-reward-card,.achievements-panel{padding:17px}.daily-reward-card{gap:12px}.daily-reward-card #claimDailyReward{width:100%}.achievement-list{grid-template-columns:1fr}}
