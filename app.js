@@ -110,7 +110,7 @@ window.mathvoroEditProfile=async function(){
   leaderboardMessage('تعذر تحديث الاسم: '+(error.message||'خطأ غير معروف'));
  }
 };
-async function recordLeaderboardWin(){
+async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
  if(dateKey!==localDate)return;
  try{
   let displayName=localStorage.getItem('mathvoroDisplayName');
