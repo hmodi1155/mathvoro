@@ -127,7 +127,7 @@ function renderLeaderboard(rows){
  rows.forEach((item,index)=>{
   const rowEl=document.createElement('div');rowEl.className='leader-row';
   const rank=document.createElement('span');rank.className='leader-rank';rank.textContent=item.rank??index+1;
-  const name=document.createElement('span');name.className='leader-name';name.textContent=item.display_name||'لاعب';
+  const name=document.createElement('span');name.className='leader-name';name.textContent=item.display_name||(window.mathvoroTranslate?window.mathvoroTranslate('لاعب',window.mathvoroLanguage||'en'):'Player');
   const details=document.createElement('div');details.className='leader-metrics';
   const points=Number(item.points)||0, wins=Number(item.wins)||0;
   const attempts=item.avg_attempts==null?'—':Number(item.avg_attempts).toFixed(1);
@@ -139,11 +139,11 @@ function renderLeaderboard(rows){
    const unit=timeUnits[locale]||timeUnits.en;
    const mins=Math.floor(seconds/60),secs=seconds%60;
    const time=mins>0?mins+' '+unit.min+' '+String(secs).padStart(2,'0')+' '+unit.sec:seconds+' '+unit.sec;
-  const metrics=[['النقاط',points,'points'],['الانتصارات',wins,''],['متوسط المحاولات',attempts,''],['متوسط الوقت',time,'']];
+  const translate=window.mathvoroTranslate||((value)=>value);const metrics=[['النقاط',points,'points'],['الانتصارات',wins,''],['متوسط المحاولات',attempts,''],['متوسط الوقت',time,'']];
   metrics.forEach(([label,value,kind])=>{
    const metric=document.createElement('div');metric.className='leader-metric'+(kind?' '+kind:'');
    const number=document.createElement('strong');number.textContent=value;if(kind===''&&label==='متوسط الوقت'){number.dir='ltr';number.style.unicodeBidi='isolate';}
-   const caption=document.createElement('span');caption.textContent=label;
+   const caption=document.createElement('span');caption.textContent=translate(label,locale);
    metric.append(number,caption);details.append(metric);
   });
   rowEl.append(rank,name,details);list.append(rowEl);
@@ -272,7 +272,7 @@ function renderPlayerProfile(){
  const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
  if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
  const playerCode=session?.user?.id?session.user.id.slice(0,8).toUpperCase():(localStorage.getItem('mathvoroPlayerCode')||readPlayerCookie('mv_player_code')||'');
- if(idEl)idEl.innerHTML=playerCode?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+playerCode+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
+ if(idEl){const locale=window.mathvoroLanguage||document.documentElement.lang||'ar';const translate=window.mathvoroTranslate||((value)=>value);idEl.innerHTML=playerCode?translate('رمز اللاعب:',locale)+'<br><span class="player-code" dir="ltr">'+playerCode+'</span>':translate('سيظهر رمز اللاعب بعد تسجيل أول فوز',locale)}
  if(winsEl)winsEl.textContent=String(profileRemoteWins===null?(state.wins||0):profileRemoteWins);
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
 }
