@@ -68,3 +68,6 @@ html:not([lang="ar"]) .content-wrap .lang-ar{display:none!important}html:not([la
 
 /* The Arabic guide is the translation source for every locale; i18n.js translates its text nodes. */
 .content-wrap .lang-ar{display:grid!important}.content-wrap .lang-en{display:none!important}
+
+/* Override legacy English-only guide fallback now that all locales have full guide translations. */
+html[lang]:not([lang="ar"]) .content-wrap .lang-ar{display:grid!important}html[lang]:not([lang="ar"]) .content-wrap .lang-en{display:none!important}
