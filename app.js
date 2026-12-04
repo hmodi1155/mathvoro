@@ -10,7 +10,7 @@ function chooseTarget(){const list=equations[mode]; return list[hash(dateKey+mod
 function gameKey(){return dateKey+mode+(state.practice?'p':'')}
 function sharePattern(){const saved=state.games[gameKey()];const guesses=saved?.guesses||[];return guesses.map(g=>feedback(g).map(x=>x==='correct'?'🟩':x==='present'?'🟨':'⬛').join('')).join('\n')}
 function validEquation(s){if(!s.includes('=')||s.indexOf('=')!==s.lastIndexOf('=')||!/^[0-9+\-*/=]+$/.test(s))return false; const [a,b]=s.split('=');if(!a||!b||!/^[0-9]+$/.test(b)||/[+\-*/]$/.test(a)||/^[+*/]/.test(a))return false; try{return Function('return '+a)()===Number(b)&&Number.isFinite(Function('return '+a)())}catch{return false}}
-function init(){if(state.practice){const list=equations[mode],choices=list.filter(item=>item!==target),pool=choices.length?choices:list;target=pool[Math.floor(Math.random()*pool.length)]}else{target=chooseTarget()} const key=gameKey(); let saved=state.games[key]; if(saved?.guesses?.some(g=>g.length!==target.length)){delete state.games[key];localStorage.setItem('cipherState',JSON.stringify(state));saved=null;} row=saved?.row||0; over=!!saved?.over; $('#board').innerHTML=''; for(let r=0;r<6;r++){const el=document.createElement('div');el.className='row';el.style.gridTemplateColumns=`repeat(${target.length},1fr)`;for(let i=0;i<target.length;i++){const t=document.createElement('div');t.className='tile';t.dataset.r=r;t.dataset.i=i;el.append(t)}$('#board').append(el)}; renderKeypad(); updateStats(); if(saved?.guesses) saved.guesses.forEach((g,i)=>paint(g,i)); $('#attemptLabel').textContent=`المحاولة ${Math.min(row+1,6)} من 6`;}
+function init(){if(state.practice){const list=equations[mode],choices=list.filter(item=>item!==target),pool=choices.length?choices:list;target=pool[Math.floor(Math.random()*pool.length)]}else{target=chooseTarget()} const key=gameKey(); let saved=state.games[key]; if(saved?.guesses?.some(g=>g.length!==target.length)){delete state.games[key];localStorage.setItem('cipherState',JSON.stringify(state));saved=null;} if(!state.practice){if(!saved){saved={guesses:[],row:0,over:false,startedAt:Date.now()};state.games[key]=saved}else if(!saved.startedAt){saved.startedAt=Date.now();state.games[key]=saved}localStorage.setItem('cipherState',JSON.stringify(state))} row=saved?.row||0; over=!!saved?.over; $('#board').innerHTML=''; for(let r=0;r<6;r++){const el=document.createElement('div');el.className='row';el.style.gridTemplateColumns=`repeat(${target.length},1fr)`;for(let i=0;i<target.length;i++){const t=document.createElement('div');t.className='tile';t.dataset.r=r;t.dataset.i=i;el.append(t)}$('#board').append(el)}; renderKeypad(); updateStats(); if(saved?.guesses) saved.guesses.forEach((g,i)=>paint(g,i)); $('#attemptLabel').textContent=`المحاولة ${Math.min(row+1,6)} من 6`;}
 function renderKeypad(){const keys=['1','2','3','4','5','6','7','8','9','0','+','-','*','/','='];$('#keypad').innerHTML=keys.map(k=>`<button class="key" data-key="${k}">${k}</button>`).join('')+`<button class="key wide" data-key="back">⌫</button><button class="key wide" data-key="enter">إرسال</button>`;$$('.key').forEach(b=>b.onclick=()=>press(b.dataset.key))}
 function press(k){if(over)return;if(k==='back'){guess=guess.slice(0,-1)}else if(k==='enter'){submit();return}else if(guess.length<target.length)guess+=k;syncCurrent()}
 function syncCurrent(){const tiles=$$('.tile').filter(t=>+t.dataset.r===row);tiles.forEach((t,i)=>{t.textContent=guess[i]||'';t.classList.toggle('filled',!!guess[i])})}
@@ -98,16 +98,21 @@ function renderLeaderboard(rows){
   const rowEl=document.createElement('div');rowEl.className='leader-row';
   const rank=document.createElement('span');rank.className='leader-rank';rank.textContent=item.rank??index+1;
   const name=document.createElement('span');name.className='leader-name';name.textContent=item.display_name||'لاعب';
-  const wins=document.createElement('span');wins.className='leader-wins';wins.textContent=(item.wins??0)+' انتصار';
-  rowEl.append(rank,name,wins);list.append(rowEl);
+  const details=document.createElement('span');details.className='leader-wins';
+  const points=Number(item.points)||0, wins=Number(item.wins)||0;
+  const attempts=item.avg_attempts==null?'—':Number(item.avg_attempts).toFixed(1);
+  const seconds=Number(item.avg_time_seconds)||0;
+  const time=seconds>=60?Math.floor(seconds/60)+' د '+(seconds%60)+' ث':seconds+' ث';
+  details.textContent=points+' نقطة · '+wins+' انتصار · '+attempts+' محاولات · '+time;
+  rowEl.append(rank,name,details);list.append(rowEl);
  });
 }
 async function loadLeaderboard(){
- const viewName=leaderboardMode==='all_time'?'leaderboard_all_time':leaderboardMode==='weekly'?'leaderboard_weekly':'leaderboard_daily';
+ const viewName=leaderboardMode==='all_time'?'leaderboard_all_time_v2':leaderboardMode==='weekly'?'leaderboard_weekly_v2':'leaderboard_daily_v2';
  leaderboardMessage('جارٍ تحميل المتصدرين...');
  let timer;
  try{
-  const url=SUPABASE_URL+'/rest/v1/'+viewName+'?select=display_name,wins&order=wins.desc&limit=10';
+  const url=SUPABASE_URL+'/rest/v1/'+viewName+'?select=display_name,wins,points,avg_attempts,avg_time_seconds&order=points.desc,wins.desc,avg_time_seconds.asc&limit=10';
   const request=fetch(url,{method:'GET',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Accept':'application/json'}});
   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('انتهت مهلة الاتصال بعد 10 ثوانٍ')),10000)});
   const response=await Promise.race([request,timeout]);
@@ -246,7 +251,7 @@ window.mathvoroEditProfile=async function(){
   leaderboardMessage('تعذر تحديث الاسم: '+(error.message||'خطأ غير معروف'));
  }
 };
-async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
+async function recordLeaderboardWin(winMode=mode,winDate=dateKey,attempts=6,elapsedSeconds=0,points=0){
  if(winDate!==localDate)return;
  try{
   let displayName=await restoreLeaderboardName();
@@ -262,7 +267,7 @@ async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
   const response=await fetch(SUPABASE_URL+'/rest/v1/player_wins',{
    method:'POST',
    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+auth.accessToken,'Content-Type':'application/json','Prefer':'return=minimal'},
-   body:JSON.stringify({user_id:auth.userId,puzzle_date:winDate,mode:winMode})
+   body:JSON.stringify({user_id:auth.userId,puzzle_date:winDate,mode:winMode,attempts,elapsed_seconds:elapsedSeconds,points})
   });
   if(!response.ok){
    const detail=await response.text();
@@ -291,7 +296,10 @@ window.mathvoroSyncDailyWin=async function(){
   tab.setAttribute('aria-selected',String(active));
  });
  leaderboardMessage('جارٍ مزامنة فوزك اليومي مع المتصدرين...');
- await recordLeaderboardWin('daily',localDate);
+ const attempts=dailyGame.guesses.length;
+ const elapsedSeconds=Math.max(0,Math.floor((Date.now()-(dailyGame.startedAt||Date.now()))/1000));
+ const points=Math.max(10,100-Math.max(0,attempts-1)*10-Math.min(30,Math.floor(elapsedSeconds/10)));
+ await recordLeaderboardWin('daily',localDate,attempts,elapsedSeconds,points);
 };
 
 window.mathvoroLeaderboard=function(modeName){
@@ -326,7 +334,7 @@ async function setupLeaderboard(){
  }
 }
 
-function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}if(solved)recordLeaderboardWin();else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
+function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();const previous=state.games[key]||{};state.games[key]={...previous,guesses:[...(previous.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++;const elapsedSeconds=Math.max(0,Math.floor((Date.now()-(previous.startedAt||Date.now()))/1000));const attempts=row;const points=Math.max(10,100-Math.max(0,attempts-1)*10-Math.min(30,Math.floor(elapsedSeconds/10)));recordLeaderboardWin(mode,dateKey,attempts,elapsedSeconds,points)}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Copy failed');return true}
 function msg(t){$('#message').textContent=t;setTimeout(()=>$('#message').textContent='',2800)}
 function save(){localStorage.setItem('cipherState',JSON.stringify(state));saveNamedPlayerStats(localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName'));updateStats()}
