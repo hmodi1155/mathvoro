@@ -1030,4 +1030,4 @@ window.addEventListener('load',restoreLocalPlayerProfile);
 window.addEventListener('pageshow',restoreLocalPlayerProfile);
 restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>{console.warn('Player profile startup restore failed:',error);restoreLocalPlayerProfile()});
 setupLeaderboard();loadChallengeLeaderboard();
-window.mathvoroRefreshLocalizedUI=function(){renderKeypad();renderPlayerProfile();renderMathVoroExtras();loadLeaderboard();};
+window.mathvoroRefreshLocalizedUI=function(){renderKeypad();renderPlayerProfile();renderMathVoroExtras();renderMathVoroProgress();loadLeaderboard();};
