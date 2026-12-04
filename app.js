@@ -448,3 +448,4 @@ window.addEventListener('load',restoreLocalPlayerProfile);
 window.addEventListener('pageshow',restoreLocalPlayerProfile);
 restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>{console.warn('Player profile startup restore failed:',error);restoreLocalPlayerProfile()});
 setupLeaderboard();loadChallengeLeaderboard();
+window.mathvoroRefreshLocalizedUI=function(){renderPlayerProfile();loadLeaderboard();};
