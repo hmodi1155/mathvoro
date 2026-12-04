@@ -22,6 +22,18 @@ const SUPABASE_URL='https://ugnjnsgtssecwgrjnzor.supabase.co';
 const SUPABASE_KEY='sb_publishable_U_Z_rSMxFKZeBzWAWVVBqQ_BnmCrJKl';
 let sb=null, leaderboardMode='daily', profileRemoteWins=null;
 
+// First-party cookie fallback for browsers that fail to retain Web Storage.
+function writePlayerCookie(key,value){
+ try{document.cookie=key+'='+encodeURIComponent(value)+'; Max-Age=31536000; Path=/; SameSite=Lax; Secure'}catch{}
+}
+function readPlayerCookie(key){
+ try{const item=document.cookie.split('; ').find(part=>part.startsWith(key+'='));return item?decodeURIComponent(item.slice(key.length+1)):''}catch{return ''}
+}
+function persistPlayerIdentity(session,name){
+ if(session?.refresh_token)writePlayerCookie('mv_refresh',session.refresh_token);
+ if(session?.user?.id)writePlayerCookie('mv_player_code',session.user.id.slice(0,8).toUpperCase());
+ if(name)writePlayerCookie('mv_player_name',name);
+}
 // Durable backup for the player's anonymous Supabase session.
 function savePlayerSessionBackup(session){
  return new Promise((resolve,reject)=>{
@@ -90,6 +102,7 @@ async function getLeaderboardSession(){
  let session=null;
  try{session=JSON.parse(localStorage.getItem(key)||'null')}catch{}
  if(!session)session=await readPlayerSessionBackup();
+ if(!session){const refreshToken=readPlayerCookie('mv_refresh');if(refreshToken)session={refresh_token:refreshToken};}
  if(session?.access_token&&session?.refresh_token&&session.expires_at>Date.now()/1000+60)return session;
  if(session?.refresh_token){
   const refreshed=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
@@ -98,6 +111,7 @@ async function getLeaderboardSession(){
    data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
    localStorage.setItem(key,JSON.stringify(data));
    await savePlayerSessionBackup(data);
+   persistPlayerIdentity(data,localStorage.getItem('mathvoroDisplayName')||'');
    localStorage.setItem('mathvoroPlayerCode',data.user.id.slice(0,8).toUpperCase());
    return data;
   }
@@ -110,6 +124,7 @@ async function getLeaderboardSession(){
  data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
  localStorage.setItem(key,JSON.stringify(data));
  await savePlayerSessionBackup(data);
+ persistPlayerIdentity(data,localStorage.getItem('mathvoroDisplayName')||'');
  return data;
 }
 async function ensureLeaderboardUser(displayName){
@@ -121,6 +136,7 @@ async function ensureLeaderboardUser(displayName){
  });
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
  localStorage.setItem('mathvoroDisplayName',displayName);
+ persistPlayerIdentity(session,displayName);
  localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
  try{
   await fetch(SUPABASE_URL+'/auth/v1/user',{
@@ -132,16 +148,19 @@ async function ensureLeaderboardUser(displayName){
  return {userId:session.user.id,accessToken:session.access_token};
 }
 async function restoreLeaderboardName(){
- let localName=localStorage.getItem('mathvoroDisplayName')||'';
+ let localName=localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||'';
  try{
   let savedSession=null;
   try{savedSession=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
   if(!savedSession)savedSession=await readPlayerSessionBackup();
+  if(!savedSession){const refreshToken=readPlayerCookie('mv_refresh');if(refreshToken)savedSession={refresh_token:refreshToken};}
   if(!savedSession){renderPlayerProfile();return localName;}
+  if(savedSession.refresh_token&&!savedSession.access_token){const restored=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:savedSession.refresh_token})});if(!restored.ok)throw new Error('تعذر استعادة جلسة اللاعب من النسخة الاحتياطية.');savedSession=await restored.json();savedSession.expires_at=Math.floor(Date.now()/1000)+(savedSession.expires_in||3600);}
   localStorage.setItem('mathvoroAuthSession',JSON.stringify(savedSession));
   const session=await getLeaderboardSession();
   localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
   await savePlayerSessionBackup(session);
+  persistPlayerIdentity(session,localName);
   const metadataName=session.user.user_metadata?.display_name;
   if(!localName&&typeof metadataName==='string'&&metadataName.trim())localName=metadataName.trim();
   if(!localName){
@@ -155,6 +174,7 @@ async function restoreLeaderboardName(){
   }
   if(localName){
    localStorage.setItem('mathvoroDisplayName',localName);
+   persistPlayerIdentity(session,localName);
    try{await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({data:{display_name:localName}})})}catch{}
   }
   const winsResponse=await fetch(SUPABASE_URL+'/rest/v1/player_wins?select=user_id&user_id=eq.'+encodeURIComponent(session.user.id),{
@@ -172,12 +192,12 @@ async function restoreLeaderboardName(){
  return '';
 }
 function renderPlayerProfile(){
- const name=localStorage.getItem('mathvoroDisplayName');
+ const name=localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name');
  let session=null;
  try{session=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
  const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
  if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
- const playerCode=session?.user?.id?session.user.id.slice(0,8).toUpperCase():(localStorage.getItem('mathvoroPlayerCode')||'');
+ const playerCode=session?.user?.id?session.user.id.slice(0,8).toUpperCase():(localStorage.getItem('mathvoroPlayerCode')||readPlayerCookie('mv_player_code')||'');
  if(idEl)idEl.innerHTML=playerCode?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+playerCode+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
  if(winsEl)winsEl.textContent=String(profileRemoteWins===null?(state.wins||0):profileRemoteWins);
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
