@@ -20,7 +20,7 @@ function paint(g,r){const f=feedback(g);[...g].forEach((c,i)=>{$(`.tile[data-r="
 /* Supabase leaderboard */
 const SUPABASE_URL='https://ugnjnsgtssecwgrjnzor.supabase.co';
 const SUPABASE_KEY='sb_publishable_U_Z_rSMxFKZeBzWAWVVBqQ_BnmCrJKl';
-let sb=null, leaderboardMode='daily';
+let sb=null, leaderboardMode='daily', profileRemoteWins=null;
 function leaderboardMessage(text){const el=$('#leaderboardStatus');if(el)el.textContent=text}
 function renderLeaderboard(rows){
  const list=$('#leaderboardList');if(!list)return;list.innerHTML='';
@@ -98,30 +98,33 @@ async function ensureLeaderboardUser(displayName){
  return {userId:session.user.id,accessToken:session.access_token};
 }
 async function restoreLeaderboardName(){
- const localName=localStorage.getItem('mathvoroDisplayName');
- if(localName)return localName;
- if(!localStorage.getItem('mathvoroAuthSession'))return '';
+ let localName=localStorage.getItem('mathvoroDisplayName')||'';
+ if(!localStorage.getItem('mathvoroAuthSession')){renderPlayerProfile();return localName;}
  try{
   const session=await getLeaderboardSession();
   localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
   const metadataName=session.user.user_metadata?.display_name;
-  if(typeof metadataName==='string'&&metadataName.trim()){
-   localStorage.setItem('mathvoroDisplayName',metadataName.trim());
-   renderPlayerProfile();
-   return metadataName.trim();
+  if(!localName&&typeof metadataName==='string'&&metadataName.trim())localName=metadataName.trim();
+  if(!localName){
+   const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?select=display_name&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{
+    method:'GET',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
+   });
+   if(!response.ok)throw new Error('تعذر قراءة ملف اللاعب من قاعدة البيانات (HTTP '+response.status+').');
+   const rows=await response.json();
+   const savedName=rows?.[0]?.display_name;
+   if(typeof savedName==='string'&&savedName.trim())localName=savedName.trim();
   }
-  const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?select=display_name&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{
-   method:'GET',
-   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
+  if(localName){
+   localStorage.setItem('mathvoroDisplayName',localName);
+   try{await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({data:{display_name:localName}})})}catch{}
+  }
+  const winsResponse=await fetch(SUPABASE_URL+'/rest/v1/player_wins?select=user_id&user_id=eq.'+encodeURIComponent(session.user.id),{
+   method:'HEAD',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Prefer':'count=exact','Range':'0-0'}
   });
-  if(!response.ok)throw new Error('تعذر قراءة ملف اللاعب من قاعدة البيانات (HTTP '+response.status+'). قد تحتاج صلاحية قراءة ملفك الشخصي.');
-  const rows=await response.json();
-  const savedName=rows?.[0]?.display_name;
-  if(typeof savedName==='string'&&savedName.trim()){
-   localStorage.setItem('mathvoroDisplayName',savedName.trim());
-   try{await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({data:{display_name:savedName.trim()}})})}catch{}
-   renderPlayerProfile();
-   return savedName.trim();
+  if(winsResponse.ok){
+   const range=winsResponse.headers.get('content-range')||'';
+   const total=range.split('/')[1];
+   if(total&&total!=='*')profileRemoteWins=Number(total)||0;
   }
  }catch(error){
   console.warn('Could not restore leaderboard name:',error);
@@ -137,7 +140,7 @@ function renderPlayerProfile(){
  if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
  const playerCode=session?.user?.id?session.user.id.slice(0,8).toUpperCase():(localStorage.getItem('mathvoroPlayerCode')||'');
  if(idEl)idEl.innerHTML=playerCode?'رمز اللاعب:<br><span class="player-code" dir="ltr">'+playerCode+'</span>':'سيظهر رمز اللاعب بعد تسجيل أول فوز';
- if(winsEl)winsEl.textContent=String(state.wins||0);
+ if(winsEl)winsEl.textContent=String(profileRemoteWins===null?(state.wins||0):profileRemoteWins);
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
 }
 window.mathvoroEditProfile=async function(){
@@ -246,5 +249,5 @@ const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',nav
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
 renderPlayerProfile();
-restoreLeaderboardName();
+restoreLeaderboardName().then(()=>renderPlayerProfile());
 setupLeaderboard();
