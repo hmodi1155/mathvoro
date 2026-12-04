@@ -102,3 +102,12 @@ html[lang]:not([lang="ar"]) .content-wrap .lang-ar{display:grid!important}html[l
 .content-wrap .lang-en{display:none!important}
 html[lang="en"] .content-wrap .lang-ar{display:none!important}
 html[lang="en"] .content-wrap .lang-en{display:grid!important}
+
+
+/* FINAL LOCALE VISIBILITY FIX */
+html[lang="ar"] .content-wrap .lang-ar{display:grid!important}
+html[lang="ar"] .content-wrap .lang-en{display:none!important}
+html[lang="en"] .content-wrap .lang-ar{display:none!important}
+html[lang="en"] .content-wrap .lang-en{display:grid!important}
+html[lang]:not([lang="ar"]):not([lang="en"]) .content-wrap .lang-ar{display:none!important}
+html[lang]:not([lang="ar"]):not([lang="en"]) .content-wrap .lang-en{display:grid!important}
