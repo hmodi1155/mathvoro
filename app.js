@@ -85,6 +85,25 @@ async function ensureLeaderboardUser(displayName){
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
  return {userId:session.user.id,accessToken:session.access_token};
 }
+async function restoreLeaderboardName(){
+ if(localStorage.getItem('mathvoroDisplayName'))return localStorage.getItem('mathvoroDisplayName');
+ try{
+  const session=await getLeaderboardSession();
+  const response=await fetch(SUPABASE_URL+'/rest/v1/player_profiles?select=display_name&user_id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{
+   method:'GET',
+   headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
+  });
+  if(!response.ok)return '';
+  const rows=await response.json();
+  const savedName=rows?.[0]?.display_name;
+  if(typeof savedName==='string'&&savedName.trim()){
+   localStorage.setItem('mathvoroDisplayName',savedName.trim());
+   renderPlayerProfile();
+   return savedName.trim();
+  }
+ }catch(error){console.warn('Could not restore leaderboard name:',error)}
+ return '';
+}
 function renderPlayerProfile(){
  const name=localStorage.getItem('mathvoroDisplayName');
  let session=null;
@@ -113,7 +132,7 @@ window.mathvoroEditProfile=async function(){
 async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
  if(winDate!==localDate)return;
  try{
-  let displayName=localStorage.getItem('mathvoroDisplayName');
+  let displayName=await restoreLeaderboardName();
   if(!displayName){
    displayName=prompt('اختر اسمًا يظهر في قائمة المتصدرين (من 2 إلى 20 حرفًا):')||'لاعب';
    displayName=displayName.trim().slice(0,20);
@@ -201,4 +220,5 @@ const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',nav
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
 renderPlayerProfile();
+restoreLeaderboardName();
 setupLeaderboard();
