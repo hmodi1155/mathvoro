@@ -534,6 +534,6 @@ window.addEventListener('load',restoreLocalPlayerProfile);
 window.addEventListener('pageshow',restoreLocalPlayerProfile);
 restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>{console.warn('Player profile startup restore failed:',error);restoreLocalPlayerProfile()});
 setupLeaderboard();loadChallengeLeaderboard();
-window.mathvoroRefreshLocalizedUI=function(){renderKeypad();renderPlayerProfile();renderMathVoroExtras();renderMathVoroProgress();loadLeaderboard();};
+window.mathvoroRefreshLocalizedUI=function(){lang=window.mathvoroLanguage||document.documentElement.lang||'ar';renderKeypad();renderPlayerProfile();renderMathVoroExtras();renderMathVoroProgress();loadLeaderboard();};
 // Re-apply the selected locale after the game has rendered its dynamic interface.
 if(window.mathvoroSetLanguage)window.mathvoroSetLanguage(window.mathvoroLanguage||document.documentElement.lang||'ar');
