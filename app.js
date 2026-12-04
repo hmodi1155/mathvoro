@@ -23,4 +23,4 @@ window.onkeydown=e=>{if(e.key==='Enter')press('enter');else if(e.key==='Backspac
 $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie').remove()};if(localStorage.getItem('cookieOk'))$('#cookie').remove();
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
-init();
+init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
