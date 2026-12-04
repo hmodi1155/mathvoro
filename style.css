@@ -46,3 +46,5 @@
 .challenge-rank-stats span{padding:5px 8px;border-radius:7px;background:#f3f6f4;color:var(--muted);font-size:11px}
 .challenge-rank-total{color:var(--green);white-space:nowrap;font-size:14px}
 @media(max-width:720px){.challenge-leaderboard{margin:25px 14px 55px;padding:17px}.challenge-board-heading h2{font-size:19px}.challenge-rank-row{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:10px}.challenge-rank-stats{grid-column:2/-1;grid-row:2}.challenge-rank-total{grid-column:3;grid-row:1}}
+
+.challenge-points-feedback{min-height:20px;margin:7px 0 0;color:var(--green);font-size:12px;font-weight:700}
