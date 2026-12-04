@@ -21,12 +21,12 @@
 <section class="leaderboard-shell" id="leaderboard">
   <div class="leaderboard-heading">
     <div><p class="eyebrow">MATHVORO COMMUNITY</p><h2 data-i18n="leaderboardTitle">المتصدرون</h2><p class="leaderboard-copy" data-i18n="leaderboardCopy">نافس اللاعبين واجمع الانتصارات</p></div>
-    <button class="secondary" id="refreshLeaderboard" type="button">تحديث</button>
+    <button class="secondary" id="refreshLeaderboard" type="button" onclick="window.mathvoroLeaderboardRefresh()">تحديث</button>
   </div>
   <div class="leaderboard-tabs" role="tablist" aria-label="تصنيف المتصدرين">
-    <button class="leader-tab active" data-board="daily" type="button">اليوم</button>
-    <button class="leader-tab" data-board="weekly" type="button">الأسبوع</button>
-    <button class="leader-tab" data-board="all_time" type="button">الإجمالي</button>
+    <button class="leader-tab active" data-board="daily" type="button" onclick="window.mathvoroLeaderboard('daily')">اليوم</button>
+    <button class="leader-tab" data-board="weekly" type="button" onclick="window.mathvoroLeaderboard('weekly')">الأسبوع</button>
+    <button class="leader-tab" data-board="all_time" type="button" onclick="window.mathvoroLeaderboard('all_time')">الإجمالي</button>
   </div>
   <p class="leaderboard-status" id="leaderboardStatus" aria-live="polite">جارٍ تحميل المتصدرين...</p>
   <div class="leaderboard-list" id="leaderboardList"></div>
