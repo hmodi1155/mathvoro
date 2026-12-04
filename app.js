@@ -13,7 +13,7 @@ function press(k){if(over)return;if(k==='back'){guess=guess.slice(0,-1)}else if(
 function syncCurrent(){const tiles=$$('.tile').filter(t=>+t.dataset.r===row);tiles.forEach((t,i)=>{t.textContent=guess[i]||'';t.classList.toggle('filled',!!guess[i])})}
 function feedback(g){let out=Array(g.length).fill('absent'), counts={};[...target].forEach(c=>counts[c]=(counts[c]||0)+1);[...g].forEach((c,i)=>{if(c===target[i]){out[i]='correct';counts[c]--}});[...g].forEach((c,i)=>{if(out[i]==='absent'&&counts[c]>0){out[i]='present';counts[c]--}});return out}
 function paint(g,r){const f=feedback(g);[...g].forEach((c,i)=>{$(`.tile[data-r="${r}"][data-i="${i}"]`).textContent=c;setTimeout(()=>{const t=$(`.tile[data-r="${r}"][data-i="${i}"]`);t.classList.add(f[i]);const k=$(`.key[data-key="${CSS.escape(c)}"]`);if(k&&!k.classList.contains('correct'))k.classList.add(f[i])},i*35)})}
-function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(solved&&!state.practice&&dateKey===localDate){window.recordMathVoroWin?.(mode,dateKey);}if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
+function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Copy failed');return true}
 function msg(t){$('#message').textContent=t;setTimeout(()=>$('#message').textContent='',2800)}
 function save(){localStorage.setItem('cipherState',JSON.stringify(state));updateStats()}
@@ -25,71 +25,3 @@ $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie'
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
-
-// MathVoro online leaderboard (Supabase)
-const MATHVORO_SUPABASE_URL='https://ugnjnsgtssecwgrjnzor.supabase.co';
-const MATHVORO_SUPABASE_KEY='sb_publishable_U_Z_rSMxFKZeBzWAWVVBqQ_BnmCrJKl';
-let mvClient=null, mvUser=null, mvName='';
-async function initMathVoroLeaderboard(){
-  const status=document.getElementById('leaderboardStatus');
-  try{
-    if(!window.supabase?.createClient) throw new Error('Supabase library unavailable');
-    mvClient=window.supabase.createClient(MATHVORO_SUPABASE_URL,MATHVORO_SUPABASE_KEY);
-    const {data:{session}}=await mvClient.auth.getSession();
-    if(session){mvUser=session.user;}
-    else {const {data,error}=await mvClient.auth.signInAnonymously();if(error)throw error;mvUser=data.user;}
-    const {data:profile,error:profileError}=await mvClient.from('player_profiles').select('display_name').eq('user_id',mvUser.id).maybeSingle();
-    if(profileError)throw profileError;
-    if(profile?.display_name){mvName=profile.display_name;}
-    else {await askMathVoroName();}
-    if(status)status.textContent=mvName?'مسجل باسم '+mvName:'يمكنك اختيار اسمك';
-    await loadMathVoroLeaderboards();
-  }catch(error){
-    console.error('MathVoro leaderboard:',error);
-    if(status)status.textContent='تعذر الاتصال بقائمة المتصدرين حاليًا';
-  }
-}
-async function askMathVoroName(){
-  const entered=prompt('اختر اسمًا يظهر في قائمة المتصدرين (2 إلى 20 حرفًا):');
-  if(!entered){const el=document.getElementById('leaderboardStatus');if(el)el.textContent='اختر اسمًا للمشاركة في الترتيب';return;}
-  const name=entered.trim().replace(/\s+/g,' ');
-  if(name.length<2||name.length>20){alert('الاسم يجب أن يكون بين حرفين و20 حرفًا.');return askMathVoroName();}
-  const {error}=await mvClient.from('player_profiles').upsert({user_id:mvUser.id,display_name:name},{onConflict:'user_id'});
-  if(error)throw error;
-  mvName=name;
-  const el=document.getElementById('leaderboardStatus');if(el)el.textContent='مسجل باسم '+mvName;
-}
-window.recordMathVoroWin=async function(winMode,winDate){
-  if(!mvClient||!mvUser||!mvName)return;
-  const {error}=await mvClient.from('player_wins').insert({user_id:mvUser.id,puzzle_date:winDate,mode:winMode});
-  if(error&&error.code!=='23505')console.error('Could not record MathVoro win:',error);
-  await loadMathVoroLeaderboards();
-};
-async function loadMathVoroLeaderboards(){
-  if(!mvClient)return;
-  const tabs=[['daily','leaderboard_daily'],['weekly','leaderboard_weekly'],['all','leaderboard_all_time']];
-  for(const [key,view] of tabs){
-    const list=document.getElementById('leaders-'+key);if(!list)continue;
-    list.replaceChildren();
-    const {data,error}=await mvClient.from(view).select('display_name,wins').order('wins',{ascending:false}).limit(10);
-    if(error){list.textContent='تعذر تحميل النتائج';continue;}
-    if(!data?.length){list.textContent='لا توجد نتائج بعد';continue;}
-    data.forEach((player,index)=>{
-      const item=document.createElement('li');
-      const name=document.createElement('span');name.textContent=player.display_name;
-      const wins=document.createElement('b');wins.textContent=player.wins+' فوز';
-      const rank=document.createElement('strong');rank.textContent='#'+(index+1);
-      item.append(rank,name,wins);list.append(item);
-    });
-  }
-}
-document.getElementById('leaderboardName')?.addEventListener('click',async()=>{
-  if(!mvClient||!mvUser)return;
-  try{await askMathVoroName();}catch(e){console.error(e);alert('تعذر حفظ الاسم. حاول مرة أخرى.');}
-});
-document.getElementById('leaderboardRefresh')?.addEventListener('click',loadMathVoroLeaderboards);
-document.querySelectorAll('[data-leaderboard-tab]').forEach(button=>button.addEventListener('click',()=>{
-  document.querySelectorAll('[data-leaderboard-tab]').forEach(b=>b.classList.toggle('active',b===button));
-  document.querySelectorAll('.leaderboard-list').forEach(list=>list.hidden=list.id!=='leaders-'+button.dataset.leaderboardTab);
-}));
-initMathVoroLeaderboard();
