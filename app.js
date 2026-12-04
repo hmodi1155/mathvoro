@@ -64,6 +64,11 @@ function readPlayerSessionBackup(){
   }catch{resolve(null)}
  });
 }
+const LAST_PLAYER_KEY='mathvoro_last_player';
+function playerStatsKey(name){return 'mathvoro_profile_'+encodeURIComponent(String(name||'').trim().toLowerCase())}
+function currentPlayerStats(){return {wins:Number(state.wins)||0,played:Number(state.played)||0,streak:Number(state.streak)||0,maxStreak:Number(state.maxStreak)||0,dist:Array.isArray(state.dist)?state.dist.slice():[0,0,0,0,0,0]}}
+function saveNamedPlayerStats(name){const clean=String(name||'').trim();if(!clean)return;try{localStorage.setItem(LAST_PLAYER_KEY,clean);localStorage.setItem(playerStatsKey(clean),JSON.stringify(currentPlayerStats()))}catch(e){console.warn('Player profile save failed',e)}}
+function restoreNamedPlayerStats(){let name='';try{name=localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||''}catch{}if(!name)return '';try{const raw=localStorage.getItem(playerStatsKey(name));if(raw){const p=JSON.parse(raw);state.wins=Number(p.wins)||0;state.played=Number(p.played)||0;state.streak=Number(p.streak)||0;state.maxStreak=Number(p.maxStreak)||0;state.dist=Array.isArray(p.dist)?p.dist:[0,0,0,0,0,0]}else saveNamedPlayerStats(name);localStorage.setItem('mathvoroDisplayName',name)}catch(e){console.warn('Player profile restore failed',e)}return name}
 function leaderboardMessage(text){const el=$('#leaderboardStatus');if(el)el.textContent=text}
 function renderLeaderboard(rows){
  const list=$('#leaderboardList');if(!list)return;list.innerHTML='';
@@ -110,7 +115,7 @@ async function getLeaderboardSession(){
    const data=await refreshed.json();
    data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
    localStorage.setItem(key,JSON.stringify(data));
-   await savePlayerSessionBackup(data);
+   try{await savePlayerSessionBackup(data)}catch(e){console.warn('Session backup unavailable',e)}
    persistPlayerIdentity(data,localStorage.getItem('mathvoroDisplayName')||'');
    localStorage.setItem('mathvoroPlayerCode',data.user.id.slice(0,8).toUpperCase());
    return data;
@@ -136,6 +141,8 @@ async function ensureLeaderboardUser(displayName){
  });
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
  localStorage.setItem('mathvoroDisplayName',displayName);
+ localStorage.setItem(LAST_PLAYER_KEY,displayName);
+ saveNamedPlayerStats(displayName);
  persistPlayerIdentity(session,displayName);
  localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
  try{
@@ -159,7 +166,7 @@ async function restoreLeaderboardName(){
   localStorage.setItem('mathvoroAuthSession',JSON.stringify(savedSession));
   const session=await getLeaderboardSession();
   localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
-  await savePlayerSessionBackup(session);
+  try{await savePlayerSessionBackup(session)}catch(e){console.warn('Session backup unavailable',e)}
   persistPlayerIdentity(session,localName);
   const metadataName=session.user.user_metadata?.display_name;
   if(!localName&&typeof metadataName==='string'&&metadataName.trim())localName=metadataName.trim();
@@ -192,7 +199,7 @@ async function restoreLeaderboardName(){
  return '';
 }
 function renderPlayerProfile(){
- const name=localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name');
+ const name=localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||'لاعب';
  let session=null;
  try{session=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
  const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
@@ -203,7 +210,7 @@ function renderPlayerProfile(){
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
 }
 window.mathvoroEditProfile=async function(){
- const current=localStorage.getItem('mathvoroDisplayName')||'';
+ const current=localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||'';
  const entered=prompt('اكتب اسم اللاعب الجديد (من 2 إلى 20 حرفًا):',current);
  if(entered===null)return;
  const displayName=entered.trim().slice(0,20);
@@ -211,6 +218,8 @@ window.mathvoroEditProfile=async function(){
  try{
   const auth=await ensureLeaderboardUser(displayName);
   localStorage.setItem('mathvoroDisplayName',displayName);
+  localStorage.setItem(LAST_PLAYER_KEY,displayName);
+  saveNamedPlayerStats(displayName);
   renderPlayerProfile();
   leaderboardMessage('تم تحديث اسم اللاعب بنجاح.');
  }catch(error){
@@ -226,6 +235,8 @@ async function recordLeaderboardWin(winMode=mode,winDate=dateKey){
    displayName=displayName.trim().slice(0,20);
    if(displayName.length<2)displayName='لاعب';
    localStorage.setItem('mathvoroDisplayName',displayName);
+   localStorage.setItem(LAST_PLAYER_KEY,displayName);
+   saveNamedPlayerStats(displayName);
   }
   const auth=await ensureLeaderboardUser(displayName);
   const response=await fetch(SUPABASE_URL+'/rest/v1/player_wins',{
@@ -298,7 +309,7 @@ async function setupLeaderboard(){
 function submit(){if(guess.length!==target.length){msg(lang==='ar'?`أكمل المعادلة: ${target.length} خانات.`:'Complete the equation: '+target.length+' tiles.');return}if(!validEquation(guess)){msg(lang==='ar'?'هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.':'That is not a valid equation. Try again.');return}const g=guess;paint(g,row);const solved=g===target;row++;const key=gameKey();state.games[key]={guesses:[...(state.games[key]?.guesses||[]),g],row,over:solved||row>=6};if(solved||row>=6){over=true;if(!state.practice){state.played++;if(solved){state.wins++;state.streak++;state.maxStreak=Math.max(state.maxStreak,state.streak);state.dist[row-1]++}if(solved)recordLeaderboardWin();else state.streak=0;save();}setTimeout(()=>summary(solved),550)}else{guess='';save();$('#attemptLabel').textContent=`المحاولة ${row+1} من 6`;}}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Copy failed');return true}
 function msg(t){$('#message').textContent=t;setTimeout(()=>$('#message').textContent='',2800)}
-function save(){localStorage.setItem('cipherState',JSON.stringify(state));updateStats()}
+function save(){localStorage.setItem('cipherState',JSON.stringify(state));saveNamedPlayerStats(localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName'));updateStats()}
 function updateStats(){$('#streak').textContent=state.streak;$('#winRate').textContent=state.played?Math.round(state.wins/state.played*100)+'%':'0%'}
 function summary(win){const title=win?(lang==='ar'?'أحسنت! لقد كسرت الشفرة.':'Excellent! Cipher cracked.'):(lang==='ar'?'محاولة رائعة!':'Nice try!');$('#modalBody').innerHTML=`<p class="eyebrow">${win?'SUCCESS':'ROUND COMPLETE'}</p><h2>${title}</h2><p>${lang==='ar'?'المعادلة الصحيحة هي':'The equation was'} <strong>${target}</strong></p><div class="summary-grid"><div><b>${row}</b><span>${lang==='ar'?'المحاولات':'Attempts'}</span></div><div><b>${state.streak}</b><span>${lang==='ar'?'السلسلة':'Streak'}</span></div><div><b>${state.played}</b><span>${lang==='ar'?'الجولات':'Games'}</span></div></div><div class="share-row"><button class="primary" id="share">شارك النتيجة</button><button class="secondary" id="challenge">تحدي صديق</button></div>`;$('#modal').classList.remove('hidden');$('#share').onclick=async()=>{const text=`MathVoro ${mode==='daily'?'Daily':'Genius'} ${dateKey}\n${sharePattern()}\n${row}/6`;try{await copyText(text);msg(lang==='ar'?'تم نسخ النتيجة. الصقها في رسالتك أو منشورك.':'Result copied. Paste it into your message or post.')}catch{msg(lang==='ar'?'تعذر النسخ تلقائيًا. حاول مرة أخرى.':'Could not copy automatically. Please try again.')}};$('#challenge').onclick=()=>{const email=prompt(lang==='ar'?'اكتب البريد الإلكتروني لصديقك:':'Enter your friend’s email address:');if(!email)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){msg(lang==='ar'?'البريد الإلكتروني غير صحيح.':'Invalid email address.');return}const url=new URL(location.href);url.searchParams.set('challengeDate',dateKey);url.searchParams.set('mode',mode);const subject=encodeURIComponent('تحدي MathVoro');const body=encodeURIComponent(`أتحداك تحل نفس لغز MathVoro!\nافتح الرابط وابدأ اللعب:\n${url.toString()}`);location.href=`mailto:${email.trim()}?subject=${subject}&body=${body}`}}
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;state.mode=mode;guess='';row=0;over=false;init()});$('#practiceToggle').onchange=e=>{state.practice=e.target.checked;guess='';row=0;over=false;init()};$('#newRound').onclick=()=>{state.practice=true;$('#practiceToggle').checked=true;guess='';row=0;over=false;init()};$('#closeModal').onclick=()=>$('#modal').classList.add('hidden');$('#helpBtn').onclick=()=>{msg(lang==='ar'?'الأخضر صحيح في مكانه، الكهرماني موجود بمكان آخر، والرمادي غير موجود.':'Green is right, amber is elsewhere, slate is absent.')};$('#statsBtn').onclick=()=>summary(false);
@@ -306,6 +317,7 @@ window.onkeydown=e=>{if(e.key==='Enter')press('enter');else if(e.key==='Backspac
 $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie').remove()};if(localStorage.getItem('cookieOk'))$('#cookie').remove();
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
+restoreNamedPlayerStats();
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
 renderPlayerProfile();
 restoreLeaderboardName().then(()=>renderPlayerProfile());
