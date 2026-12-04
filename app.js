@@ -431,7 +431,7 @@ $$('.tab').forEach(b=>b.onclick=()=>{clearInterval(quickTimerHandle);quickTimerH
 window.onkeydown=e=>{if(e.key==='Enter')press('enter');else if(e.key==='Backspace')press('back');else if('0123456789+-*/='.includes(e.key))press(e.key)};
 $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie').remove()};if(localStorage.getItem('cookieOk'))$('#cookie').remove();
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
-const languageButton=$('#langToggle');if(languageButton)languageButton.onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';languageButton.textContent=lang==='ar'?'EN':'ع';$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
+const languageButton=$('#langToggle');if(languageButton)languageButton.onclick=()=>{lang=lang==='ar'?'en':'ar';if(window.mathvoroSetLanguage)window.mathvoroSetLanguage(lang);else{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'}languageButton.textContent=lang==='ar'?'EN':'ع';$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent);renderKeypad()};
 function restoreLocalPlayerProfile(){
  try{
   profileRemoteWins=null;
@@ -448,4 +448,4 @@ window.addEventListener('load',restoreLocalPlayerProfile);
 window.addEventListener('pageshow',restoreLocalPlayerProfile);
 restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>{console.warn('Player profile startup restore failed:',error);restoreLocalPlayerProfile()});
 setupLeaderboard();loadChallengeLeaderboard();
-window.mathvoroRefreshLocalizedUI=function(){renderPlayerProfile();loadLeaderboard();};
+window.mathvoroRefreshLocalizedUI=function(){renderKeypad();renderPlayerProfile();loadLeaderboard();};
