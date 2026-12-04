@@ -77,7 +77,7 @@ function setupLeaderboard(){
   if(!button)return;
   event.preventDefault();
   event.stopPropagation();
-  $('.leader-tab').forEach(b=>b.classList.toggle('active',b===button));
+  $$('.leader-tab').forEach(b=>b.classList.toggle('active',b===button));
   leaderboardMode=button.dataset.board||'daily';
   loadLeaderboard();
  },true);
