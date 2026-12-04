@@ -21,6 +21,37 @@ function paint(g,r){const f=feedback(g);[...g].forEach((c,i)=>{$(`.tile[data-r="
 const SUPABASE_URL='https://ugnjnsgtssecwgrjnzor.supabase.co';
 const SUPABASE_KEY='sb_publishable_U_Z_rSMxFKZeBzWAWVVBqQ_BnmCrJKl';
 let sb=null, leaderboardMode='daily', profileRemoteWins=null;
+
+// Durable backup for the player's anonymous Supabase session.
+function savePlayerSessionBackup(session){
+ return new Promise((resolve,reject)=>{
+  try{
+   const request=indexedDB.open('mathvoro-player-storage',1);
+   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('sessions'))request.result.createObjectStore('sessions')};
+   request.onsuccess=()=>{
+    const db=request.result,tx=db.transaction('sessions','readwrite');
+    tx.objectStore('sessions').put(session,'leaderboard-session');
+    tx.oncomplete=()=>{db.close();resolve(true)};
+    tx.onerror=()=>{db.close();reject(tx.error||new Error('تعذر حفظ النسخة الاحتياطية'))};
+   };
+   request.onerror=()=>reject(request.error||new Error('تعذر فتح التخزين الاحتياطي'));
+  }catch(error){reject(error)}
+ });
+}
+function readPlayerSessionBackup(){
+ return new Promise((resolve)=>{
+  try{
+   const request=indexedDB.open('mathvoro-player-storage',1);
+   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('sessions'))request.result.createObjectStore('sessions')};
+   request.onsuccess=()=>{
+    const db=request.result,tx=db.transaction('sessions','readonly'),get=tx.objectStore('sessions').get('leaderboard-session');
+    get.onsuccess=()=>{const value=get.result||null;db.close();resolve(value)};
+    get.onerror=()=>{db.close();resolve(null)};
+   };
+   request.onerror=()=>resolve(null);
+  }catch{resolve(null)}
+ });
+}
 function leaderboardMessage(text){const el=$('#leaderboardStatus');if(el)el.textContent=text}
 function renderLeaderboard(rows){
  const list=$('#leaderboardList');if(!list)return;list.innerHTML='';
@@ -58,6 +89,7 @@ async function getLeaderboardSession(){
  const key='mathvoroAuthSession';
  let session=null;
  try{session=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+ if(!session)session=await readPlayerSessionBackup();
  if(session?.access_token&&session?.refresh_token&&session.expires_at>Date.now()/1000+60)return session;
  if(session?.refresh_token){
   const refreshed=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
@@ -65,6 +97,7 @@ async function getLeaderboardSession(){
    const data=await refreshed.json();
    data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
    localStorage.setItem(key,JSON.stringify(data));
+   await savePlayerSessionBackup(data);
    localStorage.setItem('mathvoroPlayerCode',data.user.id.slice(0,8).toUpperCase());
    return data;
   }
@@ -76,6 +109,7 @@ async function getLeaderboardSession(){
  if(!response.ok||!data.access_token||!data.user?.id)throw new Error(data.msg||data.message||data.error_description||'تعذر إنشاء دخول مجهول في Supabase');
  data.expires_at=Math.floor(Date.now()/1000)+(data.expires_in||3600);
  localStorage.setItem(key,JSON.stringify(data));
+ await savePlayerSessionBackup(data);
  return data;
 }
 async function ensureLeaderboardUser(displayName){
@@ -99,10 +133,15 @@ async function ensureLeaderboardUser(displayName){
 }
 async function restoreLeaderboardName(){
  let localName=localStorage.getItem('mathvoroDisplayName')||'';
- if(!localStorage.getItem('mathvoroAuthSession')){renderPlayerProfile();return localName;}
  try{
+  let savedSession=null;
+  try{savedSession=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
+  if(!savedSession)savedSession=await readPlayerSessionBackup();
+  if(!savedSession){renderPlayerProfile();return localName;}
+  localStorage.setItem('mathvoroAuthSession',JSON.stringify(savedSession));
   const session=await getLeaderboardSession();
   localStorage.setItem('mathvoroPlayerCode',session.user.id.slice(0,8).toUpperCase());
+  await savePlayerSessionBackup(session);
   const metadataName=session.user.user_metadata?.display_name;
   if(!localName&&typeof metadataName==='string'&&metadataName.trim())localName=metadataName.trim();
   if(!localName){
