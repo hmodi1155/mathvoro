@@ -85,6 +85,31 @@ async function ensureLeaderboardUser(displayName){
  if(!response.ok){const detail=await response.text();throw new Error('حفظ الاسم: '+detail.slice(0,240))}
  return {userId:session.user.id,accessToken:session.access_token};
 }
+function renderPlayerProfile(){
+ const name=localStorage.getItem('mathvoroDisplayName');
+ let session=null;
+ try{session=JSON.parse(localStorage.getItem('mathvoroAuthSession')||'null')}catch{}
+ const nameEl=$('#profileName'),idEl=$('#profileId'),winsEl=$('#profileWins'),avatar=$('.profile-avatar');
+ if(nameEl)nameEl.textContent=name||'لم تسجل اسمك بعد';
+ if(idEl)idEl.textContent=session?.user?.id?'رمز اللاعب: '+session.user.id.slice(0,8).toUpperCase():'سيظهر رمز اللاعب بعد تسجيل أول فوز';
+ if(winsEl)winsEl.textContent=String(state.wins||0);
+ if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'M';
+}
+window.mathvoroEditProfile=async function(){
+ const current=localStorage.getItem('mathvoroDisplayName')||'';
+ const entered=prompt('اكتب اسم اللاعب الجديد (من 2 إلى 20 حرفًا):',current);
+ if(entered===null)return;
+ const displayName=entered.trim().slice(0,20);
+ if(displayName.length<2){alert('الاسم يجب أن يكون حرفين على الأقل.');return}
+ try{
+  const auth=await ensureLeaderboardUser(displayName);
+  localStorage.setItem('mathvoroDisplayName',displayName);
+  renderPlayerProfile();
+  leaderboardMessage('تم تحديث اسم اللاعب بنجاح.');
+ }catch(error){
+  leaderboardMessage('تعذر تحديث الاسم: '+(error.message||'خطأ غير معروف'));
+ }
+};
 async function recordLeaderboardWin(){
  if(dateKey!==localDate)return;
  try{
@@ -107,6 +132,7 @@ async function recordLeaderboardWin(){
   }
   leaderboardMessage('تم إرسال فوزك إلى المتصدرين. جارٍ تحديث القائمة...');
   await loadLeaderboard();
+  renderPlayerProfile();
  }catch(error){
   console.error('Leaderboard win save failed:',error);
   leaderboardMessage('تعذر تسجيل الفوز: '+(error.message||'خطأ غير معروف'));
@@ -156,4 +182,5 @@ $('#acceptCookie').onclick=()=>{localStorage.setItem('cookieOk','1');$('#cookie'
 const tr={ar:{navGuide:'الدليل',navFaq:'الأسئلة الشائعة',navAbout:'من نحن',eyebrow:'لغز رياضي جديد كل يوم',heroTitle:'فكّر. احسب. اكسر الشفرة.',heroCopy:'ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.',streak:'السلسلة',winRate:'نسبة الفوز'},en:{navGuide:'Guide',navFaq:'FAQ',navAbout:'About',eyebrow:'A new math puzzle every day',heroTitle:'Think. Calculate. Crack the cipher.',heroCopy:'Six attempts. One equation. Your move.',streak:'Streak',winRate:'Win rate'}};
 $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langToggle').textContent=lang==='ar'?'EN':'ع';$$('[data-i18n]').forEach(e=>e.textContent=tr[lang][e.dataset.i18n]||e.textContent)};
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+renderPlayerProfile();
 setupLeaderboard();
