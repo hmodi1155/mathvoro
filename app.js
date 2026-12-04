@@ -216,7 +216,7 @@ async function restoreLeaderboardName(){
   console.warn('Could not restore leaderboard name:',error);
   leaderboardMessage('تعذر استرجاع ملف اللاعب: '+(error.message||'تحقق من اتصال قاعدة البيانات'));
  }
- return '';
+ return localName;
 }
 function renderPlayerProfile(){
  const name=localStorage.getItem(LAST_PLAYER_KEY)||localStorage.getItem('mathvoroDisplayName')||readPlayerCookie('mv_player_name')||'لاعب';
@@ -340,5 +340,5 @@ $('#langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElemen
 restoreNamedPlayerStats();
 init();$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
 renderPlayerProfile();
-restoreLeaderboardName().then(()=>renderPlayerProfile());
+restoreLeaderboardName().then(()=>{restoreNamedPlayerStats();renderPlayerProfile()}).catch(error=>console.warn('Player profile startup restore failed:',error));
 setupLeaderboard();
