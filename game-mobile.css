@@ -1,0 +1,650 @@
+/* MathVoro staged games. Load after style.css. No page-wide touch restrictions. */
+.game-page,
+.game-page *,
+.game-page *::before,
+.game-page *::after {
+  box-sizing: border-box;
+}
+
+.game-page {
+  min-width: 0;
+}
+
+.game-page-main,
+.game-site-header,
+.game-footer {
+  max-width: 1120px;
+  min-width: 0;
+}
+
+.game-page :is(button, select, summary, .game-back) {
+  min-height: 44px;
+}
+
+.game-page :is(button, select) {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+.game-page button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-page button:disabled {
+  cursor: default;
+}
+
+.game-page :is(button, select, summary):focus-visible,
+.game-page :is(.puzzle-board, .merge-board):focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.game-page :is(.game-console, .game-console-top, .game-console-actions, .game-console-title,
+  .game-stage, .game-page-hero, .game-info-card, .game-similar-card, .game-stats > div) {
+  min-width: 0;
+}
+
+.game-console-actions {
+  gap: 8px;
+}
+
+.game-console-actions label {
+  min-width: 0;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.game-console-actions select {
+  min-width: 0;
+  font-size: 13px;
+}
+
+.game-page .game-action {
+  min-width: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.game-page .game-action.primary {
+  border-color: #a78bfa;
+  background: linear-gradient(115deg, #7044d3, #513399);
+  color: #fff;
+}
+
+.game-page .game-action.primary:hover {
+  background: #7950d1;
+}
+
+.game-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.game-stats strong {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-stage-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  margin: 0 0 15px;
+  border: 1px solid #3a4970;
+  border-radius: 15px;
+  background: #0b142a;
+}
+
+.stage-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  line-height: 1.5;
+}
+
+.stage-panel-heading strong {
+  color: #e5ddff;
+  font-size: 15px;
+}
+
+.stage-panel-heading span,
+.stage-help {
+  color: #b4c1dc;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.stage-help {
+  margin: 8px 0 4px;
+  line-height: 1.6;
+}
+
+.stage-progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #263354;
+  color: #38d6dc;
+  accent-color: #38d6dc;
+}
+
+.stage-progress::-webkit-progress-bar {
+  background: #263354;
+}
+
+.stage-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  border-radius: 8px;
+}
+
+.stage-progress::-moz-progress-bar {
+  background: #38d6dc;
+  border-radius: 8px;
+}
+
+.stage-picker summary {
+  padding: 12px 2px;
+  color: #dcd2ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 7px;
+  max-height: 286px;
+  padding: 5px;
+  margin: 0 -5px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #7160a6 #101a34;
+  direction: ltr;
+}
+
+.stage-choice {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 2px;
+  border: 1px solid #556387;
+  border-radius: 9px;
+  background: #223156;
+  color: #f4f6ff;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-choice.is-complete {
+  border-color: #247b80;
+  background: #123c48;
+  color: #99f6e4;
+}
+
+.stage-choice.is-current {
+  border: 2px solid #c4b5fd;
+  background: #563d8d;
+  box-shadow: 0 0 0 2px #8b5cf633;
+  color: #fff;
+}
+
+.stage-choice:disabled {
+  border-color: #2b3856;
+  background: #121c32;
+  color: #8491ad;
+}
+
+.game-pause-note {
+  margin: 8px 0 0;
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.game-page [hidden] {
+  display: none !important;
+}
+
+.game-page .game-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 310px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.game-page .game-inline-meta {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  width: 100%;
+  margin: 3px 0 0;
+  text-align: center;
+  line-height: 1.6;
+  color: #b4c2de;
+}
+
+.game-ready {
+  width: min(100%, 430px);
+  text-align: center;
+}
+
+.game-ready h2 {
+  margin: 4px 0 12px;
+  color: #e6dcff;
+  font-size: 23px;
+}
+
+.game-ready p {
+  margin: 0 0 20px;
+  color: #c2cee5;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.game-page .game-start {
+  min-width: 140px;
+  min-height: 50px;
+  font-size: 16px;
+}
+
+/* Only the two swipe surfaces opt out of native touch scrolling. */
+.game-page :is(.puzzle-board, .merge-board) {
+  flex: 0 0 auto;
+  width: min(100%, 360px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(var(--puzzle-size, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--puzzle-size, 4), minmax(0, 1fr));
+  gap: 7px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-page .puzzle-tile {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  font-size: clamp(21px, 6vw, 34px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.game-page .puzzle-tile.empty {
+  cursor: default;
+  pointer-events: auto;
+}
+
+.game-page .merge-cell {
+  min-width: 0;
+  min-height: 0;
+  padding: 1px;
+  font-size: clamp(18px, 5vw, 29px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.game-page .merge-cell.value-512 {
+  background: #087a92;
+  color: #fff;
+}
+
+.game-page .merge-cell.value-1024,
+.game-page .merge-cell.value-2048 {
+  background: #bd8430;
+  color: #fff;
+  box-shadow: inset 0 0 15px #fff2;
+}
+
+.game-page .merge-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 6px;
+  margin: 0;
+  direction: ltr;
+}
+
+.game-page .direction-btn {
+  width: 52px;
+  min-width: 44px;
+  height: 48px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 24px;
+}
+
+.direction-up { grid-column: 2; grid-row: 1; }
+.direction-left { grid-column: 1; grid-row: 2; }
+.direction-down { grid-column: 2; grid-row: 2; }
+.direction-right { grid-column: 3; grid-row: 2; }
+
+.game-page :is(.answer-grid, .memory-board) {
+  width: min(100%, 360px);
+  min-width: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.game-page .answer-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.game-page .answer-btn {
+  min-width: 44px;
+  min-height: 52px;
+  padding: 8px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.game-page .answer-btn:disabled {
+  opacity: 0.64;
+}
+
+.game-page .rush-clock,
+.game-page .logic-progress {
+  max-width: 100%;
+  color: #c4b5fd;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  text-align: center;
+  font-size: 12px;
+}
+
+.game-page .rush-equation {
+  max-width: 100%;
+  margin: 8px 0;
+  font-size: clamp(28px, 7vw, 50px);
+  line-height: 1.4;
+  text-align: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-page .logic-sequence {
+  width: 100%;
+  max-width: 100%;
+  margin: 6px 0;
+  font-size: clamp(21px, 5vw, 37px);
+  line-height: 1.7;
+  text-align: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+.game-page .logic-prompt {
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.game-page .logic-options {
+  margin-top: 2px;
+}
+
+.game-page .memory-board {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.game-page .memory-card {
+  min-width: 44px;
+  min-height: 52px;
+  padding: 3px;
+  aspect-ratio: 1;
+  font-size: clamp(12px, 3.2vw, 18px);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  white-space: normal;
+  user-select: none;
+}
+
+.game-page .memory-card:not(.revealed) {
+  font-size: 25px;
+}
+
+.game-page .memory-card.matched {
+  color: #fff;
+  border-color: #67e8f9;
+  opacity: 1;
+}
+
+.game-page .game-feedback {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.game-result {
+  width: min(100%, 460px);
+  min-width: 0;
+  padding: 20px 16px;
+  margin-top: 6px;
+  border: 1px solid #8e7ac7;
+  border-radius: 15px;
+  background: #171d3b;
+  text-align: center;
+}
+
+.game-result.is-win {
+  border-color: #2c9f9f;
+  background: linear-gradient(135deg, #143b47, #1b2142);
+}
+
+.game-result.is-loss {
+  border-color: #9b596b;
+}
+
+.game-result h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(20px, 5vw, 27px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.game-result h2:focus {
+  outline: none;
+}
+
+.game-result p {
+  margin: 0 0 15px;
+  color: #cad5e9;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.game-result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-result-actions .game-action {
+  flex: 1 1 140px;
+}
+
+.game-stage[data-finished="true"] :is(.puzzle-board, .merge-board) {
+  touch-action: auto;
+}
+
+@media (max-width: 640px) {
+  .game-site-header,
+  .game-page-main,
+  .game-footer {
+    width: calc(100% - 24px);
+  }
+
+  .game-site-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .game-brand,
+  .game-back {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .game-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .game-page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .game-page-hero h1 {
+    font-size: clamp(30px, 10vw, 42px);
+    line-height: 1.13;
+    overflow-wrap: anywhere;
+  }
+
+  .game-hero-emblem {
+    width: 110px;
+    height: 110px;
+    margin: 4px 12px;
+    border-radius: 30px;
+  }
+
+  .game-console {
+    padding: 12px;
+  }
+
+  .game-console-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .game-console-actions label {
+    grid-column: 1 / -1;
+    display: flex;
+  }
+
+  .game-console-actions select {
+    flex: 1;
+    width: 0;
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .game-console-actions .game-action {
+    width: 100%;
+    padding-inline: 6px;
+  }
+
+  .game-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 12px 0;
+  }
+
+  .game-stats > div {
+    padding: 9px;
+  }
+
+  .game-stats span {
+    font-size: 11px;
+  }
+
+  .game-stats strong {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .game-stage-panel {
+    padding: 11px;
+    margin-bottom: 12px;
+  }
+
+  .stage-panel-heading {
+    gap: 4px;
+  }
+
+  .stage-panel-heading span {
+    width: 100%;
+  }
+
+  .game-page .game-stage {
+    padding: 10px;
+    gap: 12px;
+    min-height: 280px;
+  }
+
+  .game-page :is(.puzzle-board, .merge-board) {
+    gap: 6px;
+  }
+
+  .game-page .memory-board {
+    gap: 6px;
+  }
+
+  .game-page .game-result {
+    padding: 16px 10px;
+  }
+
+  .game-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-info-card {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .game-similar-card {
+    grid-template-columns: 27px minmax(0, 1fr);
+  }
+
+  .game-footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (hover: none) {
+  .game-page :is(.puzzle-tile, .game-action, .answer-btn):hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-page *,
+  .game-page *::before,
+  .game-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

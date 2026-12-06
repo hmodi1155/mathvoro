@@ -1,10 +1,10 @@
 # MathVoro
 
-MathVoro is a free daily math puzzle game. Players get six attempts to crack a hidden equation using colour-coded feedback. The site is available in ten languages: Arabic, English, Spanish, French, German, Portuguese, Turkish, Hindi, Indonesian and Japanese.
+MathVoro combines the daily equation puzzle with five touch-friendly games and 500 sequential stages (100 per game). Progress is saved locally on the player's device. The site supports twelve languages: Arabic, English, Spanish, French, German, Brazilian Portuguese, Turkish, Hindi, Indonesian, Japanese, Korean and Simplified Chinese.
 
 ## Live site
 
-https://hmodi1155.github.io/mathvoro/
+https://mathvoro.com/
 
 ## Project structure
 
@@ -43,6 +43,9 @@ After editing content, rebuild the static pages:
 
 ```bash
 python3 scripts/build.py
+python3 scripts/patch_portal.py
+python3 scripts/build_games.py
+python3 scripts/update_sitemap_games.py
 ```
 
 Then run the quality gates:
@@ -51,9 +54,12 @@ Then run the quality gates:
 python3 scripts/check_site.py
 python3 scripts/check_translations.py
 python3 scripts/test_playwright.py
+# With a local static server on port 3000:
+python3 scripts/test_mobile_games.py
+python3 scripts/test_stage_progression.py
 ```
 
-`check_site.py` verifies titles, descriptions, canonicals, the eleven-link hreflang cluster, Open Graph/Twitter tags, one H1 per page, JSON-LD parsing, language leakage, internal links and the sitemap. `check_translations.py` compares every guide against the English source shape and flags copied English sentences. `test_playwright.py` exercises the ten home pages (tiles, keyboard input, overflow, console errors), guide pages, hubs, legal pages and language switching on port 8765.
+`check_site.py` verifies titles, descriptions, canonicals, the thirteen-link hreflang cluster, Open Graph/Twitter tags, one H1 per page, JSON-LD parsing, language leakage, internal links and the sitemap. `check_translations.py` compares every guide against the English source shape and flags copied English sentences. `test_playwright.py` exercises the twelve home pages (tiles, keyboard input, overflow, console errors), guide pages, hubs, legal pages and language switching on port 8765. Mobile regression checks cover 120 page/viewport combinations; stage tests solve the first stage of every game through its actual UI and verify unlocks, replay, practice isolation and reload persistence.
 
 ## Caching and versioning
 

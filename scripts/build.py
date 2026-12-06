@@ -7,6 +7,7 @@ twelve languages, plus sitemap.xml, 404.html and robots.txt.
 """
 import json, os, re, html, shutil
 from bs4 import BeautifulSoup, NavigableString
+from site_config import CSS_VERSION
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "scripts", "content")
@@ -34,7 +35,6 @@ for lang in LANGS:
     p = os.path.join(CONTENT, f"guides.{lang}.json")
     GUIDES[lang] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
-CSS_VERSION = "41"
 I18N_VERSION = "37"
 APP_VERSION = "72"
 SPOT_VERSION = "1"

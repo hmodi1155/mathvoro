@@ -17,7 +17,7 @@ ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
 
 pages = []
 for dirpath, dirs, files in os.walk(ROOT):
-    dirs[:] = [d for d in dirs if d not in (".git", "scripts", "node_modules", "assets", "__pycache__")]
+    dirs[:] = [d for d in dirs if d not in (".git", "scripts", "node_modules", "assets", "__pycache__", "dist")]
     for filename in files:
         if filename.endswith(".html"):
             pages.append(os.path.relpath(os.path.join(dirpath, filename), ROOT))
@@ -55,7 +55,7 @@ for rel in pages:
     soup = BeautifulSoup(raw, "html.parser")
     if rel == "404.html":
         robots = soup.find("meta", attrs={"name": "robots"})
-        if not robots or "noindex" not in robots.get("content", ""):
+        if not robots or "noindex" not in str(robots.get("content", "")):
             err(rel, "404 page must be noindex")
         continue
     lang = soup.html.get("lang", "") if soup.html else ""
@@ -71,7 +71,7 @@ for rel in pages:
     if title:
         titles[title] = rel
     desc_tag = soup.find("meta", attrs={"name": "description"})
-    desc = desc_tag.get("content", "").strip() if desc_tag else ""
+    desc = str(desc_tag.get("content", "")).strip() if desc_tag else ""
     if not desc:
         err(rel, "missing description")
     elif not (40 <= len(desc) <= 180):
@@ -82,7 +82,7 @@ for rel in pages:
         descriptions[desc] = rel
 
     canonical_tag = soup.find("link", rel="canonical")
-    canonical = canonical_tag.get("href", "") if canonical_tag else ""
+    canonical = str(canonical_tag.get("href", "")) if canonical_tag else ""
     check_local_url(rel, canonical, "canonical")
     if canonical.endswith("index.html"):
         err(rel, f"canonical uses index.html: {canonical}")
@@ -120,7 +120,7 @@ for rel in pages:
     # Validate generated same-origin links while leaving true external links alone.
     page_url = urljoin(BASE + "/", rel)
     for tag in soup.find_all(["a", "link", "script", "img"]):
-        href = (tag.get("href") or tag.get("src") or "").strip()
+        href = str(tag.get("href") or tag.get("src") or "").strip()
         if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
             continue
         resolved = urljoin(page_url, href)
@@ -160,7 +160,7 @@ for dirpath, _, filenames in os.walk(source_templates):
         rel = os.path.relpath(os.path.join(dirpath, filename), ROOT)
         template = BeautifulSoup(open(os.path.join(dirpath, filename), encoding="utf-8").read(), "html.parser")
         robots_tag = template.find("meta", attrs={"name": "robots"})
-        if not robots_tag or "noindex" not in robots_tag.get("content", ""):
+        if not robots_tag or "noindex" not in str(robots_tag.get("content", "")):
             err(rel, "source template must be noindex")
 
 # Sitemap must list every indexable generated page on the primary domain.
@@ -189,7 +189,7 @@ else:
             for alt in alts:
                 check_local_url("sitemap.xml", alt.get("href", ""), f"alternate {alt.get('hreflang')}")
         expected_pages = {p for p in pages if p != "404.html"}
-        listed_paths = {os.path.relpath(file_for_url(url), ROOT) for url in sitemap_locs if file_for_url(url)}
+        listed_paths = {os.path.relpath(target, ROOT) for url in sitemap_locs if (target := file_for_url(url)) is not None}
         missing_sitemap = sorted(expected_pages - listed_paths)
         extra_sitemap = sorted(listed_paths - expected_pages)
         if missing_sitemap:

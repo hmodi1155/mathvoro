@@ -1,58 +1,131 @@
 #!/usr/bin/env python3
-import os, sys
-sys.path.insert(0, os.path.dirname(__file__))
-from build_games import LANGS, UI, GAME_TEXT, pfx, page_file
+"""Refresh localized home portals after build.py without replacing the legacy game.
 
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORTAL_TEXT={
-'ar':{'kicker':'منصة ألعاب الرياضيات والذكاء','sub':'عالم يومي من الألغاز السريعة والتحديات التي تكافئ التفكير الذكي.','cta':'ابدأ اللعب','secondary':'استكشف الألعاب','dailyKicker':'تحدي اليوم','dailyTitle':'افتح بوابة التحدي','dailyCopy':'جولة قصيرة. تركيز كامل. مكافأة جديدة في كل يوم.','featuredKicker':'PLAY / مكتبة الألعاب','featuredTitle':'ألعاب مختارة','featuredCopy':'خمس تجارب أصلية، كل واحدة منها لها إيقاعها وشخصيتها.','all':'عرض كل الألعاب','competeKicker':'COMPETE / المجتمع','competeTitle':'نافس على مستوى العالم','competeCopy':'تقدمك وإنجازاتك ونتائج اللاعبين في مكان واحد.','xp':'تقدم اللاعب','achievements':'الإنجازات','rank':'المتصدرون','streak':'سلسلة يومية','start':'ابدأ التحدي','view':'عرض المتصدرين','level':'المستوى'},
-'en':{'kicker':'THE MATH & MIND GAMES PLATFORM','sub':'A daily universe of quick puzzles and challenges built to reward smart thinking.','cta':'Start playing','secondary':'Explore games','dailyKicker':'DAILY CHALLENGE','dailyTitle':'Unlock the challenge gate','dailyCopy':'A short round. Full focus. A fresh reward every day.','featuredKicker':'PLAY / GAME LIBRARY','featuredTitle':'Featured games','featuredCopy':'Five original experiences, each with its own rhythm and personality.','all':'View all games','competeKicker':'COMPETE / COMMUNITY','competeTitle':'Compete on a global stage','competeCopy':'Your progress, achievements and player results in one place.','xp':'Player progress','achievements':'Achievements','rank':'Leaderboard','streak':'Daily streak','start':'Start challenge','view':'View leaderboard','level':'Level'},
-'es':{'kicker':'PLATAFORMA DE JUEGOS DE MENTE Y MATEMÁTICAS','sub':'Un universo diario de retos rápidos creado para premiar el pensamiento inteligente.','cta':'Empezar a jugar','secondary':'Explorar juegos','dailyKicker':'RETO DIARIO','dailyTitle':'Abre la puerta del reto','dailyCopy':'Una ronda breve. Máxima concentración. Una recompensa nueva cada día.','featuredKicker':'PLAY / BIBLIOTECA','featuredTitle':'Juegos destacados','featuredCopy':'Cinco experiencias originales, cada una con su propio ritmo.','all':'Ver todos los juegos','competeKicker':'COMPETE / COMUNIDAD','competeTitle':'Compite a escala mundial','competeCopy':'Tu progreso, logros y resultados en un solo lugar.','xp':'Progreso','achievements':'Logros','rank':'Clasificación','streak':'Racha diaria','start':'Empezar reto','view':'Ver clasificación','level':'Nivel'},
-'fr':{'kicker':'PLATEFORME DE JEUX DE MATHS ET D’ESPRIT','sub':'Un univers quotidien de puzzles rapides qui récompense la réflexion.','cta':'Jouer maintenant','secondary':'Explorer les jeux','dailyKicker':'DÉFI DU JOUR','dailyTitle':'Ouvre la porte du défi','dailyCopy':'Une courte manche. Une concentration totale. Une nouvelle récompense chaque jour.','featuredKicker':'PLAY / BIBLIOTHÈQUE','featuredTitle':'Jeux à la une','featuredCopy':'Cinq expériences originales, chacune avec son propre rythme.','all':'Voir tous les jeux','competeKicker':'COMPETE / COMMUNAUTÉ','competeTitle':'Affronte le monde','competeCopy':'Progression, succès et résultats des joueurs réunis.','xp':'Progression','achievements':'Succès','rank':'Classement','streak':'Série du jour','start':'Lancer le défi','view':'Voir le classement','level':'Niveau'},
-'de':{'kicker':'DIE MATHE- UND DENK-SPIELPLATTFORM','sub':'Ein tägliches Universum schneller Rätsel, das kluges Denken belohnt.','cta':'Jetzt spielen','secondary':'Spiele entdecken','dailyKicker':'TAGESCHALLENGE','dailyTitle':'Öffne das Tor zur Challenge','dailyCopy':'Eine kurze Runde. Volle Konzentration. Jeden Tag eine neue Belohnung.','featuredKicker':'PLAY / SPIELEBIBLIOTHEK','featuredTitle':'Ausgewählte Spiele','featuredCopy':'Fünf originelle Erlebnisse mit eigenem Rhythmus.','all':'Alle Spiele ansehen','competeKicker':'COMPETE / COMMUNITY','competeTitle':'Global konkurrieren','competeCopy':'Fortschritt, Erfolge und Spielergebnisse an einem Ort.','xp':'Spielerfortschritt','achievements':'Erfolge','rank':'Bestenliste','streak':'Tages-Serie','start':'Challenge starten','view':'Bestenliste öffnen','level':'Level'},
-'pt-BR':{'kicker':'PLATAFORMA DE JOGOS DE MATEMÁTICA E MENTE','sub':'Um universo diário de puzzles rápidos feito para premiar o pensamento inteligente.','cta':'Começar a jogar','secondary':'Explorar jogos','dailyKicker':'DESAFIO DIÁRIO','dailyTitle':'Abra o portal do desafio','dailyCopy':'Uma rodada curta. Foco total. Uma recompensa nova todos os dias.','featuredKicker':'PLAY / BIBLIOTECA','featuredTitle':'Jogos em destaque','featuredCopy':'Cinco experiências originais, cada uma com seu próprio ritmo.','all':'Ver todos os jogos','competeKicker':'COMPETE / COMUNIDADE','competeTitle':'Compita globalmente','competeCopy':'Progresso, conquistas e resultados em um só lugar.','xp':'Progresso','achievements':'Conquistas','rank':'Classificação','streak':'Sequência diária','start':'Começar desafio','view':'Ver classificação','level':'Nível'},
-'tr':{'kicker':'MATEMATİK VE ZEKA OYUNLARI PLATFORMU','sub':'Akıllı düşünmeyi ödüllendiren hızlı bulmacalar ve günlük meydan okumalar evreni.','cta':'Oynamaya başla','secondary':'Oyunları keşfet','dailyKicker':'GÜNÜN MEYDAN OKUMASI','dailyTitle':'Meydan okuma kapısını aç','dailyCopy':'Kısa bir tur. Tam odak. Her gün yeni ödül.','featuredKicker':'PLAY / OYUN KÜTÜPHANESİ','featuredTitle':'Öne çıkan oyunlar','featuredCopy':'Her biri kendi ritmine sahip beş özgün deneyim.','all':'Tüm oyunları gör','competeKicker':'COMPETE / TOPLULUK','competeTitle':'Dünya çapında yarış','competeCopy':'İlerlemen, başarıların ve oyuncu sonuçların tek yerde.','xp':'Oyuncu ilerlemesi','achievements':'Başarılar','rank':'Liderlik tablosu','streak':'Günlük seri','start':'Meydan okumayı başlat','view':'Sıralamayı gör','level':'Seviye'},
-'hi':{'kicker':'गणित और दिमागी खेलों का प्लेटफ़ॉर्म','sub':'तेज़ पहेलियों और चुनौतियों का दैनिक संसार, जो स्मार्ट सोच को पुरस्कृत करता है।','cta':'खेलना शुरू करें','secondary':'गेम देखें','dailyKicker':'दैनिक चुनौती','dailyTitle':'चुनौती का द्वार खोलें','dailyCopy':'छोटा राउंड। पूरा ध्यान। हर दिन नया इनाम।','featuredKicker':'PLAY / गेम लाइब्रेरी','featuredTitle':'विशेष गेम','featuredCopy':'पाँच मौलिक अनुभव, हर एक की अपनी लय और पहचान।','all':'सभी गेम देखें','competeKicker':'COMPETE / समुदाय','competeTitle':'दुनिया भर में मुकाबला करें','competeCopy':'आपकी प्रगति, उपलब्धियाँ और परिणाम एक जगह।','xp':'प्रगति','achievements':'उपलब्धियाँ','rank':'लीडरबोर्ड','streak':'दैनिक श्रृंखला','start':'चुनौती शुरू करें','view':'लीडरबोर्ड देखें','level':'स्तर'},
-'id':{'kicker':'PLATFORM GAME MATEMATIKA DAN OTAK','sub':'Semesta teka-teki cepat harian yang memberi hadiah untuk pemikiran cerdas.','cta':'Mulai bermain','secondary':'Jelajahi game','dailyKicker':'TANTANGAN HARIAN','dailyTitle':'Buka gerbang tantangan','dailyCopy':'Ronde singkat. Fokus penuh. Hadiah baru setiap hari.','featuredKicker':'PLAY / PERPUSTAKAAN','featuredTitle':'Game pilihan','featuredCopy':'Lima pengalaman orisinal dengan ritmenya sendiri.','all':'Lihat semua game','competeKicker':'COMPETE / KOMUNITAS','competeTitle':'Bersaing secara global','competeCopy':'Kemajuan, pencapaian, dan hasil pemain di satu tempat.','xp':'Kemajuan pemain','achievements':'Pencapaian','rank':'Papan peringkat','streak':'Seri harian','start':'Mulai tantangan','view':'Lihat peringkat','level':'Level'},
-'ja':{'kicker':'数学と頭脳ゲームのプラットフォーム','sub':'賢い思考を楽しむ、毎日のスピードパズルとチャレンジの世界。','cta':'プレイを始める','secondary':'ゲームを探す','dailyKicker':'デイリーチャレンジ','dailyTitle':'チャレンジの扉を開こう','dailyCopy':'短いラウンド。集中力。毎日新しい報酬。','featuredKicker':'PLAY / ゲームライブラリ','featuredTitle':'注目のゲーム','featuredCopy':'それぞれのリズムと個性を持つ5つの体験。','all':'すべてのゲームを見る','competeKicker':'COMPETE / コミュニティ','competeTitle':'世界で競おう','competeCopy':'進捗、実績、プレイヤー結果をひとつに。','xp':'プレイヤー進捗','achievements':'実績','rank':'ランキング','streak':'デイリーストリーク','start':'チャレンジ開始','view':'ランキングを見る','level':'レベル'},
-'ko':{'kicker':'수학과 두뇌 게임 플랫폼','sub':'똑똑한 사고를 보상하는 빠른 퍼즐과 도전의 일일 세계입니다.','cta':'플레이 시작','secondary':'게임 탐색','dailyKicker':'오늘의 도전','dailyTitle':'도전의 문을 여세요','dailyCopy':'짧은 라운드. 완전한 집중. 매일 새로운 보상.','featuredKicker':'PLAY / 게임 라이브러리','featuredTitle':'추천 게임','featuredCopy':'각자의 리듬과 개성을 가진 다섯 가지 경험.','all':'모든 게임 보기','competeKicker':'COMPETE / 커뮤니티','competeTitle':'세계 무대에서 경쟁하세요','competeCopy':'진행도, 업적, 플레이어 결과를 한곳에서.','xp':'플레이어 진행도','achievements':'업적','rank':'순위표','streak':'일일 연속 기록','start':'도전 시작','view':'순위표 보기','level':'레벨'},
-'zh-CN':{'kicker':'数学与益智游戏平台','sub':'每天都有快速谜题和挑战，用聪明的思考赢得奖励。','cta':'开始游戏','secondary':'探索游戏','dailyKicker':'每日挑战','dailyTitle':'开启挑战之门','dailyCopy':'一场短回合。全神贯注。每天都有新奖励。','featuredKicker':'PLAY / 游戏库','featuredTitle':'精选游戏','featuredCopy':'五种原创体验，每一款都有独特节奏。','all':'查看全部游戏','competeKicker':'COMPETE / 社区','competeTitle':'在全球舞台上竞争','competeCopy':'进度、成就和玩家结果，一处查看。','xp':'玩家进度','achievements':'成就','rank':'排行榜','streak':'每日连胜','start':'开始挑战','view':'查看排行榜','level':'等级'}
-}
+The source of truth is the templates plus home_strings.json. This step replaces
+its own portal and schema on every run, including portals from earlier versions.
+It never edits the actual daily game, profile, or live leaderboard components.
+"""
+import json
+import os
 
-def esc(s):
-    import html
-    return html.escape(str(s),quote=True)
+from bs4 import BeautifulSoup
+from build_games import (
+    ROOT, LANGS, SLUGS, GAME_TEXT, PORTAL_TEXT, pfx, page_file, url, esc, rel,
+)
 
-def rel(from_file,to_file):
-    return os.path.relpath(to_file,os.path.dirname(from_file) or '.').replace(os.sep,'/')
 
-def portal(lang,out_file):
-    t=PORTAL_TEXT[lang]; ui=UI[lang]
-    game_cards=[]
+def portal(lang, out_file):
+    t=PORTAL_TEXT[lang]
     symbols={'number-puzzle':'▦','math-rush':'+','number-merge':'2²','logic-master':'?','math-memory':'◈'}
-    accents={'number-puzzle':'#22d3ee','math-rush':'#f472d0','number-merge':'#8b5cf6','logic-master':'#f4bd62','math-memory':'#67e8f9'}
-    for slug in ['number-puzzle','math-rush','number-merge','logic-master','math-memory']:
-        name,desc,_=GAME_TEXT[lang][slug]
+    accents={'number-puzzle':'#22d3ee','math-rush':'#f472d0','number-merge':'#b89aff','logic-master':'#f4bd62','math-memory':'#67e8f9'}
+    cards=[]
+    for position, slug in enumerate(SLUGS, 1):
+        name, desc, _=GAME_TEXT[lang][slug]
         href=rel(out_file,page_file(lang,slug))
-        game_cards.append(f'<a class="mv-game-card" style="--card-accent:{accents[slug]}" href="{href}"><div class="mv-game-art" data-symbol="{symbols[slug]}"></div><h3>{esc(name)}</h3><p>{esc(desc)}</p><small>{esc(t["cta"])} →</small></a>')
-    return f'''<section class="mv-portal" id="mvPortal" aria-label="MathVoro {esc(t['kicker'])}">
-<div class="mv-command"><a class="mv-command-brand" href="#play"><i>∑</i><span>MATHVORO</span></a><nav class="mv-command-links" aria-label="MathVoro worlds"><a class="active" href="#play">PLAY</a><a href="#challenge">CHALLENGE</a><a href="#compete">COMPETE</a></nav></div>
-<section class="mv-hero" id="play"><div><p class="mv-kicker">{esc(t['kicker'])}</p><h2 class="mv-hero-title"><span>Play.</span><span>Think.</span><span>Master.</span></h2><p class="mv-hero-copy">{esc(t['sub'])}</p><div class="mv-hero-actions"><a class="mv-btn primary" href="#games">{esc(t['cta'])} <span>↗</span></a><a class="mv-btn secondary" href="#gameShell">{esc(t['secondary'])}</a></div><div class="mv-meta-row"><div><strong>12</strong><span>LANGUAGES</span></div><div><strong>5</strong><span>NEW WORLDS</span></div><div><strong>∞</strong><span>WAYS TO THINK</span></div></div></div><div class="mv-mascot-stage"><div class="mv-mascot-orbit"></div><div class="mv-mascot"><i class="mv-mascot-antenna"></i><i class="mv-mascot-arm left"></i><i class="mv-mascot-arm right"></i><i class="mv-mascot-core"></i><i class="mv-mascot-foot left"></i><i class="mv-mascot-foot right"></i></div><span class="mv-mascot-label">MATH<span>•</span><b>VORO</b> // AI MIND</span></div></section>
-<nav class="mv-world-strip"><a class="active" href="#games"><span>01</span>PLAY</a><a href="#challenge"><span>02</span>CHALLENGE</a><a href="#compete"><span>03</span>COMPETE</a></nav>
-<section class="mv-daily-zone" id="challenge"><article class="mv-daily-card"><div><p class="mv-kicker">{esc(t['dailyKicker'])}</p><h2>{esc(t['dailyTitle'])}</h2><p>{esc(t['dailyCopy'])}</p><div class="mv-equation-chip"><span>9</span><span>+</span><span>8</span><span>=</span><span>17</span></div><div class="mv-progress-line"><i></i></div><div class="mv-stat-stack"><div><strong>72%</strong><span>PROGRESS</span></div><div><strong>+120</strong><span>XP READY</span></div><div><strong>06:24</strong><span>LEFT TODAY</span></div></div></div><div class="mv-daily-side"><span>{esc(t['start'])}</span><b>01</b><span>{esc(t['level'])} 1 · {esc(ui['easy'])}</span><a class="mv-btn primary" href="#gameShell">{esc(t['cta'])} →</a></div></article><article class="mv-signal-card"><div style="padding:25px"><p class="mv-kicker">MATHVORO SIGNAL</p><h2>{esc(t['xp'])}</h2><p>{esc(t['competeCopy'])}</p><div class="mv-stat-stack"><div><strong>1</strong><span>{esc(t['level'])}</span></div><div><strong>0</strong><span>WINS</span></div><div><strong>0</strong><span>STREAK</span></div></div></div></article></section>
-<div class="mv-section-head" id="games"><div><p>{esc(t['featuredKicker'])}</p><h2>{esc(t['featuredTitle'])}</h2></div><a class="mv-text-link" href="#games">{esc(t['all'])} →</a></div><div class="mv-game-grid">{''.join(game_cards)}</div><p class="mv-catalog-foot">✦ {esc(t['featuredCopy'])}</p>
-<div class="mv-section-head" id="compete"><div><p>{esc(t['competeKicker'])}</p><h2>{esc(t['competeTitle'])}</h2></div><a class="mv-text-link" href="#leaderboard">{esc(t['view'])} →</a></div><section class="mv-compete-grid"><article class="mv-compete-card"><div class="mv-compete-top"><h3>{esc(t['rank'])}</h3><span>GLOBAL / LIVE</span></div><div class="mv-rank-list"><div class="mv-rank-row"><i>01</i><strong>NovaMind</strong><b>9,840</b></div><div class="mv-rank-row"><i>02</i><strong>CalculusFox</strong><b>8,920</b></div><div class="mv-rank-row"><i>03</i><strong>PixelLogic</strong><b>8,410</b></div></div></article><article class="mv-compete-card"><div class="mv-compete-top"><h3>{esc(t['achievements'])}</h3><span>PLAYER JOURNEY</span></div><div class="mv-achievement-row"><div class="mv-achievement">✦<small>FIRST STEP</small></div><div class="mv-achievement">♛<small>STREAK</small></div><div class="mv-achievement">⚡<small>RUSH</small></div><div class="mv-achievement">◈<small>MASTER</small></div></div><p style="color:#8798bb;font-size:11px">{esc(t['streak'])} · 0 days · {esc(t['xp'])} · 0 XP</p></article></section>
+        cards.append(
+            f'<li><a class="mv-game-card" style="--card-accent:{accents[slug]}" href="{esc(href)}" aria-labelledby="card-{slug}" aria-describedby="meta-{slug}">'
+            f'<div class="mv-card-top"><span class="mv-card-number" aria-hidden="true">{position:02d}</span><span class="mv-card-stages">{esc(t["stages100"])}</span></div>'
+            f'<div class="mv-game-art" data-symbol="{symbols[slug]}" aria-hidden="true"></div>'
+            f'<div class="mv-card-copy"><p class="mv-card-genre" id="meta-{slug}">{esc(t["genre."+slug])}</p>'
+            f'<h3 id="card-{slug}">{esc(name)}</h3><p class="mv-card-description">{esc(desc)}</p></div>'
+            f'<span class="mv-card-cta">{esc(t["start"])} <span aria-hidden="true">↗</span></span></a></li>'
+        )
+    first=esc(rel(out_file,page_file(lang,'math-rush')))
+    return f'''<section class="mv-portal" id="mvPortal" aria-labelledby="portalTitle">
+<nav class="mv-command" aria-label="{esc(t['navLabel'])}"><span class="mv-command-brand"><i aria-hidden="true">∑</i><span>MATHVORO</span></span><div class="mv-command-links"><a href="#games">{esc(t['navGames'])}</a><a href="#gameShell">{esc(t['navDaily'])}</a><a href="#guide">{esc(t['navHow'])}</a></div></nav>
+<section class="mv-hero"><div><p class="mv-kicker">{esc(t['kicker'])}</p><h1 class="mv-hero-title" id="portalTitle">{esc(t['title'])}</h1><p class="mv-hero-copy">{esc(t['sub'])}</p><div class="mv-hero-actions"><a class="mv-btn primary" href="{first}">{esc(t['play'])}<span aria-hidden="true">↗</span></a><a class="mv-btn secondary" href="#games">{esc(t['browse'])}</a></div><ul class="mv-meta-row" aria-label="{esc(t['navGames'])}"><li><strong>5</strong><span>{esc(t['games'])}</span></li><li><strong>500</strong><span>{esc(t['stages'])}</span></li><li><strong aria-hidden="true">↗</strong><span>{esc(t['touch'])}</span></li></ul></div><div class="mv-mascot-stage" aria-hidden="true"><div class="mv-mascot-orbit"></div><div class="mv-mascot"><i class="mv-mascot-antenna"></i><i class="mv-mascot-arm left"></i><i class="mv-mascot-arm right"></i><i class="mv-mascot-core"></i><i class="mv-mascot-foot left"></i><i class="mv-mascot-foot right"></i></div></div></section>
+<section class="mv-library" id="games" aria-labelledby="libraryTitle"><div class="mv-section-head"><div><p>{esc(t['libraryKicker'])}</p><h2 id="libraryTitle">{esc(t['libraryTitle'])}</h2></div><span class="mv-library-count">5 / {esc(t['games'])}</span></div><p class="mv-library-intro">{esc(t['libraryCopy'])}</p><ol class="mv-game-grid">{''.join(cards)}</ol><p class="mv-catalog-foot">{esc(t['saved'])} · {esc(t['touch'])}</p></section>
+<section class="mv-daily-zone" id="dailyPortal" aria-labelledby="dailyPortalTitle"><div><p class="mv-kicker">{esc(t['dailyKicker'])}</p><h2 id="dailyPortalTitle">{esc(t['dailyTitle'])}</h2><p>{esc(t['dailyCopy'])}</p></div><a class="mv-btn secondary" href="#gameShell">{esc(t['dailyPlay'])}<span aria-hidden="true">↘</span></a></section>
 </section>'''
+
+
+def portal_schema(lang, out_file):
+    t=PORTAL_TEXT[lang]
+    canonical=url(pfx(lang))
+    return {
+        '@context':'https://schema.org',
+        '@type':'CollectionPage',
+        '@id':canonical+'#collection',
+        'name':t['seoTitle'],
+        'url':canonical,
+        'inLanguage':lang,
+        'description':t['seoDescription'],
+        'mainEntity':{
+            '@type':'ItemList',
+            'numberOfItems':len(SLUGS),
+            'itemListOrder':'https://schema.org/ItemListOrderAscending',
+            'itemListElement':[
+                {'@type':'ListItem','position':position,'name':GAME_TEXT[lang][slug][0],
+                 'url':url(page_file(lang,slug))}
+                for position,slug in enumerate(SLUGS,1)
+            ]
+        }
+    }
+
+
+def patch_home(raw, lang, out_file):
+    """Pure renderer, making repeated CLI runs and parent verification predictable."""
+    soup=BeautifulSoup(raw,'html.parser')
+    if not soup.main or not soup.head:
+        raise RuntimeError(f'missing main/head in {out_file}')
+    for old in soup.select('#mvPortal'):
+        old.decompose()
+    for old in soup.select('#compete, .mv-compete-grid, script[data-portal-schema]'):
+        old.decompose()
+    for old in soup.select('a[href="#compete"]'):
+        old.decompose()
+    legacy_hero=soup.main.find('section',class_='hero')
+    if legacy_hero is None:
+        raise RuntimeError(f'missing legacy hero marker in {out_file}')
+    # The portal is the page H1. Keep the real daily game's introduction and IDs.
+    for heading in legacy_hero.find_all('h1'):
+        heading.name='h2'
+    legacy_hero['class']=' '.join(dict.fromkeys([*legacy_hero.get_attribute_list('class'),'mv-legacy-intro']))
+    legacy_hero.insert_before(BeautifulSoup(portal(lang,out_file),'html.parser'))
+    # Existing header/footer home links should navigate to content, not reload home.
+    for anchor in soup.select('.site-header a, .footer-links a'):
+        if anchor.get('href') in ('./','index.html','./index.html'):
+            anchor['href']='#games'
+    t=PORTAL_TEXT[lang]
+    if soup.title:
+        soup.title.string=t['seoTitle']
+    for selector, value in (
+        ('meta[name="description"]',t['seoDescription']),
+        ('meta[property="og:title"]',t['seoTitle']),
+        ('meta[property="og:description"]',t['seoDescription']),
+        ('meta[name="twitter:title"]',t['seoTitle']),
+        ('meta[name="twitter:description"]',t['seoDescription']),
+    ):
+        meta=soup.select_one(selector)
+        if meta:
+            meta['content']=value
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data=json.loads(script.string or '')
+        except json.JSONDecodeError:
+            continue
+        for entry in data.get('@graph',[]):
+            if entry.get('@type')=='WebSite':
+                entry['description']=t['seoDescription']
+        script.string=json.dumps(data,ensure_ascii=False)
+    schema=soup.new_tag('script',type='application/ld+json')
+    schema['data-portal-schema']='catalog'
+    schema.string=json.dumps(portal_schema(lang,out_file),ensure_ascii=False)
+    soup.head.append(schema)
+    return str(soup).rstrip()+'\n'
+
 
 def main():
     for lang in LANGS:
         out_file=f'{pfx(lang)}index.html'
         path=os.path.join(ROOT,out_file)
-        raw=open(path,encoding='utf-8').read()
-        if 'id="mvPortal"' in raw: continue
-        marker='<section class="hero"'
-        if marker not in raw: raise RuntimeError(f'missing hero marker in {path}')
-        raw=raw.replace(marker,portal(lang,out_file)+'\n'+marker,1)
-        open(path,'w',encoding='utf-8').write(raw)
-    print('patched localized home pages:',len(LANGS))
-if __name__=='__main__': main()
+        with open(path,encoding='utf-8') as source:
+            raw=source.read()
+        patched=patch_home(raw,lang,out_file)
+        with open(path,'w',encoding='utf-8') as target:
+            target.write(patched)
+    print('refreshed localized home portals:',len(LANGS))
+
+
+if __name__=='__main__':
+    main()

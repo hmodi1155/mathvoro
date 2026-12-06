@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the localized MathVoro game catalog without touching legacy game state."""
 import html, json, os
-from datetime import date
+from site_config import CSS_VERSION, GAME_ASSET_VERSION
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://mathvoro.com'
@@ -9,11 +9,17 @@ LANGS=['ar','en','es','fr','de','pt-BR','tr','hi','id','ja','ko','zh-CN']
 PATHS={'ar':'','pt-BR':'pt'}
 DIRS={'ar':'rtl',**{lang:'ltr' for lang in LANGS if lang!='ar'}}
 NAMES={'ar':'العربية','en':'English','es':'Español','fr':'Français','de':'Deutsch','pt-BR':'Português (Brasil)','tr':'Türkçe','hi':'हिन्दी','id':'Bahasa Indonesia','ja':'日本語','ko':'한국어','zh-CN':'简体中文'}
-SLUGS=['number-puzzle','math-rush','number-merge','logic-master','math-memory']
+SLUGS=['math-rush','math-memory','number-puzzle','logic-master','number-merge']
+with open(os.path.join(ROOT,'scripts/content/site.json'),encoding='utf-8') as source:
+    SITE=json.load(source)
+OG_LOCALES={item['code']:item['ogLocale'] for item in SITE['languages']}
+with open(os.path.join(ROOT,'scripts/content/home_strings.json'),encoding='utf-8') as source:
+    HOME_STRINGS=json.load(source)
+PORTAL_TEXT={lang:{key.removeprefix('portal.'):value for key,value in HOME_STRINGS[lang].items() if key.startswith('portal.')} for lang in LANGS}
 
 def pfx(lang): return (PATHS.get(lang,lang)+'/') if lang!='ar' else ''
 def page_file(lang,slug): return f'{pfx(lang)}games/{slug}.html'
-def url(file): return BASE+'/'+file
+def url(file): return BASE+'/'+(file[:-len('index.html')] if file.endswith('index.html') else file)
 
 def esc(value): return html.escape(str(value),quote=True)
 
@@ -58,34 +64,108 @@ GAME_TEXT={
 UI.pop(' tr',None)
 
 def page(lang,slug):
-    ui=UI[lang]; name,desc,how=GAME_TEXT[lang][slug]
-    out=page_file(lang,slug); home=rel(out,page_file(lang,'number-puzzle').replace('games/number-puzzle.html','index.html'))
-    # The home path is simpler and stable for every localized folder.
-    home=rel(out, f'{pfx(lang)}index.html')
+    """Render an indexable game page; the engine owns all interactive stage state."""
+    ui=UI[lang]
+    t=PORTAL_TEXT[lang]
+    name,summary,_=GAME_TEXT[lang][slug]
+    genre=t['genre.'+slug]
+    how=t['control.'+slug]
+    title=f'{name} — {t["stages100"]} | MathVoro'
+    desc=f'{summary} {t["seoFeatures"]}'
+    out=page_file(lang,slug)
+    home_file=f'{pfx(lang)}index.html'
+    home=rel(out,home_file)
+    home_url=url(home_file)
+    canonical=url(out)
+    catalog_url=home_url+'#games'
     alts=''.join(f'<link rel="alternate" hreflang="{code}" href="{esc(url(page_file(code,slug)))}">' for code in LANGS)
     alts+=f'<link rel="alternate" hreflang="x-default" href="{esc(url(page_file("en",slug)))}">'
-    similar=''.join(f'<a class="game-similar-card" href="{esc(rel(out,page_file(lang,other)))}"><span class="game-mini-icon icon-{other}"></span><strong>{esc(GAME_TEXT[lang][other][0])}</strong><small>{esc(GAME_TEXT[lang][other][1])}</small></a>' for other in SLUGS if other!=slug)
-    copy={**ui,'game':name}
-    jsonld={'@context':'https://schema.org','@graph':[{'@type':'VideoGame','name':name,'url':url(out),'description':desc,'applicationCategory':'GameApplication','gamePlatform':'Web browser','genre':'Puzzle','operatingSystem':'Web browser','inLanguage':lang,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'MathVoro','item':url(page_file(lang,'number-puzzle').replace('/games/number-puzzle.html','/'))},{'@type':'ListItem','position':2,'name':ui['catalog'],'item':url(out)}]}]}
-    css=rel(out,'style.css')+'?v=42'; engine=rel(out,'game-engine.js')+'?v=1'; icon=rel(out,'assets/mv-mark.svg')
+    og_alts=''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALES[code]}">' for code in LANGS if code!=lang)
+    similar=''.join(
+        f'<a class="game-similar-card" href="{esc(rel(out,page_file(lang,other)))}">'
+        f'<span class="game-mini-icon icon-{other}" aria-hidden="true"></span>'
+        f'<strong>{esc(GAME_TEXT[lang][other][0])}</strong>'
+        f'<small>{esc(t["genre."+other])} · {esc(t["stages100"])}</small></a>'
+        for other in SLUGS if other!=slug
+    )
+    copy={**ui,'game':name,**{key:t[key] for key in (
+        'stage','completed','nextStage','replayStage','progressSaved','stages100','touch'
+    )}}
+    jsonld={
+        '@context':'https://schema.org',
+        '@graph':[
+            {
+                '@type':['VideoGame','WebApplication'],
+                '@id':canonical+'#game',
+                'name':name,'url':canonical,'description':desc,
+                'applicationCategory':'GameApplication',
+                'gamePlatform':'Web browser','genre':genre,
+                'operatingSystem':'Any device with a supported web browser',
+                'inLanguage':lang,'isAccessibleForFree':True,
+                'image':BASE+'/assets/og-mathvoro.png',
+                'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},
+                'publisher':{'@type':'Organization','name':'MathVoro','url':BASE+'/'},
+                'featureList':[t['stages100'],t['touch'],t['saved']],
+                'browserRequirements':t['scriptNote']
+            },
+            {
+                '@type':'BreadcrumbList','@id':canonical+'#breadcrumb',
+                'itemListElement':[
+                    {'@type':'ListItem','position':1,'name':'MathVoro','item':home_url},
+                    {'@type':'ListItem','position':2,'name':ui['catalog'],'item':catalog_url},
+                    {'@type':'ListItem','position':3,'name':name,'item':canonical}
+                ]
+            }
+        ]
+    }
+    css=rel(out,'style.css')+f'?v={CSS_VERSION}'
+    mobile=rel(out,'game-mobile.css')+f'?v={GAME_ASSET_VERSION}'
+    engine=rel(out,'game-engine.js')+f'?v={GAME_ASSET_VERSION}'
+    icon=rel(out,'assets/mv-mark.svg')
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIRS[lang]}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(name)} — MathVoro</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(url(out))}">{alts}
-<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro"><meta property="og:title" content="{esc(name)} — MathVoro"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(url(out))}"><meta property="og:image" content="{BASE}/assets/og-mathvoro.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{'ar_SA' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(name)} — MathVoro"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/og-mathvoro.png"><link rel="icon" href="{icon}" type="image/svg+xml"><link rel="stylesheet" href="{css}"><script type="application/ld+json">{json.dumps(jsonld,ensure_ascii=False)}</script></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(canonical)}">{alts}
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{BASE}/assets/og-mathvoro.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(name)} — MathVoro">
+<meta property="og:locale" content="{OG_LOCALES[lang]}">{og_alts}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/og-mathvoro.png">
+<link rel="icon" href="{icon}" type="image/svg+xml"><link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{mobile}">
+<script type="application/ld+json">{json.dumps(jsonld,ensure_ascii=False)}</script>
+</head>
 <body class="game-page" data-game="{slug}">
-<header class="game-site-header"><a class="game-brand" href="{home}"><img src="{icon}" alt="" width="38" height="38"><span><b>MathVoro</b><small>PLAY · THINK · MASTER</small></span></a><a class="game-back" href="{home}">← {esc(ui['back'])}</a></header>
-<main class="game-page-main"><nav class="game-breadcrumb"><a href="{home}">MathVoro</a><span>/</span><span>{esc(ui['catalog'])}</span><span>/</span><strong>{esc(name)}</strong></nav>
-<section class="game-page-hero"><div><p class="portal-kicker">MATHVORO // {slug.replace('-',' ').upper()}</p><h1>{esc(name)}</h1><p class="game-lead">{esc(desc)}</p><div class="game-hero-badges"><span>✦ {esc(ui['play'])}</span><span>◉ {esc(ui['score'])}</span><span>↗ {esc(ui['best'])}</span></div></div><div class="game-hero-emblem icon-{slug}"></div></section>
-<section class="game-console" aria-label="{esc(name)}"><div class="game-console-top"><div class="game-console-title"><span class="game-console-dot"></span><strong>{esc(name)}</strong></div><div class="game-console-actions"><label>{esc(ui['difficulty'])}<select id="difficulty"><option value="easy">{esc(ui['easy'])}</option><option value="medium">{esc(ui['medium'])}</option><option value="hard">{esc(ui['hard'])}</option></select></label><button id="gameSound" class="game-action ghost" type="button" aria-pressed="true">◉ {esc(ui['sound'])}</button><button id="restartGame" class="game-action" type="button">↻ {esc(ui['restart'])}</button></div></div><div class="game-stats"><div><span>{esc(ui['score'])}</span><strong id="gameScore">0</strong></div><div><span>{esc(ui['best'])}</span><strong id="gameBest">0</strong></div><div><span>{esc(ui['level'])}</span><strong id="gameLevel">{esc(ui['easy'])}</strong></div><div><span>{esc(ui['time'])}</span><strong id="gameTimer">—</strong></div></div><div id="gameStage" class="game-stage"></div><p id="gameFeedback" class="game-feedback" role="status" aria-live="polite"></p></section>
-<section class="game-info-grid"><article class="game-info-card"><p class="portal-kicker">01 / {esc(ui['how'])}</p><h2>{esc(ui['how'])}</h2><p>{esc(how)}</p><p class="game-tip">✦ {esc(ui['win'])} {esc(copy.get('newBest',''))}</p></article><article class="game-info-card"><p class="portal-kicker">02 / {esc(ui['similar'])}</p><h2>{esc(ui['similar'])}</h2><div class="game-similar-grid">{similar}</div></article></section></main>
-<footer class="game-footer"><span>MathVoro</span><span>© 2026 MathVoro</span><a href="{home}">{esc(ui['back'])}</a></footer>
-<script>window.GAME_COPY={json.dumps(copy,ensure_ascii=False)};</script><script src="{engine}"></script></body></html>'''
+<a class="mv-skip-link" href="#gameConsole">{esc(t['skip'])}</a>
+<header class="game-site-header"><a class="game-brand" href="{home}"><img src="{icon}" alt="" width="38" height="38"><span><b>MathVoro</b><small>{esc(t['kicker'])}</small></span></a><a class="game-back" href="{home}#games">{esc(ui['back'])}</a></header>
+<main class="game-page-main">
+<nav class="game-breadcrumb" aria-label="{esc(t['breadcrumb'])}"><a href="{home}">MathVoro</a><span aria-hidden="true">/</span><a href="{home}#games">{esc(ui['catalog'])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(name)}</span></nav>
+<section class="game-page-hero" aria-labelledby="gameHeading"><div><p class="portal-kicker">{esc(genre)}</p><h1 id="gameHeading">{esc(name)}</h1><p class="game-lead">{esc(summary)}</p><div class="game-hero-badges"><span>{esc(t['stages100'])}</span><span>{esc(t['touch'])}</span><span>{esc(t['saved'])}</span></div></div><div class="game-hero-emblem icon-{slug}" aria-hidden="true"></div></section>
+<section class="game-console" id="gameConsole" aria-label="{esc(name)}" tabindex="-1">
+<div class="game-console-top"><div class="game-console-title"><span class="game-console-dot" aria-hidden="true"></span><strong>{esc(name)}</strong></div><div class="game-console-actions"><label for="difficulty">{esc(ui['difficulty'])}<select id="difficulty"><option value="easy">{esc(ui['easy'])}</option><option value="medium">{esc(ui['medium'])}</option><option value="hard">{esc(ui['hard'])}</option></select></label><button id="gameSound" class="game-action ghost" type="button" aria-pressed="true">{esc(ui['sound'])}</button><button id="restartGame" class="game-action" type="button">{esc(ui['restart'])}</button></div></div>
+<div class="game-stats"><div><span>{esc(ui['score'])}</span><strong id="gameScore">0</strong></div><div><span>{esc(ui['best'])}</span><strong id="gameBest">0</strong></div><div><span>{esc(t['stage'])}</span><strong id="gameLevel">1 / 100</strong></div><div><span>{esc(ui['time'])}</span><strong id="gameTimer">—</strong></div></div>
+<div id="gameStage" class="game-stage"><p>{esc(t['loading'])}</p></div><p id="gameFeedback" class="game-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+<noscript><p>{esc(t['scriptNote'])}</p></noscript></section>
+<section class="game-info-grid"><article class="game-info-card" aria-labelledby="gameHow"><p class="portal-kicker">01 / {esc(ui['how'])}</p><h2 id="gameHow">{esc(ui['how'])}</h2><p>{esc(how)}</p><p>{esc(t['stagesHelp'])}</p><p class="game-storage-note">{esc(t['storageNote'])}</p></article><article class="game-info-card" aria-labelledby="gameSimilar"><p class="portal-kicker">02 / {esc(ui['similar'])}</p><h2 id="gameSimilar">{esc(ui['similar'])}</h2><div class="game-similar-grid">{similar}</div></article></section>
+</main>
+<footer class="game-footer"><span>© 2026 MathVoro</span><a href="{home}#games">{esc(ui['back'])}</a></footer>
+<script>window.GAME_COPY={json.dumps(copy,ensure_ascii=False)};</script><script src="{engine}" defer></script>
+</body></html>'''
+
 
 def main():
     for lang in LANGS:
         for slug in SLUGS:
-            out=os.path.join(ROOT,page_file(lang,slug));os.makedirs(os.path.dirname(out),exist_ok=True);open(out,'w',encoding='utf-8').write(page(lang,slug))
+            out=os.path.join(ROOT,page_file(lang,slug))
+            os.makedirs(os.path.dirname(out),exist_ok=True)
+            with open(out,'w',encoding='utf-8') as target:
+                target.write(page(lang,slug)+'\n')
     print(f'generated {len(LANGS)*len(SLUGS)} localized game pages')
 
-if __name__=='__main__': main()
+
+if __name__=='__main__':
+    main()
