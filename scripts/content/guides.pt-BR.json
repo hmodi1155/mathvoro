@@ -1,0 +1,1162 @@
+{
+  "lang": "pt-BR",
+  "hub": {
+    "title": "Quebra-cabeças Matemáticos Diários",
+    "desc": "Jogue quebra-cabeças matemáticos grátis online. Resolva um novo enigma diário de equações em seis tentativas.",
+    "h1": "Quebra-cabeças Matemáticos que Treinam Sua Mente Todo Dia",
+    "eyebrow": "MATHVORO GUIDES",
+    "intro": [
+      "Um bom jogo de quebra-cabeças matemático oferece mais do que alguns minutos de entretenimento. Ele pede que você mantenha números na cabeça, teste uma ideia, leia o feedback e tente novamente com um plano melhor. Esse ciclo é simples, mas exercita exatamente as habilidades que tornam a aritmética mental mais fácil: atenção, memória de trabalho e pensamento flexível.",
+      "MathVoro é um quebra-cabeças matemático diário gratuito construído em torno desse ciclo. Você tem seis tentativas para descobrir uma equação oculta, e cada palpite devolve pistas codificadas por cores. Este hub de guias explica como o jogo funciona, como melhorar e como transformar um breve quebra-cabeças diário em um hábito útil de cálculo mental."
+    ],
+    "sections": [
+      {
+        "id": "what-makes-a-good-game",
+        "h2": "O que torna um bom jogo de quebra-cabeças matemático?",
+        "p": [
+          "Os melhores quebra-cabeças numéricos compartilham quatro qualidades. As regras são claras o bastante para aprender em um minuto. O feedback é honesto, então um palpite errado ainda ensina algo. A dificuldade aumenta sem se tornar injusta. E o jogo respeita seu tempo, por isso um formato diário de cinco a dez minutos funciona tão bem.",
+          "MathVoro segue esses princípios. O quebra-cabeças diário é o mesmo para todos os jogadores em uma dada data, para que amigos possam comparar resultados de forma justa. As pistas por cores nunca escondem informação que você já conquistou. E o Modo Genius adiciona equações mais longas para jogadores que querem um desafio maior."
+        ]
+      },
+      {
+        "id": "how-mathvoro-works",
+        "h2": "Como o MathVoro funciona",
+        "p": [
+          "Cada rodada oculta uma equação válida. Seu palpite deve corresponder ao comprimento do modo escolhido e conter exatamente um sinal de igual. Depois de enviar, cada peça fica verde, âmbar ou cinza. Verde significa que o símbolo está correto e na posição certa. Âmbar significa que o símbolo pertence à equação, mas está em outra posição. Cinza significa que o símbolo não faz parte da solução.",
+          "O jogo inclui um Modo Diário de cinco peças, um Modo Genius de oito peças, um Desafio Rápido de 60 segundos, um modo Encontre o Erro e Prática Livre para rodadas extras. Vitórias, sequências, conquistas e placares são armazenados localmente ou por meio de um perfil de jogador anônimo. Não é necessário endereço de e‑mail ou senha para jogar."
+        ],
+        "list": [
+          "Modo Diário: uma equação compartilhada de cinco peças, seis tentativas.",
+          "Modo Genius: uma equação mais longa de oito peças para jogadores experientes.",
+          "Desafio Rápido: resolva o máximo de quebra-cabeças que puder em 60 segundos.",
+          "Encontre o Erro: identifique o único erro em uma equação completa.",
+          "Prática Livre: rodadas extras quando o quebra-cabeças diário estiver terminado."
+        ]
+      },
+      {
+        "id": "who-it-is-for",
+        "h2": "Para quem é?",
+        "p": [
+          "MathVoro foi projetado para adultos que gostam de um pequeno desafio mental com o café da manhã, para estudantes que querem praticar aritmética sem uma folha de exercícios e para professores que precisam de uma atividade de aquecimento que funcione em qualquer telefone, tablet ou computador. A interface está disponível em doze idiomas, incluindo Inglês, Espanhol, Francês, Alemão, Português, Turco, Hindi, Indonésio, Japonês e Árabe.",
+          "Você não precisa ser um especialista em matemática. O quebra-cabeças diário usa as quatro operações básicas, e as pistas por cores fazem a maior parte do ensino. Se você consegue somar, subtrair, multiplicar e dividir números pequenos, pode jogar."
+        ]
+      },
+      {
+        "id": "start-here",
+        "h2": "Comece por estes guias",
+        "p": [
+          "Os guias abaixo vão além de uma dica rápida. Cada um foi escrito para ser útil por si só, quer você tenha dois minutos antes de uma reunião ou vinte minutos no trem. Comece pelo método de resolução se for novo, ou vá direto para as estratégias se você já joga todos os dias."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "O MathVoro é gratuito para jogar?",
+        "a": "Sim. O jogo é gratuito, e todos os modos podem ser jogados sem assinatura. Não é necessário pagar para acessar o quebra-cabeças diário."
+      },
+      {
+        "q": "Preciso de uma conta?",
+        "a": "Não. Você pode jogar sem se cadastrar. Um perfil anônimo é criado apenas quando você usa recursos de placar ou desafios."
+      },
+      {
+        "q": "Com que frequência aparece um novo puzzle?",
+        "a": "Há um novo quebra-cabeças diário todos os dias. A equação diária é determinística pela data, então todos os jogadores recebem o mesmo quebra-cabeças no mesmo dia."
+      },
+      {
+        "q": "O jogo funciona no celular?",
+        "a": "Sim. O layout é responsivo e funciona em celulares, tablets e computadores desktop. Você pode jogar com o teclado na tela ou com um teclado físico."
+      },
+      {
+        "q": "O MathVoro é um Wordle matemático?",
+        "a": "Segue a mesma ideia de seis tentativas com feedback por cores do Wordle, mas aqui você tenta adivinhar uma equação completa em vez de uma palavra de cinco letras. Todos recebem o mesmo desafio diário, e Genius, Quick Challenge e Spot the Flaw oferecem mais formas de jogar."
+      }
+    ],
+    "cta": {
+      "h2": "Jogue o quebra-cabeças matemático de hoje",
+      "p": "Seis tentativas, uma equação oculta e um novo desafio todo dia. Comece pelo quebra-cabeças diário e experimente o Modo Genius quando quiser um mais longo.",
+      "button": "Jogar MathVoro de graça"
+    }
+  },
+  "pages": {
+    "math-puzzle-strategies": {
+      "title": "10 estratégias matemáticas que funcionam",
+      "desc": "Dez estratégias práticas para quebra-cabeças matemáticos: aberturas equilibradas, pistas de cor, eliminação.",
+      "h1": "10 estratégias matemáticas que funcionam",
+      "eyebrow": "GUIA DE ESTRATÉGIAS",
+      "intro": [
+        "Resolver um quebra-cabeça matemático rapidamente não exige ser um gênio. Trata-se de fazer palpites que gerem informação útil e depois agir sobre essa informação sem emoção. Essas dez estratégias são os hábitos que separam solucionadores consistentes de jogadores que dependem da sorte.",
+        "Elas se aplicam aos quebra-cabeças de equações do MathVoro, mas o mesmo raciocínio funciona para Sudoku, palavras-cruzadas numéricas e outros jogos lógicos. Escolha duas ou três para praticar esta semana em vez de tentar as dez de uma vez."
+      ],
+      "sections": [
+        {
+          "id": "strategy-1",
+          "h2": "1. Comece com um palpite equilibrado",
+          "p": [
+            "Seu primeiro palpite deve testar uma variedade de dígitos e pelo menos uma operação. Repetir o mesmo dígito dá menos informação do que testar três ou quatro diferentes. Uma abertura equilibrada não é o palpite com maior chance de vencer; é o palpite que tem mais chance de ensinar algo."
+          ]
+        },
+        {
+          "id": "strategy-2",
+          "h2": "2. Trate cada palpite como um teste",
+          "p": [
+            "Antes de enviar, pergunte o que cada resultado possível lhe diria. Se todo desfecho o deixar igualmente confuso, o palpite está mal concebido. Jogadores fortes às vezes usam um palpite que sabem estar errado porque ele elimina vários símbolos de uma vez."
+          ]
+        },
+        {
+          "id": "strategy-3",
+          "h2": "3. Trave as peças verdes imediatamente",
+          "p": [
+            "Uma peça verde é informação confirmada. Mantenha-a no lugar em todos os palpites posteriores, a menos que uma nova pista a contradiga. Mover uma peça verde reinicia seu progresso e dificulta comparar rodadas."
+          ]
+        },
+        {
+          "id": "strategy-4",
+          "h2": "4. Mova as peças âmbar uma de cada vez",
+          "p": [
+            "Âmbar significa que o símbolo está correto, mas na posição errada. Mova um símbolo âmbar para uma nova posição e deixe os outros onde estão. Se o feedback melhorar, você aprendeu algo. Se não melhorar, você sabe que aquela posição também está errada."
+          ]
+        },
+        {
+          "id": "strategy-5",
+          "h2": "5. Elimine símbolos cinza completamente",
+          "p": [
+            "Símbolos cinza não fazem parte da resposta. Risque-os e pare de testá-los. A única exceção é um teste deliberado para verificar duplicatas, e mesmo assim você deve saber por que está testando isso."
+          ]
+        },
+        {
+          "id": "strategy-6",
+          "h2": "6. Conte quantas vezes um símbolo pode se repetir",
+          "p": [
+            "Equações mais longas podem usar o mesmo dígito mais de uma vez. Se um dígito aparece uma vez no seu palpite e volta verde, isso não prova que aparece apenas uma vez na resposta. Mantenha a possibilidade de duplicatas em mente, especialmente no modo Genius."
+          ]
+        },
+        {
+          "id": "strategy-7",
+          "h2": "7. Respeite a ordem das operações",
+          "p": [
+            "Um palpite pode parecer válido e ainda assim ser matematicamente falso. Multiplicação e divisão ocorrem antes de adição e subtração. Parênteses anulam a ordem normal. Verifique isso antes de enviar, não depois."
+          ]
+        },
+        {
+          "id": "strategy-8",
+          "h2": "8. Verifique os dois lados do sinal de igual",
+          "p": [
+            "Avalie o lado esquerdo e o direito separadamente. A equação é válida somente quando os dois valores coincidem. Esse hábito pega erros que o feedback de cor não consegue explicar."
+          ]
+        },
+        {
+          "id": "strategy-9",
+          "h2": "9. Trabalhe de trás para frente a partir do resultado",
+          "p": [
+            "Se você conhece o lado direito da equação, o lado esquerdo vira um problema menor. Tente combinações que produzam esse valor e depois use as pistas de cor para escolher entre elas. Pensar de trás para frente é especialmente útil nas duas últimas tentativas."
+          ]
+        },
+        {
+          "id": "strategy-10",
+          "h2": "10. Revise suas derrotas",
+          "p": [
+            "Uma rodada perdida contém mais informação do que uma vitória por sorte. Depois que o jogo revela a resposta, compare-a com seus palpites. Qual pista você interpretou mal? Qual símbolo você ignorou? Escreva uma frase sobre isso e use essa lição na próxima rodada."
+          ]
+        },
+        {
+          "id": "putting-it-together",
+          "h2": "Unindo as estratégias",
+          "p": [
+            "Uma sequência prática é: abertura equilibrada, trave os verdes, mova um âmbar, elimine os cinzas, verifique a aritmética e então use as últimas tentativas para testar as combinações mais prováveis. Não pule o passo de verificação; um palpite que parece válido mas quebra a ordem das operações desperdiça uma tentativa.",
+            "Consistência importa mais que velocidade. Um jogador que usa o mesmo processo disciplinado todos os dias irá melhorar mais rápido do que um jogador que persegue palpites de sorte."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Qual é o melhor primeiro palpite em um quebra-cabeça matemático?",
+          "a": "Não há um palpite único ideal, mas um palpite equilibrado que teste vários dígitos diferentes e uma operação geralmente fornece a informação mais útil."
+        },
+        {
+          "q": "Devo sempre manter as peças verdes?",
+          "a": "Sim, a menos que uma pista posterior mostre que uma duplicata ou uma arrumação diferente é possível. As peças verdes são informação confirmada e normalmente devem permanecer fixas."
+        },
+        {
+          "q": "É melhor chutar rápido ou pensar primeiro?",
+          "a": "Pense primeiro. Alguns segundos gastos checando as regras e a aritmética evitam a maioria das tentativas desperdiçadas."
+        }
+      ],
+      "related": [
+        "how-to-solve-number-puzzles",
+        "mental-math-practice",
+        "brain-training",
+        "logic-puzzles-for-adults"
+      ],
+      "cta": {
+        "h2": "Experimente as estratégias no puzzle de hoje",
+        "p": "Escolha três estratégias e use-as deliberadamente em uma rodada. Depois acrescente mais uma amanhã.",
+        "button": "Jogar agora"
+      }
+    },
+    "how-to-solve-number-puzzles": {
+      "title": "Como resolver puzzles numéricos: guia passo a passo",
+      "desc": "Aprenda a resolver puzzles numéricos com um método claro e repetível: leia as regras, liste as restrições, use o feedback e verifique sua resposta antes de chutar.",
+      "h1": "Como resolver puzzles numéricos: um método passo a passo",
+      "eyebrow": "MÉTODO DE RESOLUÇÃO",
+      "intro": [
+        "Puzzles de lógica numérica podem parecer diferentes entre si, mas solucionadores competentes usam o mesmo processo básico. Eles desaceleram o suficiente para entender as regras, transformam cada pista em uma restrição e evitam chutar quando um teste pode responder à pergunta.",
+        "Este guia percorre esse processo usando puzzles de equações como o MathVoro, onde você precisa encontrar uma equação oculta a partir de feedback codificado por cores. Os mesmos hábitos se aplicam a Sudoku, KenKen, Kakuro e outros jogos de lógica numérica."
+      ],
+      "sections": [
+        {
+          "id": "step-1",
+          "h2": "Passo 1: Leia as regras antes de chutar",
+          "p": [
+            "A maioria dos erros acontece antes do primeiro movimento. Verifique o comprimento da resposta, os símbolos que você pode usar e qualquer restrição sobre o resultado. No MathVoro, um palpite válido deve corresponder ao comprimento do modo selecionado, conter exatamente um sinal de igual e formar uma equação verdadeira.",
+            "Anote essas regras com suas próprias palavras. Se você não consegue explicar o que torna uma resposta válida, você não está pronto para chutar. Este passo leva trinta segundos e evita tentativas desperdiçadas."
+          ]
+        },
+        {
+          "id": "step-2",
+          "h2": "Passo 2: Transforme cada pista em uma restrição",
+          "p": [
+            "Uma pista só é útil quando elimina possibilidades. Após cada palpite, organize o feedback em três listas: símbolos confirmados, símbolos que estão na resposta mas fora de lugar, e símbolos excluídos. Mantenha essas listas na cabeça ou no papel.",
+            "Por exemplo, se a equação oculta é 12-5=7 e você chuta 7+5=12, cada dígito e o sinal de igual retornam âmbar, enquanto o sinal de mais retorna cinza. Isso indica que os seis símbolos corretos estão presentes, mas cada um deles precisa ser reposicionado. O sinal de mais pode ser riscado completamente."
+          ]
+        },
+        {
+          "id": "step-3",
+          "h2": "Passo 3: Comece amplo, depois afine",
+          "p": [
+            "Seu primeiro palpite deve testar vários símbolos diferentes em vez de repetir um padrão favorito. Um começo amplo dá mais informação, mesmo quando está errado. Guarde palpites especializados para mais tarde, quando você já souber parte da resposta.",
+            "Em tentativas posteriores, mude um ou dois elementos por vez. Se você mudar tudo de uma vez, não conseguirá dizer qual mudança produziu o novo feedback."
+          ]
+        },
+        {
+          "id": "step-4",
+          "h2": "Passo 4: Use o feedback sistematicamente",
+          "p": [
+            "Trate os azuis/verdes confirmados como fixos. Não mova um símbolo confirmado a menos que uma pista posterior lhe dê um motivo. Trate os azuis/âmbar como peças que devem ser reorganizadas, não como símbolos errados. Trate os cinza como eliminados e mantenha-os fora de palpites futuros, a menos que você tenha um motivo específico para testar uma duplicata.",
+            "Um erro comum é ver um símbolo âmbar e substituí‑lo por um novo. Isso descarta informação útil. O símbolo está certo; apenas sua posição está errada."
+          ]
+        },
+        {
+          "id": "step-5",
+          "h2": "Passo 5: Verifique a aritmética antes de submeter",
+          "p": [
+            "Muitos quase acertos são matematicamente inválidos em vez de fruto de raciocínio ruim. Verifique a ordem das operações: parênteses primeiro, depois multiplicação e divisão, e por fim adição e subtração. Quando duas operações têm a mesma prioridade, trabalhe da esquerda para a direita.",
+            "Depois avalie separadamente cada lado do sinal de igual. Em 8+2×3=14, o lado esquerdo é 8+6=14, então a equação é verdadeira. Em 8+2×3=30, é falsa porque a multiplicação ocorre antes da adição."
+          ],
+          "example": {
+            "title": "Exemplo resolvido",
+            "lines": [
+              "Equação oculta: 12-5=7",
+              "Palpite 1: 10-3=7 → verde nas posições 1, 3, 5 e 6. O sinal de menos e o 7 estão confirmados.",
+              "Palpite 2: 12-7=5 → verde nas posições 1, 2 e 3, mas 7 e 5 estão nas posições erradas.",
+              "Palpite 3: 12-5=7 → resolvido. Os símbolos restantes encaixam nas posições confirmadas."
+            ]
+          }
+        },
+        {
+          "id": "common-mistakes",
+          "h2": "Quatro erros que desaceleram você",
+          "p": [
+            "O primeiro é ignorar um símbolo cinza e testá‑lo de novo. O segundo é mover um tile verde sem motivo. O terceiro é mudar tiles demais em um palpite. O quarto é esquecer que um símbolo pode aparecer mais de uma vez, o que importa em equações mais longas.",
+            "Se você notar um desses hábitos, pare por um momento e pergunte o que informação o próximo palpite vai produzir. Um palpite que não pode lhe ensinar nada é uma tentativa desperdiçada."
+          ]
+        },
+        {
+          "id": "practice",
+          "h2": "Um plano simples de prática",
+          "p": [
+            "Passe uma semana jogando o puzzle diário e escrevendo uma nota de uma linha após cada rodada: o que você aprendeu, o que errou e o que tentará da próxima vez. Esse pequeno hábito transforma jogar em prática deliberada.",
+            "Quando o puzzle diário ficar fácil, passe para o modo Genius. A equação mais longa força você a gerenciar mais símbolos e torna a etapa de eliminação mais valiosa."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "O que é um puzzle de lógica numérica?",
+          "a": "Um puzzle de lógica numérica é um jogo em que você usa pistas e restrições para encontrar uma disposição oculta de números ou símbolos. Exemplos incluem puzzles de equações, Sudoku, KenKen e Kakuro."
+        },
+        {
+          "q": "Posso usar calculadora enquanto resolvo?",
+          "a": "Você pode, mas o objetivo é praticar aritmética mental. Tente estimar e verificar na cabeça primeiro, e use a calculadora apenas para checar um passo difícil."
+        },
+        {
+          "q": "Por que meu palpite matematicamente correto foi rejeitado?",
+          "a": "Verifique o comprimento do modo e o número de sinais de igual. No MathVoro, um palpite deve corresponder ao comprimento do modo e conter exatamente um sinal de igual, mesmo que a aritmética esteja correta."
+        }
+      ],
+      "related": [
+        "math-puzzle-strategies",
+        "mental-math-practice",
+        "daily-math-practice",
+        "equation-puzzles"
+      ],
+      "cta": {
+        "h2": "Coloque o método em prática",
+        "p": "Abra o puzzle de hoje e tente os cinco passos na ordem. Uma rodada deliberada vale mais que dez apressadas.",
+        "button": "Jogar o puzzle diário"
+      }
+    },
+    "brain-training": {
+      "title": "Treino cerebral: puzzles numéricos funcionam?",
+      "desc": "Treinos cerebrais funcionam? Saiba quais habilidades os puzzles numéricos treinam, o que a pesquisa diz sobre transferência e como criar um hábito diário curto.",
+      "h1": "Treino cerebral: o que puzzles numéricos realmente treinam",
+      "eyebrow": "TREINO CEREBRAL",
+      "intro": [
+        "Jogos de treino cerebral prometem memória mais afiada, raciocínio mais rápido e melhor foco. A realidade é mais modesta e mais interessante. Puzzles numéricos podem melhorar habilidades específicas que você pratica e tornar a aritmética mais confortável. Se esses ganhos se estendem a tarefas não relacionadas ainda é debatido por pesquisadores.",
+        "Este guia mostra o que os puzzles numéricos realmente treinam, como escolher um jogo que respeite seu tempo e como criar um hábito diário curto sem esperar milagres."
+      ],
+      "sections": [
+        {
+          "id": "what-they-train",
+          "h2": "O que os puzzles numéricos realmente treinam",
+          "p": [
+            "Um puzzle numérico pede que você mantenha uma pequena quantidade de informação na mente, compare-a com novas pistas e atualize seu plano. Essa combinação exercita a memória de trabalho, a atenção e a flexibilidade cognitiva.",
+            "Em um puzzle de equações como o MathVoro, você também pratica fluência aritmética e a ordem das operações. Essas são habilidades reais, mesmo sendo específicas à tarefa diante de você."
+          ],
+          "list": [
+            "Memória de trabalho: lembrar símbolos confirmados e excluídos.",
+            "Atenção: notar qual pista mudou entre as rodadas.",
+            "Flexibilidade cognitiva: mudar de estratégia quando a primeira ideia falha.",
+            "Fluência aritmética: estimar e checar cálculos rapidamente.",
+            "Paciência: resistir a um palpite até que as evidências o sustentem."
+          ]
+        },
+        {
+          "id": "what-research-says",
+          "h2": "O que a pesquisa diz sobre transferência",
+          "p": [
+            "A pesquisa sobre treino cerebral distingue transferência próxima de transferência distante. Transferência próxima significa ficar melhor em uma tarefa similar à que você praticou. Transferência distante significa melhorar uma habilidade ampla, como inteligência geral ou memória no dia a dia.",
+            "Estudos geralmente encontram transferência próxima: as pessoas melhoram nos jogos que praticam. Evidências de transferência distante são mistas, e muitos pesquisadores permanecem cautelosos. Isso não torna o treino cerebral inútil. Significa que você deve escolher atividades de que goste, praticar regularmente e avaliá-las pelas habilidades que percebe melhorando."
+          ]
+        },
+        {
+          "id": "why-daily",
+          "h2": "Por que um puzzle diário vence uma sessão maratona",
+          "p": [
+            "Uma sessão diária curta se encaixa na forma como hábitos se formam. É mais fácil repetir, mantém as regras frescas e dá um ponto de parada natural. Uma longa sessão de fim de semana pode parecer produtiva, mas não constrói a mesma consistência.",
+            "O formato diário também adiciona um elemento social: todo mundo joga o mesmo puzzle, então você pode comparar abordagens e discutir por que um palpite funcionou melhor que outro."
+          ]
+        },
+        {
+          "id": "choosing-a-game",
+          "h2": "Como escolher um jogo de treino cerebral",
+          "p": [
+            "Procure regras claras, feedback honesto e uma curva de dificuldade que aumente gradualmente. Evite jogos que dependam de recompensas piscantes ou pressão artificial. Um bom puzzle deve ser desafiador, mas justo.",
+            "Verifique se o jogo respeita seu tempo. Um puzzle diário de cinco minutos com um fim claro é mais fácil de sustentar do que um loop sem fim projetado para mantê-lo rolando."
+          ],
+          "list": [
+            "Objetivo claro e regras que você aprende em menos de um minuto.",
+            "Feedback que ensina algo após um erro.",
+            "Sessão curta com ponto de parada natural.",
+            "Sem exigência de pagamento para acessar o puzzle básico.",
+            "Texto legível e controles que funcionem no celular."
+          ]
+        },
+        {
+          "id": "routine",
+          "h2": "Uma rotina simples de treino cerebral de 15 minutos",
+          "p": [
+            "Cinco minutos de aritmética mental, cinco minutos de um puzzle lógico ou numérico e cinco minutos de revisão. Durante a revisão, pergunte qual estratégia funcionou e qual desperdiçou tempo. Essa reflexão é onde a maior parte da aprendizagem ocorre.",
+            "Se quinze minutos parecerem muito, comece com cinco. A melhor rotina é aquela que você ainda estará fazendo no mês que vem."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jogos de treino cerebral te deixam mais inteligente?",
+          "a": "Eles melhoram de forma confiável o desempenho nas tarefas que você pratica. As evidências de que aumentam a inteligência geral ou a memória cotidiana são mistas, portanto é melhor vê-los como prática focada e prazerosa, não como um aumento garantido de QI."
+        },
+        {
+          "q": "Com que frequência devo jogar?",
+          "a": "Uma sessão curta na maioria dos dias é mais útil do que uma sessão longa uma vez por semana. Dez a quinze minutos são suficientes para a maioria das pessoas."
+        },
+        {
+          "q": "Puzzles numéricos são bons para idosos?",
+          "a": "Podem ser uma forma agradável de manter a aritmética e a atenção ativas. Qualquer pessoa com uma condição médica deve tratá-los como lazer, não como tratamento."
+        }
+      ],
+      "related": [
+        "mental-math-practice",
+        "daily-math-practice",
+        "math-puzzle-strategies",
+        "math-brain-teasers"
+      ],
+      "cta": {
+        "h2": "Comece um hábito de treino cerebral de cinco minutos",
+        "p": "Jogue um puzzle diário amanhã de manhã e outro na manhã seguinte. Mantenha curto o bastante para que você queira voltar.",
+        "button": "Jogar MathVoro"
+      }
+    },
+    "mental-math-practice": {
+      "title": "Prática de Cálculo Mental: Como Aprimorar Habilidades",
+      "desc": "Melhore o cálculo mental com sete técnicas práticas e uma rotina diária de 10 minutos para adição, subtração, multiplicação e estimativa.",
+      "h1": "Prática de Cálculo Mental: Como Aprimorar Habilidades",
+      "eyebrow": "CÁLCULO MENTAL",
+      "intro": [
+        "Cálculo mental é a habilidade de calcular sem escrever cada passo. Não é um talento com que você nasce ou não; são atalhos que se tornam automáticos com prática curta e regular.",
+        "Este guia explica sete técnicas que você pode aprender hoje e uma rotina de dez minutos que cabe no dia a dia ocupado. O objetivo não é virar uma calculadora humana, e sim lidar com números cotidianos com confiança."
+      ],
+      "sections": [
+        {
+          "id": "why-it-matters",
+          "h2": "Por que vale a pena praticar cálculo mental",
+          "p": [
+            "A aritmética mental aparece na vida comum: estimar uma conta, conferir um desconto, adaptar uma receita ou identificar um número suspeito em um relatório. Quando você consegue estimar rápido, percebe quando um resultado está errado em vez de aceitá-lo.",
+            "Há também um ganho de confiança. Pessoas que praticam cálculo mental tendem a encarar problemas numéricos com menos ansiedade, porque têm um conjunto de ferramentas em vez de um único método."
+          ]
+        },
+        {
+          "id": "technique-1",
+          "h2": "Técnica 1: Divida os números",
+          "p": [
+            "Separe um número difícil em partes amigáveis. Para somar 47 e 38, pense 47 + 40 = 87, depois subtraia os 2 a mais para obter 85. Para multiplicar 24 por 6, calcule 20 × 6 = 120 e 4 × 6 = 24, depois some 144.",
+            "O princípio é substituir um cálculo difícil por dois fáceis. Com prática, você começa a ver a divisão fácil automaticamente."
+          ]
+        },
+        {
+          "id": "technique-2",
+          "h2": "Técnica 2: Arredonde e depois ajuste",
+          "p": [
+            "Arredonde um número para um valor conveniente, faça o cálculo fácil e corrija a diferença. 63 - 28 vira 63 - 30 = 33, mais 2 porque você subtraiu 2 a mais. A resposta é 35.",
+            "Essa técnica é rápida para preços, distâncias e tempos, onde números arredondados são comuns."
+          ]
+        },
+        {
+          "id": "technique-3",
+          "h2": "Técnica 3: Use dobrados e quase-dobrados",
+          "p": [
+            "Dobrar é fácil de lembrar. Para somar 7 + 8, pense 7 + 7 = 14, depois adicione 1. Para somar 39 + 41, pense 40 + 40 = 80 e ajuste por -1 + 1, que se cancelam.",
+            "Quase-dobrados reduzem dois números diferentes a um dobro familiar mais uma pequena correção."
+          ]
+        },
+        {
+          "id": "technique-4",
+          "h2": "Técnica 4: Multiplique por 5, 10 e 100",
+          "p": [
+            "Multiplicar por 10 adiciona um zero. Multiplicar por 5 é metade de multiplicar por 10. Para calcular 18 × 5, faça 18 × 10 = 180 e depois divida por 2, obtendo 90. Para dividir por 5, multiplique por 2 e divida por 10."
+          ]
+        },
+        {
+          "id": "technique-5",
+          "h2": "Técnica 5: O atalho dos 9",
+          "p": [
+            "Para multiplicar um número por 9, multiplique por 10 e subtraia uma cópia do número. 7 × 9 vira 70 - 7 = 63. A mesma ideia funciona para 99 e 999: multiplique por 100 e subtraia uma cópia."
+          ]
+        },
+        {
+          "id": "technique-6",
+          "h2": "Técnica 6: Divida por 4 pela metade duas vezes",
+          "p": [
+            "Dividir por 4 é o mesmo que dividir pela metade duas vezes. 76 ÷ 4 vira 76 ÷ 2 = 38, depois 38 ÷ 2 = 19. Dividir por 8 são três meias. Muitas vezes isso é mais fácil que a divisão longa."
+          ]
+        },
+        {
+          "id": "technique-7",
+          "h2": "Técnica 7: Estime antes de calcular",
+          "p": [
+            "Arredonde cada número para um valor conveniente e calcule a resposta aproximada primeiro. Depois faça o cálculo exato e compare. Se o resultado exato estiver longe da estimativa, confira seu trabalho antes de confiar nele.",
+            "A estimativa também é uma habilidade prática por si só. Ajuda a decidir se um preço, uma gorjeta ou uma medida é razoável."
+          ]
+        },
+        {
+          "id": "routine",
+          "h2": "Uma rotina diária de 10 minutos",
+          "p": [
+            "Dois minutos de aquecimento: resolva cinco adições ou subtrações pequenas de cabeça. Cinco minutos de prática focada: escolha uma técnica deste guia e aplique-a em dez problemas. Três minutos de prática lúdica: resolva o puzzle diário da MathVoro e explique seu raciocínio para si mesmo.",
+            "Mantenha a rotina curta o suficiente para repeti-la. Dez minutos focados todos os dias superam uma hora uma vez por semana, porque o objetivo é a recordação automática, não o esgotamento."
+          ],
+          "list": [
+            "Segunda: dividir números.",
+            "Terça: arredondar e ajustar.",
+            "Quarta: dobrados e quase-dobrados.",
+            "Quinta: multiplicar por 5, 10 e 100.",
+            "Sexta: atalho dos 9.",
+            "Sábado: dividir pela metade.",
+            "Domingo: prática mista e um puzzle mais longo."
+          ]
+        },
+        {
+          "id": "tracking",
+          "h2": "Como acompanhar o progresso sem pressão",
+          "p": [
+            "Registre a quantidade de problemas que você resolve corretamente em cinco minutos, não o tempo para resolver um problema difícil. Acompanhe a tendência ao longo de um mês em vez do dia a dia. O progresso no cálculo mental é irregular, e um dia ruim não significa que a prática não esteja funcionando.",
+            "Se uma técnica ainda parecer lenta depois de uma semana, volte a ela com números menores. Fluência com números fáceis constrói a base para os mais difíceis."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quanto tempo leva para melhorar o cálculo mental?",
+          "a": "A maioria das pessoas nota melhora em algumas semanas de prática diária curta. A recordação automática das técnicas geralmente leva mais tempo, então consistência importa mais do que intensidade."
+        },
+        {
+          "q": "O cálculo mental é útil para crianças?",
+          "a": "Sim. Crianças podem aprender as mesmas técnicas com números menores, e jogos são uma forma de prática sem pressão."
+        },
+        {
+          "q": "Preciso decorar a tabuada?",
+          "a": "Conhecer a tabuada até 10 torna o cálculo mental muito mais rápido, mas as técnicas deste guia podem reduzir o quanto você precisa memorizar."
+        }
+      ],
+      "related": [
+        "daily-math-practice",
+        "brain-training",
+        "how-to-solve-number-puzzles",
+        "mental-math-tricks"
+      ],
+      "cta": {
+        "h2": "Pratique cálculo mental com um puzzle diário",
+        "p": "Use as técnicas acima enquanto joga. O puzzle de equação oferece uma oportunidade natural para estimar, conferir e ajustar.",
+        "button": "Jogar o puzzle diário"
+      }
+    },
+    "daily-math-practice": {
+      "title": "Prática Diária de Matemática: 10 Minutos",
+      "desc": "Crie uma rotina diária simples de matemática para iniciantes: plano de 10 minutos, cronograma de uma semana e maneiras sem fichas para praticar cálculo mental.",
+      "h1": "Prática Diária de Matemática para Iniciantes: Uma Rotina de 10 Minutos",
+      "eyebrow": "PRÁTICA DIÁRIA",
+      "intro": [
+        "A maioria das pessoas que quer melhorar em matemática tenta fazer demais de uma vez. Compram um caderno de exercícios, resolvem vinte problemas no domingo e nunca mais o abrem. Uma pequena rotina diária é menos dramática, mas muito mais eficaz.",
+        "Este guia oferece um plano de dez minutos, um cronograma de uma semana e maneiras práticas de praticar sem fichas. Foi escrito para iniciantes, mas a estrutura funciona em qualquer nível."
+      ],
+      "sections": [
+        {
+          "id": "why-daily",
+          "h2": "Por que a prática diária vence o estudo de última hora",
+          "p": [
+            "Matemática é uma habilidade, não um fato para memorizar uma vez. A prática espaçada, em que você retorna às mesmas ideias em vários dias, fortalece a lembrança e torna os métodos familiares. Uma sessão longa cria a sensação de progresso que frequentemente desaparece em uma semana.",
+            "Dez minutos por dia também é mais fácil de reservar. Você pode fazer enquanto a chaleira ferve, no ônibus ou entre reuniões, o que torna muito mais provável que vire um hábito."
+          ]
+        },
+        {
+          "id": "the-routine",
+          "h2": "A rotina de 10 minutos",
+          "p": [
+            "Dois minutos de aquecimento: resolva cinco pequenos cálculos na cabeça. Três minutos de prática de habilidade: escolha uma operação ou técnica e resolva alguns exemplos. Três minutos de jogo-puzzle: resolva o puzzle diário do MathVoro. Dois minutos de reflexão: escreva uma coisa que ficou mais fácil e uma que ainda é difícil.",
+            "A etapa de reflexão é fácil de pular, mas é o que transforma prática em aprendizado. Ela diz o que focar amanhã."
+          ]
+        },
+        {
+          "id": "week-one",
+          "h2": "Sua primeira semana",
+          "p": [
+            "Mantenha os números pequenos e as sessões curtas. O objetivo da primeira semana é criar o hábito, não terminar um currículo.",
+            "Segunda: adição dentro de 20. Terça: subtração dentro de 20. Quarta: dobles e quase-dobles. Quinta: tabuada do 2, 5 e 10. Sexta: divisão como inversa da multiplicação. Sábado: prática mista com o puzzle diário. Domingo: descanso ou refazer um puzzle que você gostou."
+          ],
+          "list": [
+            "Tenha um lápis e papel por perto, mas tente resolver na cabeça primeiro.",
+            "Pare enquanto ainda se sente capaz, não quando estiver exausto.",
+            "Se você perder um dia, continue no dia seguinte em vez de dobrar a sessão."
+          ]
+        },
+        {
+          "id": "without-worksheets",
+          "h2": "Como praticar sem fichas",
+          "p": [
+            "Use números do cotidiano. Estime o total antes de chegar ao caixa, calcule um desconto na cabeça ou descubra quanto tempo uma viagem vai levar. Esses pequenos cálculos são prática real com um propósito visível.",
+            "Jogue um jogo numérico. Puzzles de equações, palavras-cruzadas numéricas e jogos de cartas exigem as mesmas operações básicas. O formato de jogo adiciona feedback e um motivo para continuar, que as fichas raramente oferecem."
+          ]
+        },
+        {
+          "id": "progress",
+          "h2": "Como saber se você está melhorando",
+          "p": [
+            "Procure mudanças em como você aborda um problema, não apenas na velocidade. Você está melhorando quando pode escolher um método antes de começar, notar um erro antes de terminar e explicar seu raciocínio em voz alta.",
+            "Acompanhe um número por semana, como o número de respostas corretas em uma sessão de cinco minutos. Um aumento lento e constante é um sinal melhor do que um dia rápido isolado."
+          ]
+        },
+        {
+          "id": "mistakes",
+          "h2": "Erros de iniciantes a evitar",
+          "p": [
+            "Não comece com problemas muito acima do seu nível. Não pratique apenas as habilidades de que você já gosta. Não meça toda sessão pela velocidade. E não trate uma resposta errada como um fracasso; é informação sobre o que praticar a seguir.",
+            "O objetivo é um hábito sustentável, não um registro perfeito."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "10 minutos por dia é suficiente para melhorar?",
+          "a": "Sim, se a prática for focada e repetida. Sessões curtas e diárias costumam ser mais eficazes para iniciantes do que sessões longas e esporádicas."
+        },
+        {
+          "q": "O que um iniciante deve praticar primeiro?",
+          "a": "Comece com adição e subtração dentro de 20, depois passe para tabuadas e divisão simples. Construa confiança antes de aumentar o tamanho dos números."
+        },
+        {
+          "q": "Posso usar o MathVoro para prática diária?",
+          "a": "Sim. O puzzle diário é um exercício curto e autocontido que pratica aritmética, lógica e ordem das operações."
+        }
+      ],
+      "related": [
+        "mental-math-practice",
+        "how-to-solve-number-puzzles",
+        "brain-training",
+        "number-puzzle-games-for-kids"
+      ],
+      "cta": {
+        "h2": "Comece sua rotina de 10 minutos hoje",
+        "p": "Faça um aquecimento, um puzzle e uma breve reflexão. Amanhã, faça de novo.",
+        "button": "Jogar o puzzle diário"
+      }
+    },
+    "math-brain-teasers": {
+      "title": "Desafios matemáticos com respostas: 15 enigmas",
+      "desc": "Quinze desafios matemáticos com respostas claras, de aquecimentos rápidos a problemas lógicos difíceis para adultos e crianças. Aprenda o raciocínio por trás de cada um.",
+      "h1": "Desafios matemáticos com respostas: 15 enigmas que desenvolvem o raciocínio",
+      "eyebrow": "DESAFIOS MENTAIS",
+      "intro": [
+        "Um bom desafio matemático não é uma pegadinha. Ele fornece um pequeno conjunto de fatos e pede que você perceba uma restrição que é fácil de não notar. O prazer vem no momento em que a suposição oculta se torna visível.",
+        "Esta coleção contém quinze enigmas organizados de aquecimentos rápidos a problemas lógicos mais longos. Cada enigma inclui uma resposta e uma breve explicação, para que você aprenda o método em vez de apenas checar um número."
+      ],
+      "sections": [
+        {
+          "id": "how-to-approach",
+          "h2": "Como abordar um desafio matemático",
+          "p": [
+            "Leia o enigma duas vezes antes de calcular. A maioria das respostas erradas vem de interpretar mal uma relação, não da aritmética. Anote o que é conhecido, o que é desconhecido e o que a pergunta realmente pede. Se o enigma descreve pessoas, objetos ou idades, uma pequena tabela costuma tornar as relações mais fáceis de ver.",
+            "Quando um cálculo direto parecer confuso, teste um caso pequeno, trabalhe de trás para frente a partir da resposta ou traduza as palavras em uma equação. Pergunte-se qual suposição você fez sem perceber. Desafios frequentemente dependem de uma palavra que muda o significado de todo o problema."
+          ]
+        },
+        {
+          "id": "warm-ups",
+          "h2": "Aquecimentos 1 a 5",
+          "p": [
+            "Estes cinco enigmas levam de um a três minutos cada. São um bom ponto de partida se você quer um aquecimento mental curto antes do trabalho ou da escola."
+          ],
+          "list": [
+            "Enigma 1: Um taco e uma bola custam $1.10 juntos. O taco custa $1.00 a mais que a bola. Quanto custa a bola? Resposta: $0.05. Se a bola custasse $0.10, o taco custaria $1.10 e o total seria $1.20. A equação é x + (x + 1) = 1.10, então x = 0.05.",
+            "Enigma 2: Quando 9 + 5 é igual a 2? Resposta: Em um relógio. Nove horas mais cinco horas é duas horas.",
+            "Enigma 3: Use quatro 4s e quaisquer operações padrão para fazer 20. Resposta: 4 × (4 + 4 ÷ 4) = 4 × 5 = 20. Existem outras soluções; o objetivo é construir o alvo a partir de partes familiares.",
+            "Enigma 4: Sou um número de dois dígitos. Meus dígitos somam 9, e inverter meus dígitos me aumenta em 27. Que número sou eu? Resposta: 36. Invertendo fica 63, e 63 − 36 = 27.",
+            "Enigma 5: Um caracol sobe 3 pés durante o dia e escorrega 2 pés à noite. O muro tem 10 pés de altura. Quantos dias leva para chegar ao topo? Resposta: 8 dias. Depois de sete dias está a 7 pés; no oitavo dia sobe os últimos 3 pés e não escorrega mais."
+          ]
+        },
+        {
+          "id": "logic-puzzles",
+          "h2": "Problemas lógicos para adultos 6 a 10",
+          "p": [
+            "Os próximos cinco enigmas pedem um pouco mais de paciência. Eles recompensam a leitura cuidadosa e a disposição de testar uma possibilidade de cada vez."
+          ],
+          "list": [
+            "Enigma 6: Uma sala tem três interruptores do lado de fora e uma lâmpada dentro. Você pode entrar na sala apenas uma vez. Como identificar qual interruptor controla a lâmpada? Resposta: Ligue o interruptor A por alguns minutos e depois desligue. Ligue o interruptor B e entre. A lâmpada acesa pertence a B, a lâmpada quente pertence a A e a lâmpada fria pertence a C. Isso pressupõe que a lâmpada produza calor perceptível; pode não funcionar com um LED frio.",
+            "Enigma 7: Duas cordas queimam exatamente 60 minutos cada, mas queimam de forma desigual. Como medir 45 minutos? Resposta: Acenda as duas extremidades da corda A e uma extremidade da corda B. Quando A terminar, terão se passado 30 minutos. Acenda a outra extremidade de B. A parte restante de B queima em 15 minutos, totalizando 45 minutos.",
+            "Enigma 8: Você tem oito moedas e uma balança de comparação. Uma moeda é mais pesada. Como encontrá-la em duas pesagens? Resposta: Pese três moedas contra três. Se balançarem, pese as duas restantes entre si. Se não balançarem, pegue o grupo mais pesado de três e pese uma moeda contra outra; se balançarem, a terceira moeda é a mais pesada.",
+            "Enigma 9: Um pai tem quatro vezes a idade do filho. Em 20 anos ele terá o dobro da idade. Quantos anos eles têm agora? Resposta: O filho tem 10 e o pai 40. Verifique: em 20 anos terão 30 e 60.",
+            "Enigma 10: Usando 3, 3, 8 e 8 exatamente uma vez cada, com +, −, × e ÷, faça 24. Resposta: 8 ÷ (3 − 8 ÷ 3) = 8 ÷ (1 ÷ 3) = 24. Este é difícil porque a divisão útil cria uma fração antes do passo final."
+          ]
+        },
+        {
+          "id": "number-patterns",
+          "h2": "Números e padrões 11 a 15",
+          "p": [
+            "Puzzles de padrão pedem que você encontre a regra por trás de uma sequência ou arranjo. Sempre teste uma regra em pelo menos dois termos antes de confiar nela."
+          ],
+          "list": [
+            "Enigma 11: O que vem a seguir: 2, 6, 12, 20, 30, ? Resposta: 42. Os termos são 1×2, 2×3, 3×4, 4×5, 5×6 e 6×7.",
+            "Enigma 12: O que vem a seguir: 1, 11, 21, 1211, 111221, ? Resposta: 312211. Esta é a sequência look-and-say (descreva-e-diga): cada termo descreve os dígitos do termo anterior.",
+            "Enigma 13: Encontre dois números cuja soma é 20 e cujo produto é 96. Resposta: 8 e 12. A equação x(20 − x) = 96 dá x² − 20x + 96 = 0, que fatoriza como (x − 8)(x − 12) = 0.",
+            "Enigma 14: Arrume os dígitos 1, 2 e 3, cada um uma vez, para formar um número de três dígitos divisível por 4. Resposta: 132 ou 312. Um número é divisível por 4 quando seus dois últimos dígitos formam um múltiplo de 4; 12 e 32 qualificam.",
+            "Enigma 15: Às 3:15, qual é o ângulo entre o ponteiro das horas e o dos minutos de um relógio? Resposta: 7,5 graus. O ponteiro dos minutos está a 90 graus. O ponteiro das horas avançou 15 minutos após as 3, então está em 3 × 30 + 15 × 0.5 = 97.5 graus. A diferença é 7.5 graus."
+          ]
+        },
+        {
+          "id": "what-they-teach",
+          "h2": "O que esses enigmas realmente treinam",
+          "p": [
+            "Desafios mentais treinam você a representar um problema com clareza, notar restrições ocultas e verificar um resultado em relação ao enunciado original. Esses são os mesmos hábitos que tornam problemas escritos e estimativas do dia a dia mais fáceis. Eles também dão prática em manter várias informações na memória de trabalho enquanto você compara possibilidades.",
+            "Eles não substituem o aprendizado de aritmética ou álgebra. Um enigma pode tornar um conceito memorável, mas não pode substituir instrução estruturada. O melhor uso de um desafio é como um aquecimento curto e repetível que mantém as habilidades de raciocínio ativas."
+          ]
+        },
+        {
+          "id": "daily-habit",
+          "h2": "Transforme desafios em um hábito diário",
+          "p": [
+            "Escolha um aquecimento e um enigma mais longo em vez de passar por toda a lista com pressa. Dê a si mesmo um limite de tempo e depois leia a explicação mesmo quando acertar. Explique a solução em voz alta com suas próprias palavras; isso expõe lacunas que uma checagem rápida pode esconder.",
+            "Mantenha um pequeno registro dos enigmas que o surpreenderam. Uma vez por semana, tente novamente dois deles sem olhar a resposta. Um jogo diário de equações como o MathVoro é outra forma de manter o mesmo hábito: uma rodada curta, uma revisão das pistas e uma lição para amanhã."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Esses desafios matemáticos são adequados para crianças?",
+          "a": "Os aquecimentos são adequados para crianças mais velhas que sabem somar, subtrair, multiplicar e dividir. Os problemas lógicos são mais indicados para adolescentes e adultos, embora jogadores mais jovens possam apreciá-los com orientação."
+        },
+        {
+          "q": "Preciso de matemática avançada para resolvê-los?",
+          "a": "Não. A maioria dos enigmas usa aritmética básica, um pouco de álgebra e leitura cuidadosa. A dificuldade vem do raciocínio, não de fórmulas avançadas."
+        },
+        {
+          "q": "Por que continuo chegando à resposta errada?",
+          "a": "A causa mais comum é interpretar mal uma relação ou adicionar uma suposição que o enigma não declarou. Anote os fatos e verifique a resposta em relação ao enunciado original."
+        },
+        {
+          "q": "Onde posso encontrar mais enigmas como estes?",
+          "a": "Experimente os outros guias do MathVoro para estratégias, puzzles de equações e prática lógica, ou jogue o puzzle diário de equações para aplicar o mesmo raciocínio em formato cronometrado."
+        }
+      ],
+      "related": [
+        "math-puzzle-strategies",
+        "logic-puzzles-for-adults",
+        "equation-puzzles"
+      ],
+      "cta": {
+        "h2": "Coloque seu raciocínio em prática",
+        "p": "Jogue o puzzle de equações de hoje do MathVoro e use as pistas coloridas para testar sua lógica passo a passo.",
+        "button": "Jogar MathVoro"
+      }
+    },
+    "mental-math-tricks": {
+      "title": "Truques de Cálculo Mental: Multiplicação e Percentuais",
+      "desc": "Aprenda truques práticos de cálculo mental para multiplicar por 5, 9, 11 e 25, estimar percentuais e elevar ao quadrado, com exemplos resolvidos.",
+      "h1": "Truques de Cálculo Mental que Funcionam",
+      "eyebrow": "CÁLCULO MENTAL",
+      "intro": [
+        "Truques de cálculo mental não são mágica. São atalhos baseados em relações numéricas que você já conhece, especialmente as relações em torno de 10, 100 e metades. Quando você entende por que um truque funciona, pode adaptá-lo em vez de decorar uma regra.",
+        "Este guia cobre os truques com melhor relação esforço-retorno: multiplicar por 5, 9, 11 e 25, estimar percentuais, elevar ao quadrado números que terminam em 5 e somar da esquerda para a direita. Cada seção inclui exemplos resolvidos e uma sugestão curta de prática."
+      ],
+      "sections": [
+        {
+          "id": "number-sense",
+          "h2": "Comece com senso numérico, não memorização",
+          "p": [
+            "Todo atalho neste guia vem de decompor um número, compensar uma alteração ou usar a propriedade distributiva. Por exemplo, 47 × 5 fica mais fácil quando você o vê como 47 × 10 ÷ 2. A forma do cálculo muda, mas o valor não.",
+            "Se um truque alguma vez soar como um canto misterioso, pare e escreva a álgebra por trás dele. Entender o motivo torna o truque mais fácil de lembrar e muito mais fácil de consertar quando você esquecer um passo."
+          ]
+        },
+        {
+          "id": "times-five",
+          "h2": "Multiplicar por 5: multiplique por 10 e depois divida por 2",
+          "p": [
+            "Como 5 é metade de 10, multiplicar por 5 é o mesmo que multiplicar por 10 e dividir por 2. Para 18 × 5, calcule 18 × 10 = 180 e depois divida por 2 para obter 90. Para 47 × 5, 470 ÷ 2 = 235.",
+            "A mesma ideia vale para decimais. 3.6 × 5 vira 36 ÷ 2 = 18 depois de deslocar a vírgula. Se o número for ímpar, dividir pela metade produz .5, o que muitas vezes é mais fácil de lidar do que uma multiplicação longa."
+          ]
+        },
+        {
+          "id": "times-nine",
+          "h2": "Multiplicar por 9: subtraia uma unidade do total",
+          "p": [
+            "Nove é uma unidade a menos que dez, então n × 9 é n × 10 menos n. Para 14 × 9, calcule 140 − 14 = 126. Para 23 × 9, calcule 230 − 23 = 207.",
+            "Uma checagem útil para números inteiros é que os dígitos de um múltiplo de 9 somam um múltiplo de 9. Os dígitos de 126 somam 9, e os de 207 somam 9. A checagem não prova a resposta, mas captura muitos deslizes."
+          ]
+        },
+        {
+          "id": "times-eleven",
+          "h2": "Multiplicar por 11: some os dígitos",
+          "p": [
+            "Para um número de dois dígitos, mantenha os dígitos externos e coloque a soma deles no meio. 43 × 11 vira 4, 4 + 3, 3, que é 473. 52 × 11 vira 5, 7, 2, que é 572.",
+            "Se a soma do meio for 10 ou mais, faça o transporte do 1 para a esquerda. 78 × 11: 7 + 8 = 15, então o dígito do meio é 5 e o 1 transportado torna 858. Para números maiores, use a forma mais segura: n × 11 = 10n + n. Para 135 × 11, 1,350 + 135 = 1,485."
+          ]
+        },
+        {
+          "id": "times-twenty-five",
+          "h2": "Multiplicar por 25: divida por 4, depois multiplique por 100",
+          "p": [
+            "Vinte e cinco é um quarto de 100. Para multiplicar por 25, divida o número por 4 e então multiplique por 100. 16 × 25 vira 4 × 100 = 400. 28 × 25 vira 7 × 100 = 700.",
+            "Se o número não for divisível por 4, divida-o em um múltiplo de 4 e um resto. Para 15 × 25, use 12 × 25 = 300 e 3 × 25 = 75, depois some para obter 375. O resto sempre contribui com 25, 50 ou 75."
+          ]
+        },
+        {
+          "id": "percentages",
+          "h2": "Atalhos para percentuais: construa a partir de 10%, 5% e 1%",
+          "p": [
+            "Percentuais ficam mais fáceis quando você os constrói a partir de partes familiares. Dez por cento é um décimo, cinco por cento é metade de dez por cento, e um por cento é um centésimo. Para 15% de $48, tire 10% = $4.80 e 5% = $2.40, depois some para obter $7.20.",
+            "Use o mesmo método para descontos e gorjetas. Um desconto de 35% é 30% mais 5%. Um imposto de 12.5% é um oitavo, então divida por 8. Se você só precisa de uma estimativa, arredonde o valor base primeiro e ajuste no final."
+          ]
+        },
+        {
+          "id": "squares-ending-five",
+          "h2": "Elevar ao quadrado números que terminam em 5",
+          "p": [
+            "Para elevar ao quadrado um número que termina em 5, multiplique a parte à esquerda pelo inteiro seguinte e acrescente 25 ao final. Para 35², calcule 3 × 4 = 12 e acrescente 25 para obter 1,225. Para 65², calcule 6 × 7 = 42 e acrescente 25 para obter 4,225.",
+            "A álgebra explica por quê: (10n + 5)² = 100n² + 100n + 25 = 100n(n + 1) + 25. A primeira parte da resposta é n(n + 1) nas centenas, e os dois últimos dígitos são sempre 25."
+          ]
+        },
+        {
+          "id": "left-to-right",
+          "h2": "Somar e subtrair da esquerda para a direita",
+          "p": [
+            "A maioria das pessoas aprende a somar da direita para a esquerda, mas a aritmética mental costuma ser mais rápida da esquerda para a direita porque você ouve a resposta aproximada mais cedo. Para 47 + 38, some 47 + 30 = 77, depois some 8 para obter 85. Para 83 − 47, subtraia 40 para obter 43, depois subtraia 7 para obter 36.",
+            "Esse método também torna a estimativa natural. Você sempre sabe se a resposta está nas dezenas, centenas ou milhares antes de terminar as unidades. Essa estimativa precoce é útil quando um dígito final parece errado."
+          ]
+        },
+        {
+          "id": "division-shortcuts",
+          "h2": "Dividir por 5 e 25 sem divisão longa",
+          "p": [
+            "A divisão tem o mesmo tipo de atalho. Para dividir por 5, multiplique por 2 e divida por 10. Para 36 ÷ 5, calcule 36 × 2 = 72, depois 72 ÷ 10 = 7.2. Para dividir por 25, multiplique por 4 e divida por 100. Para 300 ÷ 25, calcule 1,200 ÷ 100 = 12.",
+            "O método funciona porque 5 e 25 são fatores de 10 e 100. É especialmente útil para preços unitários e médias, onde os números costumam ser desconfortáveis, mas a resposta precisa ter apenas uma ou duas casas decimais."
+          ]
+        },
+        {
+          "id": "estimate-or-exact",
+          "h2": "Estime primeiro, calcule exatamente quando importa",
+          "p": [
+            "Nem todo cálculo precisa de uma resposta exata. Uma estimativa grosseira é suficiente para checar uma conta de restaurante, decidir se um desconto vale o desvio ou escolher entre dois produtos. Arredonde os números para valores convenientes, faça o cálculo fácil e ajuste pelo arredondamento.",
+            "Use um método exato quando o resultado afetar um pagamento, uma medida ou uma decisão que você não pode reverter. O hábito útil é estimar primeiro e depois calcular exatamente, assim você percebe quando uma resposta final está fora por um fator de dez."
+          ]
+        },
+        {
+          "id": "practice-routine",
+          "h2": "Rotina de prática de 10 minutos",
+          "p": [
+            "Passe três minutos em um aquecimento que você já conhece, cinco minutos em um truque novo e dois minutos checando suas respostas e explicando um deles em voz alta. Precisão vem antes da velocidade; uma resposta rápida e errada não ensina nada.",
+            "Use números reais do seu dia: uma conta de restaurante, um desconto, uma receita ou a pontuação de um jogo. Uma vez por semana, jogue uma rodada cronometrada curta como o Desafio Rápido da MathVoro para ver quais truques você consegue recuperar sob pressão. Anote o truque que falhou e pratique somente esse na próxima vez."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Vale a pena aprender truques de cálculo mental?",
+          "a": "Sim, quando você entende o raciocínio por trás deles. Ajudam a ganhar fluência e confiança com números do dia a dia, mas não substituem uma compreensão sólida da aritmética."
+        },
+        {
+          "q": "Qual truque devo aprender primeiro?",
+          "a": "Comece por multiplicar por 5 e 9, depois por 11 e 25. Esses quatro cobrem muitas contas do dia a dia e tornam visíveis as ideias de valor posicional subjacentes."
+        },
+        {
+          "q": "Como posso praticar cálculo mental todo dia?",
+          "a": "Use uma rotina de dez minutos com um aquecimento, um truque novo e uma breve revisão. Totais reais, descontos e um jogo diário de quebra-cabeça oferecem prática natural."
+        },
+        {
+          "q": "Esses truques funcionam com decimais?",
+          "a": "Sim. A mesma lógica de valor posicional se aplica; você apenas acompanha a vírgula. Multiplicar por 10 desloca um lugar, e dividir por 2 ou por 4 funciona do mesmo modo."
+        }
+      ],
+      "related": [
+        "mental-math-practice",
+        "math-puzzle-strategies",
+        "daily-math-practice"
+      ],
+      "cta": {
+        "h2": "Pratique sob pressão leve",
+        "p": "Experimente o quebra-cabeça de hoje da MathVoro e use as pistas de cores para decidir qual cálculo testar em seguida.",
+        "button": "Jogar MathVoro"
+      }
+    },
+    "number-puzzle-games-for-kids": {
+      "title": "Jogos Numéricos para Crianças — Grátis e Educativos",
+      "desc": "Encontre jogos de quebra-cabeça numéricos por idade, como eles constroem confiança em matemática e como escolher atividades gratuitas no tempo de tela que realmente ensinam.",
+      "h1": "Jogos de Quebra-Cabeça Numéricos para Crianças que Constroem Confiança Matemática",
+      "eyebrow": "PARA PAIS",
+      "intro": [
+        "As crianças desenvolvem senso numérico ao manipular números, notar padrões e receber retorno enquanto a ideia ainda está fresca. Um jogo numérico bem projetado empacota esse ciclo em poucos minutos de jogo.",
+        "Este guia explica o que procurar, quais jogos cabem em cada faixa etária e como manter o tempo de tela com propósito. Inclui opções gratuitas e de baixa preparação, com MathVoro como uma escolha diária para crianças mais velhas e famílias."
+      ],
+      "sections": [
+        {
+          "id": "what-makes-good",
+          "h2": "O que torna um jogo numérico bom para crianças?",
+          "p": [
+            "As regras devem ser aprendidas em menos de um minuto, e cada rodada deve praticar uma ou duas habilidades em vez de tudo ao mesmo tempo. O retorno deve explicar o que aconteceu, não apenas anunciar que a resposta está errada. A dificuldade deve subir em etapas, e o jogo deve permitir que a criança pare sem perder o progresso.",
+            "Para um pai, as verificações práticas são simples: sem reprodução automática forçada, sem caixas de loot, sem muro de pagamento no meio de uma atividade de aprendizagem e uma política de privacidade clara. Uma sessão curta que termina enquanto a criança ainda está curiosa vale mais do que uma sessão longa que termina em cansaço."
+          ]
+        },
+        {
+          "id": "ages-four-to-six",
+          "h2": "Idades 4 a 6: contagem, pareamento e comparação",
+          "p": [
+            "Nessa idade, o objetivo não é velocidade. É a ideia de que um número representa uma quantidade e que quantidades podem ser combinadas ou comparadas. Cartões com dez-quadrados, pares de correspondência numérica, torres empilháveis com blocos numerados e jogos simples de 'faça 10' se encaixam nessa etapa.",
+            "Jogue ao lado da criança e narre o que você percebe: 'Você tem três e eu tenho dois; quantos ao todo?' Cinco a dez minutos são suficientes. Pare antes que a atenção diminua e repita o mesmo jogo outro dia em vez de colecionar muitos novos."
+          ]
+        },
+        {
+          "id": "ages-seven-to-nine",
+          "h2": "Idades 7 a 9: fluência em fatos e valor posicional",
+          "p": [
+            "Crianças nessa etapa se beneficiam de equações com número faltando, quebra-cabeças com tabela dos centenas e variações simples do jogo 24. A pergunta útil não é apenas 'qual é a resposta?' mas 'como você a encontrou?' Peça para a criança explicar a estratégia, mesmo quando a resposta estiver correta.",
+            "O modo Daily do MathVoro pode funcionar aqui com apoio de um adulto. A equação de cinco peças e as pistas de cor dão retorno imediato, e as seis tentativas incentivam a criança a revisar uma ideia em vez de desistir. Mantenha a sessão curta e trate o quebra-cabeça como um ponto de partida para conversa, não como um teste."
+          ]
+        },
+        {
+          "id": "ages-ten-to-twelve",
+          "h2": "Idades 10 a 12: lógica em vários passos",
+          "p": [
+            "Crianças mais velhas conseguem lidar com equações mais longas, várias restrições e um pouco de frustração produtiva. O modo Genius do MathVoro, KenKen, quebra-cabeças cruzados numéricos e desafios de construção de equações pedem que mantenham mais de uma regra em mente.",
+            "Incentive um plano escrito ou falado antes do primeiro palpite. Depois da rodada, pergunte qual pista mudou o raciocínio. Isso transforma um resultado de jogo em uma estratégia transferível: formar uma hipótese, testá-la, ler as evidências e revisar."
+          ]
+        },
+        {
+          "id": "screen-time",
+          "h2": "Regras de tempo de tela que mantêm o hábito saudável",
+          "p": [
+            "Quinze a vinte minutos de jogo com propósito é um ponto de partida razoável para muitas famílias, mas a quantidade certa depende da criança, do dia e das alternativas. Jogue junto quando puder, especialmente com crianças mais novas, e mantenha o aparelho em um cômodo compartilhado.",
+            "Evite jogos que recompensem notificações constantes ou rolagem infinita. Um quebra-cabeça diário com fim claro é mais fácil de desligar do que um feed infinito. Combine quebra-cabeças na tela com opções offline: dados, cartas, uma tabela dos centenas e algumas equações escritas são suficientes."
+          ]
+        },
+        {
+          "id": "weekly-plan",
+          "h2": "Um plano semanal simples de quebra-cabeças",
+          "p": [
+            "Um plano repetitivo elimina a negociação diária sobre o que jogar. Na segunda-feira, use um jogo de contagem ou pareamento. Na terça-feira, jogue um jogo de cartas 'faça 10'. Na quarta-feira, tente três equações com número faltando. Na quinta-feira, joguem juntos uma rodada Daily do MathVoro. Na sexta-feira, peça para a criança inventar um quebra-cabeça para você e explicar a regra.",
+            "Mantenha cada sessão em dez ou quinze minutos e anote uma coisa que a criança explicou bem. O registro é mais útil do que uma pontuação porque mostra quais ideias estão se tornando estáveis. Rode o plano a cada poucas semanas em vez de adicionar mais aplicativos."
+          ]
+        },
+        {
+          "id": "red-flags",
+          "h2": "Sinais de alerta a evitar",
+          "p": [
+            "Tenha cuidado com jogos que colocam uma contagem regressiva em toda resposta, vendem dicas no meio de uma tarefa de aprendizagem ou recompensam pressão por série em vez de compreensão. Um placar pode motivar uma criança mais velha, mas também pode transformar um quebra-cabeça em comparação com estranhos.",
+            "Evite jogos que dão a resposta antes que a criança tenha tido tempo de pensar e evite vídeos longos de reprodução automática disfarçados de prática de matemática. Um bom quebra-cabeça deixa espaço para uma primeira ideia errada, uma dica e uma segunda tentativa."
+          ]
+        },
+        {
+          "id": "math-conversation",
+          "h2": "Transforme um quebra-cabeça em uma conversa matemática",
+          "p": [
+            "A aprendizagem acontece na explicação. Pergunte 'Como você sabia disso?', 'O que aconteceria se mudássemos esse número?' e 'Você consegue encontrar outra maneira?' Essas perguntas ensinam a criança a monitorar seu próprio pensamento.",
+            "Elogie a estratégia mais do que a velocidade. Uma resposta lenta e bem explicada vale mais do que um palpite de sorte. Se a criança estiver presa, ofereça uma pequena dica e deixe que ela mantenha a propriedade da solução."
+          ]
+        },
+        {
+          "id": "free-options",
+          "h2": "Opções gratuitas que valem a pena tentar",
+          "p": [
+            "MathVoro é gratuito, funciona em doze idiomas e não requer conta. Oferece uma equação diária, um modo Genius mais longo, um desafio de 60 segundos e um modo Spot the Flaw. Para uma família, o quebra-cabeça diário é a rotina mais fácil de compartilhar.",
+            "Opções offline são igualmente úteis: uma tabela dos centenas com números faltando, jogos com dados que visam um total, cartas numéricas para 'faça 10' ou 'faça 24' e quebra-cabeças lógicos simples de um livro da biblioteca. Rode um conjunto pequeno em vez de correr atrás de todo novo app."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Para que idade o MathVoro é adequado?",
+          "a": "O modo Daily pode ser usado por crianças a partir de cerca de sete anos com ajuda de um adulto. O modo Genius é melhor para idades a partir de dez anos, e adultos também podem aproveitar ambos os modos."
+        },
+        {
+          "q": "Quebra-cabeças numéricos são melhores que folhas de exercícios?",
+          "a": "São ferramentas diferentes. Quebra-cabeças adicionam retorno e motivação, enquanto folhas de exercícios fornecem repetição estruturada. Uma mistura dos dois funciona melhor."
+        },
+        {
+          "q": "Quanto tempo de tela é apropriado?",
+          "a": "Muitas famílias visam quinze a vinte minutos de jogo com propósito por vez, mas a quantidade certa depende da criança e do dia. Jogar junto e ter pontos claros para parar importa mais do que um número exato."
+        },
+        {
+          "q": "Jogos de quebra-cabeça melhoram as notas na escola?",
+          "a": "Podem apoiar fluência, raciocínio e confiança, mas não substituem instrução ou prática com um professor. Use-os como parte de uma rotina equilibrada."
+        }
+      ],
+      "related": [
+        "brain-training",
+        "daily-math-practice",
+        "math-puzzle-strategies"
+      ],
+      "cta": {
+        "h2": "Tente um quebra-cabeça diário juntos",
+        "p": "Abra o MathVoro com seu filho, leia as pistas de cor juntos e conversem enquanto fazem um palpite por vez.",
+        "button": "Jogar MathVoro"
+      }
+    },
+    "logic-puzzles-for-adults": {
+      "title": "Quebra-cabeças lógicos para adultos: 10 desafios",
+      "desc": "Dez quebra-cabeças lógicos e numéricos para adultos com respostas passo a passo. Pratique dedução, identificação de padrões e cálculo mental em sessões curtas.",
+      "h1": "Quebra-cabeças lógicos para adultos: 10 desafios com respostas passo a passo",
+      "eyebrow": "PRÁTICA DE LÓGICA",
+      "intro": [
+        "Quebra-cabeças lógicos para adultos são uma forma de baixa pressão para praticar atenção sustentada, dedução e raciocínio numérico. Ao contrário de curiosidades, eles premiam a leitura cuidadosa e a disposição para testar uma ideia em vez de adivinhar.",
+        "Os dez quebra-cabeças abaixo vão de aquecimentos de dois minutos a deduções mais longas. Cada resposta inclui o raciocínio, para que você possa comparar seu método e seu resultado."
+      ],
+      "sections": [
+        {
+          "id": "systematic-solving",
+          "h2": "Como resolver quebra-cabeças logicamente e de forma sistemática",
+          "p": [
+            "Comece anotando as categorias, os fatos conhecidos e a pergunta. Uma tabela, uma lista curta ou uma equação geralmente são suficientes. Em seguida, elimine possibilidades que contradizem um fato e teste as opções restantes uma a uma.",
+            "Resista à tentação de manter tudo na cabeça. Uma estrutura externa reduz a carga da memória de trabalho e facilita perceber quando duas pistas entram em conflito. Quando achar que tem a resposta, verifique-a contra todas as pistas, não apenas contra aquela que a inspirou."
+          ]
+        },
+        {
+          "id": "warm-ups",
+          "h2": "Quebra-cabeças de aquecimento 1 a 3",
+          "p": [
+            "Estes quebra-cabeças são curtos o suficiente para uma pausa para o café. Cronometre-se apenas se achar útil; o objetivo é raciocínio preciso, não velocidade."
+          ],
+          "list": [
+            "Quebra-cabeça 1: Uma gaveta contém 10 meias pretas e 10 meias brancas. Sem olhar, qual é o menor número que você deve tirar para garantir um par igual? Resposta: 3. Com duas meias você pode ter uma de cada cor; a terceira deve combinar com uma delas.",
+            "Quebra-cabeça 2: Um cubo é pintado em todas as seis faces e então cortado em 27 cubos menores iguais. Quantos cubos pequenos têm exatamente duas faces pintadas? Resposta: 12. São os cubos no meio de cada aresta; um cubo tem 12 arestas.",
+            "Quebra-cabeça 3: Qual número vem a seguir: 3, 7, 15, 31, ? Resposta: 63. Cada termo é o dobro do termo anterior mais um."
+          ]
+        },
+        {
+          "id": "deduction",
+          "h2": "Quebra-cabeças de dedução 4 a 6",
+          "p": [
+            "Quebra-cabeças de dedução dão declarações que podem ser verdadeiras ou falsas. A chave é testar uma atribuição consistente de valores de verdade e ver se ela resiste a todas as declarações."
+          ],
+          "list": [
+            "Quebra-cabeça 4: A diz 'B é um mentiroso.' B diz 'C é um mentiroso.' C diz 'A e B são ambos mentirosos.' Se exatamente uma pessoa diz a verdade, quem é essa pessoa? Resposta: B. Se A fosse verdadeiro, B seria mentiroso, então C seria verdadeiro, mas C diz que A é mentiroso, uma contradição. Se C fosse verdadeiro, A seria mentiroso, mas então a afirmação de A sobre B seria verdadeira, outra contradição. Apenas a afirmação de B resiste.",
+            "Quebra-cabeça 5: Três caixas estão rotuladas Maçãs, Laranjas e Mista, mas todo rótulo está errado. Você pode retirar uma fruta de uma caixa sem olhar dentro. De qual caixa você escolhe, e como rotula as três? Resposta: Retire da caixa rotulada Mista. Se tirar uma maçã, essa caixa é Maçãs; a caixa rotulada Laranjas não pode ser Laranjas, então é Mista; a caixa rotulada Maçãs é Laranjas. Se tirar uma laranja, inverta o raciocínio.",
+            "Quebra-cabeça 6: Duas portas levam à liberdade e ao perigo. Um guarda sempre diz a verdade e outro sempre mente, mas você não sabe qual é qual. Você pode fazer uma pergunta a um guarda. O que perguntar? Resposta: Pergunte a qualquer guarda: 'Qual porta o outro guarda diria que leva à liberdade?' Então escolha a porta oposta. Ambos indicarão a porta perigosa."
+          ]
+        },
+        {
+          "id": "number-arrangement",
+          "h2": "Quebra-cabeças de números e arranjos 7 a 10",
+          "p": [
+            "Estes quebra-cabeças combinam aritmética com raciocínio espacial ou algébrico. Anote as restrições antes de começar a mover números."
+          ],
+          "list": [
+            "Quebra-cabeça 7: Coloque os números de 1 a 9 em uma grade 3 por 3 de modo que cada linha, coluna e diagonal some 15. Resposta: 8 1 6 na linha superior, 3 5 7 no meio, 4 9 2 na inferior. O centro deve ser 5, e pares opostos ao redor dele somam 10.",
+            "Quebra-cabeça 8: Use os números 1, 2, 3 e 4 uma vez cada para obter 24. Resposta: (1 + 3) × (2 + 4) = 4 × 6 = 24. Outra solução é 1 × 2 × 3 × 4 = 24.",
+            "Quebra-cabeça 9: Um número de quatro dígitos ABCD, multiplicado por 4, dá o reverso DCBA. Encontre o número. Resposta: 2,178. Verifique: 2,178 × 4 = 8,712.",
+            "Quebra-cabeça 10: Você tem uma jarra de 5 litros e uma de 3 litros, sem marcações entre o topo e o fundo. Como medir exatamente 4 litros? Resposta: Encha a jarra de 5 litros, despeje na jarra de 3 litros até encher, sobrando 2 litros na grande. Esvazie a pequena, despeje os 2 litros nela, encha a grande novamente e então despeje da grande para a pequena até enchê-la. Sai 1 litro da grande, restando 4 litros."
+          ]
+        },
+        {
+          "id": "benefits",
+          "h2": "Por que adultos se beneficiam de quebra-cabeças lógicos",
+          "p": [
+            "Quebra-cabeças lógicos oferecem um problema contido com um fim claro. Essa estrutura é útil após um dia de trabalho sem direção clara: você pode ver progresso, tomar uma decisão e parar. A prática de raciocínio também se transfere para planejar, depurar e avaliar um argumento.",
+            "Eles não são um tratamento mágico para QI. O benefício honesto é a prática de atenção, memória de trabalho e metacognição: perceber quando você fez uma suposição e decidir verificá-la. Sessões curtas e regulares são mais úteis do que maratonas ocasionais."
+          ]
+        },
+        {
+          "id": "ten-minute-habit",
+          "h2": "Crie o hábito de dez minutos de lógica",
+          "p": [
+            "Escolha um tipo de quebra-cabeça por dia e alterne entre dedução, padrões numéricos e raciocínio espacial. Passe dois minutos lendo e representando o problema, cinco minutos resolvendo e três minutos verificando a resposta contra cada pista.",
+            "Mantenha uma lista dos quebra-cabeças que te derrotaram e tente novamente um após uma semana. Se quiser uma versão numérica diária, o modo de equações e o modo Spot the Flaw do MathVoro oferecem o mesmo ciclo de hipótese, feedback e revisão em formato muito mais curto."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Esses quebra-cabeças lógicos são adequados para iniciantes?",
+          "a": "Sim. Comece com os três aquecimentos e leia as explicações mesmo quando acertar. Os quebra-cabeças mais longos ficam mais fáceis quando você se acostuma a anotar as restrições."
+        },
+        {
+          "q": "Preciso de matemática além da aritmética básica?",
+          "a": "Não. Um pouco de álgebra ajuda em problemas de idade e números, mas a habilidade principal é a dedução cuidadosa."
+        },
+        {
+          "q": "Quebra-cabeças lógicos podem aumentar o QI?",
+          "a": "Não há evidência confiável de que um quebra-cabeça específico aumente o QI. Eles fornecem prática em atenção, raciocínio e memória de trabalho, que são habilidades úteis."
+        },
+        {
+          "q": "Quanto tempo devo gastar em um quebra-cabeça?",
+          "a": "Dez a vinte minutos é um limite razoável. Se ficar preso, anote o que sabe, faça uma pausa e volte com uma abordagem renovada."
+        }
+      ],
+      "related": [
+        "math-brain-teasers",
+        "math-puzzle-strategies",
+        "equation-puzzles"
+      ],
+      "cta": {
+        "h2": "Pratique dedução todos os dias",
+        "p": "Jogue o puzzle diário de equações do MathVoro e trate cada pista de cor como um novo fato a testar.",
+        "button": "Jogar MathVoro"
+      }
+    },
+    "equation-puzzles": {
+      "title": "Quebra‑cabeças de equações com soluções",
+      "desc": "Resolva quebra‑cabeças de equações com confiança: números faltantes, partidas de fósforo, ordem das operações e os erros que mais enganam.",
+      "h1": "Quebra‑cabeças de equações com soluções: um guia prático",
+      "eyebrow": "QUEBRA‑CABEÇAS DE EQUAÇÕES",
+      "intro": [
+        "Quebra‑cabeças de equações parecem simples porque usam símbolos familiares. A dificuldade é que um número pode estar faltando, um operador pode estar errado ou uma partida pode precisar ser movida.",
+        "Este guia cobre quatro tipos comuns, soluções trabalhadas e uma lista de verificação em cinco passos. O objetivo não é memorizar respostas, mas reconhecer a estrutura do quebra‑cabeça e escolher um método adequado."
+      ],
+      "sections": [
+        {
+          "id": "four-types",
+          "h2": "Quatro tipos de quebra‑cabeças de equações",
+          "p": [
+            "Quebra‑cabeças com número faltante pedem que você complete uma equação. Quebra‑cabeças com operador errado mostram uma equação completa mas falsa e pedem que você a corrija. Quebra‑cabeças com partidas introduzem uma restrição física: você pode mover um número limitado de fósforos. Alfaméticos substituem dígitos por letras e exigem que cada letra represente um dígito distinto.",
+            "Cada tipo recompensa um hábito diferente. Quebra‑cabeças com número faltante exigem operações inversas, os de operador errado exigem testes sistemáticos, os de partidas exigem percepção espacial e os alfaméticos exigem lógica coluna a coluna com transportes."
+          ]
+        },
+        {
+          "id": "missing-number",
+          "h2": "Tipo 1: equações com número faltante",
+          "p": [
+            "Trabalhe de trás para frente usando operações inversas. Para 4x − 6 = 18, some 6 em ambos os lados para obter 4x = 24, depois divida por 4 para obter x = 6. Para 7 + ? = 15, subtraia 7 de 15 para obter 8.",
+            "Sempre respeite a ordem das operações. Em 3 + 2x = 11, subtraia 3 antes de dividir por 2, então x = 4. Se você dividir todo o lado esquerdo por 2 primeiro, altera a equação e obtém a resposta errada."
+          ]
+        },
+        {
+          "id": "wrong-operator",
+          "h2": "Tipo 2: encontre o símbolo errado",
+          "p": [
+            "Teste uma mudança por vez e avalie ambos os lados depois de cada alteração. Comece com 8 − 3 + 2 = 3. O lado esquerdo é 7, então a equação é falsa. Mude o + para −: 8 − 3 − 2 = 3, que é verdadeira. Uma mudança basta.",
+            "Quando mais de um símbolo puder estar errado, liste as possibilidades e elimine as que desequilibram a equação demais. Uma mudança que transforma um resultado de 7 para 3 é mais promissora do que uma que produz 30."
+          ]
+        },
+        {
+          "id": "matchstick",
+          "h2": "Tipo 3: quebra‑cabeças com partidas",
+          "p": [
+            "Quebra‑cabeças com partidas adicionam uma restrição que a aritmética pura não tem: um movimento deve ser fisicamente possível e resultar em símbolos válidos. Comece com 6 + 4 = 4. Mova a haste vertical do sinal de mais para o 6, transformando o + em − e o 6 em 8. A equação vira 8 − 4 = 4.",
+            "Antes de mover qualquer coisa, liste quais dígitos e operadores podem ser formados com uma partida. Então verifique ambos os lados. Um movimento que cria um símbolo esteticamente elegante, mas uma equação falsa, continua errado."
+          ]
+        },
+        {
+          "id": "alphametic",
+          "h2": "Tipo 4: alfaméticos",
+          "p": [
+            "Num alfamético, cada letra é um dígito diferente e letras iniciais não podem ser zero. Comece pela coluna das unidades e vá para a esquerda, acompanhando os transportes. Para o quebra‑cabeça mais simples AB + BA = 99, escreva 10A + B + 10B + A = 99, então 11(A + B) = 99 e A + B = 9. Qualquer par de dígitos diferentes e não nulos que some 9 funciona: 18 + 81, 27 + 72, 36 + 63 e 45 + 54.",
+            "O famoso SEND + MORE = MONEY usa o mesmo método mas tem mais colunas. Escreva as equações por coluna, observe que M deve ser 1 porque a soma gera um novo dígito líder, e propague o transporte coluna por coluna."
+          ]
+        },
+        {
+          "id": "order-of-operations",
+          "h2": "Ordem das operações: a armadilha oculta",
+          "p": [
+            "Muitos quebra‑cabeças de equações são na verdade testes de convenção. Multiplicação e divisão são avaliadas antes de adição e subtração, e parênteses anulam a ordem normal. Assim, 5 + 2 × 3 = 11, não 21. Se quiser que a adição venha primeiro, escreva (5 + 2) × 3 = 21.",
+            "Expressões como 8 ÷ 2(2 + 2) são ambíguas na notação comum porque alguns leitores tratam a multiplicação implícita como parte dos parênteses. Num quebra‑cabeça bem elaborado, adicione colchetes para remover a ambiguidade. Se um quebra‑cabeça depende da ambiguidade para o truque, explique a convenção que você está usando."
+          ]
+        },
+        {
+          "id": "checklist",
+          "h2": "Uma lista de verificação em cinco passos",
+          "p": [
+            "Primeiro, copie a equação exatamente e marque o que falta ou está errado. Segundo, liste as mudanças permitidas: um número, um operador, uma partida ou uma substituição de dígito. Terceiro, teste as alterações uma a uma e avalie ambos os lados. Quarto, verifique a ordem das operações. Quinto, substitua sua resposta na equação original e confirme que cada símbolo é válido.",
+            "Se o quebra‑cabeça ainda não funcionar, volte à redação. Uma restrição como 'mova exatamente uma partida' ou 'use cada dígito uma vez' faz parte do problema, não é um detalhe a ignorar."
+          ]
+        },
+        {
+          "id": "common-mistakes",
+          "h2": "Erros comuns e como detectá‑los",
+          "p": [
+            "O primeiro erro é mudar duas coisas ao mesmo tempo. Quando um quebra‑cabeça permite um movimento ou uma substituição, alterar um número e um operador juntos torna impossível saber qual mudança produziu o resultado. Teste uma variável por vez.",
+            "O segundo erro é ignorar uma restrição. 'Use cada dígito uma vez', 'mova exatamente uma partida' e 'dígito líder não pode ser zero' fazem parte do quebra‑cabeça. O terceiro erro é confiar num padrão plausível sem checar cada coluna ou cada pista. Uma substituição rápida no final pega a maioria desses erros."
+          ]
+        },
+        {
+          "id": "practice",
+          "h2": "Pratique com um jogo diário de equações",
+          "p": [
+            "MathVoro dá a você uma equação oculta e feedback colorido para cada tentativa. O modo Diário usa cinco peças e seis tentativas; o modo Gênio usa oito peças. Spot the Flaw mostra uma equação completa com um erro e pede que você o encontre.",
+            "O jogo não substitui uma lição de álgebra, mas constrói o hábito de testar uma hipótese e ler evidências. Use os guias quando uma rodada expuser uma lacuna, depois volte ao quebra‑cabeça e aplique a correção."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "O que é um quebra‑cabeça de equação?",
+          "a": "Um quebra‑cabeça de equação é um problema no qual você completa, repara ou rearranja uma equação usando um conjunto limitado de movimentos permitidos."
+        },
+        {
+          "q": "Quebra‑cabeças com partidas são realmente matemática?",
+          "a": "Eles combinam aritmética com raciocínio espacial. A matemática está na equação; o desafio está na restrição física."
+        },
+        {
+          "q": "Por que eu continuo errando a ordem das operações?",
+          "a": "É uma convenção, não um instinto. Parênteses vêm primeiro, depois multiplicação e divisão, depois adição e subtração. Escreva os passos até que a ordem se torne automática."
+        },
+        {
+          "q": "O MathVoro ensina resolução de equações?",
+          "a": "Ele oferece prática com equações válidas e feedback para cada tentativa. Os guias explicam as estratégias, mas o jogo não substitui um curso de matemática estruturado."
+        }
+      ],
+      "related": [
+        "how-to-solve-number-puzzles",
+        "math-puzzle-strategies",
+        "logic-puzzles-for-adults"
+      ],
+      "cta": {
+        "h2": "Resolva uma equação de cada vez",
+        "p": "Jogue o quebra‑cabeça de hoje do MathVoro e use as pistas para explicar por que cada palpite ficou perto ou longe.",
+        "button": "Jogar MathVoro"
+      }
+    }
+  }
+}

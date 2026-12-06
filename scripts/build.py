@@ -3,7 +3,7 @@
 
 Reads the pristine templates in scripts/templates and the content data in
 scripts/content, then writes fully translated, SEO-ready HTML pages for all
-ten languages, plus sitemap.xml, 404.html and robots.txt.
+twelve languages, plus sitemap.xml, 404.html and robots.txt.
 """
 import json, os, re, html, shutil
 from bs4 import BeautifulSoup, NavigableString
@@ -34,11 +34,11 @@ for lang in LANGS:
     p = os.path.join(CONTENT, f"guides.{lang}.json")
     GUIDES[lang] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
-CSS_VERSION = "39"
-I18N_VERSION = "35"
-APP_VERSION = "70"
+CSS_VERSION = "41"
+I18N_VERSION = "37"
+APP_VERSION = "72"
 SPOT_VERSION = "1"
-LANGJS_VERSION = "1"
+LANGJS_VERSION = "3"
 
 SKIP_PARENTS = {"script", "style", "noscript", "title"}
 
@@ -51,8 +51,13 @@ def frag(s):
     return BeautifulSoup(s, "html.parser")
 
 
+LANG_PATHS = {"pt-BR": "pt"}
+
+
 def lang_prefix(lang):
-    return "" if lang == "ar" else lang + "/"
+    if lang == "ar":
+        return ""
+    return LANG_PATHS.get(lang, lang) + "/"
 
 
 def page_file(kind, lang, slug=None):
@@ -162,7 +167,7 @@ def header_html(lang, out_file):
         options.append(f'<option value="{l["code"]}"{sel}>{esc(l["name"])}</option>')
     return (
         '<header class="site-header">'
-        f'<a class="brand" href="{home}"><span class="brand-mark">=</span><span><b>MathVoro</b><small>{esc(ui["brandTagline"])}</small></span></a>'
+        f'<a class="brand" href="{home}"><img class="brand-mark" src="{href(out_file, "assets/mv-mark.svg")}" alt="" width="38" height="38"><span><b>MathVoro</b><small>{esc(ui["brandTagline"])}</small></span></a>'
         f'<nav aria-label="{esc(ui["mainNav"])}">'
         f'<a href="{home}">{esc(nav["play"])}</a>'
         f'<a href="{guides}">{esc(nav["guides"])}</a>'
@@ -191,7 +196,7 @@ def footer_html(lang, out_file):
     )
     return (
         '<footer>'
-        f'<div class="footer-brand"><span class="brand-mark">=</span><b>MathVoro</b><p>{esc(nav["footerTagline"])}</p></div>'
+        f'<div class="footer-brand"><img class="brand-mark" src="{href(out_file, "assets/mv-mark.svg")}" alt="" width="38" height="38"><b>MathVoro</b><p>{esc(nav["footerTagline"])}</p></div>'
         f'<div class="footer-links">{items}</div>'
         f'<small>© 2026 MathVoro. {esc(ui["rights"])}</small>'
         "</footer>"
@@ -627,13 +632,13 @@ def build_404():
 {''.join(head)}
 </head>
 <body class="guide-page" data-page="notfound">
-<header class="site-header"><a class="brand" href="/mathvoro/"><span class="brand-mark">=</span><span><b>MathVoro</b><small>DAILY MATH PUZZLE</small></span></a></header>
+<header class="site-header"><a class="brand" href="/"><img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38"><span><b>MathVoro</b><small>DAILY MATH PUZZLE</small></span></a></header>
 <main class="guide-main">
 <article class="guide-article">
 <p class="eyebrow">404</p>
 <h1>{esc(nf['h1'])}</h1>
 <p>{esc(nf['p'])}</p>
-<div class="guide-cta"><a class="primary" href="/mathvoro/">{esc(nf['play'])}</a> <a class="secondary" href="/mathvoro/en/guides/">{esc(nf['guides'])}</a></div>
+<div class="guide-cta"><a class="primary" href="/">{esc(nf['play'])}</a> <a class="secondary" href="/en/guides/">{esc(nf['guides'])}</a></div>
 </article>
 </main>
 </body>
@@ -669,7 +674,7 @@ def build_sitemap():
 
 def build_robots():
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\nDisallow: /scripts/\n\nSitemap: " + BASE + "/sitemap.xml\n"
+        "User-agent: *\nAllow: /\nDisallow: /scripts/\nAllow: /scripts/templates/\n\nSitemap: " + BASE + "/sitemap.xml\n"
     )
 
 

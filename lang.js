@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-  // MathVoro Google Analytics 4
   if (!window.__mathvoroAnalyticsLoaded) {
     window.__mathvoroAnalyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -12,26 +11,29 @@
     gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1';
     document.head.appendChild(gaScript);
   }
-
-  const langs = ['en', 'es', 'fr', 'de', 'pt', 'tr', 'hi', 'id', 'ja'];
+  const codes = ['ar','en','es','fr','pt-BR','de','hi','ja','tr','id','ko','zh-CN'];
+  const pathFor = {'ar':'','pt-BR':'pt'};
+  const codeFor = Object.fromEntries(Object.entries(pathFor).map(([code,path])=>[path,code]));
+  const pathCode = code => pathFor[code] ?? code;
   const select = document.getElementById('languageSelect');
   if (!select) return;
-
-  const current = document.documentElement.lang;
-  if (current && (current === 'ar' || langs.includes(current))) select.value = current;
-
+  const segments = location.pathname.split('/').filter(Boolean);
+  const first = segments[0] || '';
+  const currentCode = codeFor[first] || first;
+  if (codes.includes(currentCode)) select.value = currentCode;
   select.addEventListener('change', () => {
     const next = select.value;
-    if (next !== 'ar' && !langs.includes(next)) return;
+    if (!codes.includes(next)) return;
     const parts = location.pathname.split('/').filter(Boolean);
     const repoIndex = parts.indexOf('mathvoro');
     const base = repoIndex >= 0 ? parts.slice(0, repoIndex + 1) : [];
-    const page = repoIndex >= 0 ? parts.slice(repoIndex + 1) : parts.slice();
-    if (langs.includes(page[0])) page.shift();
+    let page = repoIndex >= 0 ? parts.slice(repoIndex + 1) : parts.slice();
+    const existing = page[0] || '';
+    if (codes.includes(codeFor[existing] || existing)) page.shift();
     const isDirectory = location.pathname.endsWith('/') || page.length === 0;
     const url = new URL(location.href);
-    const destination = [...base, ...(next === 'ar' ? [] : [next]), ...page];
-    url.pathname = '/' + destination.join('/') + (isDirectory ? '/' : '');
+    const folder = pathCode(next);
+    url.pathname = '/' + [...base, ...(folder ? [folder] : []), ...page].join('/') + (isDirectory ? '/' : '');
     location.assign(url.href);
   });
 })();
