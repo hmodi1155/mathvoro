@@ -177,3 +177,35 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle { transition:none; }
 }
+
+
+/* Cleaner home page: remove duplicate navigation/intro and give games room to breathe. */
+.mv-portal .mv-command{display:none}
+.mv-legacy-intro{display:none!important}
+.mv-portal{width:min(1160px,calc(100% - 28px));margin-top:14px;padding:0 26px 26px}
+.mv-hero{padding:34px 10px 28px;gap:22px}
+.mv-hero-copy{max-width:600px;margin-top:12px;font-size:16px}
+.mv-hero-actions{margin-top:17px}
+.mv-meta-row{margin-top:18px}
+.mv-section-head{margin-top:4px}
+.mv-library-intro{margin-bottom:16px}
+.mv-game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mv-game-card{grid-template-rows:auto 76px 1fr auto;gap:11px;padding:17px}
+.mv-daily-zone{margin-top:22px;padding:20px 22px}
+@media(max-width:900px){.mv-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-hero{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:600px){
+.mv-portal{width:calc(100% - 20px);padding:0 14px 18px;border-radius:20px}
+.mv-hero{display:block;padding:28px 3px 24px}
+.mv-hero-title{font-size:clamp(32px,9vw,44px)}
+.mv-hero-copy{font-size:15px;line-height:1.65}
+.mv-mascot-stage{display:none}
+.mv-meta-row{gap:14px;flex-wrap:wrap}
+.mv-section-head h2{font-size:25px}
+.mv-library-intro{font-size:13px;margin-bottom:13px}
+.mv-game-grid{grid-template-columns:1fr;gap:11px}
+.mv-game-card{grid-template-rows:auto 64px 1fr auto;gap:9px;padding:14px;border-radius:15px}
+.mv-game-art{min-height:64px}
+.mv-daily-zone{display:block;margin-top:18px;padding:17px}
+.mv-daily-zone h2{font-size:21px}
+.mv-daily-zone .mv-btn{margin-top:13px;width:100%}
+}
