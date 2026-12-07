@@ -76,3 +76,104 @@ html[data-theme="light"] .merge-cell{background:#e8edf6;border-color:#d5deeb;col
 html[data-theme="light"] .merge-cell.value-2{background:#dce8f7;color:#314664}
 html[data-theme="light"] .merge-cell.value-4{background:#c8d9f1;color:#263d5e}
 html[data-theme="light"] .game-site-header .theme-toggle{background:#fff;color:#293852;border-color:#cbd5e4}
+
+
+/* Soft, eye-friendly palette */
+html[data-theme="light"] {
+  --ink:#303a43;
+  --muted:#68737d;
+  --paper:#f5f5f1;
+  --card:#fbfbf8;
+  --line:#e1e3de;
+  --mint:#e4eee9;
+  --green:#648f7d;
+  --amber:#b99a68;
+  --slate:#89939a;
+  --deep:#527968;
+  --shadow:0 14px 38px #29352e0c;
+}
+html[data-theme="light"] body { background:#f5f5f1; color:#303a43; }
+html[data-theme="light"] .mv-portal {
+  border-color:#e2e4df;
+  background:linear-gradient(155deg,#fafaf7,#f1f3ef 78%);
+  box-shadow:0 16px 42px #29352e0d;
+  color:#303a43;
+}
+html[data-theme="light"] .mv-hero-title,
+html[data-theme="light"] .mv-card-copy h3,
+html[data-theme="light"] .mv-daily-zone h2,
+html[data-theme="light"] .mv-section-head h2 { color:#303a43; }
+html[data-theme="light"] .mv-hero-copy,
+html[data-theme="light"] .mv-meta-row,
+html[data-theme="light"] .mv-card-copy p,
+html[data-theme="light"] .mv-card-stages,
+html[data-theme="light"] .mv-daily-zone p:not(.mv-kicker) { color:#68737d; }
+html[data-theme="light"] .mv-game-card {
+  border-color:#e2e4df;
+  background:#fbfbf8;
+  box-shadow:0 6px 18px #29352e0a;
+}
+html[data-theme="light"] .mv-daily-zone {
+  border-color:#e0e5df;
+  background:linear-gradient(130deg,#edf2ed,#edf2f1);
+}
+html[data-theme="light"] .mv-command-links a:hover {
+  color:#527968;
+  border-color:#9ab4a6;
+  background:#648f7d0c;
+}
+html[data-theme="light"] .game-page {
+  background:linear-gradient(180deg,#f3f4f0 0%,#ecefea 100%);
+  color:#303a43;
+}
+html[data-theme="light"] .game-stage {
+  border-color:#dfe3dd;
+  background:#f8f9f5;
+}
+html[data-theme="light"] .puzzle-tile {
+  background:linear-gradient(145deg,#e7ece7,#dce5df);
+  border-color:#d0d9d2;
+  color:#34443c;
+}
+html[data-theme="dark"] {
+  --ink:#e2e7e4;
+  --muted:#a5b0aa;
+  --paper:#171d1b;
+  --card:#222a27;
+  --line:#39443f;
+  --mint:#2b3932;
+  --green:#82b49d;
+  --amber:#c5a878;
+  --slate:#929e98;
+  --deep:#456b59;
+  --shadow:0 16px 42px #0005;
+}
+html[data-theme="dark"] body { background:#171d1b; color:#e2e7e4; }
+html[data-theme="dark"] .game-page {
+  background:linear-gradient(180deg,#1c2421 0%,#171d1b 100%);
+  color:#e2e7e4;
+}
+html[data-theme="dark"] .mv-portal {
+  border-color:#39443f;
+  background:linear-gradient(155deg,#242d29,#1d2522 78%);
+  color:#e2e7e4;
+}
+html[data-theme="dark"] .mv-game-card {
+  border-color:#39443f;
+  background:#252e2a;
+  box-shadow:0 8px 22px #0002;
+}
+html[data-theme="dark"] .mv-daily-zone {
+  border-color:#3b4b42;
+  background:linear-gradient(130deg,#29372f,#263633);
+}
+html[data-theme="dark"] .game-stage {
+  border-color:#39443f;
+  background:#202925;
+}
+html[data-theme="dark"] .theme-toggle:focus-visible {
+  outline-color:#8bb9a4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition:none; }
+}
