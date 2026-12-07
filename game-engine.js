@@ -1,5 +1,13 @@
 (() => {
   'use strict';
+  const themeSource = document.currentScript && document.currentScript.src;
+  if (themeSource && !document.querySelector('script[data-mv-theme]')) {
+    const themeLoader = document.createElement('script');
+    themeLoader.src = new URL('theme.js', themeSource).href;
+    themeLoader.dataset.mvTheme = '1';
+    document.head.appendChild(themeLoader);
+  }
+
 
   const GAME = document.body.dataset.game;
   const GAMES = ['number-puzzle', 'math-rush', 'number-merge', 'logic-master', 'math-memory'];
