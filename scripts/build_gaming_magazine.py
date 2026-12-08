@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import re
 import shutil
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
@@ -108,10 +109,19 @@ def article_path(lang, slug):
 def article_card(article, lang):
     href = "/" + article_path(lang, article["slug"])
     return (f'<a class="article-card" href="{esc(href)}">'
-            f'<span class="article-card-media" aria-hidden="true">{esc(article.get("game_short", "M"))}</span>'
             f'<span class="article-card-copy"><span class="article-card-meta">{esc(article.get("category", "Guide"))}</span>'
-            f'<strong>{esc(article["title"])}</strong><small>{esc(article.get("summary", ""))}</small></span>'
+            f'<strong>{esc(article["title"])}</strong><small>{esc(article.get("summary", ""))}</span>'
             '<span class="card-arrow" aria-hidden="true">↗</span></a>')
+
+
+def article_body_without_images(body_html):
+    """Remove article image figures and standalone images without changing prose or links."""
+    cleaned = re.sub(
+        r'<figure\b[^>]*>\s*<img\b[^>]*>\s*(?:<figcaption\b[^>]*>.*?</figcaption>\s*)?</figure>',
+        '', body_html, flags=re.IGNORECASE | re.DOTALL)
+    cleaned = re.sub(r'<img\b[^>]*>', '', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'<figure\b[^>]*>\s*</figure>', '', cleaned, flags=re.IGNORECASE)
+    return cleaned
 
 
 def shared_head(title, description, canonical, alternates, robots, schema):
@@ -121,7 +131,7 @@ def shared_head(title, description, canonical, alternates, robots, schema):
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">'
             f'<meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{BASE}/assets/og-mathvoro.png">'
-            f'<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/gaming-magazine.css?v=3">'
+            f'<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/gaming-magazine.css?v=4">'
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
 
 
@@ -199,13 +209,14 @@ def write_article_page(article):
     default_lang = SITE.get("xDefaultLang", "en")
     default_article_lang = default_lang if article_for(default_lang, slug) else (available_langs[0] if available_langs else lang)
     alternates += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{article_path(default_article_lang, slug)}">'
-    schema = {'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'url':canonical,'image':BASE + article['image'],'datePublished':article['published'],'dateModified':article.get('updated', article['published']),'author':{'@type':'Organization','name':article['author']},'inLanguage':lang}
+    schema = {'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'url':canonical,'image':BASE + '/assets/og-mathvoro.png','datePublished':article['published'],'dateModified':article.get('updated', article['published']),'author':{'@type':'Organization','name':article['author']},'inLanguage':lang}
     related = ''.join(f'<li><a href="/{article_path(lang, item["slug"])}">{esc(item["title"])}</a></li>' for item in load_articles() if item.get('lang') == lang and item.get('slug') != slug and item.get('published'))
     sources = ''.join('<li><a href="{}" rel="nofollow noopener">{}</a></li>'.format(esc(item['url']), esc(item['title'])) for item in article.get('sources', []))
     related_section = f'<nav class="article-related"><h2>{esc(t["related"])}</h2><ul>{related}</ul></nav>' if related else ''
+    body_html = article_body_without_images(article.get("body_html", ""))
     article_html = (f'<article class="gaming-article"><nav class="article-breadcrumbs"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><span>/</span><a href="/{page_path(lang, article["game"])}">{esc(article.get("game_name", article["game"]))}</a><span>/</span><span>{esc(article["title"])}</span></nav>'
                     f'<div class="article-layout"><div class="article-main-column"><header class="article-header"><p class="article-kicker">{esc(article.get("game_name", article["game"]))} · {esc(article.get("category", "Guide"))}</p><h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p><div class="article-meta"><span>{esc(t["by"])}: {esc(article["author"])}</span><time datetime="{esc(article["published"])}">{esc(t["published_label"])}: {esc(article["published"])}</time><time datetime="{esc(article.get("updated", article["published"]))}">{esc(t["updated_label"])}: {esc(article.get("updated", article["published"]))}</time></div></header>'
-                    f'<figure class="article-feature-image"><img src="{esc(article["image"])}" alt="{esc(article.get("image_alt", article["title"]))}" width="1200" height="675" loading="eager"><figcaption>{esc(article.get("image_caption", ""))}</figcaption></figure><nav class="article-toc" aria-label="{esc(t["toc"])}"><h2>{esc(t["toc"])}</h2>{toc_html(article)}</nav><div class="article-body">{article.get("body_html", "")}</div><section class="article-sources"><h2>{esc(t["sources"])}</h2><ul>{sources}</ul></section>{related_section}'
+                    f'<nav class="article-toc" aria-label="{esc(t["toc"])}"><h2>{esc(t["toc"])}</h2>{toc_html(article)}</nav><div class="article-body">{body_html}</div><section class="article-sources"><h2>{esc(t["sources"])}</h2><ul>{sources}</ul></section>{related_section}'
                     f'</div><aside class="article-sidebar"><div class="ad-slot ad-slot-sidebar"><span class="ad-slot-label">{esc(t["ad_placeholder"])}</span><div class="ad-slot-space" data-ad-placement="article-sidebar"></div></div></aside></div></article>')
     html_doc = f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}"><head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema)}</head><body>{site_header(lang, t, slug, article["game"])}<main>{article_html}</main>{site_footer(lang, t)}</body></html>'
     target = os.path.join(ROOT, article_path(lang, slug), 'index.html')
