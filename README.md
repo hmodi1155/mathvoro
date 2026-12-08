@@ -39,6 +39,8 @@ Guide topics: solving number puzzles, puzzle strategies, mental math practice, b
 
 All user-facing text for the home page lives in `scripts/content/home_strings.json`. Guide articles and metadata live in `scripts/content/guides.<lang>.json`. Titles, descriptions, navigation labels, guide UI labels and legal-page metadata live in `scripts/content/site.json`.
 
+Gaming magazine content is data-driven through `scripts/content/gaming_articles.json`. Keep it empty until an article has been researched, fact-checked, translated where needed and approved for publication. Each published record can provide its game, localized metadata, cover image, authored HTML, table of contents, sources and related-article links; the generator then creates a consistent article layout with SEO metadata and reserved ad placements. Empty game hubs remain `noindex` and are not added to the sitemap.
+
 After editing content, rebuild the static pages:
 
 ```bash
