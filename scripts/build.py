@@ -5,7 +5,7 @@ Reads the pristine templates in scripts/templates and the content data in
 scripts/content, then writes fully translated, SEO-ready HTML pages for all
 twelve languages, plus sitemap.xml, 404.html and robots.txt.
 """
-import json, os, re, html, shutil
+import json, os, re, html, shutil, runpy
 from bs4 import BeautifulSoup, NavigableString
 from site_config import CSS_VERSION
 
@@ -697,7 +697,10 @@ def main():
     build_404()
     build_sitemap()
     build_robots()
-    print(f"built {len(written)} pages + 404 + sitemap + robots")
+    # Add the gaming magazine after the core site build so generated home pages,
+    # legal pages, and existing browser games remain untouched.
+    runpy.run_path(os.path.join(ROOT, "scripts", "build_gaming_magazine.py"), run_name="__main__")
+    print(f"built {len(written)} core pages + gaming magazine + 404 + sitemap + robots")
 
 
 if __name__ == "__main__":
