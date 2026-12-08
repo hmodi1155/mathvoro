@@ -49,6 +49,7 @@ def write_page(lang, slug=None):
     title = (f"{game[1]} Guides & Articles" if lang == "en" else (f"{game[2]} — {t['topics']}" if lang == "ar" else f"{game[1]} — {t['topics']}")) if is_hub else t["mag"]
     title += " | MathVoro"
     description = (game[3] if lang != "ar" else game[4]) if is_hub else t["intro"]
+    cards = ""
     canonical = page_url(lang, slug)
     alternates = "\n".join(f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(page_url(code, slug))}">' for code in LANGS)
     alternates += f'\n<link rel="alternate" hreflang="x-default" href="{esc(page_url(SITE.get("xDefaultLang", "en"), slug))}">'
