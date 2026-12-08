@@ -66,6 +66,8 @@ def page_file(kind, lang, slug=None):
         return prefix + "index.html"
     if kind == "guides":
         return prefix + "guides/index.html"
+    if kind == "gaming":
+        return prefix + "gaming/index.html"
     if kind == "guide":
         return prefix + "guides/" + slug + ".html"
     if kind in ("about", "contact", "privacy", "terms"):
@@ -159,6 +161,8 @@ def header_html(lang, out_file):
     ui = SITE["guideUi"][lang]
     home = href(out_file, page_file("home", lang))
     guides = href(out_file, page_file("guides", lang))
+    gaming = href(out_file, page_file("gaming", lang))
+    gaming_labels = {"ar":"مجلة الألعاب","en":"Gaming Magazine","es":"Revista de videojuegos","fr":"Magazine jeux vidéo","de":"Gaming-Magazin","pt-BR":"Revista de games","tr":"Oyun Dergisi","hi":"गेमिंग पत्रिका","id":"Majalah Gaming","ja":"ゲームマガジン","ko":"게임 매거진","zh-CN":"游戏杂志"}
     about = href(out_file, page_file("about", lang))
     privacy = href(out_file, page_file("privacy", lang))
     options = []
@@ -171,6 +175,7 @@ def header_html(lang, out_file):
         f'<nav aria-label="{esc(ui["mainNav"])}">'
         f'<a href="{home}">{esc(nav["play"])}</a>'
         f'<a href="{guides}">{esc(nav["guides"])}</a>'
+        f'<a href="{gaming}">{esc(gaming_labels[lang])}</a>'
         f'<a href="{about}">{esc(nav["about"])}</a>'
         f'<a href="{privacy}">{esc(nav["privacy"])}</a>'
         '</nav>'
@@ -186,6 +191,7 @@ def footer_html(lang, out_file):
     links = [
         ("home", nav["play"]),
         ("guides", nav["guides"]),
+        ("gaming", {"ar":"مجلة الألعاب","en":"Gaming Magazine","es":"Revista de videojuegos","fr":"Magazine jeux vidéo","de":"Gaming-Magazin","pt-BR":"Revista de games","tr":"Oyun Dergisi","hi":"गेमिंग पत्रिका","id":"Majalah Gaming","ja":"ゲームマガジン","ko":"게임 매거진","zh-CN":"游戏杂志"}[lang]),
         ("about", nav["about"]),
         ("privacy", nav["privacy"]),
         ("terms", nav["terms"]),
@@ -649,7 +655,7 @@ def build_404():
 
 def build_sitemap():
     entries = []
-    kinds = [("home", None, "daily", "1.0"), ("guides", None, "weekly", "0.8")]
+    kinds = [("home", None, "daily", "1.0"), ("guides", None, "weekly", "0.8"), ("gaming", None, "weekly", "0.8")]
     for slug in GUIDE_SLUGS:
         kinds.append(("guide", slug, "monthly", "0.7"))
     for kind in ("about", "contact", "privacy", "terms"):
