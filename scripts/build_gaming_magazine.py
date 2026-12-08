@@ -20,8 +20,8 @@ GAMES = [
     ("pubg", "PUBG", "ببجي", "PUBG and PUBG Mobile maps, settings, sensitivity guides, strategies and update explainers.", "خرائط ببجي وببجي موبايل والإعدادات وأدلة الحساسية واستراتيجيات اللعب وشرح التحديثات."),
 ]
 TEXT = {
- "ar": {"mag":"مجلة الألعاب","tag":"أدلة ومقالات موثوقة لعشاق ألعاب الفيديو","intro":"اكتشف أدلة عملية وشروحات ومعلومات عن أشهر ألعاب الفيديو. نراجع المعلومات قبل نشر المقالات ونحرص على تقديم محتوى أصلي مفيد.","games":"أقسام الألعاب","topics":"موضوعات القسم","soon":"نعمل على إعداد المقالات والأدلة لهذا القسم. ستظهر المقالات بعد البحث والتحقق والمراجعة التحريرية.","categories":["أدلة المبتدئين","التحديثات والأخبار","النصائح والاستراتيجيات","الأسرار ومحتوى اللعبة","الأسئلة الشائعة"],"browser":"ألعاب المتصفح","home":"الرئيسية","back":"العودة إلى مجلة الألعاب","language":"اللغة"},
- "en": {"mag":"Gaming Magazine","tag":"Useful guides for the world of video games","intro":"Explore practical guides, explainers and carefully checked information about popular video games. We publish original content after research and editorial review.","games":"Game hubs","topics":"What this hub will cover","soon":"Guides and articles for this hub are being researched. We will publish them after fact-checking and editorial review.","categories":["Beginner guides","Updates and news","Tips and strategies","Secrets and game content","Questions and answers"],"browser":"Browser games","home":"Home","back":"Back to Gaming Magazine","language":"Language"},
+ "ar": {"mag":"مجلة الألعاب","tag":"أدلة ومقالات موثوقة لعشاق ألعاب الفيديو","intro":"اكتشف أدلة عملية وشروحات ومعلومات عن أشهر ألعاب الفيديو. نراجع المعلومات قبل نشر المقالات ونحرص على تقديم محتوى أصلي مفيد.","games":"أقسام الألعاب","topics":"موضوعات القسم","soon":"نعمل على إعداد المقالات والأدلة لهذا القسم. ستظهر المقالات بعد البحث والتحقق والمراجعة التحريرية.","categories":["أدلة المبتدئين","التحديثات والأخبار","النصائح والاستراتيجيات","الأسرار ومحتوى اللعبة","الأسئلة الشائعة"],"browser":"ألعاب المتصفح","home":"الرئيسية","back":"العودة إلى مجلة الألعاب","language":"اللغة","explore":"استكشف الأقسام","articles_heading":"أحدث المقالات","soon_heading":"المحتوى قيد الإعداد","published_note":"محتوى محرر ومراجع","quality_heading":"محتوى يستحق وقتك","quality_note":"لا ننشر صفحات تجريبية أو مقالات منسوخة. كل دليل يمر بالبحث والتحقق والمراجعة قبل ظهوره هنا.","toc":"فهرس المحتويات","sources":"المصادر والمراجع","related":"مقالات ذات صلة","ad_placeholder":"مساحة إعلانية مستقبلية"},
+ "en": {"mag":"Gaming Magazine","tag":"Useful guides for the world of video games","intro":"Explore practical guides, explainers and carefully checked information about popular video games. We publish original content after research and editorial review.","games":"Game hubs","topics":"What this hub will cover","soon":"Guides and articles for this hub are being researched. We will publish them after fact-checking and editorial review.","categories":["Beginner guides","Updates and news","Tips and strategies","Secrets and game content","Questions and answers"],"browser":"Browser games","home":"Home","back":"Back to Gaming Magazine","language":"Language","explore":"Explore game hubs","articles_heading":"Latest articles","soon_heading":"Editorial work in progress","published_note":"Published after review","quality_heading":"Built for useful reading","quality_note":"We do not publish filler pages or copied articles. Every guide appears after research, fact-checking and editorial review.","toc":"Table of contents","sources":"Sources","related":"Related articles","ad_placeholder":"Future ad placement"},
  "es": {"mag":"Revista de videojuegos","tag":"Guías útiles para descubrir el mundo de los videojuegos","intro":"Descubre guías prácticas, explicaciones e información revisada sobre videojuegos populares. Publicamos contenido original después de investigar y revisar los datos.","games":"Secciones de juegos","topics":"Temas de esta sección","soon":"Estamos investigando y preparando las guías de esta sección. Publicaremos los artículos después de verificar los datos y revisarlos.","categories":["Guías para principiantes","Novedades y noticias","Consejos y estrategias","Secretos y contenido del juego","Preguntas y respuestas"],"browser":"Juegos de navegador","home":"Inicio","back":"Volver a la revista","language":"Idioma"},
  "fr": {"mag":"Magazine jeux vidéo","tag":"Des guides utiles pour explorer le jeu vidéo","intro":"Découvrez des guides pratiques, des explications et des informations vérifiées sur les jeux populaires. Nos contenus originaux sont recherchés et relus avant publication.","games":"Rubriques de jeux","topics":"Sujets de cette rubrique","soon":"Les guides de cette rubrique sont en préparation. Les articles seront publiés après vérification des faits et relecture.","categories":["Guides pour débutants","Mises à jour et actualités","Conseils et stratégies","Secrets et contenu du jeu","Questions et réponses"],"browser":"Jeux navigateur","home":"Accueil","back":"Retour au magazine","language":"Langue"},
  "de": {"mag":"Gaming-Magazin","tag":"Nützliche Guides rund um Videospiele","intro":"Entdecke praktische Guides, Erklärungen und geprüfte Informationen zu beliebten Videospielen. Unsere Inhalte werden recherchiert und redaktionell geprüft.","games":"Spielbereiche","topics":"Themen dieses Bereichs","soon":"Die Guides für diesen Bereich werden vorbereitet. Artikel erscheinen erst nach Faktenprüfung und redaktioneller Kontrolle.","categories":["Einsteiger-Guides","Updates und Neuigkeiten","Tipps und Strategien","Geheimnisse und Spielinhalte","Fragen und Antworten"],"browser":"Browsergames","home":"Startseite","back":"Zurück zum Magazin","language":"Sprache"},
@@ -33,6 +33,24 @@ TEXT = {
  "ko": {"mag":"게임 매거진","tag":"비디오 게임 세계를 위한 실용 가이드","intro":"인기 게임에 관한 실용 가이드와 설명, 검증된 정보를 제공합니다. 독창적인 글은 조사와 편집 검토 후 게시합니다.","games":"게임별 섹션","topics":"이 섹션의 주제","soon":"이 섹션의 가이드를 준비하고 있습니다. 사실 확인과 편집 검토를 마친 후 게시합니다.","categories":["초보자 가이드","업데이트 및 뉴스","팁과 전략","비밀 및 게임 콘텐츠","질문과 답변"],"browser":"브라우저 게임","home":"홈","back":"매거진으로 돌아가기","language":"언어"},
  "zh-CN": {"mag":"游戏杂志","tag":"探索电子游戏世界的实用指南","intro":"了解热门电子游戏的实用指南、详细说明和经过核实的信息。原创文章将在完成调研和编辑审核后发布。","games":"游戏专区","topics":"本专区内容","soon":"我们正在准备本专区的指南和文章。内容经过事实核查和编辑审核后才会发布。","categories":["新手指南","更新与新闻","技巧与策略","秘密与游戏内容","常见问题"],"browser":"网页游戏","home":"首页","back":"返回杂志","language":"语言"},
 }
+_EXTRA_TEXT = {
+ "es": ["Explorar secciones", "Últimos artículos", "Contenido en preparación", "Publicado tras revisión", "Lecturas útiles", "No publicamos páginas de relleno ni artículos copiados. Cada guía se investiga, verifica y revisa antes de publicarse.", "Índice", "Fuentes", "Artículos relacionados", "Espacio publicitario futuro"],
+ "fr": ["Explorer les rubriques", "Derniers articles", "Contenu en préparation", "Publié après vérification", "Des lectures utiles", "Nous ne publions ni pages de remplissage ni articles copiés. Chaque guide est recherché, vérifié et relu avant publication.", "Sommaire", "Sources", "Articles associés", "Emplacement publicitaire futur"],
+ "de": ["Spielbereiche entdecken", "Neueste Artikel", "Inhalt in Vorbereitung", "Nach Prüfung veröffentlicht", "Nützliche Lektüre", "Wir veröffentlichen keine Füllseiten oder kopierten Artikel. Jeder Guide wird recherchiert, geprüft und redaktionell überarbeitet.", "Inhaltsverzeichnis", "Quellen", "Ähnliche Artikel", "Zukünftiger Werbeplatz"],
+ "pt-BR": ["Explorar seções", "Artigos recentes", "Conteúdo em preparação", "Publicado após revisão", "Leitura útil", "Não publicamos páginas de preenchimento nem artigos copiados. Cada guia passa por pesquisa, verificação e revisão editorial.", "Índice", "Fontes", "Artigos relacionados", "Espaço publicitário futuro"],
+ "tr": ["Oyun bölümlerini keşfet", "Son makaleler", "İçerik hazırlanıyor", "İnceleme sonrası yayımlandı", "Faydalı okumalar", "Dolgu sayfalar veya kopya makaleler yayımlamıyoruz. Her rehber araştırma, doğrulama ve editoryal incelemeden geçer.", "İçindekiler", "Kaynaklar", "İlgili makaleler", "Gelecekteki reklam alanı"],
+ "hi": ["गेम अनुभाग देखें", "नवीनतम लेख", "सामग्री तैयार हो रही है", "समीक्षा के बाद प्रकाशित", "उपयोगी जानकारी", "हम भराव पृष्ठ या कॉपी किए गए लेख प्रकाशित नहीं करते। हर गाइड शोध, तथ्य-जाँच और संपादकीय समीक्षा के बाद आता है।", "विषय-सूची", "स्रोत", "संबंधित लेख", "भविष्य का विज्ञापन स्थान"],
+ "id": ["Jelajahi kategori game", "Artikel terbaru", "Konten sedang disiapkan", "Diterbitkan setelah ditinjau", "Bacaan yang bermanfaat", "Kami tidak menerbitkan halaman pengisi atau artikel salinan. Setiap panduan melalui riset, verifikasi, dan tinjauan editorial.", "Daftar isi", "Sumber", "Artikel terkait", "Tempat iklan mendatang"],
+ "ja": ["ゲーム別に見る", "最新記事", "コンテンツを準備中", "確認後に公開", "役立つ読み物", "埋め合わせのページや転載記事は公開しません。各ガイドは調査、確認、編集レビューを経て公開します。", "目次", "出典", "関連記事", "将来の広告枠"],
+ "ko": ["게임 섹션 둘러보기", "최신 글", "콘텐츠 준비 중", "검토 후 게시", "도움이 되는 읽을거리", "채우기용 페이지나 복사한 글은 게시하지 않습니다. 모든 가이드는 조사, 검증, 편집 검토를 거칩니다.", "목차", "출처", "관련 글", "향후 광고 공간"],
+ "zh-CN": ["探索游戏专区", "最新文章", "内容准备中", "审核后发布", "值得阅读的内容", "我们不发布填充页面或复制文章。每篇指南都会经过调研、核实和编辑审核。", "目录", "来源", "相关文章", "未来广告位"]
+}
+for _lang, _values in _EXTRA_TEXT.items():
+    _t = TEXT[_lang]
+    for _key, _value in zip(("explore", "articles_heading", "soon_heading", "published_note", "quality_heading", "quality_note", "toc", "sources", "related", "ad_placeholder"), _values):
+        _t[_key] = _value
+
+
 def esc(value):
     return html.escape(str(value), quote=True)
 def lang_path(lang):
@@ -42,55 +60,123 @@ def page_path(lang, slug=None):
     return prefix + "gaming/" + (slug + "/" if slug else "")
 def page_url(lang, slug=None):
     return BASE + "/" + page_path(lang, slug)
+def load_articles():
+    path = os.path.join(ROOT, "scripts", "content", "gaming_articles.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def article_for(lang, slug):
+    return next((item for item in load_articles() if item.get("lang") == lang and item.get("slug") == slug and item.get("published")), None)
+
+
+def article_path(lang, slug):
+    return page_path(lang, "article/" + slug)
+
+
+def article_card(article, lang):
+    href = "/" + article_path(lang, article["slug"])
+    return (f'<a class="article-card" href="{esc(href)}">'
+            f'<span class="article-card-media" aria-hidden="true">{esc(article.get("game_short", "M"))}</span>'
+            f'<span class="article-card-copy"><span class="article-card-meta">{esc(article.get("category", "Guide"))}</span>'
+            f'<strong>{esc(article["title"])}</strong><small>{esc(article.get("summary", ""))}</small></span>'
+            '<span class="card-arrow" aria-hidden="true">↗</span></a>')
+
+
+def shared_head(title, description, canonical, alternates, robots, schema):
+    return (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}">'
+            f'<link rel="canonical" href="{esc(canonical)}">{alternates}'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro">'
+            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">'
+            f'<meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{BASE}/assets/og-mathvoro.png">'
+            f'<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/gaming-magazine.css?v=3">'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
+
+
+def site_header(lang, t, slug=None):
+    links = ''.join(f'<a href="/{page_path(code, slug)}" lang="{esc(code)}">{esc(code)}</a>' for code in LANGS)
+    return (f'<header class="topbar"><a class="brand" href="/{lang_path(lang)}"><span class="brand-mark">M</span><span><b>MathVoro</b><small>GAMES · GUIDES · DISCOVERY</small></span></a>'
+            f'<nav class="main-nav" aria-label="{esc(t["mag"])}"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><a href="/{lang_path(lang)}#games">{esc(t["browser"])}</a></nav>'
+            f'<details class="language-picker"><summary>{esc(lang)}</summary><div class="language-links" aria-label="{esc(t["language"])}">{links}</div></details></header>')
+
+
+def site_footer(lang, t):
+    return (f'<footer><div><a href="/{lang_path(lang)}">MathVoro</a><p>{esc(t["intro"])}</p></div>'
+            f'<nav><a href="/{lang_path(lang)}about.html">About</a><a href="/{lang_path(lang)}contact.html">Contact</a><a href="/{lang_path(lang)}privacy-policy.html">Privacy</a></nav>'
+            '<small>© 2026 MathVoro</small></footer>')
+
+
+def toc_html(article):
+    return '<ol>' + ''.join(f'<li><a href="#{esc(item["id"])}">{esc(item["title"])}</a></li>' for item in article.get("toc", [])) + '</ol>'
+
+
 def write_page(lang, slug=None):
     t = TEXT[lang]
     game = next((g for g in GAMES if g[0] == slug), None)
     is_hub = game is not None
-    title = (f"{game[1]} Guides & Articles" if lang == "en" else (f"{game[2]} — {t['topics']}" if lang == "ar" else f"{game[1]} — {t['topics']}")) if is_hub else t["mag"]
-    title += " | MathVoro"
-    description = (game[3] if lang != "ar" else game[4]) if is_hub else t["intro"]
-    cards = ""
+    published = [a for a in load_articles() if a.get("lang") == lang and a.get("published")]
+    game_articles = [a for a in published if a.get("game") == slug] if is_hub else published
+    title = (f'{game[1]} Guides & Articles' if lang == 'en' else (f'{game[2]} — {t["topics"]}' if lang == 'ar' else f'{game[1]} — {t["topics"]}')) if is_hub else t['mag']
+    title += ' | MathVoro'
+    description = (game[3] if lang != 'ar' else game[4]) if is_hub else t['intro']
     canonical = page_url(lang, slug)
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(page_url(code, slug))}">' for code in LANGS)
-    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{esc(page_url(SITE.get("xDefaultLang", "en"), slug))}">'
+    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{page_url(code, slug)}">' for code in LANGS)
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{page_url(SITE.get("xDefaultLang", "en"), slug)}">'
     if is_hub:
-        cards = ""
-        categories = "".join(f'<li><span class="topic-index">{i:02d}</span><span>{esc(label)}</span></li>' for i, label in enumerate(t["categories"], 1))
-        content = f'''<nav class="breadcrumbs"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><span>/</span><span>{esc(game[1] if lang != "ar" else game[2])}</span></nav>
-<section class="hero game-hero"><p class="eyebrow">MATHVORO GAMING</p><h1>{esc(game[1] if lang != "ar" else game[2])}</h1><p>{esc(description)}</p><div class="notice">{esc(t["soon"])}</div><a class="back-link" href="/{lang_path(lang)}gaming/">← {esc(t["back"])}</a></section>
-<section class="topics"><h2>{esc(t["topics"])}</h2><ol>{categories}</ol></section>'''
+        label = game[2] if lang == 'ar' else game[1]
+        categories = ''.join(f'<li><span class="topic-index">{i:02d}</span><span>{esc(item)}</span></li>' for i, item in enumerate(t['categories'], 1))
+        if game_articles:
+            article_section = f'<section class="content-section"><div class="section-heading"><div><p class="eyebrow">{esc(t["mag"])}</p><h2>{esc(t["articles_heading"])}</h2></div></div><div class="article-grid">{"".join(article_card(a, lang) for a in game_articles)}</div></section>'
+            notice = t['published_note']
+            robots = 'index,follow'
+        else:
+            article_section = f'<section class="editorial-note"><span class="eyebrow">{esc(t["topics"])}</span><h2>{esc(t["soon_heading"])}</h2><p>{esc(t["soon"])}</p></section>'
+            notice = t['soon']
+            robots = 'noindex,follow'
+        content = (f'<nav class="breadcrumbs"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><span>/</span><span>{esc(label)}</span></nav>'
+                   f'<section class="hero game-hero"><p class="eyebrow">MATHVORO GAMING / {esc(label)}</p><h1>{esc(label)}</h1><p>{esc(description)}</p><div class="notice">{esc(notice)}</div><a class="back-link" href="/{lang_path(lang)}gaming/">← {esc(t["back"])}</a></section>{article_section}'
+                   f'<section class="topics"><h2>{esc(t["topics"])}</h2><ol>{categories}</ol></section>')
     else:
-        for g in GAMES:
-            label = g[2] if lang == "ar" else g[1]
-            cards += f'<a class="game-card" href="/{page_path(lang, g[0])}"><span class="game-mark">{esc(g[1][0])}</span><span class="game-copy"><strong>{esc(label)}</strong><small>{esc(g[4] if lang == "ar" else g[3])}</small></span><span class="card-arrow" aria-hidden="true">↗</span></a>'
-        content = f'''<section class="hero"><p class="eyebrow">MATHVORO · GAMING</p><h1>{esc(t["mag"])}</h1><p class="tagline">{esc(t["tag"])}</p><p>{esc(t["intro"])}</p></section>
-<section class="catalog"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>{esc(t["games"])}</h2></div><span class="count">05</span></div><div class="game-grid">{cards}</div></section>
-<section class="editorial-note"><h2>{esc(t["mag"])}</h2><p>{esc(t["intro"])}</p></section>'''
-    robots = "noindex,follow" if is_hub else "index,follow"
-    schema = {"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":description,"url":canonical,"inLanguage":lang}
-    html_doc = f'''<!doctype html>
-<html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}">
-<link rel="canonical" href="{esc(canonical)}">{alternates}
-<meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{BASE}/assets/og-mathvoro.png">
-<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/gaming-magazine.css?v=2">
-<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-</head><body>
-<header class="topbar"><a class="brand" href="/{lang_path(lang)}"><span class="brand-mark">M</span><span><b>MathVoro</b><small>GAMES · GUIDES · DISCOVERY</small></span></a>
-<nav><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><a href="/{lang_path(lang)}#games">{esc(t["browser"])}</a></nav>
-<div class="language-links" aria-label="{esc(t["language"])}">{''.join(f'<a href="/{page_path(code, slug)}" lang="{esc(code)}">{esc(code)}</a>' for code in LANGS)}</div></header>
-<main>{content}</main><footer><a href="/{lang_path(lang)}">{esc(t["home"])}</a><span>© MathVoro</span><span>{esc(t["mag"])}</span></footer>
-</body></html>'''
-    target = os.path.join(ROOT, page_path(lang, slug), "index.html")
+        cards = ''.join(f'<a class="game-card" href="/{page_path(lang, g[0])}"><span class="game-mark game-{g[0]}">{esc(g[1][0])}</span><span class="game-copy"><strong>{esc(g[2] if lang == "ar" else g[1])}</strong><small>{esc(g[4] if lang == "ar" else g[3])}</small></span><span class="card-arrow" aria-hidden="true">↗</span></a>' for g in GAMES)
+        latest = '' if not published else f'<section class="content-section"><div class="section-heading"><div><p class="eyebrow">LATEST</p><h2>{esc(t["articles_heading"])}</h2></div><span class="count">{len(published):02d}</span></div><div class="article-grid">{"".join(article_card(a, lang) for a in published[:6])}</div></section>'
+        content = (f'<section class="hero"><div class="hero-copy"><p class="eyebrow">MATHVORO · GAMING</p><h1>{esc(t["mag"])}</h1><p class="tagline">{esc(t["tag"])}</p><p>{esc(t["intro"])}</p><a class="primary-link" href="#game-hubs">{esc(t["explore"])} ↓</a></div><div class="hero-orbit" aria-hidden="true"><span>⌘</span><span>✦</span><span>◈</span><span>◌</span></div></section>{latest}'
+                   f'<section id="game-hubs" class="catalog"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>{esc(t["games"])}</h2></div><span class="count">05</span></div><div class="game-grid">{cards}</div></section>'
+                   f'<section class="editorial-note"><span class="eyebrow">EDITORIAL STANDARD</span><h2>{esc(t["quality_heading"])}</h2><p>{esc(t["quality_note"])}</p></section>')
+        robots = 'index,follow'
+    schema = {'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':canonical,'inLanguage':lang}
+    html_doc = f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}"><head>{shared_head(title, description, canonical, alternates, robots, schema)}</head><body>{site_header(lang, t, slug)}<main>{content}</main>{site_footer(lang, t)}</body></html>'
+    target = os.path.join(ROOT, page_path(lang, slug), 'index.html')
     os.makedirs(os.path.dirname(target), exist_ok=True)
-    with open(target, "w", encoding="utf-8") as handle:
+    with open(target, 'w', encoding='utf-8') as handle:
         handle.write(html_doc)
+
+
+def write_article_page(article):
+    lang, slug = article['lang'], article['slug']
+    t = TEXT[lang]
+    canonical = BASE + '/' + article_path(lang, slug)
+    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{BASE}/{article_path(code, slug)}">' for code in LANGS if article_for(code, slug))
+    schema = {'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'url':canonical,'datePublished':article['published'],'dateModified':article.get('updated', article['published']),'author':{'@type':'Person','name':article['author']},'inLanguage':lang}
+    related = ''.join(f'<li><a href="/{article_path(lang, item["slug"])}">{esc(item["title"])}</a></li>' for item in load_articles() if item.get('lang') == lang and item.get('slug') != slug and item.get('published'))
+    sources = ''.join('<li><a href="{}" rel="nofollow noopener">{}</a></li>'.format(esc(item['url']), esc(item['title'])) for item in article.get('sources', []))
+    related_section = f'<nav class="article-related"><h2>{esc(t["related"])}</h2><ul>{related}</ul></nav>' if related else ''
+    article_html = (f'<article class="gaming-article"><nav class="article-breadcrumbs"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><span>/</span><a href="/{page_path(lang, article["game"])}">{esc(article.get("game_name", article["game"]))}</a><span>/</span><span>{esc(article["title"])}</span></nav>'
+                    f'<div class="article-layout"><div class="article-main-column"><header class="article-header"><p class="article-kicker">{esc(article.get("game_name", article["game"]))} · {esc(article.get("category", "Guide"))}</p><h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p><div class="article-meta"><span>{esc(article["author"])}</span><time datetime="{esc(article["published"])}">{esc(article["published"])}</time><time datetime="{esc(article.get("updated", article["published"]))}">{esc(article.get("updated", article["published"]))}</time></div></header>'
+                    f'<figure class="article-feature-image"><img src="{esc(article["image"])}" alt="{esc(article.get("image_alt", article["title"]))}" width="1200" height="675" loading="eager"><figcaption>{esc(article.get("image_caption", ""))}</figcaption></figure><nav class="article-toc" aria-label="{esc(t["toc"])}"><h2>{esc(t["toc"])}</h2>{toc_html(article)}</nav><div class="article-body">{article.get("body_html", "")}</div><section class="article-sources"><h2>{esc(t["sources"])}</h2><ul>{sources}</ul></section>{related_section}'
+                    f'</div><aside class="article-sidebar"><div class="ad-slot ad-slot-sidebar"><span class="ad-slot-label">{esc(t["ad_placeholder"])}</span><div class="ad-slot-space" data-ad-placement="article-sidebar"></div></div></aside></div></article>')
+    html_doc = f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}"><head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema)}</head><body>{site_header(lang, t)}<main>{article_html}</main>{site_footer(lang, t)}</body></html>'
+    target = os.path.join(ROOT, article_path(lang, slug), 'index.html')
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, 'w', encoding='utf-8') as handle:
+        handle.write(html_doc)
+
+
 def write_css():
-    css = r""":root{--bg:#f5f7f6;--surface:#fff;--ink:#152720;--muted:#63736c;--line:#dfe8e3;--green:#167c59;--mint:#e6f5ee;--shadow:0 18px 55px #173c2b0d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.topbar{min-height:78px;max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:26px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#143f30;color:#d4f5e4;font-weight:900;font-size:22px}.brand b,.brand small{display:block}.brand b{font-size:17px;line-height:1.2}.brand small{font-size:9px;letter-spacing:1.4px;color:var(--muted)}nav{display:flex;gap:22px}nav a,.back-link,footer a{color:var(--green);text-decoration:none;font-weight:650}.language-links{display:flex;gap:6px;flex-wrap:wrap;max-width:190px}.language-links a{font-size:10px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:2px 5px;border-radius:6px}main{max-width:1120px;margin:auto;padding:0 24px 80px}.hero{padding:76px 0 48px;max-width:790px}.eyebrow{display:block;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px;margin:0 0 13px}.hero h1{font-size:clamp(38px,6vw,66px);letter-spacing:-2px;line-height:1.08;margin:0 0 16px}.tagline{font-size:22px;color:var(--ink)!important;font-weight:650}.hero p{color:var(--muted);font-size:17px;max-width:740px}.catalog{padding:24px 0 48px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-heading h2,.topics h2,.editorial-note h2{font-size:30px;line-height:1.2;margin:0}.count{font-size:12px;color:var(--muted)}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game-card{display:flex;align-items:center;gap:15px;min-height:112px;padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .18s,border-color .18s}.game-card:hover{transform:translateY(-3px);border-color:#a6d6bf}.game-mark{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:21px;font-weight:900}.game-copy{min-width:0}.game-copy strong,.game-copy small{display:block}.game-copy strong{font-size:18px}.game-copy small{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45}.card-arrow{margin-inline-start:auto;color:var(--green)}.editorial-note{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--mint)}.editorial-note p{color:var(--muted);max-width:760px}.breadcrumbs{padding-top:30px;display:flex;gap:10px;color:var(--muted);font-size:13px}.breadcrumbs a{color:var(--green);text-decoration:none}.game-hero{padding:45px 0 28px}.notice{padding:18px 20px;margin:22px 0;border-left:3px solid var(--green);background:var(--mint);border-radius:0 12px 12px 0;color:var(--muted)}.topics{max-width:760px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.topics ol{list-style:none;padding:0;margin:20px 0 0}.topics li{display:flex;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:650}.topics li:last-child{border:0}.topic-index{font-size:12px;color:var(--green);font-weight:850}footer{max-width:1120px;margin:auto;padding:25px 24px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] .brand{margin-right:0;margin-left:auto}html[dir=rtl] .notice{border-left:0;border-right:3px solid var(--green);border-radius:12px 0 0 12px}@media(max-width:760px){.topbar{padding:12px 18px;gap:12px;flex-wrap:wrap}.topbar nav{order:3;width:100%;justify-content:space-between}.language-links{max-width:100%;order:4}.hero{padding:52px 0 32px}.hero h1{letter-spacing:-1px}main{padding:0 18px 56px}.game-grid{grid-template-columns:1fr}.game-card{min-height:100px}.section-heading h2,.topics h2,.editorial-note h2{font-size:25px}footer{padding:20px 18px 30px;gap:12px;flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}"""
-    with open(os.path.join(ROOT, "gaming-magazine.css"), "w", encoding="utf-8") as handle:
-        handle.write(css)
+    return
+
 def update_sitemap():
     # Empty game hubs are intentionally noindex until they contain useful articles.
     # Keep the magazine landing pages in sitemap.xml, but exclude noindex game hubs.
@@ -115,6 +201,9 @@ def build():
         write_page(lang)
         for game in GAMES:
             write_page(lang, game[0])
+    for article in load_articles():
+        if article.get("published"):
+            write_article_page(article)
     update_sitemap()
     print(f"Gaming magazine: generated {len(LANGS)} localized magazine pages and {len(LANGS)*len(GAMES)} game hubs.")
 if __name__ == "__main__":
