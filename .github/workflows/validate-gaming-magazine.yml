@@ -43,7 +43,8 @@ jobs:
                   expected += 1
           tree = ET.parse("sitemap.xml")
           text = open("sitemap.xml", encoding="utf-8").read()
-          assert "https://mathvoro.com/en/gaming/minecraft/" in text
-          assert "https://mathvoro.com/gaming/roblox/" in text
+          assert "https://mathvoro.com/en/gaming/" in text
+          assert "https://mathvoro.com/en/gaming/minecraft/" not in text
+          assert "https://mathvoro.com/gaming/roblox/" not in text
           print(f"Verified {expected} localized magazine and game hub pages.")
           PY
