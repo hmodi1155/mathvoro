@@ -1,0 +1,75 @@
+<!--
+  MathVoro Gaming Article Template
+  Replace {{...}} placeholders with reviewed article data before publishing.
+  Keep the ad containers empty until a real ad network provides approved ad code.
+-->
+<article class="gaming-article" lang="{{LANG}}" dir="{{DIR}}">
+  <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{MAGAZINE_URL}}">{{MAGAZINE_LABEL}}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{GAME_HUB_URL}}">{{GAME_NAME}}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ARTICLE_TITLE}}</span>
+  </nav>
+
+  <div class="article-layout">
+    <div class="article-main-column">
+      <header class="article-header">
+        <p class="article-kicker">{{GAME_NAME}} Guide</p>
+        <h1>{{ARTICLE_TITLE}}</h1>
+        <p class="article-deck">{{ARTICLE_SUMMARY}}</p>
+        <div class="article-meta">
+          <span>By {{AUTHOR_NAME}}</span>
+          <time datetime="{{PUBLISHED_ISO}}">Published {{PUBLISHED_DATE}}</time>
+          <time datetime="{{UPDATED_ISO}}">Updated {{UPDATED_DATE}}</time>
+          <span>{{READING_TIME}} min read</span>
+        </div>
+      </header>
+
+      <figure class="article-feature-image">
+        <img src="{{FEATURE_IMAGE_URL}}" alt="{{FEATURE_IMAGE_ALT}}" width="1200" height="675">
+        <figcaption>{{FEATURE_IMAGE_CAPTION}}</figcaption>
+      </figure>
+
+      <nav class="article-toc" aria-label="{{CONTENTS_LABEL}}">
+        <h2>{{CONTENTS_LABEL}}</h2>
+        {{TABLE_OF_CONTENTS}}
+      </nav>
+
+      <div class="article-body">
+        {{ARTICLE_BODY_HTML}}
+      </div>
+
+      <section class="article-sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">{{SOURCES_LABEL}}</h2>
+        {{SOURCES_LIST}}
+      </section>
+
+      <section class="article-faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">{{FAQ_LABEL}}</h2>
+        {{FAQ_HTML}}
+      </section>
+
+      <nav class="article-related" aria-label="{{RELATED_LABEL}}">
+        <h2>{{RELATED_LABEL}}</h2>
+        {{RELATED_ARTICLES_HTML}}
+      </nav>
+    </div>
+
+    <aside class="article-sidebar" aria-label="{{SIDEBAR_LABEL}}">
+      <div class="ad-slot ad-slot-sidebar" aria-label="Advertisement">
+        <span class="ad-slot-label">Advertisement</span>
+        <div class="ad-slot-space" data-ad-placement="article-sidebar"></div>
+      </div>
+      <div class="article-sidebar-card">
+        <h2>{{SIDEBAR_HEADING}}</h2>
+        {{SIDEBAR_CONTENT}}
+      </div>
+    </aside>
+  </div>
+
+  <div class="ad-slot ad-slot-mobile" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-space" data-ad-placement="article-mobile"></div>
+  </div>
+</article>
