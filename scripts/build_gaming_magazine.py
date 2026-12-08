@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import shutil
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
@@ -96,8 +97,14 @@ def shared_head(title, description, canonical, alternates, robots, schema):
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
 
 
-def site_header(lang, t, slug=None):
-    links = ''.join(f'<a href="/{page_path(code, slug)}" lang="{esc(code)}">{esc(code)}</a>' for code in LANGS)
+def site_header(lang, t, slug=None, article_game=None):
+    def language_href(code):
+        if article_game:
+            target = article_path(code, slug) if article_for(code, slug) else page_path(code, article_game)
+        else:
+            target = page_path(code, slug)
+        return '/' + target
+    links = ''.join(f'<a href="{esc(language_href(code))}" lang="{esc(code)}">{esc(code)}</a>' for code in LANGS)
     return (f'<header class="topbar"><a class="brand" href="/{lang_path(lang)}"><span class="brand-mark">M</span><span><b>MathVoro</b><small>GAMES · GUIDES · DISCOVERY</small></span></a>'
             f'<nav class="main-nav" aria-label="{esc(t["mag"])}"><a href="/{lang_path(lang)}gaming/">{esc(t["mag"])}</a><a href="/{lang_path(lang)}#games">{esc(t["browser"])}</a></nav>'
             f'<details class="language-picker"><summary>{esc(lang)}</summary><div class="language-links" aria-label="{esc(t["language"])}">{links}</div></details></header>')
@@ -167,7 +174,7 @@ def write_article_page(article):
                     f'<div class="article-layout"><div class="article-main-column"><header class="article-header"><p class="article-kicker">{esc(article.get("game_name", article["game"]))} · {esc(article.get("category", "Guide"))}</p><h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p><div class="article-meta"><span>{esc(article["author"])}</span><time datetime="{esc(article["published"])}">{esc(article["published"])}</time><time datetime="{esc(article.get("updated", article["published"]))}">{esc(article.get("updated", article["published"]))}</time></div></header>'
                     f'<figure class="article-feature-image"><img src="{esc(article["image"])}" alt="{esc(article.get("image_alt", article["title"]))}" width="1200" height="675" loading="eager"><figcaption>{esc(article.get("image_caption", ""))}</figcaption></figure><nav class="article-toc" aria-label="{esc(t["toc"])}"><h2>{esc(t["toc"])}</h2>{toc_html(article)}</nav><div class="article-body">{article.get("body_html", "")}</div><section class="article-sources"><h2>{esc(t["sources"])}</h2><ul>{sources}</ul></section>{related_section}'
                     f'</div><aside class="article-sidebar"><div class="ad-slot ad-slot-sidebar"><span class="ad-slot-label">{esc(t["ad_placeholder"])}</span><div class="ad-slot-space" data-ad-placement="article-sidebar"></div></div></aside></div></article>')
-    html_doc = f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}"><head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema)}</head><body>{site_header(lang, t)}<main>{article_html}</main>{site_footer(lang, t)}</body></html>'
+    html_doc = f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}"><head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema)}</head><body>{site_header(lang, t, slug, article["game"])}<main>{article_html}</main>{site_footer(lang, t)}</body></html>'
     target = os.path.join(ROOT, article_path(lang, slug), 'index.html')
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, 'w', encoding='utf-8') as handle:
@@ -176,6 +183,16 @@ def write_article_page(article):
 
 def write_css():
     return
+
+def cleanup_generated_articles():
+    published = {(item.get('lang'), item.get('slug')) for item in load_articles() if item.get('published')}
+    for lang in LANGS:
+        article_root = os.path.join(ROOT, lang_path(lang), 'gaming', 'article')
+        if not os.path.isdir(article_root):
+            continue
+        for entry in os.listdir(article_root):
+            if (lang, entry) not in published:
+                shutil.rmtree(os.path.join(article_root, entry), ignore_errors=True)
 
 def update_sitemap():
     # Empty game hubs are intentionally noindex until they contain useful articles.
@@ -197,6 +214,7 @@ def update_sitemap():
     tree.write(path, encoding="utf-8", xml_declaration=True)
 def build():
     write_css()
+    cleanup_generated_articles()
     for lang in LANGS:
         write_page(lang)
         for game in GAMES:
