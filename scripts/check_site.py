@@ -16,6 +16,7 @@ EXPECTED_HREFLANGS = set(LANGS + ["x-default"])
 ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
 
 pages = []
+indexable_pages = []
 for dirpath, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if d not in (".git", "scripts", "node_modules", "assets", "__pycache__", "dist")]
     for filename in files:
@@ -58,6 +59,10 @@ for rel in pages:
         if not robots or "noindex" not in str(robots.get("content", "")):
             err(rel, "404 page must be noindex")
         continue
+    robots_tag = soup.find("meta", attrs={"name": "robots"})
+    is_noindex = bool(robots_tag and "noindex" in str(robots_tag.get("content", "")).lower())
+    if not is_noindex:
+        indexable_pages.append(rel)
     lang = soup.html.get("lang", "") if soup.html else ""
     if lang not in LANGS:
         err(rel, f"bad html lang {lang!r}")
@@ -66,9 +71,9 @@ for rel in pages:
         err(rel, "missing title")
     elif not (10 <= len(title) <= 70):
         warnings.append(f"{rel}: title length {len(title)}")
-    elif title in titles:
+    elif title in titles and not is_noindex:
         err(rel, f"duplicate title with {titles[title]}")
-    if title:
+    if title and not is_noindex:
         titles[title] = rel
     desc_tag = soup.find("meta", attrs={"name": "description"})
     desc = str(desc_tag.get("content", "")).strip() if desc_tag else ""
@@ -76,9 +81,9 @@ for rel in pages:
         err(rel, "missing description")
     elif not (40 <= len(desc) <= 180):
         warnings.append(f"{rel}: description length {len(desc)}")
-    elif desc in descriptions:
+    elif desc in descriptions and not is_noindex:
         err(rel, f"duplicate description with {descriptions[desc]}")
-    if desc:
+    if desc and not is_noindex:
         descriptions[desc] = rel
 
     canonical_tag = soup.find("link", rel="canonical")
@@ -188,7 +193,7 @@ else:
                 err("sitemap.xml", f"{loc} hreflang set/count mismatch: {codes}")
             for alt in alts:
                 check_local_url("sitemap.xml", alt.get("href", ""), f"alternate {alt.get('hreflang')}")
-        expected_pages = {p for p in pages if p != "404.html"}
+        expected_pages = set(indexable_pages)
         listed_paths = {os.path.relpath(target, ROOT) for url in sitemap_locs if (target := file_for_url(url)) is not None}
         missing_sitemap = sorted(expected_pages - listed_paths)
         extra_sitemap = sorted(listed_paths - expected_pages)
