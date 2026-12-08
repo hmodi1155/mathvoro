@@ -68,6 +68,8 @@ def page_file(kind, lang, slug=None):
         return prefix + "guides/index.html"
     if kind == "gaming":
         return prefix + "gaming/index.html"
+    if kind == "game":
+        return prefix + "games/" + slug + ".html"
     if kind == "guide":
         return prefix + "guides/" + slug + ".html"
     if kind in ("about", "contact", "privacy", "terms"):
@@ -658,6 +660,8 @@ def build_sitemap():
     kinds = [("home", None, "daily", "1.0"), ("guides", None, "weekly", "0.8"), ("gaming", None, "weekly", "0.8")]
     for slug in GUIDE_SLUGS:
         kinds.append(("guide", slug, "monthly", "0.7"))
+    for slug in ("number-puzzle", "math-rush", "number-merge", "logic-master", "math-memory"):
+        kinds.append(("game", slug, "monthly", "0.7"))
     for kind in ("about", "contact", "privacy", "terms"):
         kinds.append((kind, None, "yearly", "0.4"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -686,6 +690,8 @@ def build_robots():
 
 def main():
     written = []
+    # Regenerate the five browser games in every locale before sitemap creation.
+    runpy.run_path(os.path.join(ROOT, "scripts", "build_games.py"), run_name="__main__")
     for lang in LANGS:
         written.append(build_home(lang))
     for lang in LANGS:
