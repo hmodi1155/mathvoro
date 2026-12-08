@@ -143,7 +143,7 @@ def page(lang,slug):
 window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-RD1XVSEEF1', { send_page_view: false });
+gtag('config', 'G-RD1XVSEEF1', {{ send_page_view: false }});
 </script>
 </head>
 <body class="game-page" data-game="{slug}">
