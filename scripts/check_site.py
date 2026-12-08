@@ -13,6 +13,26 @@ SITE = json.load(open(os.path.join(ROOT, "scripts", "content", "site.json"), enc
 BASE = SITE["base"].rstrip("/")
 LANGS = [item["code"] for item in SITE["languages"]]
 EXPECTED_HREFLANGS = set(LANGS + ["x-default"])
+ARTICLE_DATA_PATH = os.path.join(ROOT, "scripts", "content", "gaming_articles.json")
+try:
+    ARTICLE_RECORDS = json.load(open(ARTICLE_DATA_PATH, encoding="utf-8"))
+except (OSError, json.JSONDecodeError):
+    ARTICLE_RECORDS = []
+
+def expected_hreflangs_for_path(path):
+    parts = path.replace("\\", "/").strip("/").split("/")
+    if "gaming" in parts and "article" in parts:
+        article_index = parts.index("article")
+        if article_index + 1 < len(parts):
+            slug = parts[article_index + 1]
+            article_langs = {
+                item.get("lang") for item in ARTICLE_RECORDS
+                if item.get("slug") == slug and item.get("published") and item.get("lang")
+            }
+            if article_langs:
+                return article_langs | {"x-default"}
+    return EXPECTED_HREFLANGS
+
 ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
 
 pages = []
@@ -101,8 +121,9 @@ for rel in pages:
         err(rel, "missing twitter card")
     hreflang_links = [tag for tag in soup.find_all("link", rel="alternate") if tag.get("hreflang")]
     hreflangs = [tag.get("hreflang") for tag in hreflang_links]
-    if len(hreflangs) != len(EXPECTED_HREFLANGS) or set(hreflangs) != EXPECTED_HREFLANGS:
-        err(rel, f"hreflang set/count mismatch: {hreflangs}")
+    expected_hreflangs = expected_hreflangs_for_path(rel)
+    if len(hreflangs) != len(expected_hreflangs) or set(hreflangs) != expected_hreflangs:
+        err(rel, f"hreflang set/count mismatch: {hreflangs}; expected {sorted(expected_hreflangs)}")
     for tag in hreflang_links:
         check_local_url(rel, tag.get("href", ""), f"hreflang {tag.get('hreflang')}")
     if len(soup.find_all("h1")) != 1:
@@ -189,8 +210,9 @@ else:
                 err("sitemap.xml", f"missing file for {loc}")
             alts = item.findall("xhtml:link", ns)
             codes = [alt.get("hreflang") for alt in alts]
-            if len(codes) != len(EXPECTED_HREFLANGS) or set(codes) != EXPECTED_HREFLANGS:
-                err("sitemap.xml", f"{loc} hreflang set/count mismatch: {codes}")
+            expected_sitemap_hreflangs = expected_hreflangs_for_path(urlparse(loc).path.lstrip("/"))
+            if len(codes) != len(expected_sitemap_hreflangs) or set(codes) != expected_sitemap_hreflangs:
+                err("sitemap.xml", f"{loc} hreflang set/count mismatch: {codes}; expected {sorted(expected_sitemap_hreflangs)}")
             for alt in alts:
                 check_local_url("sitemap.xml", alt.get("href", ""), f"alternate {alt.get('hreflang')}")
         expected_pages = set(indexable_pages)
