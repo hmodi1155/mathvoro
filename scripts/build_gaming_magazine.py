@@ -4,6 +4,7 @@ import html
 import json
 import os
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = json.load(open(os.path.join(ROOT, "scripts", "content", "site.json"), encoding="utf-8"))
@@ -90,29 +91,21 @@ def write_css():
     with open(os.path.join(ROOT, "gaming-magazine.css"), "w", encoding="utf-8") as handle:
         handle.write(css)
 def update_sitemap():
+    # Empty game hubs are intentionally noindex until they contain useful articles.
+    # Keep the magazine landing pages in sitemap.xml, but exclude noindex game hubs.
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
-    ET.register_namespace("xhtml", "http://www.w3.org/1999/xhtml")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-    xns = "{http://www.w3.org/1999/xhtml}"
     path = os.path.join(ROOT, "sitemap.xml")
     tree = ET.parse(path)
     root = tree.getroot()
-    known = {node.findtext(ns+"loc") for node in root.findall(ns+"url")}
-    for slug, *_ in [("",)]:
-        pass
-    for game in GAMES:
-        for lang in LANGS:
-            loc = page_url(lang, game[0])
-            if loc in known:
-                continue
-            entry = ET.SubElement(root, ns+"url")
-            ET.SubElement(entry, ns+"loc").text = loc
-            ET.SubElement(entry, ns+"lastmod").text = SITE.get("lastmod", "2026-12-08")
-            ET.SubElement(entry, ns+"changefreq").text = "weekly"
-            ET.SubElement(entry, ns+"priority").text = "0.6"
-            for code in LANGS:
-                ET.SubElement(entry, xns+"link", {"rel":"alternate","hreflang":code,"href":page_url(code, game[0])})
-            ET.SubElement(entry, xns+"link", {"rel":"alternate","hreflang":"x-default","href":page_url(SITE.get("xDefaultLang","en"), game[0])})
+    slugs = {game[0] for game in GAMES}
+    for entry in list(root.findall(ns + "url")):
+        loc = entry.findtext(ns + "loc", "")
+        segments = [part for part in urlsplit(loc).path.split("/") if part]
+        if "gaming" in segments:
+            index = segments.index("gaming")
+            if index + 1 < len(segments) and segments[index + 1] in slugs:
+                root.remove(entry)
     ET.indent(tree, space="  ")
     tree.write(path, encoding="utf-8", xml_declaration=True)
 def build():
