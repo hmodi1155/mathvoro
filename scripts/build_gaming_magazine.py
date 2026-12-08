@@ -250,6 +250,20 @@ def update_sitemap():
                 continue
         if loc in article_urls:
             root.remove(entry)
+    # Index only game hubs that actually contain at least one published article.
+    for game_slug in slugs:
+        for lang in LANGS:
+            if not any(item.get("game") == game_slug and item.get("lang") == lang for item in articles):
+                continue
+            loc = page_url(lang, game_slug)
+            entry = ET.SubElement(root, ns + "url")
+            ET.SubElement(entry, ns + "loc").text = loc
+            ET.SubElement(entry, ns + "lastmod").text = max(item.get("updated", item["published"]) for item in articles if item.get("game") == game_slug and item.get("lang") == lang)
+            ET.SubElement(entry, ns + "changefreq").text = "weekly"
+            ET.SubElement(entry, ns + "priority").text = "0.7"
+            for code in LANGS:
+                ET.SubElement(entry, xns + "link", {"rel": "alternate", "hreflang": code, "href": page_url(code, game_slug)})
+            ET.SubElement(entry, xns + "link", {"rel": "alternate", "hreflang": "x-default", "href": page_url(SITE.get("xDefaultLang", "en"), game_slug)})
     for article in articles:
         slug = article["slug"]
         lang = article["lang"]
