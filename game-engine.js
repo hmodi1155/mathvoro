@@ -344,6 +344,7 @@
   let stageNumber = highestUnlocked();
   let practice = null;
   let score = 0;
+  let trackedRunStartedAt = null;
   let rng = seededRandom(1);
   let runToken = 0;
   let ticker = null;
@@ -352,6 +353,20 @@
   let pointer = null;
   let suppressClickUntil = 0;
   const callbacks = new Set();
+  function trackAnalyticsEvent(name, params = {}) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, {
+      game_name: GAME,
+      level: stageNumber,
+      difficulty: practice || 'standard',
+      ...params
+    });
+  }
+  function startTrackedRun() {
+    if (trackedRunStartedAt !== null) return;
+    trackedRunStartedAt = Date.now();
+    trackAnalyticsEvent('game_start');
+  }
   const rand = max => Math.floor(rng() * max);
   function shuffle(items) {
     for (let i = items.length - 1; i > 0; i--) {
@@ -519,6 +534,14 @@
   }
   function finish(won, message, finalScore = score) {
     if (state.finished) return;
+    if (trackedRunStartedAt !== null) {
+      trackAnalyticsEvent('game_complete', {
+        result: won ? 'win' : 'loss',
+        score: integer(finalScore),
+        duration_seconds: Math.max(0, Math.round((Date.now() - trackedRunStartedAt) / 1000))
+      });
+      trackedRunStartedAt = null;
+    }
     state.finished = true;
     state.running = false;
     state.resolving = false;
@@ -661,6 +684,7 @@
   }
   function beginRush() {
     if (state.running || state.finished || paused) return;
+    startTrackedRun();
     state.running = true;
     renderRushQuestion();
     startTicker();
@@ -948,6 +972,7 @@
     const details = $('details', panel);
     if (details) details.open = false;
     start(number, null);
+    startTrackedRun();
   });
   stage.addEventListener('click', event => {
     const target = event.target.closest('button');
@@ -955,11 +980,25 @@
     unlockAudio();
     const action = target.dataset.action;
     if (action === 'start') { beginRush(); return; }
-    if (action === 'retry') { start(); return; }
-    if (action === 'next' && state.finished && !practice && stageNumber < highestUnlocked()) { start(stageNumber + 1, null); return; }
-    if (action === 'stages') { start(highestUnlocked(), null); return; }
+    if (action === 'retry') {
+      trackAnalyticsEvent('game_replay');
+      start();
+      startTrackedRun();
+      return;
+    }
+    if (action === 'next' && state.finished && !practice && stageNumber < highestUnlocked()) {
+      start(stageNumber + 1, null);
+      startTrackedRun();
+      return;
+    }
+    if (action === 'stages') {
+      start(highestUnlocked(), null);
+      startTrackedRun();
+      return;
+    }
     if (performance.now() < suppressClickUntil) return;
     if (state.finished || paused) return;
+    startTrackedRun();
     const keyboardClick = event.detail === 0;
     if (target.dataset.index !== undefined) movePuzzle(Number(target.dataset.index), keyboardClick);
     else if (target.dataset.dir) moveMerge(target.dataset.dir, keyboardClick);
@@ -991,6 +1030,7 @@
     if (!connected || state.finished || paused || Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
     suppressClickUntil = performance.now() + 350;
     const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    startTrackedRun();
     if (GAME === 'number-merge') moveMerge(direction);
     if (GAME === 'number-puzzle') puzzleDirection(direction);
   });
@@ -1005,14 +1045,22 @@
     if (!direction) return;
     event.preventDefault();
     unlockAudio();
+    startTrackedRun();
     if (GAME === 'number-merge') moveMerge(direction, true);
     else puzzleDirection(direction, true);
   });
   difficulty?.addEventListener('change', () => {
     unlockAudio();
+    trackAnalyticsEvent('game_difficulty_change', { selected_difficulty: difficulty.value });
     start(difficulty.value === 'stages' ? highestUnlocked() : stageNumber, difficulty.value);
+    startTrackedRun();
   });
-  restartBtn?.addEventListener('click', () => { unlockAudio(); start(); });
+  restartBtn?.addEventListener('click', () => {
+    unlockAudio();
+    trackAnalyticsEvent('game_replay');
+    start();
+    startTrackedRun();
+  });
   soundBtn?.addEventListener('click', () => {
     sound = !sound;
     writeStorage(SOUND_KEY, sound ? '1' : '0');
