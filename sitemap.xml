@@ -5024,4 +5024,23 @@
     <html:link rel="alternate" hreflang="en" href="https://mathvoro.com/en/gaming/article/minecraft-house-ideas/" />
     <html:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/gaming/article/minecraft-house-ideas/" />
   </url>
+  <url>
+    <loc>https://mathvoro.com/en/gaming/minecraft/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <html:link rel="alternate" hreflang="ar" href="https://mathvoro.com/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="en" href="https://mathvoro.com/en/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="fr" href="https://mathvoro.com/fr/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="de" href="https://mathvoro.com/de/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="pt-BR" href="https://mathvoro.com/pt/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="tr" href="https://mathvoro.com/tr/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="hi" href="https://mathvoro.com/hi/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="id" href="https://mathvoro.com/id/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="ja" href="https://mathvoro.com/ja/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="ko" href="https://mathvoro.com/ko/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="zh-CN" href="https://mathvoro.com/zh-CN/gaming/minecraft/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/gaming/minecraft/" />
+  </url>
 </urlset>
