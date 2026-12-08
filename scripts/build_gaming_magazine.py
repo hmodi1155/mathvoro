@@ -194,8 +194,12 @@ def write_article_page(article):
     lang, slug = article['lang'], article['slug']
     t = TEXT[lang]
     canonical = BASE + '/' + article_path(lang, slug)
-    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{BASE}/{article_path(code, slug)}">' for code in LANGS if article_for(code, slug))
-    schema = {'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'url':canonical,'datePublished':article['published'],'dateModified':article.get('updated', article['published']),'author':{'@type':'Person','name':article['author']},'inLanguage':lang}
+    available_langs = [code for code in LANGS if article_for(code, slug)]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{BASE}/{article_path(code, slug)}">' for code in available_langs)
+    default_lang = SITE.get("xDefaultLang", "en")
+    default_article_lang = default_lang if article_for(default_lang, slug) else (available_langs[0] if available_langs else lang)
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{article_path(default_article_lang, slug)}">'
+    schema = {'@context':'https://schema.org','@type':'Article','headline':article['title'],'description':article['summary'],'url':canonical,'image':BASE + article['image'],'datePublished':article['published'],'dateModified':article.get('updated', article['published']),'author':{'@type':'Organization','name':article['author']},'inLanguage':lang}
     related = ''.join(f'<li><a href="/{article_path(lang, item["slug"])}">{esc(item["title"])}</a></li>' for item in load_articles() if item.get('lang') == lang and item.get('slug') != slug and item.get('published'))
     sources = ''.join('<li><a href="{}" rel="nofollow noopener">{}</a></li>'.format(esc(item['url']), esc(item['title'])) for item in article.get('sources', []))
     related_section = f'<nav class="article-related"><h2>{esc(t["related"])}</h2><ul>{related}</ul></nav>' if related else ''
@@ -225,13 +229,17 @@ def cleanup_generated_articles():
 
 def update_sitemap():
     # Empty game hubs are intentionally noindex until they contain useful articles.
-    # Keep the magazine landing pages in sitemap.xml, but exclude noindex game hubs.
+    # Published article pages are added with alternates only for real translations.
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+    ET.register_namespace("xhtml", "http://www.w3.org/1999/xhtml")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    xns = "{http://www.w3.org/1999/xhtml}"
     path = os.path.join(ROOT, "sitemap.xml")
     tree = ET.parse(path)
     root = tree.getroot()
     slugs = {game[0] for game in GAMES}
+    articles = [item for item in load_articles() if item.get("published")]
+    article_urls = {BASE + "/" + article_path(item["lang"], item["slug"]) for item in articles}
     for entry in list(root.findall(ns + "url")):
         loc = entry.findtext(ns + "loc", "")
         segments = [part for part in urlsplit(loc).path.split("/") if part]
@@ -239,6 +247,24 @@ def update_sitemap():
             index = segments.index("gaming")
             if index + 1 < len(segments) and segments[index + 1] in slugs:
                 root.remove(entry)
+                continue
+        if loc in article_urls:
+            root.remove(entry)
+    for article in articles:
+        slug = article["slug"]
+        lang = article["lang"]
+        loc = BASE + "/" + article_path(lang, slug)
+        entry = ET.SubElement(root, ns + "url")
+        ET.SubElement(entry, ns + "loc").text = loc
+        ET.SubElement(entry, ns + "lastmod").text = article.get("updated", article["published"])
+        ET.SubElement(entry, ns + "changefreq").text = "monthly"
+        ET.SubElement(entry, ns + "priority").text = "0.7"
+        available_langs = [code for code in LANGS if article_for(code, slug)]
+        for code in available_langs:
+            ET.SubElement(entry, xns + "link", {"rel": "alternate", "hreflang": code, "href": BASE + "/" + article_path(code, slug)})
+        default_lang = SITE.get("xDefaultLang", "en")
+        default_article_lang = default_lang if article_for(default_lang, slug) else available_langs[0]
+        ET.SubElement(entry, xns + "link", {"rel": "alternate", "hreflang": "x-default", "href": BASE + "/" + article_path(default_article_lang, slug)})
     ET.indent(tree, space="  ")
     tree.write(path, encoding="utf-8", xml_declaration=True)
 def build():
