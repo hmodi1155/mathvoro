@@ -5016,4 +5016,12 @@
     <html:link rel="alternate" hreflang="zh-CN" href="https://mathvoro.com/zh-CN/terms.html" />
     <html:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/terms.html" />
   </url>
+  <url>
+    <loc>https://mathvoro.com/en/gaming/article/minecraft-house-ideas/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <html:link rel="alternate" hreflang="en" href="https://mathvoro.com/en/gaming/article/minecraft-house-ideas/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/gaming/article/minecraft-house-ideas/" />
+  </url>
 </urlset>
