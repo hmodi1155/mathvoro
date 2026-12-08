@@ -138,6 +138,13 @@ def page(lang,slug):
 <meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/og-mathvoro.png">
 <link rel="icon" href="{icon}" type="image/svg+xml"><link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{mobile}">
 <script type="application/ld+json">{json.dumps(jsonld,ensure_ascii=False)}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RD1XVSEEF1', { send_page_view: false });
+</script>
 </head>
 <body class="game-page" data-game="{slug}">
 <a class="mv-skip-link" href="#gameConsole">{esc(t['skip'])}</a>
