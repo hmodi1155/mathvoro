@@ -70,7 +70,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "ar",
@@ -143,7 +147,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "es",
@@ -216,7 +224,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "fr",
@@ -289,7 +301,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "de",
@@ -362,7 +378,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "pt-BR",
@@ -435,7 +455,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "tr",
@@ -508,7 +532,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "hi",
@@ -581,7 +609,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "id",
@@ -654,7 +686,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "ja",
@@ -727,7 +763,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "ko",
@@ -800,7 +840,11 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
-    ]
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
   },
   {
     "lang": "zh-CN",
@@ -873,6 +917,1470 @@
         "title": "Minecraft Wiki: Tutorial – Shelters",
         "url": "https://minecraft.wiki/w/Tutorial:Shelters"
       }
+    ],
+    "section": "guides-tips",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 1
+  },
+  {
+    "lang": "ar",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "ماينكرافت",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "أفضل بذور ماينكرافت 2026: Java وBedrock مع الإحداثيات",
+    "summary": "بذور مختارة للبقاء والبناء والاستكشاف، مع أرقام البذور والإحداثيات والإصدارات وطريقة الاستخدام.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "أفضل بذور ماينكرافت 2026: Java وBedrock مع الإحداثيات",
+    "image_caption": "أفضل بذور ماينكرافت 2026: Java وBedrock مع الإحداثيات",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "quick-picks",
+        "title": "أفضل البذور باختصار"
+      },
+      {
+        "id": "java-seeds",
+        "title": "بذور Java"
+      },
+      {
+        "id": "bedrock-seeds",
+        "title": "بذور Bedrock"
+      },
+      {
+        "id": "how-to-enter-seed",
+        "title": "طريقة إدخال البذرة"
+      },
+      {
+        "id": "coordinates-guide",
+        "title": "شرح الإحداثيات"
+      },
+      {
+        "id": "java-vs-bedrock",
+        "title": "الفرق بين Java وBedrock"
+      },
+      {
+        "id": "choose-seed",
+        "title": "اختيار البذرة المناسبة"
+      },
+      {
+        "id": "common-problems",
+        "title": "حل مشكلات عدم التطابق"
+      },
+      {
+        "id": "faq",
+        "title": "الأسئلة الشائعة"
+      }
+    ],
+    "body_html": "<h2 id=\"quick-picks\">أفضل بذور ماينكرافت باختصار</h2>\n<p>اختيار بذرة مناسبة يوفر عليك وقت البحث عن عالم جديد. جمعنا هنا خيارات للبقاء والبناء والاستكشاف، مع فصل بيانات Java عن Bedrock. الرقم نفسه لا يضمن تطابق القرى أو المنشآت أو نقطة الظهور بين النسختين. بيانات Java أدناه من مسح بذور إصدار 26.4، وبيانات Bedrock من قاعدة إصدار 26.70 التي راجعها المصدر في 4 ديسمبر 2026. بعض المسافات محسوبة بأداة خرائط وليست كلها اختبارات يدوية داخل اللعبة؛ لذلك نوضح طبيعة المصدر ولا نقدم التقديرات كأنها إحداثيات مضمونة في كل عالم.</p>\n<h2 id=\"java-seeds\">أفضل بذور Minecraft Java 26.4</h2>\n<h3 id=\"seed-754623522\">1. قريتان قرب نقطة الظهور — 754623522</h3>\n<p><strong>النسخة:</strong> Java 26.4. <strong>الأفضل لـ:</strong> البقاء والتجارة وبداية سهلة.</p>\n<p>يعرض مسح Seeds.gg قريتين في منطقة سهول على مسافة إجمالية تقارب 32 كتلة من نقطة الظهور. وجود قريتين قريبًا يمنحك فرصًا أفضل للحصول على الطعام والأسِرّة والتجارة مبكرًا. ملخص المصدر لا يعرض إحداثيات منفصلة ودقيقة لكل قرية، لذلك استخدم خريطة البذور المحددة لإصدار 26.4 أو أمر <code>/locate</code> داخل عالمك لتحديدهما.</p>\n<h3 id=\"seed-163399494\">2. غرفة تجارب قريبة — 163399494</h3>\n<p><strong>النسخة:</strong> Java 26.4. <strong>الأفضل لـ:</strong> الاستكشاف والمغامرة المبكرة.</p>\n<p>تظهر غرفة التجارب على مسافة تقارب 48 كتلة من نقطة الظهور، مع نصب محيطي على بعد نحو 296 كتلة وحطام سفينة على بعد نحو 275 كتلة. هذه البذرة مناسبة لمن يريد عدة أهداف قريبة، لكنها ليست بداية آمنة تمامًا؛ جهز درعًا وطعامًا وسلاحًا قبل دخول غرفة التجارب.</p>\n<h3 id=\"seed-682799732\">3. قرية تايغا — -682799732</h3>\n<p><strong>النسخة:</strong> Java 26.4. <strong>الأفضل لـ:</strong> البقاء والبناء في الغابات الباردة.</p>\n<p>تضع قائمة Java 26.4 قرية تايغا على بعد يقارب 250 كتلة من نقطة الظهور. تناسب هذه البذرة من يفضل الغابات الباردة والخشب المتاح وقرية قريبة لبناء قاعدة عملية. المسافة تقريبية بحسب ترتيب قاعدة البذور، لذا تحقق من موقع القرية في خريطة الإصدار.</p>\n<h2 id=\"bedrock-seeds\">أفضل بذور Minecraft Bedrock 26.70</h2>\n<p>هذه البذور مأخوذة من قاعدة Bedrock 26.70، ولا ينبغي نقل إحداثياتها إلى Java. تختلف مواضع بعض المنشآت بين النسختين حتى عند إدخال الرقم نفسه.</p>\n<h3 id=\"bedrock-2641984060015260721\">4. كهوف جليدية قرب نقطة الظهور — 2641984060015260721</h3>\n<p><strong>النسخة:</strong> Bedrock 26.70. <strong>الأفضل لـ:</strong> استكشاف الكهوف والمناطق الثلجية.</p>\n<p>يسجل المصدر أقرب نقطة للكهوف الجليدية عند X=-2 وZ=-18، أي على بعد أفقي يقارب 3 كتل من نقطة الظهور المقدرة. كما يسجل كوخ إسكيمو عند 120,-152، وبوابة مدمرة عند 184,152، وغرفة تجارب عند 40,-280، وحطام سفينة عند -120,-264، وقرية عند 56,328. نقطة الظهور المقدرة في تايغا ثلجية قرب 0,-16. هذه المواقع محسوبة لنسخة Bedrock 26.70 تحديدًا.</p>\n<h3 id=\"bedrock-107628697339125\">5. قرية قريبة شرق نقطة الظهور — 107628697339125</h3>\n<p><strong>النسخة:</strong> Bedrock 26.70. <strong>الأفضل لـ:</strong> بداية بقاء مع مواقع متعددة للاستكشاف.</p>\n<p>تقع القرية المسجلة على بعد نحو 25 كتلة شرق نقطة الظهور، عند X=72 وZ=40. وتشمل المواقع الأخرى معسكرًا مهجورًا عند 120,72، وكوخ إسكيمو عند 72,136، وغرفة تجارب عند 280,120، وبوابة مدمرة عند 56,360، وأطلال مسارات عند -200,-200. تحقق من المواقع في عالم جديد على الإصدار نفسه قبل التخطيط لرحلة طويلة.</p>\n<h2 id=\"version-note\">ملاحظة مهمة حول إصدار Java</h2>\n<p>كانت Java 26.4 في مرحلة Release Candidate 2 وفق الملاحظات الرسمية المنشورة في 7 ديسمبر 2026، والتي ذكرت أن الإصدار الكامل متوقع في 8 ديسمبر إذا لم تظهر مشكلات حرجة. لذلك نصف بيانات البذور بأنها مسح لإصدار 26.4، وننصح بالتأكد من رقم الإصدار الظاهر في المشغّل قبل الاعتماد عليها. أما بيانات Bedrock هنا فهي لنسخة 26.70 بحسب قاعدة المصدر التي تمت مراجعتها في 4 ديسمبر 2026.</p>\n<h2 id=\"how-to-enter-seed\">كيف تستخدم بذرة في Minecraft؟</h2>\n<ol>\n<li>افتح Minecraft واختر إنشاء عالم جديد.</li>\n<li>في Java، افتح إعدادات العالم وابحث عن حقل Seed أو بذرة العالم.</li>\n<li>في Bedrock، افتح إعدادات اللعبة عند إنشاء العالم، ثم أدخل الرقم في خانة البذرة.</li>\n<li>انسخ الرقم كما هو، بما في ذلك إشارة السالب إن وجدت. لا تضف مسافات أو رموزًا.</li>\n<li>اختر وضع اللعب والصعوبة والإعدادات التي تريدها، ثم أنشئ العالم.</li>\n<li>إذا كنت تريد مطابقة الإحداثيات المذكورة، تأكد من أنك تستخدم النسخة والإصدار المحددين للبذرة.</li>\n</ol>\n<h2 id=\"coordinates-guide\">كيف تقرأ الإحداثيات؟</h2>\n<p>تتكون إحداثيات العالم عادة من X وY وZ. يحدد X الاتجاه شرقًا وغربًا، ويحدد Z الاتجاه شمالًا وجنوبًا، بينما يحدد Y الارتفاع أو العمق. في جداول البذور نذكر X وZ غالبًا لأنهما يساعدانك على الوصول إلى المنطقة أفقيًا. أما غرف التجارب والمدن القديمة والمنشآت تحت الأرض فقد تحتاج أيضًا إلى معرفة الارتفاع المناسب.</p>\n<p>في Java يمكنك إظهار الإحداثيات من شاشة التصحيح، بينما توفر Bedrock خيار إظهار الإحداثيات من إعدادات العالم في كثير من المنصات. وقد تكون إحداثيات المنشأة هي نقطة بداية نطاقها أو أقرب جزء معروف منها، لذلك تحرك حول النقطة وابحث بدل الوقوف على كتلة واحدة متوقعًا أن تجد المدخل أمامك.</p>\n<h2 id=\"java-vs-bedrock\">هل تعمل البذرة نفسها على Java وBedrock؟</h2>\n<p>منذ تحديثات توليد العالم الحديثة، قد تتقارب التضاريس والمناطق الحيوية عند استخدام الرقم نفسه، لكن هذا لا يعني أن كل شيء يتطابق. تختلف آليات وضع القرى والمعابد والحصون وبعض المنشآت بين Java وBedrock، كما قد تختلف نقطة ظهور اللاعب. لذلك يمكن أن تجد جبلًا أو غابة متشابهة، لكن القرية أو غرفة التجارب ليست بالضرورة في الإحداثيات نفسها.</p>\n<p>لهذا السبب لا نضع علامة «تعمل على النسختين» إلا عندما يذكر المصدر ذلك صراحة. وحتى عند وجود توافق موثق، تعامل مع الإحداثيات على أنها مرتبطة بالإصدار المحدد، وأعد فحصها بعد تحديثات كبيرة لتوليد العالم.</p>\n<h2 id=\"choose-seed\">كيف تختار أفضل بذرة لأسلوب لعبك؟</h2>\n<ul>\n<li><strong>للبقاء:</strong> اختر قرية قريبة من نقطة الظهور حتى تحصل على الطعام والأسِرّة والتجارة بسرعة.</li>\n<li><strong>للبناء:</strong> ابحث عن بستان كرز أو جبال أو ساحل أو منطقة حيوية تعجبك، ثم افحص المساحة قبل تحديد مكان القاعدة.</li>\n<li><strong>للاستكشاف:</strong> اختر بذرة تجمع منشآت متعددة، مثل غرفة التجارب وحطام السفن والبوابات المدمرة.</li>\n<li><strong>للتحدي:</strong> جرّب جزيرة صغيرة أو منطقة قليلة الموارد، وضع لنفسك قواعد واضحة قبل بدء العالم.</li>\n<li><strong>للعب الجماعي:</strong> اختر منطقة بداية فيها مساحة كافية لبناء أكثر من قاعدة وممرات تربط اللاعبين دون إفساد المشهد الطبيعي.</li>\n</ul>\n<h2 id=\"common-problems\">لماذا لا تظهر البذرة كما في الصورة أو الوصف؟</h2>\n<p>أكثر الأسباب شيوعًا هي اختيار إصدار مختلف، أو استخدام Java بدل Bedrock، أو تفعيل إضافة تغيّر توليد التضاريس، أو نسخ الرقم بطريقة غير صحيحة. كما أن العالم الذي تم إنشاؤه في إصدار أقدم لا يعيد توليد المناطق التي سبق استكشافها عند تحديث اللعبة؛ المناطق الجديدة فقط قد تستخدم قواعد التوليد الجديدة.</p>\n<p>إذا لم تجد الموقع، تحقق من الرقم أولًا، ثم النسخة والإصدار، ثم الإحداثيات. تأكد أيضًا من أنك تبحث في العالم العادي (Overworld) وليس في النذر أو الإند. وإذا كان لديك عالم معدل بإضافات توليد، اختبر البذرة في عالم Vanilla جديد قبل الحكم عليها.</p>\n<h2 id=\"test-seed\">طريقة اختبار البذرة قبل اعتمادها</h2>\n<p>قبل أن تبدأ مشروع بناء طويلًا أو تدعو أصدقاءك إلى عالم جماعي، اختبر البذرة في عالم تجريبي منفصل. أنشئ العالم بالإصدار المحدد، ثم تحقق من نقطة الظهور والمنشآت التي تهمك. إذا كانت القرية هي سبب اختيارك للبذرة، فاذهب إليها أولًا وتأكد من أنها موجودة في النسخة التي تستخدمها. وإذا كان هدفك غرفة تجارب أو نصبًا محيطيًا، فاستعمل أمر البحث المناسب عندما تكون الأوامر متاحة، أو افتح خريطة بذور متوافقة مع الإصدار.</p>\n<p>من الأفضل ألا تبدأ عالمك الأساسي مع إضافات تغيّر التضاريس أو توليد المنشآت قبل التأكد من توافقها مع البذرة. بعض الإضافات تغيّر شكل العالم أو أماكن المواقع، وقد تجعل النتائج مختلفة عن الخريطة المرجعية. اختبر أولًا في عالم Vanilla جديد، ثم أضف التعديلات تدريجيًا إذا كنت تريد اللعب بها. احتفظ بنسخة احتياطية من عالمك الحالي قبل تجربة إصدار تجريبي أو نسخة Release Candidate؛ فإصدارات الاختبار قد تسبب مشكلات في العوالم.</p>\n<h2 id=\"survival-planning\">نصائح للاستفادة من البذرة في طور البقاء</h2>\n<p>لا تجعل قرب المنشآت يغريك بالاندفاع إليها فورًا. في الساعات الأولى، اجمع الخشب والحجر والطعام، وصنع سريرًا ودرعًا أساسيًا، ثم حدد مكانًا آمنًا لتخزين الموارد. القرية القريبة مفيدة للتجارة والحصول على الأسرّة، لكنها لا تعني أن المنطقة خالية من الوحوش أو الأخطار. أغلق المداخل المكشوفة وأضئ المسارات حول قاعدتك.</p>\n<p>إذا كانت البذرة تحتوي على عدة مواقع، رتب رحلاتك حسب الأولوية بدل التنقل العشوائي. ابدأ بالقرية أو مصدر الطعام، ثم استكشف المواقع السطحية، واترك المنشآت القتالية لما بعد تجهيز المعدات. سجّل الإحداثيات المهمة في ملاحظاتك، واحتفظ بإحداثيات القاعدة والبوابة وأقرب قرية. هذه الخطوات البسيطة تجعل seed مناسبًا للبقاء أكثر فائدة، سواء كنت تلعب منفردًا أو مع مجموعة.</p>\n<p>تذكر أن قوائم <strong>best minecraft seeds</strong> و<strong>best minecraft seeds bedrock</strong> و<strong>best minecraft seeds for survival</strong> قد تجمع بذورًا من إصدارات مختلفة. لذلك لا تعتمد على عنوان القائمة وحده؛ اقرأ رقم الإصدار والنسخة بجانب كل بذرة. وقد تكون بذرة جميلة للبناء أقل ملاءمة للبقاء، كما أن بذرة مثالية للقرى قد لا تمنحك تحديًا كبيرًا. اختر بناءً على هدف العالم الذي تريد إنشاءه.</p>\n<h2 id=\"faq\">الأسئلة الشائعة</h2>\n<h3>ما أفضل بذرة ماينكرافت للبقاء؟</h3>\n<p>لا توجد إجابة واحدة للجميع، لكن البذور التي تبدأك قرب قرية تمنحك عادة بداية عملية. من الخيارات في هذه القائمة 2051599031 و289702654، مع ضرورة اختيار الإصدار المتوافق والتحقق من الإحداثيات في نسختك.</p>\n<h3>هل يمكن استخدام بذور Java في Bedrock؟</h3>\n<p>يمكن إدخال الرقم نفسه، لكن لا تتوقع تطابق المنشآت أو الإحداثيات. تحقق من نسخة اللعبة قبل الاعتماد على وصف أي بذرة.</p>\n<h3>هل تتغير البذور بعد تحديث Minecraft؟</h3>\n<p>قد تتغير نتائج التوليد عندما يتضمن التحديث تغييرات في إنشاء التضاريس أو المناطق الحيوية أو المنشآت. كما تحتفظ المناطق التي تم توليدها سابقًا بتضاريسها عند ترقية العالم عادة.</p>\n<h3>هل الإحداثيات المذكورة هي مكان المدخل؟</h3>\n<p>ليس بالضرورة. قد تشير إلى بداية المنشأة أو نقطة قريبة منها. استخدمها للوصول إلى المنطقة، ثم استكشف المكان حولها، خصوصًا للمنشآت الموجودة تحت الأرض.</p>\n<h2 id=\"final-verdict\">ابدأ بالعالم الذي يناسبك</h2>\n<p>تمنحك بذور Minecraft طريقة سريعة لاختيار عالم يناسب هدفك بدل الاعتماد على الحظ وحده. ابدأ بقرية إذا كنت تريد تقدمًا مريحًا، أو اختر بستان كرز إذا كان البناء والمناظر أهم ما تبحث عنه، أو اتجه إلى غرفة التجارب إذا كنت تفضل المغامرة. والأهم أن تطابق الإصدار والنسخة، وأن تتحقق من الإحداثيات قبل أن تبني خطتك حولها. استمتع بتجربة العالم، وعدّل اختيارك إذا لم يكن مناسبًا لطريقتك في اللعب.</p>",
+    "sources": [
+      {
+        "title": "GameServerKings: Minecraft Seeds — verified Java 26.4 seed scan and Bedrock 26.70 seed data",
+        "url": "https://www.gameserverkings.com/tools/minecraft/seeds/"
+      },
+      {
+        "title": "Seeds.gg: Minecraft seed map and edition guidance",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Minecraft Wiki: Seed (level generation)",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
     ]
+  },
+  {
+    "lang": "en",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Best Minecraft Seeds 2026: Java & Bedrock",
+    "summary": "Useful Minecraft seeds for survival, building and exploration in Java 26.4 and Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Best Minecraft Seeds 2026: Java & Bedrock",
+    "image_caption": "Best Minecraft Seeds 2026: Java & Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Best Minecraft Seeds 2026: Java & Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Java 26.4 seeds"
+      },
+      {
+        "id": "bedrock",
+        "title": "Bedrock 26.70 seeds"
+      },
+      {
+        "id": "differences",
+        "title": "Why Java and Bedrock coordinates differ"
+      },
+      {
+        "id": "howto",
+        "title": "How to enter a Minecraft seed"
+      },
+      {
+        "id": "coordinates",
+        "title": "Coordinates and verification"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Best Minecraft Seeds 2026: Java &amp; Bedrock</h2><p>A good seed saves time when creating a world. Java and Bedrock are listed separately because the same number does not guarantee identical villages, structures or spawn points. Java picks are based on a 26.4 seed scan; Bedrock picks come from a 26.70 database checked on 4 December 2026. Some distances are map-engine estimates, not all manually tested in-game. Verify locations in your own world.</p><h2 id=\"java\">Java 26.4 seeds</h2><h3>Two villages near spawn — 754623522</h3><p>Seeds.gg lists two plains villages within roughly 32 blocks of spawn. This is a useful survival start for food, beds and trading. Exact coordinates for each village are not included in the summary; use a version-matched seed map or /locate.</p><h3>Trial chamber nearby — 163399494</h3><p>A trial chamber is listed about 48 blocks from spawn, with an ocean monument around 296 blocks away and a shipwreck around 275 blocks away. Bring armor, food and a weapon before entering.</p><h3>Taiga village — -682799732</h3><p>The Java 26.4 list places a taiga village roughly 250 blocks from spawn. A useful option for players who like cold forests and a nearby settlement.</p><h2 id=\"bedrock\">Bedrock 26.70 seeds</h2><h3>Ice caves near spawn — 2641984060015260721</h3><p>The closest ice-cave point is X=-2, Z=-18, about three horizontal blocks from spawn. Other listed locations: igloo 120,-152; ruined portal 184,152; trial chamber 40,-280; shipwreck -120,-264; village 56,328. Estimated spawn is snowy taiga near 0,-16.</p><h3>Village east of spawn — 107628697339125</h3><p>A village is listed about 25 blocks east of spawn at X=72, Z=40. Other locations: abandoned camp 120,72; igloo 72,136; trial chamber 280,120; ruined portal 56,360; trail ruins -200,-200.</p><h2 id=\"differences\">Why Java and Bedrock coordinates differ</h2><p>The same seed number can be entered in both editions, but worlds are not identical. Biomes may look similar while villages, strongholds and temples can generate in different places. Spawn can differ too. Use data for your exact edition and version.</p><h2 id=\"howto\">How to enter a Minecraft seed</h2><ol><li>Choose Create New World</li><li>In Java, enter the number in the Seed field</li><li>In Bedrock, enter it in the new-world seed field</li><li>Copy every digit, including a minus sign, without extra spaces</li><li>Check the edition and game version before creating the world</li></ol><h2 id=\"coordinates\">Coordinates and verification</h2><p>Coordinates use X, Y and Z: X is east-west, Z is north-south, and Y is height or depth. Seed lists usually show X and Z. A structure coordinate may mark its calculated footprint, not its visible entrance. Use the Java debug screen or enable Show Coordinates in Bedrock. Where commands are enabled, /locate can help verify structures.</p><h2>Frequently asked questions</h2><p>For Java 26.4, 754623522 has two villages near spawn. For Bedrock 26.70, 107628697339125 has a nearby village. The same seed number can be entered in both editions, but structure locations may differ. Coordinates are not always entrances; search the surrounding area. World generation can change between versions, while existing chunks usually remain as generated.</p><h2>Conclusion</h2><p>Choose a village for an easier survival start, ice caves for exploration, or a landscape that suits your build. Always match the edition and version, then verify locations in your own world.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "es",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Mejores semillas de Minecraft 2026: Java y Bedrock",
+    "summary": "Semillas para supervivencia, construcción y exploración en Java 26.4 y Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Mejores semillas de Minecraft 2026: Java y Bedrock",
+    "image_caption": "Mejores semillas de Minecraft 2026: Java y Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Mejores semillas de Minecraft 2026: Java y Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Semillas Java 26.4"
+      },
+      {
+        "id": "bedrock",
+        "title": "Semillas Bedrock 26.70"
+      },
+      {
+        "id": "differences",
+        "title": "Por qué difieren las coordenadas de Java y Bedrock"
+      },
+      {
+        "id": "howto",
+        "title": "Cómo introducir una semilla"
+      },
+      {
+        "id": "coordinates",
+        "title": "Coordenadas y verificación"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Mejores semillas de Minecraft 2026: Java y Bedrock</h2><p>Una buena semilla ahorra tiempo al crear un mundo. Separamos Java y Bedrock porque el mismo número no garantiza aldeas, estructuras ni punto de aparición idénticos. Las opciones Java proceden de un análisis 26.4; las de Bedrock, de una base 26.70 revisada el 4 de diciembre de 2026. Algunas distancias son estimaciones de mapas, no pruebas manuales. Comprueba los lugares en tu mundo.</p><h2 id=\"java\">Semillas Java 26.4</h2><h3>Dos aldeas cerca del inicio — 754623522</h3><p>Seeds.gg muestra dos aldeas en una llanura a unos 32 bloques del inicio. Es una buena opción de supervivencia para conseguir comida, camas e intercambios. El resumen no ofrece coordenadas exactas de cada aldea; usa un mapa compatible o /locate.</p><h3>Cámara de pruebas cercana — 163399494</h3><p>La cámara de pruebas está a unos 48 bloques del inicio; hay un monumento oceánico a unos 296 y un naufragio a unos 275. Lleva armadura, comida y armas antes de entrar.</p><h3>Aldea de taiga — -682799732</h3><p>La lista Java 26.4 sitúa una aldea de taiga a unos 250 bloques del inicio. Es útil para quienes prefieren bosques fríos y un asentamiento cercano.</p><h2 id=\"bedrock\">Semillas Bedrock 26.70</h2><h3>Cuevas de hielo junto al inicio — 2641984060015260721</h3><p>El punto más cercano de cuevas de hielo está en X=-2, Z=-18, a unos tres bloques horizontales. Otros lugares: iglú 120,-152; portal en ruinas 184,152; cámara de pruebas 40,-280; naufragio -120,-264; aldea 56,328. El inicio estimado está en taiga nevada cerca de 0,-16.</p><h3>Aldea al este del inicio — 107628697339125</h3><p>La base registra una aldea a unos 25 bloques al este, en X=72, Z=40. Otros lugares: campamento abandonado 120,72; iglú 72,136; cámara de pruebas 280,120; portal en ruinas 56,360; ruinas de sendero -200,-200.</p><h2 id=\"differences\">Por qué difieren las coordenadas de Java y Bedrock</h2><p>Puedes introducir el mismo número en ambas ediciones, pero los mundos no son idénticos. Los biomas pueden parecerse, mientras que aldeas, fortalezas y templos aparecen en lugares distintos. El inicio también puede cambiar. Usa datos de tu edición y versión exactas.</p><h2 id=\"howto\">Cómo introducir una semilla</h2><ol><li>Selecciona Crear mundo nuevo</li><li>En Java, introduce el número en el campo Seed</li><li>En Bedrock, escríbelo en el campo de semilla del nuevo mundo</li><li>Copia todos los dígitos, incluido el signo menos, sin espacios</li><li>Comprueba edición y versión antes de crear el mundo</li></ol><h2 id=\"coordinates\">Coordenadas y verificación</h2><p>Las coordenadas usan X, Y y Z: X indica este-oeste, Z norte-sur e Y altura o profundidad. Las listas suelen mostrar X y Z. La coordenada puede señalar una zona de la estructura, no la entrada visible. Usa la pantalla de depuración de Java o activa Mostrar coordenadas en Bedrock. /locate puede ayudar si los comandos están permitidos.</p><h2>Preguntas frecuentes</h2><p>En Java 26.4, 754623522 ofrece dos aldeas cerca del inicio. En Bedrock 26.70, 107628697339125 tiene una aldea próxima. El mismo número puede introducirse en ambas ediciones, pero las estructuras pueden cambiar. Las coordenadas no siempre indican la entrada. La generación puede cambiar entre versiones.</p><h2>Conclusion</h2><p>Elige una aldea para empezar con comodidad, cuevas de hielo para explorar o un paisaje que inspire tu construcción. Comprueba siempre edición y versión.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Meilleures graines Minecraft 2026 : Java et Bedrock",
+    "summary": "Des graines pour la survie, la construction et l’exploration sur Java 26.4 et Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Meilleures graines Minecraft 2026 : Java et Bedrock",
+    "image_caption": "Meilleures graines Minecraft 2026 : Java et Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Meilleures graines Minecraft 2026 : Java et Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Graines Java 26.4"
+      },
+      {
+        "id": "bedrock",
+        "title": "Graines Bedrock 26.70"
+      },
+      {
+        "id": "differences",
+        "title": "Pourquoi les coordonnées Java et Bedrock diffèrent"
+      },
+      {
+        "id": "howto",
+        "title": "Comment saisir une graine"
+      },
+      {
+        "id": "coordinates",
+        "title": "Coordonnées et vérification"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Meilleures graines Minecraft 2026 : Java et Bedrock</h2><p>Une bonne graine fait gagner du temps lors de la création d’un monde. Java et Bedrock sont séparés, car un même numéro ne garantit pas les mêmes villages, structures ou points d’apparition. Les choix Java viennent d’une analyse 26.4 ; les choix Bedrock d’une base 26.70 vérifiée le 4 décembre 2026. Certaines distances sont des estimations cartographiques, pas des tests manuels. Vérifiez les lieux dans votre monde.</p><h2 id=\"java\">Graines Java 26.4</h2><h3>Deux villages près du départ — 754623522</h3><p>Seeds.gg indique deux villages dans une plaine à environ 32 blocs du départ. C’est un bon début en survie pour obtenir nourriture, lits et échanges. Le résumé ne donne pas les coordonnées exactes ; utilisez une carte adaptée ou /locate.</p><h3>Chambre des épreuves proche — 163399494</h3><p>La chambre des épreuves se trouve à environ 48 blocs du départ, un monument océanique à 296 blocs et une épave à 275. Préparez armure, nourriture et arme avant d’entrer.</p><h3>Village de taïga — -682799732</h3><p>La liste Java 26.4 place un village de taïga à environ 250 blocs du départ. Un bon choix pour les amateurs de forêts froides et d’un village proche.</p><h2 id=\"bedrock\">Graines Bedrock 26.70</h2><h3>Grottes de glace près du départ — 2641984060015260721</h3><p>Le point de grottes de glace le plus proche est X=-2, Z=-18, à environ trois blocs horizontalement. Autres lieux : igloo 120,-152 ; portail en ruine 184,152 ; chambre des épreuves 40,-280 ; épave -120,-264 ; village 56,328. Le départ estimé est dans une taïga enneigée près de 0,-16.</p><h3>Village à l’est du départ — 107628697339125</h3><p>La base indique un village à environ 25 blocs à l’est, en X=72, Z=40. Autres lieux : camp abandonné 120,72 ; igloo 72,136 ; chambre des épreuves 280,120 ; portail en ruine 56,360 ; ruines de sentier -200,-200.</p><h2 id=\"differences\">Pourquoi les coordonnées Java et Bedrock diffèrent</h2><p>Le même numéro peut être saisi dans les deux éditions, mais les mondes ne sont pas identiques. Les biomes peuvent se ressembler tandis que villages, forteresses et temples apparaissent ailleurs. Le point d’apparition peut aussi changer. Utilisez les données de votre édition et version exactes.</p><h2 id=\"howto\">Comment saisir une graine</h2><ol><li>Choisissez Créer un nouveau monde</li><li>Dans Java, saisissez le numéro dans le champ Seed</li><li>Dans Bedrock, saisissez-le dans le champ de graine</li><li>Copiez tous les chiffres, signe moins compris, sans espace</li><li>Vérifiez l’édition et la version avant de créer le monde</li></ol><h2 id=\"coordinates\">Coordonnées et vérification</h2><p>Les coordonnées utilisent X, Y et Z : X indique l’est-ouest, Z le nord-sud et Y l’altitude ou la profondeur. Les listes affichent souvent X et Z. La coordonnée peut désigner une zone de la structure, pas son entrée visible. Utilisez l’écran de débogage Java ou activez l’affichage des coordonnées dans Bedrock. /locate aide si les commandes sont autorisées.</p><h2>Questions fréquentes</h2><p>Sur Java 26.4, 754623522 propose deux villages proches. Sur Bedrock 26.70, 107628697339125 place un village tout près. Le même numéro peut être saisi dans les deux éditions, mais les structures et coordonnées peuvent différer. Les coordonnées ne désignent pas toujours l’entrée. La génération peut changer selon la version.</p><h2>Conclusion</h2><p>Choisissez un village pour bien démarrer, des grottes de glace pour explorer ou un paysage adapté à vos constructions. Vérifiez toujours l’édition et la version.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "de",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Beste Minecraft-Seeds 2026: Java und Bedrock",
+    "summary": "Minecraft-Seeds für Survival, Bauen und Erkundung in Java 26.4 und Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Beste Minecraft-Seeds 2026: Java und Bedrock",
+    "image_caption": "Beste Minecraft-Seeds 2026: Java und Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Beste Minecraft-Seeds 2026: Java und Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Java-26.4-Seeds"
+      },
+      {
+        "id": "bedrock",
+        "title": "Bedrock-26.70-Seeds"
+      },
+      {
+        "id": "differences",
+        "title": "Warum Java- und Bedrock-Koordinaten abweichen"
+      },
+      {
+        "id": "howto",
+        "title": "Minecraft-Seed eingeben"
+      },
+      {
+        "id": "coordinates",
+        "title": "Koordinaten und Prüfung"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Beste Minecraft-Seeds 2026: Java und Bedrock</h2><p>Ein guter Seed spart Zeit beim Start einer neuen Welt. Java und Bedrock sind getrennt aufgeführt, da dieselbe Zahl keine identischen Dörfer, Bauwerke oder Spawnpunkte garantiert. Die Java-Auswahl basiert auf einer Seed-Auswertung für 26.4, die Bedrock-Auswahl auf einer am 4. Dezember 2026 geprüften Datenbank für 26.70. Manche Entfernungen sind Karten-Schätzungen und nicht manuell im Spiel getestet. Prüfe Fundorte in deiner Welt.</p><h2 id=\"java\">Java-26.4-Seeds</h2><h3>Zwei Dörfer nahe dem Spawn — 754623522</h3><p>Seeds.gg listet zwei Dörfer in einer Ebene in ungefähr 32 Blöcken Entfernung zum Spawn. Ein guter Survival-Start für Nahrung, Betten und Handel. Einzelkoordinaten fehlen in der Kurzinfo; nutze eine passende Seed-Karte oder /locate.</p><h3>Prüfungskammer in der Nähe — 163399494</h3><p>Eine Prüfungskammer liegt etwa 48 Blöcke vom Spawn entfernt, ein Ozeanmonument etwa 296 und ein Schiffswrack etwa 275 Blöcke. Nimm Rüstung, Nahrung und Waffen mit.</p><h3>Taiga-Dorf — -682799732</h3><p>Die Java-26.4-Liste zeigt ein Taiga-Dorf ungefähr 250 Blöcke vom Spawn entfernt. Gut für Fans kalter Wälder und einer nahen Siedlung.</p><h2 id=\"bedrock\">Bedrock-26.70-Seeds</h2><h3>Eishöhlen nahe dem Spawn — 2641984060015260721</h3><p>Der nächste Punkt der Eishöhlen liegt bei X=-2, Z=-18, etwa drei horizontale Blöcke vom Spawn entfernt. Weitere Orte: Iglu 120,-152; zerstörtes Portal 184,152; Prüfungskammer 40,-280; Schiffswrack -120,-264; Dorf 56,328. Der geschätzte Spawn liegt in einer verschneiten Taiga nahe 0,-16.</p><h3>Dorf östlich des Spawns — 107628697339125</h3><p>Die Datenbank nennt ein Dorf etwa 25 Blöcke östlich bei X=72, Z=40. Weitere Orte: verlassenes Lager 120,72; Iglu 72,136; Prüfungskammer 280,120; zerstörtes Portal 56,360; Pfadruinen -200,-200.</p><h2 id=\"differences\">Warum Java- und Bedrock-Koordinaten abweichen</h2><p>Die gleiche Zahl kann in beiden Editionen eingegeben werden, aber die Welten sind nicht identisch. Biome können ähnlich sein, während Dörfer, Festungen und Tempel an anderen Stellen liegen. Auch der Spawn kann abweichen. Nutze Daten für deine genaue Edition und Version.</p><h2 id=\"howto\">Minecraft-Seed eingeben</h2><ol><li>Wähle Neue Welt erstellen</li><li>Gib in Java die Zahl im Seed-Feld ein</li><li>Gib sie in Bedrock im Seed-Feld der neuen Welt ein</li><li>Kopiere alle Ziffern einschließlich Minuszeichen ohne Leerzeichen</li><li>Prüfe Edition und Version vor dem Erstellen</li></ol><h2 id=\"coordinates\">Koordinaten und Prüfung</h2><p>Koordinaten nutzen X, Y und Z: X steht für Ost-West, Z für Nord-Süd und Y für Höhe oder Tiefe. Listen zeigen meist X und Z. Eine Koordinate kann einen Bereich und nicht den sichtbaren Eingang markieren. Nutze den Java-Debug-Bildschirm oder aktiviere Koordinaten in Bedrock. /locate hilft, wenn Befehle erlaubt sind.</p><h2>Häufige Fragen</h2><p>Java 26.4: 754623522 bietet zwei Dörfer nahe Spawn. Bedrock 26.70: 107628697339125 hat ein nahes Dorf. Die gleiche Zahl kann eingegeben werden, aber Bauwerke und Koordinaten können abweichen. Koordinaten zeigen nicht immer den Eingang. Die Weltgenerierung kann sich zwischen Versionen ändern.</p><h2>Conclusion</h2><p>Wähle ein Dorf für einen leichten Start, Eishöhlen zum Erkunden oder eine passende Landschaft zum Bauen. Prüfe immer Edition und Version.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "pt-BR",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Melhores sementes de Minecraft 2026: Java e Bedrock",
+    "summary": "Sementes para sobrevivência, construção e exploração no Java 26.4 e Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Melhores sementes de Minecraft 2026: Java e Bedrock",
+    "image_caption": "Melhores sementes de Minecraft 2026: Java e Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Melhores sementes de Minecraft 2026: Java e Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Sementes Java 26.4"
+      },
+      {
+        "id": "bedrock",
+        "title": "Sementes Bedrock 26.70"
+      },
+      {
+        "id": "differences",
+        "title": "Por que as coordenadas de Java e Bedrock diferem"
+      },
+      {
+        "id": "howto",
+        "title": "Como inserir uma semente"
+      },
+      {
+        "id": "coordinates",
+        "title": "Coordenadas e verificação"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Melhores sementes de Minecraft 2026: Java e Bedrock</h2><p>Uma boa semente economiza tempo ao criar um mundo. Separamos Java e Bedrock porque o mesmo número não garante aldeias, estruturas ou ponto de surgimento iguais. As opções Java vêm de uma análise 26.4; as de Bedrock vêm de uma base 26.70 verificada em 4 de dezembro de 2026. Algumas distâncias são estimativas de mapas, não testes manuais. Confira os locais no seu mundo.</p><h2 id=\"java\">Sementes Java 26.4</h2><h3>Duas aldeias perto do início — 754623522</h3><p>A Seeds.gg lista duas aldeias em uma planície a cerca de 32 blocos do início. É uma boa opção de sobrevivência para conseguir comida, camas e trocas. O resumo não informa as coordenadas exatas; use um mapa compatível ou /locate.</p><h3>Câmara de desafios próxima — 163399494</h3><p>A câmara de desafios fica a cerca de 48 blocos do início; há um monumento oceânico a 296 e um naufrágio a 275. Leve armadura, comida e armas antes de entrar.</p><h3>Aldeia na taiga — -682799732</h3><p>A lista Java 26.4 coloca uma aldeia na taiga a cerca de 250 blocos do início. Boa para quem gosta de florestas frias e uma aldeia próxima.</p><h2 id=\"bedrock\">Sementes Bedrock 26.70</h2><h3>Cavernas de gelo perto do início — 2641984060015260721</h3><p>O ponto mais próximo das cavernas de gelo é X=-2, Z=-18, a cerca de três blocos horizontais. Outros locais: iglu 120,-152; portal em ruínas 184,152; câmara de desafios 40,-280; naufrágio -120,-264; aldeia 56,328. O início estimado fica em taiga nevada perto de 0,-16.</p><h3>Aldeia a leste do início — 107628697339125</h3><p>A base registra uma aldeia a cerca de 25 blocos a leste, em X=72, Z=40. Outros locais: acampamento abandonado 120,72; iglu 72,136; câmara de desafios 280,120; portal em ruínas 56,360; ruínas de trilha -200,-200.</p><h2 id=\"differences\">Por que as coordenadas de Java e Bedrock diferem</h2><p>O mesmo número pode ser inserido nas duas edições, mas os mundos não são idênticos. Biomas podem ser parecidos, enquanto aldeias, fortalezas e templos aparecem em lugares diferentes. O ponto inicial também pode mudar. Use dados da edição e versão exatas.</p><h2 id=\"howto\">Como inserir uma semente</h2><ol><li>Escolha Criar novo mundo</li><li>No Java, digite o número no campo Seed</li><li>No Bedrock, use o campo de semente do novo mundo</li><li>Copie todos os dígitos, incluindo o sinal de menos, sem espaços</li><li>Confira edição e versão antes de criar</li></ol><h2 id=\"coordinates\">Coordenadas e verificação</h2><p>As coordenadas usam X, Y e Z: X indica leste-oeste, Z norte-sul e Y altura ou profundidade. As listas costumam mostrar X e Z. A coordenada pode indicar uma área da estrutura, não a entrada visível. Use a tela de depuração do Java ou ative Mostrar coordenadas no Bedrock. /locate ajuda quando comandos estão disponíveis.</p><h2>Perguntas frequentes</h2><p>No Java 26.4, 754623522 tem duas aldeias próximas. No Bedrock 26.70, 107628697339125 tem uma aldeia perto. O mesmo número pode ser usado, mas estruturas e coordenadas podem mudar. Coordenadas nem sempre indicam a entrada. A geração pode mudar entre versões.</p><h2>Conclusion</h2><p>Escolha uma aldeia para começar com facilidade, cavernas de gelo para explorar ou uma paisagem para construir. Confira sempre edição e versão.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "tr",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "2026 En İyi Minecraft Seed'leri: Java ve Bedrock",
+    "summary": "Java 26.4 ve Bedrock 26.70 için hayatta kalma, inşa ve keşif Minecraft seed'leri.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "2026 En İyi Minecraft Seed'leri: Java ve Bedrock",
+    "image_caption": "2026 En İyi Minecraft Seed'leri: Java ve Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "2026 En İyi Minecraft Seed'leri: Java ve Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Java 26.4 seed'leri"
+      },
+      {
+        "id": "bedrock",
+        "title": "Bedrock 26.70 seed'leri"
+      },
+      {
+        "id": "differences",
+        "title": "Java ve Bedrock koordinatları neden farklıdır?"
+      },
+      {
+        "id": "howto",
+        "title": "Minecraft seed'i nasıl girilir?"
+      },
+      {
+        "id": "coordinates",
+        "title": "Koordinatları anlama ve doğrulama"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">2026 En İyi Minecraft Seed'leri: Java ve Bedrock</h2><p>İyi bir seed yeni dünya kurarken zaman kazandırır. Aynı sayı iki sürümde aynı köyleri, yapıları veya başlangıç noktasını garanti etmediğinden Java ve Bedrock verilerini ayırıyoruz. Java seçenekleri 26.4 taramasına, Bedrock seçenekleri 4 Aralık 2026'da kontrol edilen 26.70 veritabanına dayanır. Bazı mesafeler harita tahminidir; oyun içinde manuel test değildir. Konumları kendi dünyanızda doğrulayın.</p><h2 id=\"java\">Java 26.4 seed'leri</h2><h3>Başlangıca yakın iki köy — 754623522</h3><p>Seeds.gg, ova biyomunda başlangıca yaklaşık 32 blok mesafede iki köy listeliyor. Yiyecek, yatak ve ticaret için iyi bir hayatta kalma başlangıcıdır. Kesin koordinatlar özette yoktur; sürüm uyumlu harita veya /locate kullanın.</p><h3>Yakında Deneme Odası — 163399494</h3><p>Deneme Odası başlangıçtan yaklaşık 48 blok uzakta; okyanus anıtı 296, batık gemi 275 blok mesafededir. İçeri girmeden önce zırh, yiyecek ve silah hazırlayın.</p><h3>Tayga köyü — -682799732</h3><p>Java 26.4 listesi başlangıçtan yaklaşık 250 blok uzakta bir tayga köyü gösterir. Soğuk ormanları ve yakın yerleşimi sevenlere uygundur.</p><h2 id=\"bedrock\">Bedrock 26.70 seed'leri</h2><h3>Başlangıç yakınında buz mağaraları — 2641984060015260721</h3><p>En yakın buz mağarası noktası X=-2, Z=-18 koordinatlarında, başlangıca yatay olarak yaklaşık üç blok uzaktadır. Diğer yerler: iglo 120,-152; harap portal 184,152; Deneme Odası 40,-280; batık gemi -120,-264; köy 56,328. Tahmini başlangıç 0,-16 yakınındaki karlı taygadadır.</p><h3>Başlangıcın doğusunda köy — 107628697339125</h3><p>Veritabanı X=72, Z=40 konumunda başlangıçtan yaklaşık 25 blok doğuda bir köy kaydeder. Diğer yerler: terk edilmiş kamp 120,72; iglo 72,136; Deneme Odası 280,120; harap portal 56,360; patika kalıntıları -200,-200.</p><h2 id=\"differences\">Java ve Bedrock koordinatları neden farklıdır?</h2><p>Aynı seed numarası iki sürüme de girilebilir ancak dünyalar aynı olmaz. Biyomlar benzeyebilir; köyler, kaleler ve tapınaklar farklı konumlarda oluşabilir. Başlangıç noktası da değişebilir. Kendi sürümünüzün verilerini kullanın.</p><h2 id=\"howto\">Minecraft seed'i nasıl girilir?</h2><ol><li>Yeni Dünya Oluştur'u seçin</li><li>Java'da Seed alanına, Bedrock'ta yeni dünya seed alanına numarayı yazın</li><li>Eksi işareti dahil tüm sayıyı boşluksuz kopyalayın</li><li>Dünyayı oluşturmadan önce sürüm ve versiyonu kontrol edin</li></ol><h2 id=\"coordinates\">Koordinatları anlama ve doğrulama</h2><p>X, Y ve Z kullanılır: X doğu-batı, Z kuzey-güney, Y yükseklik veya derinliktir. Listeler genellikle X ve Z gösterir. Koordinat yapının girişini değil, yaklaşık alanını gösterebilir. Java debug ekranını veya Bedrock koordinat ayarını kullanın. Komutlar açıksa /locate ile doğrulayın.</p><h2>Sık sorulan sorular</h2><p>Java 26.4'te 754623522 başlangıca yakın iki köy sunar. Bedrock 26.70'te 107628697339125 yakın bir köye sahiptir. Aynı numara girilebilir ancak yapılar ve koordinatlar değişebilir. Koordinatlar her zaman giriş değildir. Dünya üretimi sürümler arasında değişebilir.</p><h2>Conclusion</h2><p>Kolay başlangıç için köy, keşif için buz mağaraları veya inşa için güzel bir manzara seçin. Sürüm ve koordinatları doğrulayın.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "hi",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "2026 के सर्वश्रेष्ठ Minecraft Seeds: Java और Bedrock",
+    "summary": "Java 26.4 और Bedrock 26.70 के लिए Survival, निर्माण और खोज के Minecraft seeds.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "2026 के सर्वश्रेष्ठ Minecraft Seeds: Java और Bedrock",
+    "image_caption": "2026 के सर्वश्रेष्ठ Minecraft Seeds: Java और Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "2026 के सर्वश्रेष्ठ Minecraft Seeds: Java और Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Java 26.4 Seeds"
+      },
+      {
+        "id": "bedrock",
+        "title": "Bedrock 26.70 Seeds"
+      },
+      {
+        "id": "differences",
+        "title": "Java और Bedrock coordinates अलग क्यों हैं"
+      },
+      {
+        "id": "howto",
+        "title": "Minecraft Seed कैसे डालें"
+      },
+      {
+        "id": "coordinates",
+        "title": "Coordinates और सत्यापन"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">2026 के सर्वश्रेष्ठ Minecraft Seeds: Java और Bedrock</h2><p>अच्छा seed नई दुनिया बनाते समय समय बचाता है। Java और Bedrock को अलग रखा गया है, क्योंकि एक ही संख्या से गांव, संरचनाएं या spawn स्थान समान होने की गारंटी नहीं है। Java विकल्प 26.4 seed scan और Bedrock विकल्प 4 दिसंबर 2026 को जांचे गए 26.70 डेटाबेस पर आधारित हैं। कुछ दूरियां map engine के अनुमान हैं, सभी गेम में हाथ से जांचे नहीं गए। अपने संसार में स्थान सत्यापित करें।</p><h2 id=\"java\">Java 26.4 Seeds</h2><h3>Spawn के पास दो गांव — 754623522</h3><p>Seeds.gg के अनुसार plains क्षेत्र में spawn से लगभग 32 blocks के भीतर दो गांव हैं। भोजन, बिस्तर और व्यापार के लिए यह Survival की अच्छी शुरुआत है। अलग-अलग सटीक coordinates सारांश में नहीं हैं; संगत seed map या /locate का उपयोग करें।</p><h3>पास में Trial Chamber — 163399494</h3><p>Trial Chamber spawn से लगभग 48 blocks दूर है; Ocean Monument करीब 296 और Shipwreck करीब 275 blocks दूर है। अंदर जाने से पहले armor, food और weapon तैयार रखें।</p><h3>Taiga गांव — -682799732</h3><p>Java 26.4 सूची में spawn से लगभग 250 blocks दूर Taiga गांव है। ठंडे जंगल और पास में बस्ती पसंद करने वालों के लिए अच्छा विकल्प।</p><h2 id=\"bedrock\">Bedrock 26.70 Seeds</h2><h3>Spawn के पास Ice Caves — 2641984060015260721</h3><p>निकटतम Ice Caves बिंदु X=-2, Z=-18 है, spawn से लगभग तीन horizontal blocks दूर। अन्य स्थान: igloo 120,-152; ruined portal 184,152; Trial Chamber 40,-280; shipwreck -120,-264; village 56,328। अनुमानित spawn 0,-16 के पास snowy taiga में है।</p><h3>Spawn के पूर्व में गांव — 107628697339125</h3><p>डेटाबेस X=72, Z=40 पर spawn से लगभग 25 blocks पूर्व में गांव दिखाता है। अन्य स्थान: abandoned camp 120,72; igloo 72,136; Trial Chamber 280,120; ruined portal 56,360; trail ruins -200,-200।</p><h2 id=\"differences\">Java और Bedrock coordinates अलग क्यों हैं</h2><p>एक ही seed दोनों editions में डाला जा सकता है, लेकिन दुनिया समान नहीं होती। Biomes मिलते-जुलते हो सकते हैं, जबकि गांव, stronghold और मंदिर अलग जगह बनते हैं। Spawn भी बदल सकता है। अपने edition और version का डेटा उपयोग करें।</p><h2 id=\"howto\">Minecraft Seed कैसे डालें</h2><ol><li>Create New World चुनें। Java में Seed field में संख्या डालें। Bedrock में नए world के seed field में लिखें। Minus sign सहित पूरी संख्या बिना space के copy करें। दुनिया बनाने से पहले edition और version जांचें।</li></ol><h2 id=\"coordinates\">Coordinates और सत्यापन</h2><p>X, Y और Z coordinates होते हैं: X पूर्व-पश्चिम, Z उत्तर-दक्षिण और Y ऊंचाई या गहराई बताता है। Lists आमतौर पर X और Z दिखाती हैं। Structure coordinate प्रवेश-द्वार नहीं, बल्कि अनुमानित क्षेत्र हो सकता है। Java debug screen या Bedrock Show Coordinates उपयोग करें। Commands चालू हों तो /locate चलाएं।</p><h2>अक्सर पूछे जाने वाले प्रश्न</h2><p>Java 26.4 में 754623522 पर spawn के पास दो गांव हैं। Bedrock 26.70 में 107628697339125 पर गांव पास है। वही संख्या डाल सकते हैं, लेकिन structures और coordinates बदल सकते हैं। Coordinates हमेशा entrance नहीं होते। Version के साथ world generation बदल सकती है।</p><h2>Conclusion</h2><p>आसान शुरुआत के लिए गांव, खोज के लिए Ice Caves या निर्माण के लिए सुंदर landscape चुनें। Edition और version जरूर जांचें।</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "id",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "Seed Minecraft Terbaik 2026: Java dan Bedrock",
+    "summary": "Seed Minecraft untuk survival, membangun, dan eksplorasi di Java 26.4 serta Bedrock 26.70.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "Seed Minecraft Terbaik 2026: Java dan Bedrock",
+    "image_caption": "Seed Minecraft Terbaik 2026: Java dan Bedrock",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "Seed Minecraft Terbaik 2026: Java dan Bedrock"
+      },
+      {
+        "id": "java",
+        "title": "Seed Java 26.4"
+      },
+      {
+        "id": "bedrock",
+        "title": "Seed Bedrock 26.70"
+      },
+      {
+        "id": "differences",
+        "title": "Mengapa koordinat Java dan Bedrock berbeda"
+      },
+      {
+        "id": "howto",
+        "title": "Cara memasukkan seed Minecraft"
+      },
+      {
+        "id": "coordinates",
+        "title": "Koordinat dan verifikasi"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">Seed Minecraft Terbaik 2026: Java dan Bedrock</h2><p>Seed yang tepat menghemat waktu saat membuat dunia baru. Data Java dan Bedrock dipisahkan karena angka yang sama tidak menjamin desa, struktur, atau titik spawn yang sama. Pilihan Java berasal dari pemindaian 26.4; pilihan Bedrock dari basis data 26.70 yang diperiksa pada 4 Desember 2026. Sebagian jarak merupakan perkiraan mesin peta, bukan semuanya diuji manual. Verifikasi lokasi di dunia Anda.</p><h2 id=\"java\">Seed Java 26.4</h2><h3>Dua desa dekat spawn — 754623522</h3><p>Seeds.gg mencatat dua desa di dataran sekitar 32 blok dari spawn. Ini awal survival yang bagus untuk makanan, tempat tidur, dan perdagangan. Koordinat tiap desa tidak tersedia di ringkasan; gunakan peta seed yang sesuai atau /locate.</p><h3>Trial Chamber dekat spawn — 163399494</h3><p>Trial Chamber sekitar 48 blok dari spawn, Ocean Monument sekitar 296 blok, dan bangkai kapal sekitar 275 blok. Siapkan armor, makanan, dan senjata sebelum masuk.</p><h3>Desa taiga — -682799732</h3><p>Daftar Java 26.4 menempatkan desa taiga sekitar 250 blok dari spawn. Cocok untuk pemain yang menyukai hutan dingin dan permukiman dekat.</p><h2 id=\"bedrock\">Seed Bedrock 26.70</h2><h3>Ice Caves dekat spawn — 2641984060015260721</h3><p>Titik Ice Caves terdekat berada di X=-2, Z=-18, sekitar tiga blok horizontal dari spawn. Lokasi lain: igloo 120,-152; ruined portal 184,152; Trial Chamber 40,-280; shipwreck -120,-264; desa 56,328. Perkiraan spawn berada di snowy taiga dekat 0,-16.</p><h3>Desa di timur spawn — 107628697339125</h3><p>Basis data mencatat desa sekitar 25 blok di timur spawn pada X=72, Z=40. Lokasi lain: abandoned camp 120,72; igloo 72,136; Trial Chamber 280,120; ruined portal 56,360; trail ruins -200,-200.</p><h2 id=\"differences\">Mengapa koordinat Java dan Bedrock berbeda</h2><p>Nomor seed yang sama dapat dimasukkan ke kedua edisi, tetapi dunia tidak identik. Bioma mungkin mirip, sedangkan desa, stronghold, dan kuil dapat muncul di lokasi berbeda. Titik spawn juga bisa berubah. Gunakan data untuk edisi dan versi yang tepat.</p><h2 id=\"howto\">Cara memasukkan seed Minecraft</h2><ol><li>Pilih Create New World</li><li>Di Java, masukkan angka pada kolom Seed</li><li>Di Bedrock, isi kolom seed pada pengaturan dunia baru</li><li>Salin semua angka termasuk tanda minus tanpa spasi</li><li>Periksa edisi dan versi sebelum membuat dunia</li></ol><h2 id=\"coordinates\">Koordinat dan verifikasi</h2><p>Koordinat memakai X, Y, dan Z: X timur-barat, Z utara-selatan, Y ketinggian atau kedalaman. Daftar biasanya menampilkan X dan Z. Koordinat struktur bisa menunjuk area, bukan pintu masuk. Gunakan layar debug Java atau Show Coordinates di Bedrock. /locate dapat membantu jika perintah diizinkan.</p><h2>Pertanyaan umum</h2><p>Java 26.4: 754623522 memiliki dua desa dekat spawn. Bedrock 26.70: 107628697339125 memiliki desa dekat awal. Angka yang sama bisa digunakan, tetapi struktur dan koordinat dapat berbeda. Koordinat tidak selalu menunjukkan pintu masuk. Generasi dunia dapat berubah antarversi.</p><h2>Conclusion</h2><p>Pilih desa untuk awal survival, Ice Caves untuk eksplorasi, atau lanskap yang cocok untuk membangun. Selalu cocokkan edisi dan versi.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "ja",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "2026年版おすすめマインクラフトのシード値：Java・統合版",
+    "summary": "Java 26.4と統合版26.70のサバイバル、建築、探索向けシード値を紹介します。",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "2026年版おすすめマインクラフトのシード値：Java・統合版",
+    "image_caption": "2026年版おすすめマインクラフトのシード値：Java・統合版",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "2026年版おすすめマインクラフトのシード値：Java・統合版"
+      },
+      {
+        "id": "java",
+        "title": "Java版 26.4 のシード値"
+      },
+      {
+        "id": "bedrock",
+        "title": "統合版 26.70 のシード値"
+      },
+      {
+        "id": "differences",
+        "title": "Java版と統合版の座標が異なる理由"
+      },
+      {
+        "id": "howto",
+        "title": "シード値の入力方法"
+      },
+      {
+        "id": "coordinates",
+        "title": "座標の読み方と確認"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">2026年版おすすめマインクラフトのシード値：Java・統合版</h2><p>適切なシード値を選べば、新しいワールドで探索する時間を節約できます。同じ数字でもJava版と統合版では村、構造物、スポーン地点が一致するとは限らないため、データを分けています。Java版は26.4の検索結果、統合版は2026年12月4日に確認された26.70のデータベースに基づきます。一部の距離はマップエンジンの推定値で、すべてがゲーム内で手動検証されたわけではありません。実際のワールドで確認してください。</p><h2 id=\"java\">Java版 26.4 のシード値</h2><h3>スポーン地点近くに村が2つ — 754623522</h3><p>Seeds.ggの検索では、平原のスポーン地点から約32ブロック以内に村が2つあります。食料、ベッド、交易を確保しやすいサバイバル向けの開始地点です。各村の正確な座標は概要にないため、対応マップや /locate で確認してください。</p><h3>近くに試練の間 — 163399494</h3><p>試練の間はスポーンから約48ブロック、海底神殿は約296ブロック、難破船は約275ブロックです。入る前に防具、食料、武器を準備しましょう。</p><h3>タイガの村 — -682799732</h3><p>Java 26.4の一覧では、スポーンから約250ブロックの場所にタイガの村があります。寒冷な森や近くの拠点を好む人に向いています。</p><h2 id=\"bedrock\">統合版 26.70 のシード値</h2><h3>スポーン近くの氷の洞窟 — 2641984060015260721</h3><p>最寄りの氷の洞窟地点はX=-2、Z=-18で、スポーンから水平距離約3ブロックです。ほかにイグルー120,-152、荒廃したポータル184,152、試練の間40,-280、難破船-120,-264、村56,328が記録されています。推定スポーンは0,-16付近の雪のタイガです。</p><h3>スポーン地点の東にある村 — 107628697339125</h3><p>データベースではX=72、Z=40に、スポーンから東へ約25ブロックの村があります。廃キャンプ120,72、イグルー72,136、試練の間280,120、荒廃したポータル56,360、trail ruins -200,-200も記録されています。</p><h2 id=\"differences\">Java版と統合版の座標が異なる理由</h2><p>同じシード値を両方に入力できますが、ワールドは完全には同じになりません。バイオームが似ていても、村や要塞、寺院などは別の場所に生成されることがあります。スポーン地点も異なる場合があります。必ず自分のエディションとバージョンのデータを使ってください。</p><h2 id=\"howto\">シード値の入力方法</h2><ol><li>「新しいワールドを作成」を選びます。Java版ではSeed欄に数字を入力します。統合版では新しいワールドのシード欄に入力します。マイナス記号を含め、空白を入れずにコピーしてください。作成前にエディションとバージョンを確認します。</li></ol><h2 id=\"coordinates\">座標の読み方と確認</h2><p>座標はX、Y、Zで表されます。Xは東西、Zは南北、Yは高さや深さです。シード一覧ではXとZがよく使われます。座標は入口ではなく構造物の範囲内の地点を示す場合があります。Java版のデバッグ画面、統合版の座標表示設定を使い、コマンドが使える場合は /locate で確認しましょう。</p><h2>よくある質問</h2><p>Java 26.4なら754623522にスポーン近くの村が2つあります。統合版26.70なら107628697339125に近い村があります。同じ数字を入力できますが、構造物や座標は異なる場合があります。座標は必ずしも入口ではありません。生成結果はバージョンで変わることがあります。</p><h2>Conclusion</h2><p>サバイバルなら村、探索なら氷の洞窟、建築なら好みの景観を選びましょう。エディションとバージョンを必ず確認してください。</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "ko",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "2026 최고의 마인크래프트 시드: Java와 베드락",
+    "summary": "Java 26.4와 베드락 26.70에서 생존, 건축, 탐험에 유용한 시드를 소개합니다.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "2026 최고의 마인크래프트 시드: Java와 베드락",
+    "image_caption": "2026 최고의 마인크래프트 시드: Java와 베드락",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "2026 최고의 마인크래프트 시드: Java와 베드락"
+      },
+      {
+        "id": "java",
+        "title": "Java 26.4 시드"
+      },
+      {
+        "id": "bedrock",
+        "title": "베드락 26.70 시드"
+      },
+      {
+        "id": "differences",
+        "title": "Java와 베드락 좌표가 다른 이유"
+      },
+      {
+        "id": "howto",
+        "title": "Minecraft 시드 입력 방법"
+      },
+      {
+        "id": "coordinates",
+        "title": "좌표 이해와 확인"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">2026 최고의 마인크래프트 시드: Java와 베드락</h2><p>좋은 시드를 선택하면 새 월드를 시작할 때 시간을 절약할 수 있습니다. 같은 숫자라도 Java와 베드락에서 마을, 구조물, 스폰 위치가 같다고 보장할 수 없어 데이터를 나누었습니다. Java 추천은 26.4 검색 결과, 베드락 추천은 2026년 12월 4일 확인된 26.70 데이터베이스를 기반으로 합니다. 일부 거리는 지도 엔진의 추정치이며 모두 게임에서 직접 검증된 것은 아닙니다. 실제 월드에서 확인하세요.</p><h2 id=\"java\">Java 26.4 시드</h2><h3>스폰 근처 마을 두 곳 — 754623522</h3><p>Seeds.gg 검색 결과 평원 스폰 지점에서 약 32블록 안에 마을 두 곳이 있습니다. 식량, 침대, 거래를 얻기 좋은 생존 시작입니다. 각 마을의 정확한 좌표는 요약에 없으므로 버전에 맞는 지도나 /locate로 확인하세요.</p><h3>가까운 시련의 회당 — 163399494</h3><p>시련의 회당은 스폰에서 약 48블록, 해저 유적은 약 296블록, 난파선은 약 275블록 떨어져 있습니다. 입장 전에 갑옷, 음식, 무기를 준비하세요.</p><h3>타이가 마을 — -682799732</h3><p>Java 26.4 목록에는 스폰에서 약 250블록 떨어진 타이가 마을이 있습니다. 추운 숲과 가까운 정착지를 선호하는 플레이어에게 적합합니다.</p><h2 id=\"bedrock\">베드락 26.70 시드</h2><h3>스폰 근처 얼음 동굴 — 2641984060015260721</h3><p>가장 가까운 얼음 동굴 지점은 X=-2, Z=-18이며 스폰에서 수평으로 약 3블록 떨어져 있습니다. 이글루 120,-152, 폐허 포털 184,152, 시련의 회당 40,-280, 난파선 -120,-264, 마을 56,328도 기록되어 있습니다. 추정 스폰은 0,-16 부근의 눈 덮인 타이가입니다.</p><h3>스폰 동쪽 마을 — 107628697339125</h3><p>데이터베이스에는 X=72, Z=40에 스폰에서 동쪽으로 약 25블록 떨어진 마을이 있습니다. 버려진 야영지 120,72, 이글루 72,136, 시련의 회당 280,120, 폐허 포털 56,360, 트레일 폐허 -200,-200도 있습니다.</p><h2 id=\"differences\">Java와 베드락 좌표가 다른 이유</h2><p>같은 시드 숫자를 두 에디션에 입력할 수 있지만 월드는 동일하지 않습니다. 생물 군계가 비슷해도 마을, 요새, 사원 등 구조물은 다른 위치에 생성될 수 있고 스폰도 달라질 수 있습니다. 플레이하는 에디션과 버전의 데이터를 사용하세요.</p><h2 id=\"howto\">Minecraft 시드 입력 방법</h2><ol><li>새 월드 만들기를 선택합니다</li><li>Java에서는 Seed 입력란에 숫자를 입력하고, 베드락에서는 새 월드의 시드 입력란에 입력합니다</li><li>마이너스 기호를 포함해 공백 없이 복사하고 에디션과 버전을 확인하세요</li></ol><h2 id=\"coordinates\">좌표 이해와 확인</h2><p>좌표는 X, Y, Z로 표시됩니다. X는 동서, Z는 남북, Y는 높이 또는 깊이입니다. 시드 목록은 보통 X와 Z를 표시합니다. 좌표가 구조물 입구가 아니라 범위 내 지점을 가리킬 수 있습니다. Java 디버그 화면이나 베드락 좌표 표시를 사용하고, 명령어가 가능하면 /locate로 확인하세요.</p><h2>자주 묻는 질문</h2><p>Java 26.4에서는 754623522에 스폰 근처 마을 두 곳이 있습니다. 베드락 26.70에서는 107628697339125에 가까운 마을이 있습니다. 같은 숫자를 쓸 수 있지만 구조물과 좌표는 달라질 수 있습니다. 좌표가 항상 입구를 뜻하지는 않습니다.</p><h2>Conclusion</h2><p>생존에는 마을, 탐험에는 얼음 동굴, 건축에는 마음에 드는 풍경을 선택하세요. 에디션과 버전을 꼭 확인하세요.</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "zh-CN",
+    "slug": "best-minecraft-seeds",
+    "game": "minecraft",
+    "section": "guides-tips",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Seeds & Guides",
+    "title": "2026年最佳《我的世界》种子：Java版与基岩版",
+    "summary": "适用于 Java 26.4 和基岩版 26.70 的生存、建造与探索种子。",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/best-minecraft-seeds-hero.svg",
+    "image_alt": "2026年最佳《我的世界》种子：Java版与基岩版",
+    "image_caption": "2026年最佳《我的世界》种子：Java版与基岩版",
+    "featured": true,
+    "editors_pick": true,
+    "popular_rank": 2,
+    "toc": [
+      {
+        "id": "intro",
+        "title": "2026年最佳《我的世界》种子：Java版与基岩版"
+      },
+      {
+        "id": "java",
+        "title": "Java 26.4 种子"
+      },
+      {
+        "id": "bedrock",
+        "title": "基岩版 26.70 种子"
+      },
+      {
+        "id": "differences",
+        "title": "为什么 Java 版和基岩版坐标不同"
+      },
+      {
+        "id": "howto",
+        "title": "如何输入种子"
+      },
+      {
+        "id": "coordinates",
+        "title": "理解并核对坐标"
+      }
+    ],
+    "body_html": "<h2 id=\"intro\">2026年最佳《我的世界》种子：Java版与基岩版</h2><p>合适的种子可以节省创建新世界后的探索时间。由于相同数字并不保证 Java 版与基岩版的村庄、建筑或出生点一致，因此本文分开列出数据。Java 推荐来自 26.4 种子扫描；基岩版数据来自 2026 年 12 月 4 日检查的 26.70 数据库。部分距离由地图引擎估算，并非全部经过游戏内人工测试，请在自己的世界中确认。</p><h2 id=\"java\">Java 26.4 种子</h2><h3>出生点附近有两个村庄 — 754623522</h3><p>Seeds.gg 扫描显示，平原出生点附近约 32 格范围内有两个村庄。这是不错的生存开局，方便获得食物、床和交易机会。摘要没有列出每个村庄的精确坐标，请使用对应版本的种子地图或 /locate。</p><h3>附近的试炼密室 — 163399494</h3><p>试炼密室距离出生点约 48 格，海底神殿约 296 格，沉船约 275 格。进入前请准备盔甲、食物和武器。</p><h3>针叶林村庄 — -682799732</h3><p>Java 26.4 列表显示，出生点约 250 格外有一个针叶林村庄。适合喜欢寒冷森林和附近定居点的玩家。</p><h2 id=\"bedrock\">基岩版 26.70 种子</h2><h3>出生点附近的冰洞 — 2641984060015260721</h3><p>最近的冰洞点为 X=-2、Z=-18，距离出生点约 3 格（水平距离）。其他地点：雪屋 120,-152；废弃传送门 184,152；试炼密室 40,-280；沉船 -120,-264；村庄 56,328。估计出生点位于 0,-16 附近的积雪针叶林。</p><h3>出生点东侧的村庄 — 107628697339125</h3><p>数据库记录了一个村庄，坐标 X=72、Z=40，位于出生点以东约 25 格。其他地点：废弃营地 120,72；雪屋 72,136；试炼密室 280,120；废弃传送门 56,360；古迹遗迹 -200,-200。</p><h2 id=\"differences\">为什么 Java 版和基岩版坐标不同</h2><p>相同种子数字可以输入两个版本，但生成的世界并不完全相同。生物群系可能相似，村庄、要塞和神殿却可能位于不同位置，出生点也可能变化。请使用与你的版本相匹配的数据。</p><h2 id=\"howto\">如何输入种子</h2><ol><li>选择创建新世界。Java 版在 Seed 栏输入数字；基岩版在新世界设置的种子栏输入。完整复制数字，包括负号，不要添加空格。创建前确认版本。</li></ol><h2 id=\"coordinates\">理解并核对坐标</h2><p>坐标由 X、Y、Z 组成：X 表示东西方向，Z 表示南北方向，Y 表示高度或深度。种子列表通常显示 X 和 Z。坐标可能指向建筑范围内的位置，而不是入口。Java 版可使用调试屏幕；基岩版可开启显示坐标。允许使用命令时可通过 /locate 查找。</p><h2>常见问题</h2><p>Java 26.4 可尝试 754623522，出生点附近有两个村庄；基岩版 26.70 可尝试 107628697339125，村庄距离很近。相同数字可以输入，但建筑位置可能不同。坐标不一定是入口。不同版本的世界生成可能变化。</p><h2>Conclusion</h2><p>想轻松生存可选村庄，想探索可选冰洞，想建造则选择喜欢的景观。务必核对版本和位置。</p>",
+    "sources": [
+      {
+        "title": "Seeds.gg — Java 26.4 seeds",
+        "url": "https://www.seeds.gg/26-4-java"
+      },
+      {
+        "title": "Seeder — Bedrock 26.70 seeds",
+        "url": "https://mcseeder.com/versions/bedrock-26.70/"
+      },
+      {
+        "title": "Official Java 26.4 RC2 notes",
+        "url": "https://feedback.minecraft.net/hc/en-us/articles/50972710029069-Minecraft-Java-Edition-26-4-Release-Candidate-2"
+      },
+      {
+        "title": "Minecraft Wiki: Seed generation",
+        "url": "https://minecraft.wiki/w/Seed_(level_generation)"
+      }
+    ]
+  },
+  {
+    "lang": "ar",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "ماينكرافت",
+    "game_short": "M",
+    "category": "دليل تحديث",
+    "title": "مفتاح تكرار التداول في Minecraft 26.4: كيفية استخدام R",
+    "summary": "تعرف على مفتاح تكرار الوصفة والتداول في Minecraft Java 26.4، وكيفية تكرار صفقات القرويين والوصفات وتغيير الاختصار.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "مفتاح تكرار التداول في Minecraft 26.4: كيفية استخدام R",
+    "image_caption": "مفتاح تكرار التداول في Minecraft 26.4: كيفية استخدام R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "الإجابة السريعة"
+      },
+      {
+        "id": "what",
+        "title": "وظيفة المفتاح"
+      },
+      {
+        "id": "trade",
+        "title": "تكرار صفقات القرويين"
+      },
+      {
+        "id": "craft",
+        "title": "تكرار الوصفات"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "تغيير المفتاح"
+      },
+      {
+        "id": "trouble",
+        "title": "حل المشكلات"
+      },
+      {
+        "id": "faq",
+        "title": "الأسئلة الشائعة"
+      }
+    ],
+    "body_html": "<p>أضافت Minecraft Java Edition 26.4 اختصارًا مخصصًا لتكرار آخر وصفة أو صفقة حددتها. يسمى الخيار <strong>Repeat Recipe/Trade</strong> ويكون مضبوطًا افتراضيًا على <strong>R</strong>. وتشرح ملاحظات Mojang في Snapshot 9 من الإصدار 26.4 هذا الاختصار ضمن تحسينات التنقل بلوحة المفاتيح.</p><h2 id=\"quick\">ما مفتاح تكرار التداول في Minecraft 26.4؟</h2><p>اضغط <strong>R</strong> لتكرار آخر وصفة حددتها في كتاب الوصفات أو آخر عرض اخترته في شاشة تداول القروي أو التاجر المتجول. عند تكرار وصفة تصنيع، يؤدي الضغط مع الاستمرار على <strong>Shift</strong> إلى وضع أكبر عدد ممكن من دفعات الوصفة وفق المكونات المتاحة. هذه الوظيفة الإضافية تخص الوصفات؛ ولا تفترض أنها تعمل مع صفقات القرويين.</p><h2 id=\"what\">ما وظيفة مفتاح Repeat Recipe/Trade؟</h2><p>يتذكر الاختصار آخر وصفة أو صفقة اخترتها، ويسمح باستدعائها مرة أخرى دون البحث عنها من جديد. في كتاب الوصفات يساعدك على وضع الوصفة نفسها في شبكة التصنيع، وفي شاشة التداول يكرر آخر عرض حددته من القروي أو التاجر المتجول.</p><p>لا يصنع المفتاح عناصر من تلقاء نفسه، ولا يوفر المكونات الناقصة، ولا يعيد تخزين عروض القروي. ستظل بحاجة إلى المواد المطلوبة ومساحة كافية في الحقيبة وعرض متاح للتنفيذ.</p><h2 id=\"trade\">كيفية تكرار صفقات القرويين باستخدام R</h2><ol><li>تفاعل مع القروي لفتح شاشة التداول.</li><li>حدد الصفقة التي تريد استخدامها.</li><li>نفّذ الصفقة واستلم العنصر الناتج.</li><li>اضغط <strong>R</strong> لتكرار آخر عرض حددته.</li><li>كرر العملية ما دام العرض متاحًا.</li></ol><p>يعمل المفتاح نفسه في شاشة التاجر المتجول. لكنه لا يعيد مخزون التاجر ولا يتجاوز حدود الصفقات؛ يفيدك فقط ما دام العرض قابلًا للاستخدام.</p><h2 id=\"craft\">كيفية تكرار وصفة تصنيع</h2><ol><li>افتح الحقيبة أو طاولة التصنيع.</li><li>افتح كتاب الوصفات.</li><li>اختر الوصفة المطلوبة.</li><li>استخدم عناصر التحكم المعتادة للحصول على الناتج.</li><li>اضغط <strong>R</strong> لتكرار آخر وصفة محددة.</li></ol><p>يجب اختيار الوصفة من كتاب الوصفات حتى يتذكرها الاختصار. الوصفات التي تحتاج شبكة 3×3 تتطلب طاولة تصنيع، كما تحتاج إلى المكونات اللازمة في حقيبتك.</p><h2 id=\"shift\">كيف يعمل Shift مع تكرار الوصفات؟</h2><p>عند تكرار وصفة، اضغط باستمرار على <strong>Shift</strong> لوضع أكبر عدد ممكن من دفعاتها في شبكة التصنيع اعتمادًا على المكونات المتوفرة. يفيد ذلك عند تصنيع كميات من الألواح أو العصي أو غيرها من العناصر المتكررة.</p><p>هذه ليست عملية تصنيع آلية كاملة؛ فالاختصار يملأ الشبكة، لكن عليك جمع الناتج وإدارة المساحة في الحقيبة. إذا نفد أحد المكونات أو لم تتوفر مساحة للناتج فلن تتمكن من متابعة الدفعة.</p><h2>لماذا تغير استخدام Space وEnter؟</h2><p>قبل تحديث التنقل بلوحة المفاتيح، كان Space وEnter يستخدمان لتكرار آخر وصفة. نقلت Mojang هذا الإجراء إلى مفتاح التكرار المخصص، وهو R افتراضيًا. وأصبح Space وEnter ينشطان عناصر الواجهة المحددة، بما في ذلك عناصر كتاب الوصفات. كما أضيف التنقل بلوحة المفاتيح بين التبويبات والبحث والمرشحات والوصفات وأزرار الصفحات.</p><h2 id=\"change\">كيفية تغيير مفتاح التكرار</h2><ol><li>افتح <strong>Options</strong>.</li><li>اختر <strong>Controls</strong> ثم <strong>Key Binds</strong>.</li><li>ابحث عن <strong>Repeat Recipe/Trade</strong>.</li><li>حدد الاختصار الحالي واضغط المفتاح الجديد.</li><li>حل أي تعارض يعرضه لك اللعبة.</li></ol><p>اختر مفتاحًا سهل الوصول ولا يتعارض مع إجراء آخر. وتجنب ربطه بزر ماوس في إصدارات الاختبار المتأثرة؛ فقد تابعت Mojang مشكلة مؤكدة تتعلق بربط أزرار الماوس بهذا الاختصار.</p><h2 id=\"trouble\">لماذا لا يعمل مفتاح التكرار؟</h2><ul><li><strong>لم تحدد عنصرًا سابقًا:</strong> اختر وصفة من كتاب الوصفات أو عرض تداول أولًا.</li><li><strong>المكونات غير كافية:</strong> تحقق من توفر جميع العناصر المطلوبة.</li><li><strong>شبكة تصنيع غير مناسبة:</strong> استخدم طاولة تصنيع للوصفات التي تحتاج شبكة 3×3.</li><li><strong>الصفقة غير متاحة:</strong> لا يعيد R تخزين عرض نفد أو أصبح مقفلًا.</li><li><strong>تعارض الاختصارات:</strong> راجع Repeat Recipe/Trade في إعدادات Controls.</li><li><strong>الإضافات:</strong> جرّب مؤقتًا دون إضافات تغير الحقيبة أو التصنيع أو التداول أو إدخال لوحة المفاتيح.</li></ul><p>إذا اختلف السلوك بين نسخة وأخرى، تحقق من رقم الإصدار وملاحظات تحديثه؛ فقد تتغير الميزات التجريبية.</p><h2 id=\"faq\">الأسئلة الشائعة</h2><h3>ما المفتاح الذي يكرر صفقات القرويين؟</h3><p>المفتاح الافتراضي هو R. حدد عرضًا في شاشة التداول ونفّذ الصفقة، ثم اضغط R لتكرار آخر عرض اخترته.</p><h3>هل يعمل R مع التاجر المتجول؟</h3><p>نعم، توضح ملاحظات Snapshot 9 للإصدار 26.4 أن المفتاح نفسه يكرر آخر صفقة محددة في شاشتي القروي والتاجر المتجول.</p><h3>ماذا يفعل Shift؟</h3><p>عند تكرار الوصفات، يضع Shift أكبر عدد ممكن من الدفعات وفق المكونات المتاحة. لا تفترض أن هذه الوظيفة تنطبق على تداول القرويين.</p><h3>هل يمكن تغيير زر R؟</h3><p>نعم. ابحث عن Repeat Recipe/Trade في Options ثم Controls ثم Key Binds واختر مفتاحًا آخر.</p><h3>هل الاختصار متاح في Bedrock Edition؟</h3><p>الميزة الموضحة في ملاحظات Mojang المشار إليها موثقة لإصدار Java. لا تفترض وجود الاختصار نفسه في Bedrock.</p><h2 id=\"source\">المصدر الرسمي</h2><p>راجع <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">ملاحظات Minecraft 26.4 Snapshot 9 من Mojang</a> للاطلاع على وصف مفتاح Repeat Recipe/Trade وتحسينات التنقل بلوحة المفاتيح.</p><h2 id=\"final\">الخلاصة</h2><p>يجعل اختصار Repeat Recipe/Trade تكرار التصنيع والتداول أسهل. تذكر القاعدة: اضغط R لتكرار آخر وصفة أو صفقة محددة، واستخدم Shift مع تكرار الوصفة لوضع أكبر عدد تسمح به المكونات. تحقق من نسخة اللعبة إذا اختلف السلوك.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "en",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Update Guide",
+    "title": "Minecraft 26.4 Repeat Trade Key: How to Use R",
+    "summary": "Learn how the Repeat Recipe/Trade key works in Minecraft Java 26.4, including repeating Villager trades, crafting recipes, and changing the shortcut.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4 Repeat Trade Key: How to Use R",
+    "image_caption": "Minecraft 26.4 Repeat Trade Key: How to Use R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick-answer",
+        "title": "Quick answer"
+      },
+      {
+        "id": "what-it-does",
+        "title": "What the key does"
+      },
+      {
+        "id": "villager-trades",
+        "title": "Repeat Villager trades"
+      },
+      {
+        "id": "crafting",
+        "title": "Repeat crafting recipes"
+      },
+      {
+        "id": "shift",
+        "title": "How Shift affects crafting"
+      },
+      {
+        "id": "change-key",
+        "title": "Change the keybind"
+      },
+      {
+        "id": "troubleshooting",
+        "title": "Troubleshooting"
+      },
+      {
+        "id": "faq",
+        "title": "FAQs"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 introduces a dedicated shortcut for repeating the last recipe or trade you selected. The control is called <strong>Repeat Recipe/Trade</strong> and is assigned to <strong>R by default</strong>. It is part of the keyboard-navigation improvements described by Mojang in the 26.4 Snapshot 9 notes.</p>\n<h2 id=\"quick-answer\">Quick Answer: What Is the Minecraft 26.4 Repeat Trade Key?</h2>\n<p>Press <strong>R</strong> to repeat the last selected Recipe Book recipe or the last selected offer in a Villager or Wandering Trader trading screen. For crafting, holding <strong>Shift</strong> while repeating places as many recipe batches as possible, based on the ingredients you have. The Shift bulk-placement behavior applies to recipes; Mojang's notes describe R as the repeat control for trades.</p>\n<h2 id=\"what-it-does\">What Does the Repeat Recipe/Trade Key Do?</h2>\n<p>The shortcut remembers the last recipe or trade you selected and lets you call it again without navigating back to the same entry each time. In the Recipe Book, it helps you place the same recipe into the crafting grid. In trading screens, it repeats the last selected Villager or Wandering Trader offer.</p>\n<p>The key does not create items, provide missing ingredients, restock a Villager, or bypass trade limits. You still need the required materials, available inventory space, and an offer that can be completed.</p>\n<h2 id=\"villager-trades\">How to Repeat Villager Trades With R</h2>\n<ol><li>Interact with a Villager to open the trading screen.</li><li>Select the offer you want to use.</li><li>Complete the trade and collect the result.</li><li>Press <strong>R</strong> to repeat the last selected offer.</li><li>Collect the next result and repeat while the offer remains available.</li></ol>\n<p>The same Repeat Recipe/Trade key also works in the Wandering Trader screen. It is useful when you want several copies of an item or want to repeat a sale, but it does not reset stock or change the normal restocking rules. Wandering Traders have limited offers, so the shortcut only helps while an offer is still available.</p>\n<h2 id=\"crafting\">How to Repeat a Crafting Recipe</h2>\n<ol><li>Open your inventory or a Crafting Table.</li><li>Open the Recipe Book.</li><li>Choose the recipe you want to craft.</li><li>Use the normal crafting controls to take the result.</li><li>Press <strong>R</strong> to repeat the last selected recipe.</li></ol>\n<p>The recipe must be selected through the Recipe Book for the repeat shortcut to remember it. A recipe that needs a 3×3 grid must be used at a Crafting Table rather than the inventory's 2×2 grid. You also need the required ingredients in your inventory.</p>\n<h2 id=\"shift\">How Shift Works With Recipe Repeating</h2>\n<p>When repeating a recipe, hold <strong>Shift</strong> to place as many batches as possible into the crafting grid, based on the ingredients available. This is useful for bulk crafting items such as planks, sticks, or other recipes you make repeatedly.</p>\n<p>This is not an automatic crafting machine. The shortcut fills the grid; you still collect the output and manage your inventory. If you run out of one ingredient or have no room for the result, you cannot continue crafting that batch.</p>\n<h2>Why Space and Enter Changed</h2>\n<p>Before this keyboard-navigation update, Space and Enter were used to repeat the last selected recipe. Mojang moved that repeat action to the dedicated Repeat Recipe/Trade key, which is R by default. Space and Enter now activate focused interface elements, including Recipe Book entries. The update also adds keyboard navigation through Recipe Book tabs, search, filters, recipes, and page controls.</p>\n<h2 id=\"change-key\">How to Change the Repeat Recipe/Trade Key</h2>\n<ol><li>Open <strong>Options</strong>.</li><li>Select <strong>Controls</strong>, then <strong>Key Binds</strong>.</li><li>Find <strong>Repeat Recipe/Trade</strong>.</li><li>Select its current binding and press the key you prefer.</li><li>Resolve any key conflict shown by the game.</li></ol>\n<p>Choose a key that is easy to reach and does not interfere with another action. Avoid assigning the shortcut to a mouse button while using affected 26.4 test builds: Mojang tracked a confirmed issue involving mouse-button bindings for this control.</p>\n<h2 id=\"troubleshooting\">Why Is the Repeat Key Not Working?</h2>\n<ul><li><strong>No previous selection:</strong> Select a Recipe Book recipe or trading offer first.</li><li><strong>Not enough ingredients:</strong> Check that every required item is in your inventory.</li><li><strong>Wrong crafting grid:</strong> Use a Crafting Table for recipes that require a 3×3 grid.</li><li><strong>Trade unavailable:</strong> R cannot restock a locked or exhausted offer.</li><li><strong>Key conflict:</strong> Check the Repeat Recipe/Trade binding in Controls → Key Binds.</li><li><strong>Mods:</strong> Temporarily test without mods that change inventory, crafting, trading, or keyboard input.</li></ul>\n<p>If the feature behaves differently in a snapshot or pre-release, check the exact game version and its release notes. Experimental builds can change before or after a full release.</p>\n<h2 id=\"faq\">Frequently Asked Questions</h2>\n<h3>What key repeats Villager trades in Minecraft 26.4?</h3><p>The default key is R. Select an offer in the trading screen, complete it, and press R to repeat the last selected trade.</p>\n<h3>Does R work with Wandering Traders?</h3><p>Yes. Mojang's 26.4 Snapshot 9 notes say the same key repeats the last selected trade in Villager and Wandering Trader screens.</p>\n<h3>What does holding Shift do?</h3><p>For recipe repeating, holding Shift places as many batches as possible based on the ingredients available. Do not assume this bulk-crafting modifier applies to Villager trades.</p>\n<h3>Can I change the R shortcut?</h3><p>Yes. Find Repeat Recipe/Trade under Options → Controls → Key Binds and assign another key.</p>\n<h3>Is this shortcut available in Bedrock Edition?</h3><p>The shortcut described in Mojang's cited notes is documented for Minecraft Java Edition. Do not assume the same keybind exists in Bedrock Edition.</p>\n<h2>Official Source</h2><p>See Mojang's <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9 notes</a> for the original description of the Repeat Recipe/Trade key and keyboard-navigation changes.</p>\n<h2>Final Thoughts</h2><p>The Repeat Recipe/Trade shortcut makes repeated crafting and trading more convenient. Remember the simple rule: use R to repeat the last selected recipe or trade, and hold Shift when repeating a recipe to place as many batches as your ingredients allow. Check your exact game build if the control behaves differently.</p>\n</div></div>",
+    "sources": []
+  },
+  {
+    "lang": "es",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Guía de actualización",
+    "title": "Tecla para repetir intercambios en Minecraft 26.4: cómo usar R",
+    "summary": "Aprende cómo funciona Repeat Recipe/Trade en Minecraft Java 26.4 para repetir intercambios con aldeanos y recetas.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Tecla para repetir intercambios en Minecraft 26.4: cómo usar R",
+    "image_caption": "Tecla para repetir intercambios en Minecraft 26.4: cómo usar R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Respuesta rápida"
+      },
+      {
+        "id": "what",
+        "title": "Qué hace la tecla"
+      },
+      {
+        "id": "trade",
+        "title": "Repetir intercambios"
+      },
+      {
+        "id": "craft",
+        "title": "Repetir recetas"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Cambiar la tecla"
+      },
+      {
+        "id": "trouble",
+        "title": "Solución de problemas"
+      },
+      {
+        "id": "faq",
+        "title": "Preguntas frecuentes"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 incorpora un atajo específico para repetir la última receta o el último intercambio seleccionado. Se llama <strong>Repeat Recipe/Trade</strong> y está asignado a <strong>R</strong> de forma predeterminada. Mojang lo describe en las notas de Snapshot 9 de la versión 26.4, dentro de las mejoras de navegación con teclado.</p><h2 id=\"quick\">¿Cuál es la tecla para repetir intercambios?</h2><p>Pulsa <strong>R</strong> para repetir la última receta seleccionada en el Libro de recetas o la última oferta elegida en la pantalla de comercio de un aldeano o comerciante errante. Al repetir una receta, mantener pulsada <strong>Shift</strong> coloca tantos lotes como permitan los ingredientes disponibles. Esta función adicional corresponde a las recetas; no des por hecho que también se aplica a los intercambios.</p><h2 id=\"what\">¿Qué hace Repeat Recipe/Trade?</h2><p>El atajo recuerda la última receta u oferta seleccionada y permite volver a utilizarla sin buscarla otra vez. En el Libro de recetas ayuda a colocar la misma receta en la cuadrícula de fabricación. En las pantallas de comercio repite la última oferta seleccionada de un aldeano o comerciante errante.</p><p>No crea objetos, no proporciona ingredientes que falten ni repone las existencias de un aldeano. Sigues necesitando los materiales, espacio en el inventario y una oferta disponible.</p><h2 id=\"trade\">Cómo repetir intercambios con aldeanos usando R</h2><ol><li>Interactúa con un aldeano para abrir la pantalla de comercio.</li><li>Selecciona la oferta que quieras utilizar.</li><li>Completa el intercambio y recoge el resultado.</li><li>Pulsa <strong>R</strong> para repetir la última oferta seleccionada.</li><li>Repite mientras la oferta siga disponible.</li></ol><p>La misma tecla funciona en la pantalla del comerciante errante. No restablece sus existencias ni elimina los límites normales: solo facilita repetir una oferta que todavía se puede realizar.</p><h2 id=\"craft\">Cómo repetir una receta</h2><ol><li>Abre el inventario o una mesa de trabajo.</li><li>Abre el Libro de recetas.</li><li>Elige la receta deseada.</li><li>Usa los controles habituales para recoger el resultado.</li><li>Pulsa <strong>R</strong> para repetir la última receta seleccionada.</li></ol><p>Debes seleccionar la receta desde el Libro de recetas para que el atajo la recuerde. Las recetas que necesitan una cuadrícula de 3×3 requieren una mesa de trabajo, además de los ingredientes necesarios.</p><h2 id=\"shift\">Cómo funciona Shift al repetir recetas</h2><p>Al repetir una receta, mantén pulsada <strong>Shift</strong> para colocar tantos lotes como sea posible según los ingredientes disponibles. Resulta útil para fabricar varias tablas, palos u otros objetos repetidamente.</p><p>No es una fabricación completamente automática: el atajo llena la cuadrícula, pero todavía debes recoger el resultado y administrar el inventario. Si falta un ingrediente o no hay espacio, no podrás continuar con ese lote.</p><h2>Por qué cambiaron Space y Enter</h2><p>Antes de esta mejora de navegación, Space y Enter servían para repetir la última receta. Mojang trasladó esa acción a la tecla específica Repeat Recipe/Trade, asignada a R de forma predeterminada. Ahora Space y Enter activan elementos enfocados de la interfaz, incluidas las entradas del Libro de recetas.</p><h2 id=\"change\">Cómo cambiar la tecla</h2><ol><li>Abre <strong>Options</strong>.</li><li>Entra en <strong>Controls</strong> y luego en <strong>Key Binds</strong>.</li><li>Busca <strong>Repeat Recipe/Trade</strong>.</li><li>Selecciona la asignación actual y pulsa la tecla que prefieras.</li><li>Resuelve cualquier conflicto que muestre el juego.</li></ol><p>Elige una tecla cómoda que no interfiera con otra acción. Evita asignarla a un botón del ratón en versiones de prueba afectadas: Mojang registró un problema confirmado con esas asignaciones.</p><h2 id=\"trouble\">Por qué no funciona la tecla</h2><ul><li><strong>No hay una selección anterior:</strong> elige primero una receta o una oferta.</li><li><strong>Faltan ingredientes:</strong> comprueba que tienes todos los materiales.</li><li><strong>Cuadrícula incorrecta:</strong> usa una mesa de trabajo para recetas de 3×3.</li><li><strong>Oferta agotada:</strong> R no repone una oferta bloqueada o sin existencias.</li><li><strong>Conflicto de teclas:</strong> revisa Repeat Recipe/Trade en Controls.</li><li><strong>Mods:</strong> prueba temporalmente sin mods que alteren el inventario, la fabricación, el comercio o la entrada del teclado.</li></ul><h2 id=\"faq\">Preguntas frecuentes</h2><h3>¿Qué tecla repite los intercambios de aldeanos?</h3><p>La tecla predeterminada es R. Selecciona una oferta, realiza el intercambio y pulsa R para repetir la última oferta seleccionada.</p><h3>¿Funciona con comerciantes errantes?</h3><p>Sí. Las notas de Minecraft 26.4 Snapshot 9 indican que la misma tecla repite la última oferta seleccionada en las pantallas de aldeanos y comerciantes errantes.</p><h3>¿Qué hace Shift?</h3><p>Al repetir recetas, Shift coloca tantos lotes como permitan los ingredientes. No presupongas que esta función se aplica al comercio con aldeanos.</p><h3>¿Puedo cambiar R?</h3><p>Sí. Busca Repeat Recipe/Trade en Options → Controls → Key Binds y asigna otra tecla.</p><h3>¿Está disponible en Bedrock?</h3><p>La función descrita en las notas citadas está documentada para Java Edition. No des por hecho que existe la misma asignación en Bedrock.</p><h2 id=\"source\">Fuente oficial</h2><p>Consulta las <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">notas de Minecraft 26.4 Snapshot 9 de Mojang</a>.</p><h2 id=\"final\">Conclusión</h2><p>Repeat Recipe/Trade facilita repetir acciones. Pulsa R para repetir la última receta u oferta seleccionada y mantén Shift al repetir una receta para colocar tantos lotes como permitan tus ingredientes. Comprueba la versión exacta del juego si el comportamiento cambia.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "fr",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Guide de mise à jour",
+    "title": "Touche de répétition des échanges Minecraft 26.4 : utiliser R",
+    "summary": "Découvrez la touche Repeat Recipe/Trade de Minecraft Java 26.4 pour répéter les échanges des villageois et les recettes.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Touche de répétition des échanges Minecraft 26.4 : utiliser R",
+    "image_caption": "Touche de répétition des échanges Minecraft 26.4 : utiliser R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Réponse rapide"
+      },
+      {
+        "id": "what",
+        "title": "Fonction de la touche"
+      },
+      {
+        "id": "trade",
+        "title": "Répéter les échanges"
+      },
+      {
+        "id": "craft",
+        "title": "Répéter une recette"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Modifier la touche"
+      },
+      {
+        "id": "trouble",
+        "title": "Dépannage"
+      },
+      {
+        "id": "faq",
+        "title": "Questions fréquentes"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 ajoute un raccourci dédié pour répéter la dernière recette ou le dernier échange sélectionné. Il s'appelle <strong>Repeat Recipe/Trade</strong> et la touche attribuée par défaut est <strong>R</strong>. Mojang le présente dans les notes de Snapshot 9 de la version 26.4, parmi les améliorations de navigation au clavier.</p><h2 id=\"quick\">Quelle touche répète les échanges ?</h2><p>Appuyez sur <strong>R</strong> pour répéter la dernière recette choisie dans le livre de recettes ou la dernière offre sélectionnée dans l'écran d'échange d'un villageois ou d'un marchand ambulant. Pour répéter une recette, maintenir <strong>Shift</strong> permet de placer autant de lots que les ingrédients disponibles le permettent. Cette fonction supplémentaire concerne les recettes : ne supposez pas qu'elle s'applique aux échanges.</p><h2 id=\"what\">À quoi sert Repeat Recipe/Trade ?</h2><p>Le raccourci mémorise la dernière recette ou offre sélectionnée afin de la réutiliser sans la rechercher. Dans le livre de recettes, il replace la même recette dans la grille de fabrication. Dans les écrans d'échange, il répète la dernière offre choisie auprès d'un villageois ou d'un marchand ambulant.</p><p>La touche ne crée pas d'objets, ne fournit pas les ingrédients manquants et ne réapprovisionne pas les villageois. Vous devez toujours disposer des matériaux, d'une place suffisante dans l'inventaire et d'une offre disponible.</p><h2 id=\"trade\">Répéter les échanges des villageois avec R</h2><ol><li>Interagissez avec un villageois pour ouvrir l'écran d'échange.</li><li>Sélectionnez l'offre souhaitée.</li><li>Effectuez l'échange et récupérez le résultat.</li><li>Appuyez sur <strong>R</strong> pour répéter la dernière offre sélectionnée.</li><li>Recommencez tant que l'offre reste disponible.</li></ol><p>La même touche fonctionne avec le marchand ambulant. Elle ne réinitialise pas son stock et ne contourne pas les limites normales : elle facilite seulement la répétition d'une offre encore disponible.</p><h2 id=\"craft\">Répéter une recette de fabrication</h2><ol><li>Ouvrez votre inventaire ou une table de fabrication.</li><li>Ouvrez le livre de recettes.</li><li>Choisissez la recette voulue.</li><li>Utilisez les commandes habituelles pour récupérer le résultat.</li><li>Appuyez sur <strong>R</strong> pour répéter la dernière recette sélectionnée.</li></ol><p>La recette doit être sélectionnée dans le livre de recettes pour que le raccourci la mémorise. Les recettes nécessitant une grille 3×3 demandent une table de fabrication et les ingrédients correspondants.</p><h2 id=\"shift\">Comment Shift fonctionne avec la répétition</h2><p>Lors de la répétition d'une recette, maintenez <strong>Shift</strong> pour placer autant de lots que possible selon les ingrédients disponibles. C'est pratique pour fabriquer plusieurs planches, bâtons ou autres objets.</p><p>Il ne s'agit pas d'une fabrication entièrement automatique : le raccourci remplit la grille, mais vous devez récupérer le résultat et gérer votre inventaire. Si un ingrédient manque ou si l'inventaire est plein, la fabrication ne peut pas continuer.</p><h2>Pourquoi Space et Enter ont changé</h2><p>Avant cette amélioration de la navigation au clavier, Space et Enter servaient à répéter la dernière recette. Mojang a déplacé cette action vers la touche dédiée Repeat Recipe/Trade, R par défaut. Space et Enter activent désormais les éléments ciblés de l'interface, notamment les entrées du livre de recettes.</p><h2 id=\"change\">Modifier la touche de répétition</h2><ol><li>Ouvrez <strong>Options</strong>.</li><li>Choisissez <strong>Controls</strong>, puis <strong>Key Binds</strong>.</li><li>Recherchez <strong>Repeat Recipe/Trade</strong>.</li><li>Sélectionnez l'affectation actuelle et appuyez sur la touche souhaitée.</li><li>Résolvez tout conflit signalé par le jeu.</li></ol><p>Choisissez une touche facile d'accès qui ne gêne aucune autre action. Évitez de l'affecter à un bouton de souris dans les versions de test concernées : Mojang a suivi un problème confirmé lié à ces affectations.</p><h2 id=\"trouble\">Pourquoi la touche ne fonctionne-t-elle pas ?</h2><ul><li><strong>Aucune sélection précédente :</strong> choisissez d'abord une recette ou une offre.</li><li><strong>Ingrédients insuffisants :</strong> vérifiez tous les matériaux requis.</li><li><strong>Mauvaise grille :</strong> utilisez une table pour les recettes 3×3.</li><li><strong>Offre indisponible :</strong> R ne réapprovisionne pas une offre épuisée ou verrouillée.</li><li><strong>Conflit de touches :</strong> vérifiez Repeat Recipe/Trade dans Controls.</li><li><strong>Mods :</strong> testez sans les mods qui modifient l'inventaire, la fabrication, les échanges ou le clavier.</li></ul><h2 id=\"faq\">Questions fréquentes</h2><h3>Quelle touche répète les échanges des villageois ?</h3><p>La touche par défaut est R. Sélectionnez une offre, effectuez l'échange, puis appuyez sur R pour répéter la dernière offre choisie.</p><h3>R fonctionne-t-elle avec les marchands ambulants ?</h3><p>Oui. Les notes de Minecraft 26.4 Snapshot 9 indiquent que la touche répète la dernière offre sélectionnée dans les écrans des villageois et des marchands ambulants.</p><h3>Que fait Shift ?</h3><p>Pour les recettes, Shift place autant de lots que les ingrédients le permettent. Ne supposez pas que cette fonction s'applique aux échanges des villageois.</p><h3>Peut-on modifier R ?</h3><p>Oui. Recherchez Repeat Recipe/Trade dans Options → Controls → Key Binds et choisissez une autre touche.</p><h3>La fonction existe-t-elle dans Bedrock ?</h3><p>La fonction décrite dans les notes citées est documentée pour Java Edition. Ne supposez pas que Bedrock possède le même raccourci.</p><h2 id=\"source\">Source officielle</h2><p>Consultez les <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">notes de Minecraft 26.4 Snapshot 9 de Mojang</a>.</p><h2 id=\"final\">Conclusion</h2><p>Repeat Recipe/Trade simplifie la répétition des fabrications et des échanges. Appuyez sur R pour répéter la dernière recette ou offre sélectionnée, et maintenez Shift lors de la répétition d'une recette pour placer autant de lots que vos ingrédients le permettent. Vérifiez la version du jeu si le comportement diffère.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "de",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Update-Anleitung",
+    "title": "Minecraft 26.4: Handel wiederholen – so funktioniert die R-Taste",
+    "summary": "So funktioniert Repeat Recipe/Trade in Minecraft Java 26.4: Dorfbewohner-Handel und Rezepte wiederholen und die Taste ändern.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4: Handel wiederholen – so funktioniert die R-Taste",
+    "image_caption": "Minecraft 26.4: Handel wiederholen – so funktioniert die R-Taste",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Kurzantwort"
+      },
+      {
+        "id": "what",
+        "title": "Funktion"
+      },
+      {
+        "id": "trade",
+        "title": "Dorfbewohner-Handel"
+      },
+      {
+        "id": "craft",
+        "title": "Rezepte"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Taste ändern"
+      },
+      {
+        "id": "trouble",
+        "title": "Fehlerbehebung"
+      },
+      {
+        "id": "faq",
+        "title": "FAQ"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 bietet eine eigene Taste, mit der du das zuletzt ausgewählte Rezept oder Handelsangebot wiederholen kannst. Die Einstellung heißt <strong>Repeat Recipe/Trade</strong> und ist standardmäßig <strong>R</strong>. Mojang beschreibt sie in den Snapshot-9-Hinweisen zu Version 26.4 als Teil der verbesserten Tastaturnavigation.</p><h2 id=\"quick\">Welche Taste wiederholt den Handel?</h2><p>Drücke <strong>R</strong>, um das zuletzt ausgewählte Rezept im Rezeptbuch oder das letzte Angebot im Handelsfenster eines Dorfbewohners beziehungsweise eines fahrenden Händlers zu wiederholen. Beim Wiederholen eines Rezepts kannst du <strong>Shift</strong> gedrückt halten, damit so viele Rezeptstapel wie mit deinen Zutaten möglich eingesetzt werden. Diese Zusatzfunktion betrifft Rezepte; gehe nicht davon aus, dass sie auch für Dorfbewohner-Handel gilt.</p><h2 id=\"what\">Was macht Repeat Recipe/Trade?</h2><p>Die Taste merkt sich deine letzte Rezept- oder Angebotsauswahl. So musst du denselben Eintrag nicht erneut suchen. Im Rezeptbuch wird das Rezept wieder in das Herstellungsraster eingesetzt; im Handelsfenster wird das zuletzt ausgewählte Angebot wiederholt.</p><p>Die Taste erzeugt keine Gegenstände, ergänzt keine fehlenden Zutaten und füllt das Handelsangebot eines Dorfbewohners nicht auf. Du benötigst weiterhin alle Materialien, freien Inventarplatz und ein verfügbares Angebot.</p><h2 id=\"trade\">Dorfbewohner-Handel mit R wiederholen</h2><ol><li>Öffne das Handelsfenster eines Dorfbewohners.</li><li>Wähle das gewünschte Angebot aus.</li><li>Führe den Handel aus und nimm das Ergebnis.</li><li>Drücke <strong>R</strong>, um das zuletzt gewählte Angebot zu wiederholen.</li><li>Wiederhole den Vorgang, solange das Angebot verfügbar ist.</li></ol><p>Die Taste funktioniert auch beim fahrenden Händler. Sie setzt dessen Vorrat nicht zurück und umgeht keine Handelslimits.</p><h2 id=\"craft\">Ein Herstellungsrezept wiederholen</h2><ol><li>Öffne dein Inventar oder einen Werktisch.</li><li>Öffne das Rezeptbuch und wähle ein Rezept.</li><li>Stelle das Ergebnis mit den üblichen Steuerungen her.</li><li>Drücke <strong>R</strong>, um das zuletzt gewählte Rezept erneut einzusetzen.</li></ol><p>Das Rezept muss im Rezeptbuch ausgewählt worden sein. Rezepte mit einem 3×3-Raster benötigen einen Werktisch und die passenden Zutaten.</p><h2 id=\"shift\">Shift beim Wiederholen von Rezepten</h2><p>Halte beim Wiederholen eines Rezepts <strong>Shift</strong> gedrückt, um so viele Stapel wie möglich anhand deiner vorhandenen Zutaten einzusetzen. Das ist praktisch für mehrere Bretter, Stöcke oder andere häufig hergestellte Gegenstände.</p><p>Das ist keine vollständig automatische Herstellung: Du musst das Ergebnis weiterhin entnehmen und dein Inventar verwalten. Fehlen Zutaten oder Platz, kann der nächste Stapel nicht hergestellt werden.</p><h2>Warum Space und Enter geändert wurden</h2><p>Vor der Tastaturnavigations-Änderung wiederholten Space und Enter das letzte Rezept. Mojang hat diese Funktion auf die eigene Taste Repeat Recipe/Trade verlegt, die standardmäßig R ist. Space und Enter aktivieren jetzt fokussierte Oberflächenelemente, darunter Einträge im Rezeptbuch.</p><h2 id=\"change\">Taste ändern</h2><ol><li>Öffne <strong>Options</strong>.</li><li>Wähle <strong>Controls</strong> und danach <strong>Key Binds</strong>.</li><li>Suche <strong>Repeat Recipe/Trade</strong>.</li><li>Wähle die aktuelle Belegung und drücke deine bevorzugte Taste.</li><li>Löse angezeigte Tastenkonflikte.</li></ol><p>Wähle eine gut erreichbare Taste ohne Konflikt. In betroffenen Testversionen solltest du keine Maustaste zuweisen: Mojang hat ein bestätigtes Problem mit solchen Belegungen verfolgt.</p><h2 id=\"trouble\">Warum funktioniert die Taste nicht?</h2><ul><li>Wähle zuerst ein Rezept oder Handelsangebot aus.</li><li>Prüfe, ob alle Zutaten vorhanden sind.</li><li>Verwende für 3×3-Rezepte einen Werktisch.</li><li>R füllt erschöpfte oder gesperrte Handelsangebote nicht wieder auf.</li><li>Prüfe die Belegung unter Controls → Key Binds.</li><li>Teste vorübergehend ohne Mods, die Inventar, Herstellung, Handel oder Tastatureingaben verändern.</li></ul><h2 id=\"faq\">Häufige Fragen</h2><h3>Welche Taste wiederholt Dorfbewohner-Handel?</h3><p>Standardmäßig R. Wähle ein Angebot, führe den Handel aus und drücke R, um das letzte Angebot zu wiederholen.</p><h3>Funktioniert R beim fahrenden Händler?</h3><p>Ja. Die Snapshot-9-Hinweise zu Minecraft 26.4 nennen Dorfbewohner und fahrende Händler.</p><h3>Was bewirkt Shift?</h3><p>Beim Wiederholen von Rezepten setzt Shift so viele Stapel ein, wie deine Zutaten erlauben. Übertrage dies nicht automatisch auf den Handel.</p><h3>Kann ich R ändern?</h3><p>Ja. Ändere Repeat Recipe/Trade unter Options → Controls → Key Binds.</p><h3>Gibt es die Funktion in Bedrock?</h3><p>Die zitierte Funktion ist für Java Edition dokumentiert. Gehe nicht davon aus, dass Bedrock dieselbe Tastenbelegung besitzt.</p><h2 id=\"source\">Offizielle Quelle</h2><p>Siehe Mojangs <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9-Hinweise</a>.</p><h2 id=\"final\">Fazit</h2><p>Repeat Recipe/Trade erleichtert wiederholtes Herstellen und Handeln. Drücke R für das zuletzt ausgewählte Rezept oder Angebot. Halte beim Wiederholen eines Rezepts Shift gedrückt, um möglichst viele Stapel einzusetzen. Prüfe bei abweichendem Verhalten deine genaue Spielversion.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "pt-BR",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Guia de atualização",
+    "title": "Tecla para repetir trocas no Minecraft 26.4: como usar R",
+    "summary": "Veja como funciona Repeat Recipe/Trade no Minecraft Java 26.4 para repetir trocas com aldeões e receitas.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Tecla para repetir trocas no Minecraft 26.4: como usar R",
+    "image_caption": "Tecla para repetir trocas no Minecraft 26.4: como usar R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Resposta rápida"
+      },
+      {
+        "id": "what",
+        "title": "Função da tecla"
+      },
+      {
+        "id": "trade",
+        "title": "Repetir trocas"
+      },
+      {
+        "id": "craft",
+        "title": "Repetir receitas"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Alterar a tecla"
+      },
+      {
+        "id": "trouble",
+        "title": "Solução de problemas"
+      },
+      {
+        "id": "faq",
+        "title": "Perguntas frequentes"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 adiciona um atalho específico para repetir a última receita ou oferta selecionada. A opção se chama <strong>Repeat Recipe/Trade</strong> e vem configurada na tecla <strong>R</strong>. A Mojang descreve o recurso nas notas do Snapshot 9 da versão 26.4, junto às melhorias de navegação pelo teclado.</p><h2 id=\"quick\">Qual tecla repete as trocas?</h2><p>Pressione <strong>R</strong> para repetir a última receita selecionada no Livro de Receitas ou a última oferta escolhida na tela de negociação de um aldeão ou comerciante viajante. Ao repetir uma receita, mantenha <strong>Shift</strong> pressionado para inserir o máximo de conjuntos possível com os ingredientes disponíveis. Esse comportamento adicional vale para receitas; não presuma que ele também se aplica às trocas com aldeões.</p><h2 id=\"what\">O que faz Repeat Recipe/Trade?</h2><p>O atalho memoriza a última receita ou oferta selecionada, permitindo usá-la novamente sem procurá-la outra vez. No Livro de Receitas, ele coloca a mesma receita na grade de criação. Na tela de negociação, repete a última oferta escolhida.</p><p>A tecla não cria itens, não fornece ingredientes ausentes e não reabastece as ofertas de um aldeão. Você ainda precisa dos materiais, de espaço no inventário e de uma oferta disponível.</p><h2 id=\"trade\">Como repetir trocas com aldeões usando R</h2><ol><li>Interaja com um aldeão para abrir a tela de negociação.</li><li>Selecione a oferta desejada.</li><li>Faça a troca e recolha o resultado.</li><li>Pressione <strong>R</strong> para repetir a última oferta selecionada.</li><li>Repita enquanto a oferta continuar disponível.</li></ol><p>A mesma tecla funciona com o comerciante viajante. Ela não restaura o estoque nem ignora os limites normais de negociação.</p><h2 id=\"craft\">Como repetir uma receita</h2><ol><li>Abra o inventário ou uma bancada de trabalho.</li><li>Abra o Livro de Receitas e escolha uma receita.</li><li>Use os controles normais para retirar o resultado.</li><li>Pressione <strong>R</strong> para repetir a última receita selecionada.</li></ol><p>A receita precisa ser selecionada pelo Livro de Receitas para que o atalho a memorize. Receitas que exigem uma grade 3×3 precisam de uma bancada e dos ingredientes correspondentes.</p><h2 id=\"shift\">Como Shift funciona ao repetir receitas</h2><p>Ao repetir uma receita, mantenha <strong>Shift</strong> pressionado para inserir o máximo de conjuntos permitido pelos ingredientes disponíveis. Isso ajuda a produzir várias tábuas, gravetos ou outros itens repetidos.</p><p>Não é uma fabricação totalmente automática: você ainda precisa recolher o resultado e administrar o inventário. Se faltar um ingrediente ou espaço, não será possível continuar aquele conjunto.</p><h2>Por que Space e Enter mudaram?</h2><p>Antes da melhoria de navegação pelo teclado, Space e Enter eram usados para repetir a última receita. A Mojang transferiu essa ação para a tecla dedicada Repeat Recipe/Trade, configurada como R por padrão. Agora Space e Enter ativam elementos em foco da interface.</p><h2 id=\"change\">Como alterar a tecla</h2><ol><li>Abra <strong>Options</strong>.</li><li>Entre em <strong>Controls</strong> e depois em <strong>Key Binds</strong>.</li><li>Procure <strong>Repeat Recipe/Trade</strong>.</li><li>Selecione a tecla atual e pressione a nova tecla desejada.</li><li>Resolva qualquer conflito indicado pelo jogo.</li></ol><p>Escolha uma tecla acessível que não conflite com outra ação. Evite atribuir um botão do mouse em versões de teste afetadas: a Mojang acompanhou um problema confirmado com essas atribuições.</p><h2 id=\"trouble\">Por que a tecla não funciona?</h2><ul><li>Selecione primeiro uma receita ou oferta.</li><li>Confira se todos os ingredientes estão disponíveis.</li><li>Use uma bancada para receitas que exigem grade 3×3.</li><li>R não reabastece ofertas esgotadas ou bloqueadas.</li><li>Verifique Repeat Recipe/Trade em Controls → Key Binds.</li><li>Teste sem mods que alterem inventário, criação, trocas ou entrada do teclado.</li></ul><h2 id=\"faq\">Perguntas frequentes</h2><h3>Qual tecla repete as trocas dos aldeões?</h3><p>A tecla padrão é R. Selecione uma oferta, conclua a troca e pressione R para repetir a última oferta escolhida.</p><h3>Funciona com comerciantes viajantes?</h3><p>Sim. As notas do Minecraft 26.4 Snapshot 9 mencionam as telas de aldeões e comerciantes viajantes.</p><h3>O que Shift faz?</h3><p>Ao repetir receitas, Shift insere tantos conjuntos quanto os ingredientes permitem. Não presuma que isso se aplique às trocas.</p><h3>Posso mudar R?</h3><p>Sim. Altere Repeat Recipe/Trade em Options → Controls → Key Binds.</p><h3>O recurso existe no Bedrock?</h3><p>O recurso descrito nas notas citadas está documentado para Java Edition. Não presuma que o Bedrock tenha o mesmo atalho.</p><h2 id=\"source\">Fonte oficial</h2><p>Consulte as <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">notas do Minecraft 26.4 Snapshot 9 da Mojang</a>.</p><h2 id=\"final\">Conclusão</h2><p>Repeat Recipe/Trade facilita repetir receitas e trocas. Pressione R para repetir a última receita ou oferta selecionada e mantenha Shift ao repetir receitas para inserir o máximo de conjuntos possível. Confira a versão exata do jogo se o comportamento for diferente.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "tr",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Güncelleme Rehberi",
+    "title": "Minecraft 26.4 Tekrar Takas Tuşu: R Nasıl Kullanılır?",
+    "summary": "Minecraft Java 26.4 sürümünde Repeat Recipe/Trade tuşuyla köylü takaslarını ve üretim tariflerini tekrarlamayı öğrenin.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4 Tekrar Takas Tuşu: R Nasıl Kullanılır?",
+    "image_caption": "Minecraft 26.4 Tekrar Takas Tuşu: R Nasıl Kullanılır?",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Kısa yanıt"
+      },
+      {
+        "id": "what",
+        "title": "Tuşun işlevi"
+      },
+      {
+        "id": "trade",
+        "title": "Köylü takasları"
+      },
+      {
+        "id": "craft",
+        "title": "Üretim tarifleri"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Tuşu değiştirme"
+      },
+      {
+        "id": "trouble",
+        "title": "Sorun giderme"
+      },
+      {
+        "id": "faq",
+        "title": "SSS"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4, seçtiğiniz son tarifi veya takas teklifini yeniden kullanmak için özel bir kısayol ekliyor. Ayarın adı <strong>Repeat Recipe/Trade</strong> ve varsayılan tuşu <strong>R</strong>. Mojang, bu özelliği 26.4 Snapshot 9 notlarında klavye gezinmesi iyileştirmeleriyle birlikte açıklıyor.</p><h2 id=\"quick\">Takasları tekrarlamak için hangi tuş kullanılır?</h2><p>Tarif Kitabı'nda seçtiğiniz son tarifi veya bir köylü ya da gezgin tüccar takas ekranındaki son teklifi tekrarlamak için <strong>R</strong> tuşuna basın. Tarif tekrarlarken <strong>Shift</strong> tuşunu basılı tutmak, mevcut malzemelerle mümkün olan en fazla üretim grubunu ızgaraya yerleştirir. Bu ek davranış tarifler içindir; köylü takaslarında da çalıştığını varsaymayın.</p><h2 id=\"what\">Repeat Recipe/Trade ne işe yarar?</h2><p>Kısayol, son seçtiğiniz tarifi veya teklifi hatırlar ve yeniden aramanıza gerek kalmadan tekrar kullanmanızı sağlar. Tarif Kitabı'nda aynı tarifi üretim ızgarasına yerleştirir; takas ekranında ise son seçilen teklifi tekrarlar.</p><p>Bu tuş eşya üretmez, eksik malzeme sağlamaz ve köylü stoklarını yenilemez. Gerekli malzemelere, boş envanter alanına ve kullanılabilir bir teklife ihtiyacınız vardır.</p><h2 id=\"trade\">R ile köylü takaslarını tekrarlama</h2><ol><li>Takas ekranını açmak için köylüyle etkileşime geçin.</li><li>Kullanmak istediğiniz teklifi seçin.</li><li>Takas işlemini tamamlayıp sonucu alın.</li><li>Son seçilen teklifi tekrarlamak için <strong>R</strong> tuşuna basın.</li><li>Teklif kullanılabilir olduğu sürece tekrarlayın.</li></ol><p>Aynı tuş gezgin tüccar ekranında da çalışır. Stoku sıfırlamaz ve normal takas sınırlarını aşmaz.</p><h2 id=\"craft\">Üretim tarifini tekrarlama</h2><ol><li>Envanteri veya üretim masasını açın.</li><li>Tarif Kitabı'nı açıp bir tarif seçin.</li><li>Sonucu almak için normal üretim kontrollerini kullanın.</li><li>Son seçilen tarifi tekrarlamak için <strong>R</strong> tuşuna basın.</li></ol><p>Kısayolun hatırlaması için tarif Tarif Kitabı'ndan seçilmiş olmalıdır. 3×3 ızgara gerektiren tarifler için üretim masası ve gerekli malzemeler gerekir.</p><h2 id=\"shift\">Tarifleri tekrarlarken Shift nasıl çalışır?</h2><p>Bir tarifi tekrarlarken <strong>Shift</strong> tuşunu basılı tutarak mevcut malzemelerle mümkün olan en fazla üretim grubunu yerleştirebilirsiniz. Bu, çok sayıda tahta, çubuk veya benzer eşya üretirken kullanışlıdır.</p><p>Bu tamamen otomatik üretim değildir. Sonucu almanız ve envanteri yönetmeniz gerekir. Bir malzeme veya boş alan kalmazsa üretim devam edemez.</p><h2>Space ve Enter neden değişti?</h2><p>Klavye gezinmesi güncellemesinden önce Space ve Enter son tarifi tekrarlamak için kullanılıyordu. Mojang bu işlemi varsayılan olarak R olan özel Repeat Recipe/Trade tuşuna taşıdı. Space ve Enter artık arayüzde odaklanılan öğeleri etkinleştirir.</p><h2 id=\"change\">Tekrar tuşunu değiştirme</h2><ol><li><strong>Options</strong> menüsünü açın.</li><li><strong>Controls</strong>, ardından <strong>Key Binds</strong> bölümüne gidin.</li><li><strong>Repeat Recipe/Trade</strong> ayarını bulun.</li><li>Mevcut tuş atamasını seçip istediğiniz tuşa basın.</li><li>Oyunun gösterdiği tuş çakışmalarını çözün.</li></ol><p>Kolay erişilen ve başka bir işlemle çakışmayan bir tuş seçin. Etkilenen test sürümlerinde fare tuşu atamaktan kaçının; Mojang bu atamalarla ilgili doğrulanmış bir sorunu takip etti.</p><h2 id=\"trouble\">Tekrar tuşu neden çalışmıyor?</h2><ul><li>Önce bir tarif veya takas teklifi seçin.</li><li>Gerekli tüm malzemelerin bulunduğunu kontrol edin.</li><li>3×3 tarifler için üretim masası kullanın.</li><li>R, tükenen veya kilitlenen teklifleri yenilemez.</li><li>Controls → Key Binds bölümündeki atamayı kontrol edin.</li><li>Envanter, üretim, takas veya klavye girişini değiştiren modları geçici olarak devre dışı bırakıp deneyin.</li></ul><h2 id=\"faq\">Sık sorulan sorular</h2><h3>Köylü takaslarını hangi tuş tekrarlar?</h3><p>Varsayılan tuş R'dir. Bir teklif seçip takası tamamladıktan sonra R'ye basın.</p><h3>Gezgin tüccarda çalışır mı?</h3><p>Evet. Minecraft 26.4 Snapshot 9 notları köylü ve gezgin tüccar ekranlarını belirtir.</p><h3>Shift ne yapar?</h3><p>Tarif tekrarlarken mevcut malzemelerle mümkün olan en fazla grubu yerleştirir. Bunun takaslarda da geçerli olduğunu varsaymayın.</p><h3>R tuşunu değiştirebilir miyim?</h3><p>Evet. Options → Controls → Key Binds içinden Repeat Recipe/Trade ayarını değiştirin.</p><h3>Bedrock sürümünde var mı?</h3><p>Alıntılanan notlarda açıklanan özellik Java Edition için belgelenmiştir. Bedrock'ta aynı kısayolun bulunduğunu varsaymayın.</p><h2 id=\"source\">Resmî kaynak</h2><p>Mojang'ın <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9 notlarını</a> inceleyin.</p><h2 id=\"final\">Sonuç</h2><p>Repeat Recipe/Trade, üretim ve takas tekrarlarını kolaylaştırır. Son seçilen tarif veya teklifi tekrarlamak için R'ye basın; tarif tekrarlarken mümkün olan en fazla grubu yerleştirmek için Shift'i basılı tutun. Davranış farklıysa oyun sürümünüzü kontrol edin.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "hi",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "अपडेट गाइड",
+    "title": "Minecraft 26.4 में ट्रेड दोहराने की कुंजी: R का उपयोग कैसे करें",
+    "summary": "Minecraft Java 26.4 में Repeat Recipe/Trade कुंजी से ग्रामीणों के ट्रेड और क्राफ्टिंग रेसिपी दोहराना सीखें।",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4 में ट्रेड दोहराने की कुंजी: R का उपयोग कैसे करें",
+    "image_caption": "Minecraft 26.4 में ट्रेड दोहराने की कुंजी: R का उपयोग कैसे करें",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "संक्षिप्त उत्तर"
+      },
+      {
+        "id": "what",
+        "title": "कुंजी का काम"
+      },
+      {
+        "id": "trade",
+        "title": "ग्रामीण ट्रेड"
+      },
+      {
+        "id": "craft",
+        "title": "क्राफ्टिंग रेसिपी"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "कुंजी बदलें"
+      },
+      {
+        "id": "trouble",
+        "title": "समस्या समाधान"
+      },
+      {
+        "id": "faq",
+        "title": "सामान्य सवाल"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 में चुनी गई पिछली रेसिपी या ट्रेड ऑफ़र को दोहराने के लिए एक खास शॉर्टकट जोड़ा गया है। इसका नाम <strong>Repeat Recipe/Trade</strong> है और इसकी डिफ़ॉल्ट कुंजी <strong>R</strong> है। Mojang ने 26.4 Snapshot 9 के नोट्स में इसे कीबोर्ड नेविगेशन सुधारों के साथ बताया है।</p><h2 id=\"quick\">ट्रेड दोहराने के लिए कौन-सी कुंजी है?</h2><p>रेसिपी बुक में चुनी गई पिछली रेसिपी या ग्रामीण अथवा घूमते व्यापारी की ट्रेड स्क्रीन में चुने गए पिछले ऑफ़र को दोहराने के लिए <strong>R</strong> दबाएँ। रेसिपी दोहराते समय <strong>Shift</strong> दबाए रखने से उपलब्ध सामग्री के अनुसार अधिकतम संभव क्राफ्टिंग बैच ग्रिड में रखे जाते हैं। यह अतिरिक्त व्यवहार रेसिपी के लिए है; इसे ग्रामीण ट्रेड पर लागू न मानें।</p><h2 id=\"what\">Repeat Recipe/Trade क्या करता है?</h2><p>यह शॉर्टकट आपके आखिरी चुने गए रेसिपी या ऑफ़र को याद रखता है, ताकि आपको उसे फिर से खोजने की ज़रूरत न पड़े। रेसिपी बुक में यह उसी रेसिपी को क्राफ्टिंग ग्रिड में रखता है और ट्रेड स्क्रीन में पिछला चुना हुआ ऑफ़र दोहराता है।</p><p>यह कुंजी आइटम नहीं बनाती, कम सामग्री उपलब्ध नहीं कराती और ग्रामीण का स्टॉक रीसेट नहीं करती। आपके पास ज़रूरी सामग्री, इन्वेंटरी में जगह और उपलब्ध ऑफ़र होना चाहिए।</p><h2 id=\"trade\">R से ग्रामीण ट्रेड कैसे दोहराएँ</h2><ol><li>ट्रेड स्क्रीन खोलने के लिए ग्रामीण से बातचीत करें।</li><li>अपना पसंदीदा ऑफ़र चुनें।</li><li>ट्रेड पूरा करें और परिणाम लें।</li><li>पिछला चुना हुआ ऑफ़र दोहराने के लिए <strong>R</strong> दबाएँ।</li><li>ऑफ़र उपलब्ध रहने तक दोहराएँ।</li></ol><p>यही कुंजी घूमते व्यापारी की स्क्रीन पर भी काम करती है। यह उसके स्टॉक को फिर से नहीं भरती और सामान्य ट्रेड सीमाओं को नहीं हटाती।</p><h2 id=\"craft\">क्राफ्टिंग रेसिपी कैसे दोहराएँ</h2><ol><li>इन्वेंटरी या क्राफ्टिंग टेबल खोलें।</li><li>रेसिपी बुक खोलकर रेसिपी चुनें।</li><li>परिणाम लेने के लिए सामान्य क्राफ्टिंग नियंत्रणों का उपयोग करें।</li><li>पिछली चुनी गई रेसिपी दोहराने के लिए <strong>R</strong> दबाएँ।</li></ol><p>शॉर्टकट को रेसिपी याद रखने के लिए उसे रेसिपी बुक से चुनना ज़रूरी है। 3×3 ग्रिड वाली रेसिपी के लिए क्राफ्टिंग टेबल और आवश्यक सामग्री चाहिए।</p><h2 id=\"shift\">रेसिपी दोहराते समय Shift कैसे काम करता है?</h2><p>रेसिपी दोहराते समय <strong>Shift</strong> दबाकर रखें, ताकि उपलब्ध सामग्री के आधार पर अधिकतम संभव बैच ग्रिड में रखे जा सकें। यह कई लकड़ी के तख्ते, डंडे या अन्य बार-बार बनने वाली वस्तुएँ बनाने में उपयोगी है।</p><p>यह पूरी तरह स्वचालित क्राफ्टिंग नहीं है। आपको परिणाम लेना और इन्वेंटरी संभालनी होगी। सामग्री या जगह कम होने पर अगला बैच नहीं बन पाएगा।</p><h2>Space और Enter क्यों बदले?</h2><p>कीबोर्ड नेविगेशन अपडेट से पहले Space और Enter पिछली रेसिपी दोहराते थे। Mojang ने यह काम अलग Repeat Recipe/Trade कुंजी को दिया, जिसकी डिफ़ॉल्ट सेटिंग R है। अब Space और Enter इंटरफ़ेस के चुने हुए तत्व सक्रिय करते हैं।</p><h2 id=\"change\">दोहराने की कुंजी कैसे बदलें</h2><ol><li><strong>Options</strong> खोलें।</li><li><strong>Controls</strong> और फिर <strong>Key Binds</strong> चुनें।</li><li><strong>Repeat Recipe/Trade</strong> खोजें।</li><li>मौजूदा बाइंडिंग चुनकर अपनी पसंद की कुंजी दबाएँ।</li><li>गेम द्वारा दिखाए गए कीबोर्ड संघर्ष हल करें।</li></ol><p>ऐसी कुंजी चुनें जो आसानी से पहुँचे और किसी दूसरी क्रिया से न टकराए। प्रभावित टेस्ट बिल्ड में माउस बटन असाइन करने से बचें; Mojang ने इससे जुड़ी पुष्टि की गई समस्या दर्ज की थी।</p><h2 id=\"trouble\">दोहराने की कुंजी काम क्यों नहीं करती?</h2><ul><li>पहले कोई रेसिपी या ट्रेड ऑफ़र चुनें।</li><li>सभी ज़रूरी सामग्री जाँचें।</li><li>3×3 रेसिपी के लिए क्राफ्टिंग टेबल इस्तेमाल करें।</li><li>R खत्म या लॉक हुए ऑफ़र का स्टॉक नहीं भरता।</li><li>Controls → Key Binds में बाइंडिंग जाँचें।</li><li>इन्वेंटरी, क्राफ्टिंग, ट्रेड या कीबोर्ड इनपुट बदलने वाले मॉड हटाकर परीक्षण करें।</li></ul><h2 id=\"faq\">अक्सर पूछे जाने वाले सवाल</h2><h3>ग्रामीण ट्रेड दोहराने की कुंजी कौन-सी है?</h3><p>डिफ़ॉल्ट कुंजी R है। ऑफ़र चुनें, ट्रेड पूरा करें और उसे दोहराने के लिए R दबाएँ।</p><h3>क्या यह घूमते व्यापारी के साथ काम करती है?</h3><p>हाँ। Minecraft 26.4 Snapshot 9 नोट्स ग्रामीण और घूमते व्यापारी दोनों की स्क्रीन का उल्लेख करते हैं।</p><h3>Shift क्या करता है?</h3><p>रेसिपी दोहराते समय यह उपलब्ध सामग्री के अनुसार अधिकतम बैच रखता है। इसे ट्रेड पर लागू न मानें।</p><h3>क्या R बदली जा सकती है?</h3><p>हाँ। Options → Controls → Key Binds में Repeat Recipe/Trade बदलें।</p><h3>क्या यह Bedrock में उपलब्ध है?</h3><p>उद्धृत नोट्स में यह सुविधा Java Edition के लिए दर्ज है। Bedrock में वही शॉर्टकट उपलब्ध मानकर न चलें।</p><h2 id=\"source\">आधिकारिक स्रोत</h2><p>Mojang के <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9 नोट्स</a> देखें।</p><h2 id=\"final\">निष्कर्ष</h2><p>Repeat Recipe/Trade बार-बार क्राफ्टिंग और ट्रेड करने को आसान बनाता है। पिछली चुनी गई रेसिपी या ऑफ़र दोहराने के लिए R दबाएँ। रेसिपी दोहराते समय अधिकतम बैच रखने के लिए Shift दबाए रखें। व्यवहार अलग हो तो गेम का सटीक संस्करण जाँचें।</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "id",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Panduan pembaruan",
+    "title": "Tombol Ulangi Trade Minecraft 26.4: Cara Menggunakan R",
+    "summary": "Pelajari cara kerja Repeat Recipe/Trade di Minecraft Java 26.4 untuk mengulangi trade villager dan resep crafting.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Tombol Ulangi Trade Minecraft 26.4: Cara Menggunakan R",
+    "image_caption": "Tombol Ulangi Trade Minecraft 26.4: Cara Menggunakan R",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "Jawaban singkat"
+      },
+      {
+        "id": "what",
+        "title": "Fungsi tombol"
+      },
+      {
+        "id": "trade",
+        "title": "Trade villager"
+      },
+      {
+        "id": "craft",
+        "title": "Resep crafting"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "Ubah tombol"
+      },
+      {
+        "id": "trouble",
+        "title": "Pemecahan masalah"
+      },
+      {
+        "id": "faq",
+        "title": "FAQ"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 menambahkan pintasan khusus untuk mengulangi resep atau penawaran trade terakhir yang dipilih. Pengaturannya bernama <strong>Repeat Recipe/Trade</strong> dan tombol bawaan adalah <strong>R</strong>. Mojang menjelaskannya dalam catatan Snapshot 9 versi 26.4 sebagai bagian dari peningkatan navigasi keyboard.</p><h2 id=\"quick\">Tombol apa untuk mengulangi trade?</h2><p>Tekan <strong>R</strong> untuk mengulangi resep terakhir yang dipilih di Recipe Book atau penawaran terakhir di layar trade Villager maupun Wandering Trader. Saat mengulangi resep, tahan <strong>Shift</strong> untuk memasukkan batch sebanyak mungkin sesuai bahan yang tersedia. Perilaku tambahan ini berlaku untuk resep; jangan menganggapnya berlaku untuk trade villager.</p><h2 id=\"what\">Apa fungsi Repeat Recipe/Trade?</h2><p>Pintasan ini mengingat resep atau penawaran terakhir yang dipilih sehingga kamu tidak perlu mencarinya lagi. Di Recipe Book, pintasan ini menempatkan resep yang sama ke grid crafting. Di layar trade, pintasan ini mengulangi penawaran terakhir yang dipilih.</p><p>Tombol ini tidak membuat item, menyediakan bahan yang kurang, atau mengisi ulang stok villager. Kamu tetap membutuhkan bahan, ruang inventaris, dan penawaran yang masih tersedia.</p><h2 id=\"trade\">Cara mengulangi trade villager dengan R</h2><ol><li>Berinteraksi dengan villager untuk membuka layar trade.</li><li>Pilih penawaran yang ingin digunakan.</li><li>Selesaikan trade dan ambil hasilnya.</li><li>Tekan <strong>R</strong> untuk mengulangi penawaran terakhir yang dipilih.</li><li>Ulangi selama penawaran masih tersedia.</li></ol><p>Tombol yang sama juga berfungsi di layar Wandering Trader. Tombol ini tidak mereset stok atau melewati batas trade normal.</p><h2 id=\"craft\">Cara mengulangi resep crafting</h2><ol><li>Buka inventaris atau Crafting Table.</li><li>Buka Recipe Book dan pilih resep.</li><li>Gunakan kontrol crafting biasa untuk mengambil hasilnya.</li><li>Tekan <strong>R</strong> untuk mengulangi resep terakhir yang dipilih.</li></ol><p>Resep harus dipilih melalui Recipe Book agar diingat oleh pintasan. Resep yang membutuhkan grid 3×3 memerlukan Crafting Table dan bahan yang sesuai.</p><h2 id=\"shift\">Cara kerja Shift saat mengulangi resep</h2><p>Saat mengulangi resep, tahan <strong>Shift</strong> untuk memasukkan batch sebanyak mungkin berdasarkan bahan yang tersedia. Ini berguna saat membuat banyak papan, tongkat, atau item lain yang sering dibuat.</p><p>Ini bukan crafting otomatis sepenuhnya. Kamu tetap harus mengambil hasil dan mengelola inventaris. Jika bahan atau ruang tidak cukup, batch berikutnya tidak dapat dibuat.</p><h2>Mengapa Space dan Enter berubah?</h2><p>Sebelum pembaruan navigasi keyboard, Space dan Enter digunakan untuk mengulangi resep terakhir. Mojang memindahkan tindakan tersebut ke tombol khusus Repeat Recipe/Trade, dengan R sebagai tombol bawaan. Kini Space dan Enter mengaktifkan elemen antarmuka yang sedang difokuskan.</p><h2 id=\"change\">Cara mengubah tombol ulangi</h2><ol><li>Buka <strong>Options</strong>.</li><li>Pilih <strong>Controls</strong>, lalu <strong>Key Binds</strong>.</li><li>Cari <strong>Repeat Recipe/Trade</strong>.</li><li>Pilih tombol saat ini dan tekan tombol baru yang diinginkan.</li><li>Selesaikan konflik tombol yang ditampilkan game.</li></ol><p>Pilih tombol yang mudah dijangkau dan tidak bertabrakan dengan aksi lain. Hindari menetapkan tombol mouse pada build pengujian yang terdampak; Mojang melacak masalah terkonfirmasi terkait pengaturan tersebut.</p><h2 id=\"trouble\">Mengapa tombol ulangi tidak berfungsi?</h2><ul><li>Pilih resep atau penawaran trade terlebih dahulu.</li><li>Pastikan semua bahan tersedia.</li><li>Gunakan Crafting Table untuk resep 3×3.</li><li>R tidak mengisi ulang penawaran yang habis atau terkunci.</li><li>Periksa pengaturan di Controls → Key Binds.</li><li>Uji tanpa mod yang mengubah inventaris, crafting, trade, atau input keyboard.</li></ul><h2 id=\"faq\">Pertanyaan umum</h2><h3>Tombol apa untuk mengulangi trade villager?</h3><p>Tombol bawaannya adalah R. Pilih penawaran, selesaikan trade, lalu tekan R untuk mengulanginya.</p><h3>Apakah berfungsi dengan Wandering Trader?</h3><p>Ya. Catatan Minecraft 26.4 Snapshot 9 menyebut layar Villager dan Wandering Trader.</p><h3>Apa fungsi Shift?</h3><p>Saat mengulangi resep, Shift memasukkan batch sebanyak mungkin sesuai bahan. Jangan menganggapnya berlaku untuk trade.</p><h3>Bisakah tombol R diubah?</h3><p>Bisa. Ubah Repeat Recipe/Trade di Options → Controls → Key Binds.</p><h3>Apakah fitur ini tersedia di Bedrock?</h3><p>Fitur dalam catatan yang dirujuk didokumentasikan untuk Java Edition. Jangan menganggap Bedrock memiliki pintasan yang sama.</p><h2 id=\"source\">Sumber resmi</h2><p>Baca <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">catatan Minecraft 26.4 Snapshot 9 dari Mojang</a>.</p><h2 id=\"final\">Kesimpulan</h2><p>Repeat Recipe/Trade memudahkan pengulangan crafting dan trade. Tekan R untuk mengulangi resep atau penawaran terakhir yang dipilih. Tahan Shift saat mengulangi resep untuk memasukkan batch sebanyak mungkin. Periksa versi game jika perilakunya berbeda.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "ja",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "Minecraft・アップデートガイド",
+    "title": "Minecraft 26.4の取引・レシピ繰り返しキー：Rの使い方",
+    "summary": "Minecraft Java 26.4のRepeat Recipe/Tradeキーで村人との取引やクラフトレシピを繰り返す方法を解説します。",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4の取引・レシピ繰り返しキー：Rの使い方",
+    "image_caption": "Minecraft 26.4の取引・レシピ繰り返しキー：Rの使い方",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "簡単な答え"
+      },
+      {
+        "id": "what",
+        "title": "キーの機能"
+      },
+      {
+        "id": "trade",
+        "title": "村人との取引"
+      },
+      {
+        "id": "craft",
+        "title": "クラフトレシピ"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "キーの変更"
+      },
+      {
+        "id": "trouble",
+        "title": "トラブル対処"
+      },
+      {
+        "id": "faq",
+        "title": "FAQ"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4では、最後に選択したレシピや取引を繰り返す専用キーが追加されました。設定名は<strong>Repeat Recipe/Trade</strong>で、初期設定は<strong>R</strong>です。Mojangは26.4 Snapshot 9の更新内容で、キーボード操作の改善の一部として説明しています。</p><h2 id=\"quick\">取引を繰り返すキーは？</h2><p>レシピブックで最後に選んだレシピ、または村人・行商人の取引画面で最後に選んだ取引内容を繰り返すには<strong>R</strong>を押します。レシピを繰り返すときに<strong>Shift</strong>を押し続けると、所持している材料で可能な最大数のクラフト分が配置されます。この追加動作はレシピ向けです。村人との取引にも適用されるとは限りません。</p><h2 id=\"what\">Repeat Recipe/Tradeキーの機能</h2><p>このキーは最後に選択したレシピまたは取引内容を記憶し、もう一度探さずに呼び出せます。レシピブックでは同じレシピをクラフトグリッドに配置し、取引画面では最後に選んだ取引内容を繰り返します。</p><p>アイテムを自動生成したり、不足した材料を補ったり、村人の取引在庫を補充したりする機能ではありません。必要な材料、インベントリの空き、利用可能な取引内容が必要です。</p><h2 id=\"trade\">Rキーで村人との取引を繰り返す方法</h2><ol><li>村人に話しかけて取引画面を開きます。</li><li>利用したい取引内容を選びます。</li><li>取引を完了して結果を受け取ります。</li><li><strong>R</strong>を押して最後に選んだ取引を繰り返します。</li><li>取引可能な間、必要に応じて繰り返します。</li></ol><p>同じキーは行商人の画面でも使えます。ただし在庫をリセットしたり、通常の取引制限を回避したりはできません。</p><h2 id=\"craft\">クラフトレシピを繰り返す方法</h2><ol><li>インベントリまたは作業台を開きます。</li><li>レシピブックを開いてレシピを選択します。</li><li>通常の操作で完成品を取り出します。</li><li><strong>R</strong>を押して最後に選択したレシピを繰り返します。</li></ol><p>キーに記憶させるには、レシピブックからレシピを選択する必要があります。3×3のグリッドが必要なレシピには作業台と必要な材料が必要です。</p><h2 id=\"shift\">レシピの繰り返し時にShiftを使う方法</h2><p>レシピを繰り返すときに<strong>Shift</strong>を押し続けると、材料の数に応じて可能な最大数のクラフト分が配置されます。板材や棒などをまとめて作るときに便利です。</p><p>完全な自動クラフトではありません。完成品の回収とインベントリ管理は必要です。材料や空きスペースが足りなければ次の分は作れません。</p><h2>SpaceとEnterの動作が変わった理由</h2><p>キーボード操作の改善前はSpaceとEnterで最後のレシピを繰り返していました。Mojangはこの操作を専用のRepeat Recipe/Tradeキー（初期設定R）に移しました。現在、SpaceとEnterはレシピブックの項目など、フォーカス中のUI要素を操作します。</p><h2 id=\"change\">繰り返しキーを変更する方法</h2><ol><li><strong>Options</strong>を開きます。</li><li><strong>Controls</strong>から<strong>Key Binds</strong>を開きます。</li><li><strong>Repeat Recipe/Trade</strong>を探します。</li><li>現在の割り当てを選び、使いたいキーを押します。</li><li>ゲームが表示するキー競合を解消します。</li></ol><p>押しやすく、ほかの操作と競合しないキーを選びましょう。影響を受けるテスト版ではマウスボタンへの割り当てを避けてください。Mojangはこの割り当てに関する確認済みの問題を追跡していました。</p><h2 id=\"trouble\">キーが動作しない場合</h2><ul><li>最初にレシピまたは取引内容を選択します。</li><li>必要な材料がそろっているか確認します。</li><li>3×3レシピには作業台を使います。</li><li>Rでは在庫切れやロックされた取引は補充されません。</li><li>Controls → Key Bindsで割り当てを確認します。</li><li>インベントリ、クラフト、取引、キーボード入力を変更するMODを一時的に無効にして試します。</li></ul><h2 id=\"faq\">よくある質問</h2><h3>村人との取引を繰り返すキーは？</h3><p>初期設定はRです。取引内容を選び、取引を完了してからRを押します。</p><h3>行商人でも使えますか？</h3><p>はい。Minecraft 26.4 Snapshot 9の説明では村人と行商人の取引画面が対象です。</p><h3>Shiftは何をしますか？</h3><p>レシピを繰り返す際、材料で可能な最大数のクラフト分を配置します。取引にも適用されるとは限りません。</p><h3>Rキーを変更できますか？</h3><p>できます。Options → Controls → Key BindsでRepeat Recipe/Tradeを変更します。</p><h3>Bedrock Editionにもありますか？</h3><p>引用した更新情報で説明されている機能はJava Edition向けです。Bedrockにも同じキー設定があるとは限りません。</p><h2 id=\"source\">公式情報</h2><p>Mojangの<a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9の更新内容</a>を確認してください。</p><h2 id=\"final\">まとめ</h2><p>Repeat Recipe/Tradeを使うとクラフトや取引を繰り返しやすくなります。最後に選んだレシピや取引にはRを押し、レシピを繰り返す際に可能な最大数を配置するにはShiftを押し続けます。動作が異なる場合はゲームのバージョンを確認してください。</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "ko",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "업데이트 가이드",
+    "title": "마인크래프트 26.4 거래 반복 키: R 사용 방법",
+    "summary": "마인크래프트 Java 26.4의 Repeat Recipe/Trade 키로 주민 거래와 제작 레시피를 반복하는 방법을 알아보세요.",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "마인크래프트 26.4 거래 반복 키: R 사용 방법",
+    "image_caption": "마인크래프트 26.4 거래 반복 키: R 사용 방법",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "简要回答"
+      },
+      {
+        "id": "what",
+        "title": "按键功能"
+      },
+      {
+        "id": "trade",
+        "title": "村民交易"
+      },
+      {
+        "id": "craft",
+        "title": "合成配方"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "更改按键"
+      },
+      {
+        "id": "trouble",
+        "title": "故障排查"
+      },
+      {
+        "id": "faq",
+        "title": "常见问题"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4에는 마지막으로 선택한 레시피나 거래 제안을 반복하는 전용 단축키가 추가되었습니다. 설정 이름은 <strong>Repeat Recipe/Trade</strong>이며 기본 키는 <strong>R</strong>입니다. Mojang은 26.4 Snapshot 9 변경 사항에서 키보드 탐색 개선 기능의 일부로 이를 설명합니다.</p><h2 id=\"quick\">거래를 반복하는 키는 무엇인가요?</h2><p>레시피 북에서 마지막으로 선택한 레시피 또는 주민이나 떠돌이 상인의 거래 화면에서 마지막으로 선택한 제안을 반복하려면 <strong>R</strong>을 누르세요. 레시피를 반복할 때 <strong>Shift</strong>를 누르고 있으면 보유한 재료로 가능한 최대 제작 묶음이 배치됩니다. 이 추가 동작은 레시피에 해당하며 주민 거래에도 적용된다고 가정하지 마세요.</p><h2 id=\"what\">Repeat Recipe/Trade 기능</h2><p>이 단축키는 마지막으로 선택한 레시피나 거래 제안을 기억하므로 다시 찾아볼 필요 없이 반복할 수 있습니다. 레시피 북에서는 같은 레시피를 제작 칸에 배치하고, 거래 화면에서는 마지막으로 선택한 제안을 반복합니다.</p><p>이 키는 아이템을 생성하거나 부족한 재료를 제공하거나 주민의 거래 재고를 보충하지 않습니다. 필요한 재료와 인벤토리 공간, 이용 가능한 거래 제안이 있어야 합니다.</p><h2 id=\"trade\">R 키로 주민 거래 반복하기</h2><ol><li>주민과 상호작용해 거래 화면을 엽니다.</li><li>사용할 거래 제안을 선택합니다.</li><li>거래를 완료하고 결과물을 받습니다.</li><li><strong>R</strong>을 눌러 마지막으로 선택한 제안을 반복합니다.</li><li>제안이 이용 가능한 동안 반복합니다.</li></ol><p>같은 키는 떠돌이 상인 화면에서도 작동합니다. 재고를 초기화하거나 일반 거래 제한을 우회하지는 않습니다.</p><h2 id=\"craft\">제작 레시피 반복하기</h2><ol><li>인벤토리 또는 작업대를 엽니다.</li><li>레시피 북을 열고 원하는 레시피를 선택합니다.</li><li>일반 제작 조작으로 결과물을 가져옵니다.</li><li><strong>R</strong>을 눌러 마지막으로 선택한 레시피를 반복합니다.</li></ol><p>단축키가 레시피를 기억하려면 레시피 북에서 해당 레시피를 선택해야 합니다. 3×3 제작 칸이 필요한 레시피에는 작업대와 재료가 필요합니다.</p><h2 id=\"shift\">레시피 반복 시 Shift 사용법</h2><p>레시피를 반복할 때 <strong>Shift</strong>를 누르고 있으면 현재 재료로 가능한 최대 제작 묶음이 배치됩니다. 판자나 막대기처럼 여러 개를 반복해서 만들 때 유용합니다.</p><p>완전 자동 제작 기능은 아닙니다. 결과물을 가져오고 인벤토리를 관리해야 합니다. 재료나 공간이 부족하면 다음 묶음을 만들 수 없습니다.</p><h2>Space와 Enter 키가 바뀐 이유</h2><p>키보드 탐색 개선 전에는 Space와 Enter가 마지막 레시피를 반복하는 데 사용되었습니다. Mojang은 이 동작을 기본값이 R인 전용 Repeat Recipe/Trade 키로 옮겼습니다. 이제 Space와 Enter는 레시피 북 항목 등 포커스된 인터페이스 요소를 활성화합니다.</p><h2 id=\"change\">반복 키 변경 방법</h2><ol><li><strong>Options</strong>를 엽니다.</li><li><strong>Controls</strong>에서 <strong>Key Binds</strong>를 선택합니다.</li><li><strong>Repeat Recipe/Trade</strong>를 찾습니다.</li><li>현재 키 설정을 선택하고 원하는 키를 누릅니다.</li><li>게임에서 표시하는 키 충돌을 해결합니다.</li></ol><p>다른 동작과 충돌하지 않고 누르기 쉬운 키를 선택하세요. 영향을 받는 테스트 빌드에서는 마우스 버튼 할당을 피하세요. Mojang은 해당 할당과 관련된 확인된 문제를 추적했습니다.</p><h2 id=\"trouble\">반복 키가 작동하지 않는 이유</h2><ul><li>먼저 레시피나 거래 제안을 선택하세요.</li><li>필요한 재료가 모두 있는지 확인하세요.</li><li>3×3 레시피에는 작업대를 사용하세요.</li><li>R은 소진되거나 잠긴 거래를 재충전하지 않습니다.</li><li>Controls → Key Binds에서 키 설정을 확인하세요.</li><li>인벤토리, 제작, 거래 또는 키보드 입력을 바꾸는 모드를 끄고 테스트하세요.</li></ul><h2 id=\"faq\">자주 묻는 질문</h2><h3>주민 거래를 반복하는 키는 무엇인가요?</h3><p>기본 키는 R입니다. 제안을 선택하고 거래를 완료한 다음 R을 누르세요.</p><h3>떠돌이 상인에게도 작동하나요?</h3><p>네. Minecraft 26.4 Snapshot 9 설명에는 주민과 떠돌이 상인 거래 화면이 모두 포함됩니다.</p><h3>Shift는 무엇을 하나요?</h3><p>레시피 반복 시 보유 재료로 가능한 최대 제작 묶음을 배치합니다. 거래에도 적용된다고 가정하지 마세요.</p><h3>R 키를 바꿀 수 있나요?</h3><p>네. Options → Controls → Key Binds에서 Repeat Recipe/Trade를 변경하세요.</p><h3>Bedrock Edition에서도 사용할 수 있나요?</h3><p>인용한 변경 사항은 Java Edition용으로 문서화되어 있습니다. Bedrock에도 같은 단축키가 있다고 단정하지 마세요.</p><h2 id=\"source\">공식 출처</h2><p>Mojang의 <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9 변경 사항</a>을 확인하세요.</p><h2 id=\"final\">마무리</h2><p>Repeat Recipe/Trade는 제작과 거래를 반복하기 쉽게 해 줍니다. 마지막으로 선택한 레시피나 제안을 반복하려면 R을 누르고, 레시피 반복 시 가능한 최대 묶음을 배치하려면 Shift를 누르세요. 동작이 다르면 게임 버전을 확인하세요.</p></div></div>",
+    "sources": []
+  },
+  {
+    "lang": "zh-CN",
+    "slug": "minecraft-26-4-repeat-trade-key",
+    "game": "minecraft",
+    "section": "news",
+    "game_name": "Minecraft",
+    "game_short": "M",
+    "category": "更新指南",
+    "title": "Minecraft 26.4 交易重复快捷键：如何使用 R 键",
+    "summary": "了解 Minecraft Java 26.4 中 Repeat Recipe/Trade 快捷键的用法，重复村民交易和合成配方。",
+    "author": "MathVoro Editorial Team",
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "/assets/minecraft-26-4-repeat-trade-hero.svg",
+    "image_alt": "Minecraft 26.4 交易重复快捷键：如何使用 R 键",
+    "image_caption": "Minecraft 26.4 交易重复快捷键：如何使用 R 键",
+    "featured": false,
+    "editors_pick": true,
+    "popular_rank": 3,
+    "toc": [
+      {
+        "id": "quick",
+        "title": "简要回答"
+      },
+      {
+        "id": "what",
+        "title": "按键功能"
+      },
+      {
+        "id": "trade",
+        "title": "村民交易"
+      },
+      {
+        "id": "craft",
+        "title": "合成配方"
+      },
+      {
+        "id": "shift",
+        "title": "Shift"
+      },
+      {
+        "id": "change",
+        "title": "更改按键"
+      },
+      {
+        "id": "trouble",
+        "title": "故障排查"
+      },
+      {
+        "id": "faq",
+        "title": "常见问题"
+      }
+    ],
+    "body_html": "<p>Minecraft Java Edition 26.4 新增了专用快捷键，可重复上一次选择的配方或交易选项。该设置名为 <strong>Repeat Recipe/Trade</strong>，默认按键为 <strong>R</strong>。Mojang 在 26.4 Snapshot 9 更新说明中将其列为键盘导航改进的一部分。</p><h2 id=\"quick\">重复交易使用哪个按键？</h2><p>按 <strong>R</strong> 可以重复配方书中上一次选择的配方，或村民、流浪商人交易界面中上一次选择的交易选项。重复配方时按住 <strong>Shift</strong>，可以根据现有材料放入尽可能多组配方。这个附加行为适用于配方；不要假设它也适用于村民交易。</p><h2 id=\"what\">Repeat Recipe/Trade 有什么作用？</h2><p>快捷键会记住你上一次选择的配方或交易选项，让你无需再次查找。在配方书中，它会将相同配方放入合成网格；在交易界面中，它会重复上一次选择的交易选项。</p><p>该按键不会凭空生成物品、补足缺少的材料，也不会刷新村民的交易库存。你仍然需要准备所需材料、留出背包空间，并确保交易选项仍然可用。</p><h2 id=\"trade\">如何使用 R 重复村民交易</h2><ol><li>与村民互动，打开交易界面。</li><li>选择你想使用的交易选项。</li><li>完成交易并领取物品。</li><li>按 <strong>R</strong> 重复上一次选择的交易选项。</li><li>只要该交易仍可用，就可以继续重复。</li></ol><p>同一个按键也适用于流浪商人界面，但它不会重置库存，也不会绕过正常的交易限制。</p><h2 id=\"craft\">如何重复合成配方</h2><ol><li>打开背包或工作台。</li><li>打开配方书并选择配方。</li><li>使用正常的合成操作领取结果。</li><li>按 <strong>R</strong> 重复上一次选择的配方。</li></ol><p>必须通过配方书选择配方，快捷键才能记住它。需要 3×3 网格的配方必须使用工作台，并准备好对应材料。</p><h2 id=\"shift\">重复配方时 Shift 的作用</h2><p>重复配方时按住 <strong>Shift</strong>，可以根据现有材料放入尽可能多组配方。批量制作木板、木棍或其他常用物品时会很方便。</p><p>这并不是完全自动化的合成过程。你仍然需要取走产物并管理背包。如果材料不足或没有空位，就无法继续放入下一组。</p><h2>为什么 Space 和 Enter 的功能改变了？</h2><p>键盘导航更新之前，Space 和 Enter 用于重复上一次配方。Mojang 将该操作移到了专用的 Repeat Recipe/Trade 按键，默认值为 R。现在 Space 和 Enter 用于激活界面中当前获得焦点的元素，包括配方书条目。</p><h2 id=\"change\">如何更改重复快捷键</h2><ol><li>打开 <strong>Options</strong>。</li><li>进入 <strong>Controls</strong>，再选择 <strong>Key Binds</strong>。</li><li>找到 <strong>Repeat Recipe/Trade</strong>。</li><li>选择当前按键绑定，然后按下你想使用的新按键。</li><li>解决游戏提示的按键冲突。</li></ol><p>请选择容易按到且不会与其他操作冲突的按键。在受影响的测试版本中，避免将其绑定到鼠标按键；Mojang 曾跟进过与此类绑定有关的已确认问题。</p><h2 id=\"trouble\">重复快捷键为什么不起作用？</h2><ul><li>先选择一个配方或交易选项。</li><li>确认背包中有全部所需材料。</li><li>需要 3×3 网格的配方请使用工作台。</li><li>R 不会补充已售罄或被锁定的交易。</li><li>检查 Controls → Key Binds 中的按键绑定。</li><li>暂时关闭会修改背包、合成、交易或键盘输入的模组后再测试。</li></ul><h2 id=\"faq\">常见问题</h2><h3>重复村民交易使用哪个按键？</h3><p>默认按键是 R。选择交易选项并完成交易后，按 R 即可重复上一次选择。</p><h3>流浪商人也能使用吗？</h3><p>可以。Minecraft 26.4 Snapshot 9 的说明提到了村民和流浪商人的交易界面。</p><h3>Shift 有什么作用？</h3><p>重复配方时，Shift 会根据现有材料放入尽可能多组配方。不要认为它也适用于交易。</p><h3>可以更改 R 键吗？</h3><p>可以。在 Options → Controls → Key Binds 中更改 Repeat Recipe/Trade。</p><h3>基岩版也有这个功能吗？</h3><p>引用的更新说明针对 Java Edition 记录了该功能。不要假设基岩版也有相同快捷键。</p><h2 id=\"source\">官方来源</h2><p>请查看 Mojang 的 <a href=\"https://www.minecraft.net/de-de/article/minecraft-26-4-snapshot-9\" rel=\"nofollow\">Minecraft 26.4 Snapshot 9 更新说明</a>。</p><h2 id=\"final\">总结</h2><p>Repeat Recipe/Trade 让重复合成和交易更加方便。按 R 重复上一次选择的配方或交易；重复配方时按住 Shift，可放入材料允许的最大组数。如果实际行为不同，请检查游戏的具体版本。</p></div></div>",
+    "sources": []
   }
 ]

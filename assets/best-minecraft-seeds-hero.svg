@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Minecraft mountain valley, cherry grove, and survival world seeds illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1526"/>
+      <stop offset="52%" stop-color="#13314a"/>
+      <stop offset="100%" stop-color="#1e4d4f"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="940" cy="145" r="78" fill="url(#sun)" opacity="0.92"/>
+  <circle cx="940" cy="145" r="126" fill="#fbbf24" opacity="0.16"/>
+  <!-- Voxel clouds -->
+  <g fill="#e2e8f0" opacity="0.14">
+    <rect x="110" y="95" width="170" height="28" rx="6"/>
+    <rect x="145" y="75" width="95" height="24" rx="6"/>
+    <rect x="520" y="120" width="210" height="26" rx="6"/>
+    <rect x="565" y="100" width="110" height="24" rx="6"/>
+  </g>
+  <!-- Stepped voxel mountain silhouettes -->
+  <path d="M0 440 L120 440 L120 370 L210 370 L210 290 L310 290 L310 220 L420 220 L420 275 L510 275 L510 355 L640 355 L640 260 L750 260 L750 185 L865 185 L865 250 L965 250 L965 340 L1090 340 L1090 395 L1200 395 L1200 675 L0 675 Z" fill="url(#mtn1)"/>
+  <!-- Snow caps -->
+  <path d="M310 220 L420 220 L420 250 L385 250 L385 268 L310 268 Z" fill="#f1f5f9" opacity="0.92"/>
+  <path d="M750 185 L865 185 L865 222 L820 222 L820 242 L750 242 Z" fill="#f1f5f9" opacity="0.92"/>
+  <!-- Emerald valley terrain -->
+  <path d="M0 485 L260 485 L260 515 L540 515 L540 470 L830 470 L830 505 L1200 505 L1200 675 L0 675 Z" fill="#0f2922"/>
+  <rect x="0" y="472" width="260" height="24" fill="url(#grass)"/>
+  <rect x="260" y="502" width="280" height="24" fill="url(#grass)"/>
+  <rect x="540" y="458" width="290" height="24" fill="url(#grass)"/>
+  <rect x="830" y="492" width="370" height="24" fill="url(#grass)"/>
+  <!-- Cherry blossom voxel trees -->
+  <g>
+    <rect x="148" y="388" width="22" height="84" fill="#4c1d24"/>
+    <rect x="96" y="328" width="126" height="66" rx="8" fill="#f472b6"/>
+    <rect x="116" y="304" width="86" height="32" rx="6" fill="#fbcfe8"/>
+    <rect x="650" y="374" width="20" height="84" fill="#4c1d24"/>
+    <rect x="604" y="320" width="112" height="58" rx="8" fill="#ec4899"/>
+    <rect x="622" y="298" width="76" height="28" rx="6" fill="#f9a8d4"/>
+  </g>
+  <!-- Village wooden house with glowing lantern -->
+  <g>
+    <rect x="890" y="408" width="118" height="84" fill="#78350f" stroke="#451a03" stroke-width="4"/>
+    <polygon points="874,412 949,356 1024,412" fill="#475569"/>
+    <rect x="912" y="432" width="28" height="28" fill="#fde047"/>
+    <rect x="958" y="438" width="28" height="54" fill="#451a03"/>
+  </g>
+  <!-- Glowing compass & seed coordinates emblem -->
+  <g transform="translate(390, 540)">
+    <rect x="0" y="0" width="420" height="74" rx="16" fill="#090d18" fill-opacity="0.88" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="44" cy="37" r="20" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+    <polygon points="44,21 50,37 44,53 38,37" fill="#4ade80"/>
+    <text x="82" y="32" fill="#86efac" font-family="system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="2">JAVA 26.4 · BEDROCK 26.70</text>
+    <text x="82" y="56" fill="#f8fafc" font-family="ui-monospace,monospace" font-size="22" font-weight="800">WORLD SEEDS ARCHIVE</text>
+  </g>
+</svg>
