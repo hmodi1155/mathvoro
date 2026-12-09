@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hex Dominion — Tactical Turn-Based Hex Strategy Game | MathVoro</title>
+  <meta name="description" content="Play Hex Dominion free online on MathVoro. Command the Azure Vanguard across tactical hex islands, capture Energy Spires, fortify chokepoints, and outmaneuver the Crimson AI across 10 campaigns and Skirmish.">
+  <link rel="canonical" href="https://mathvoro.com/games/hex-dominion/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0d1b1e">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:title" content="Hex Dominion — Tactical Turn-Based Hex Strategy Game | MathVoro">
+  <meta property="og:description" content="Lead the Azure Vanguard across 10 tactical hex campaigns and custom Skirmishes. Capture spires, fortify bastions, and seize the Crimson Citadel.">
+  <meta property="og:url" content="https://mathvoro.com/games/hex-dominion/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hex Dominion — Tactical Turn-Based Hex Strategy Game | MathVoro">
+  <meta name="twitter:description" content="Turn-based hex strategy with Energy Spires, Bastion fortifications, Overcharge Pulses, and 10 escalating campaigns.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://mathvoro.com/games/hex-dominion/#game","name":"Hex Dominion","url":"https://mathvoro.com/games/hex-dominion/","description":"A turn-based tactical hex strategy game where players command the Azure Vanguard against the Crimson Syndicate across 10 campaign archipelagos and Skirmish mode.","applicationCategory":"GameApplication","genre":["Strategy","Turn-based strategy"],"gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"BreadcrumbList","@id":"https://mathvoro.com/games/hex-dominion/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/en/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/en/#games"},{"@type":"ListItem","position":3,"name":"Hex Dominion","item":"https://mathvoro.com/games/hex-dominion/"}]}]}</script>
+</head>
+<body>
+  <div class="hd-backdrop" aria-hidden="true"></div>
+
+  <nav class="hd-topbar" aria-label="Primary">
+    <a class="hd-back-link" href="../../en/index.html#games">← Back to MathVoro</a>
+    <div class="hd-top-tools">
+      <button type="button" id="btn-campaigns" class="hd-brass-btn">Campaign <span id="hud-camp-pill">0/10</span></button>
+      <button type="button" id="btn-skirmish-setup" class="hd-brass-btn">Skirmish</button>
+      <button type="button" id="btn-howto" class="hd-brass-btn">Rules</button>
+      <button type="button" id="btn-mute" class="hd-brass-btn" aria-pressed="false" title="Toggle Sound (M)">Sound: On</button>
+    </div>
+  </nav>
+
+  <main class="hd-shell">
+    <header class="hd-header">
+      <div class="hd-brand">
+        <div class="hd-crest" aria-hidden="true">♛</div>
+        <div>
+          <p class="hd-eyebrow">STRATEGY &amp; PLANNING · 10 CAMPAIGNS</p>
+          <h1>Hex Dominion</h1>
+        </div>
+      </div>
+
+      <div class="hd-hud-strip" aria-label="Battlefield Telemetry">
+        <div class="hd-hud-card">
+          <span>TURN</span>
+          <strong id="hud-turn">1</strong>
+        </div>
+        <div class="hd-hud-card hd-card-ap">
+          <span>ACTIONS</span>
+          <strong id="hud-ap">3 / 3</strong>
+        </div>
+        <div class="hd-hud-card hd-card-power">
+          <span>POWER</span>
+          <strong id="hud-power">4</strong>
+        </div>
+        <div class="hd-hud-card hd-card-spires">
+          <span>SPIRES</span>
+          <strong id="hud-spires">1 / 3</strong>
+        </div>
+        <div class="hd-hud-card hd-card-best">
+          <span>SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="hd-warroom" aria-label="Tactical Hex Board">
+      <div class="hd-map-panel">
+        <div class="hd-map-bar">
+          <div>
+            <span class="hd-stage-tag" id="stage-tag">Campaign 1 · Azure Vanguard</span>
+            <h2 id="stage-title">First Crossing</h2>
+          </div>
+          <div class="hd-map-actions">
+            <button type="button" id="btn-undo" class="hd-mini-btn" title="Undo action this turn (Z)" disabled>Undo</button>
+            <button type="button" id="btn-pause" class="hd-mini-btn" title="Pause (P)">Pause</button>
+            <button type="button" id="btn-restart" class="hd-mini-btn" title="Restart Stage (R)">Restart</button>
+            <button type="button" id="btn-end-turn" class="hd-endturn-btn" title="End Turn (E)">End Turn →</button>
+          </div>
+        </div>
+
+        <div id="tutorial-banner" class="hd-tutorial-banner hidden" role="status">
+          <span class="hd-tut-tag">TACTICAL BRIEF</span>
+          <span id="tutorial-text">Select your Azure Citadel, then click an adjacent hex to advance!</span>
+        </div>
+
+        <div class="hd-svg-stage" id="svg-stage">
+          <svg id="hex-svg" class="hd-hex-svg" viewBox="0 0 640 440" role="application" aria-label="Hex Dominion tactical map"></svg>
+
+          <!-- Start Screen Overlay -->
+          <div id="overlay-start" class="hd-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+            <div class="hd-modal-card">
+              <img src="cover.svg" alt="Hex Dominion tactical hex strategy map with Azure Citadel, Emerald Spire, and Crimson Citadel" width="320" height="180" class="hd-cover-img">
+              <p class="hd-eyebrow">TURN-BASED HEX STRATEGY</p>
+              <h2 id="start-title">Command the Azure Vanguard</h2>
+              <p class="hd-modal-copy">Outmaneuver the Crimson Syndicate across ten tactical hex archipelagos. Capture Energy Spires for income, fortify Bastions on chokepoints, and seize the enemy Citadel.</p>
+              <div id="start-summary" class="hd-summary-pill">Campaigns Cleared: 0/10 · Best Score: 0</div>
+              <div class="hd-modal-actions">
+                <button type="button" id="btn-start-campaign" class="hd-primary-btn">Play Campaign</button>
+                <button type="button" id="btn-start-skirmish" class="hd-brass-solid-btn">Custom Skirmish</button>
+                <button type="button" id="btn-start-rules" class="hd-ghost-btn">Rules</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="hd-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <div class="hd-modal-card">
+              <p class="hd-eyebrow">COMMAND PAUSED</p>
+              <h2 id="pause-title">War Room Standby</h2>
+              <p class="hd-modal-copy">Study enemy garrisons, spire control, and terrain bonuses before resuming.</p>
+              <div class="hd-modal-actions">
+                <button type="button" id="btn-resume" class="hd-primary-btn">Resume Battle</button>
+                <button type="button" id="btn-pause-restart" class="hd-ghost-btn">Restart</button>
+                <button type="button" id="btn-pause-menu" class="hd-ghost-btn">Main Menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Victory / Defeat Overlay -->
+          <div id="overlay-result" class="hd-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+            <div class="hd-modal-card">
+              <p class="hd-eyebrow" id="result-eyebrow">VICTORY</p>
+              <h2 id="result-title">Dominion Secured!</h2>
+              <div id="result-stars" class="hd-stars">★★★</div>
+              <p class="hd-modal-copy" id="result-copy">You captured the Crimson Citadel and secured the archipelago.</p>
+              <div class="hd-result-stats">
+                <div><span>Turns</span><strong id="res-turns">0</strong></div>
+                <div><span>Tiles Held</span><strong id="res-tiles">0</strong></div>
+                <div><span>Score</span><strong id="res-score">0</strong></div>
+              </div>
+              <div class="hd-modal-actions">
+                <button type="button" id="btn-result-next" class="hd-primary-btn">Next Campaign →</button>
+                <button type="button" id="btn-result-replay" class="hd-ghost-btn">Replay</button>
+                <button type="button" id="btn-result-menu" class="hd-ghost-btn">Campaign Map</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hd-log-strip" id="battle-log" aria-live="polite">
+          Select an Azure tile with 2+ troops to advance, or use Reinforce / Fortify / Overcharge.
+        </div>
+      </div>
+
+      <!-- Tactical Sidebar -->
+      <aside class="hd-sidebar" aria-label="Command Actions and Tile Inspector">
+        <section class="hd-panel">
+          <h3>Command Orders</h3>
+          <div class="hd-command-grid">
+            <button type="button" id="cmd-move" class="hd-cmd-btn is-active" data-cmd="move">
+              <strong>Advance / Attack</strong>
+              <span>1 AP · Send (Troops − 1)</span>
+            </button>
+            <button type="button" id="cmd-reinforce" class="hd-cmd-btn" data-cmd="reinforce">
+              <strong>Reinforce (+3)</strong>
+              <span>1 AP · Costs 3 Power</span>
+            </button>
+            <button type="button" id="cmd-fortify" class="hd-cmd-btn" data-cmd="fortify">
+              <strong>Fortify Bastion</strong>
+              <span>1 AP · 4 Power (+2 Def)</span>
+            </button>
+            <button type="button" id="cmd-pulse" class="hd-cmd-btn" data-cmd="pulse">
+              <strong>Overcharge Pulse</strong>
+              <span id="pulse-meta">1 AP · +2 Adj (Ready)</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="hd-panel">
+          <h3>Tile Inspector</h3>
+          <div id="inspector-box" class="hd-inspector">
+            <p class="hd-insp-empty">Click any hex tile to inspect faction, terrain defense, and attack preview.</p>
+          </div>
+        </section>
+
+        <section class="hd-panel">
+          <h3>Win Conditions &amp; Terrain</h3>
+          <ul class="hd-legend-list">
+            <li><span class="dot d-cit"></span> <strong>Citadel:</strong> +3 Power/turn · +2 Def (Capture enemy Citadel to win!)</li>
+            <li><span class="dot d-spr"></span> <strong>Energy Spire:</strong> +2 Power/turn · +1 Def (Hold 70% of Spires+Citadels at turn start to win!)</li>
+            <li><span class="dot d-bas"></span> <strong>Bastion:</strong> +2 Def · Holds strategic bridges</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Campaign Select Modal -->
+    <div id="modal-campaigns" class="hd-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="camp-modal-title">
+      <div class="hd-dialog">
+        <div class="hd-dialog-head">
+          <h2 id="camp-modal-title">Campaign Archipelagos (10 Stages)</h2>
+          <button type="button" class="hd-close-btn" data-close-modal="modal-campaigns" aria-label="Close campaign list">×</button>
+        </div>
+        <div id="campaigns-grid" class="hd-campaigns-grid"></div>
+      </div>
+    </div>
+
+    <!-- Skirmish Setup Modal -->
+    <div id="modal-skirmish" class="hd-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="skirmish-modal-title">
+      <div class="hd-dialog hd-dialog-sm">
+        <div class="hd-dialog-head">
+          <h2 id="skirmish-modal-title">Custom Skirmish Setup</h2>
+          <button type="button" class="hd-close-btn" data-close-modal="modal-skirmish" aria-label="Close skirmish setup">×</button>
+        </div>
+        <div class="hd-skirmish-opts">
+          <label>
+            <span>Map Size</span>
+            <select id="skirmish-size">
+              <option value="small">Compact Island (22 Hexes)</option>
+              <option value="medium" selected>Archipelago (30 Hexes)</option>
+              <option value="large">Grand Front (38 Hexes)</option>
+            </select>
+          </label>
+          <label>
+            <span>Crimson AI Difficulty</span>
+            <select id="skirmish-diff">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <div class="hd-dialog-foot">
+          <button type="button" id="btn-launch-skirmish" class="hd-primary-btn">Launch Skirmish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div id="modal-rules" class="hd-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+      <div class="hd-dialog">
+        <div class="hd-dialog-head">
+          <h2 id="rules-modal-title">How to Play Hex Dominion</h2>
+          <button type="button" class="hd-close-btn" data-close-modal="modal-rules" aria-label="Close rules">×</button>
+        </div>
+        <div class="hd-rules-grid">
+          <div><strong>1. Actions &amp; Economy</strong><p>You receive <strong>3 Action Points (AP)</strong> per turn plus Power income from your Citadels (+3) and Energy Spires (+2).</p></div>
+          <div><strong>2. Advance &amp; Combat</strong><p>Select an Azure tile with 2+ troops and click an adjacent tile. You send <code>Troops − 1</code> against <code>Enemy + Terrain Defense</code>. If your attack exceeds their defense, you capture the hex!</p></div>
+          <div><strong>3. Reinforce, Fortify &amp; Pulse</strong><p>Spend Power to Reinforce frontline hexes (+3 troops), Fortify Plains into +2 Defense Bastions, or unleash Overcharge Pulse (+2 troops to a tile and all adjacent allies, 4-turn cooldown).</p></div>
+          <div><strong>4. Two Ways to Win</strong><p>Capture the Crimson Citadel immediately, OR control at least 70% of all Energy Spires &amp; Citadels on the map at the start of your turn.</p></div>
+        </div>
+        <div class="hd-dialog-foot">
+          <button type="button" class="hd-primary-btn" data-close-modal="modal-rules">Understood</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Article -->
+    <section class="hd-seo-content" aria-labelledby="seo-title">
+      <p class="hd-eyebrow">TURN-BASED TACTICAL STRATEGY</p>
+      <h2 id="seo-title">About Hex Dominion on MathVoro</h2>
+      <p><strong>Hex Dominion</strong> is an original turn-based tactical strategy game designed around economy control, terrain positioning, and decisive multi-front attacks. Every action point matters: expand too thinly and the Crimson Syndicate will slice through your flanks; over-invest in defense and you lose valuable Energy Spires.</p>
+
+      <h3>Strategic Depth &amp; Replay Value</h3>
+      <ul>
+        <li><strong>10 Handcrafted Campaigns:</strong> Battle across shrinking chasms, twin-spire bridges, obsidian fortresses, and three-front showdowns.</li>
+        <li><strong>Procedural Skirmish Generator:</strong> Generate fresh balanced hex islands with Easy, Normal, or Hard Crimson AI.</li>
+        <li><strong>Deterministic Combat Preview:</strong> Zero hidden RNG — hover or select targets to see exact combat math before committing troops.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="hd-faq">
+        <details open>
+          <summary>How is combat calculated in Hex Dominion?</summary>
+          <p>When advancing from a tile with S troops, S − 1 troops attack while 1 remains as garrison. Effective defense equals enemy troops plus terrain bonus (+1 for Spires, +2 for Bastions and Citadels). If attack power exceeds effective defense, you conquer the hex with the remaining surplus troops.</p>
+        </details>
+        <details>
+          <summary>Can I undo a mistake during my turn?</summary>
+          <p>Yes. Click Undo (or press Z) to revert any move, reinforcement, fortification, or Overcharge Pulse made during your current turn before ending your turn.</p>
+        </details>
+        <details>
+          <summary>Does Hex Dominion save my campaign stars?</summary>
+          <p>Yes. Unlocked campaigns, star ratings, and your best score are saved locally in your browser automatically.</p>
+        </details>
+      </div>
+
+      <p class="hd-related">
+        More strategy &amp; logic games on MathVoro:
+        <a href="../prism-circuit/">Prism Circuit</a> ·
+        <a href="../factor-surge/">Factor Surge</a> ·
+        <a href="../../en/games/number-merge.html">Number Merge</a> ·
+        <a href="../../en/games/logic-master.html">Logic Master</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -5269,6 +5269,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/factor-surge/" />
   </url>
   <url>
+    <loc>https://mathvoro.com/games/hex-dominion/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/hex-dominion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/hex-dominion/" />
+  </url>
+  <url>
     <loc>https://mathvoro.com/gaming/minecraft/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
