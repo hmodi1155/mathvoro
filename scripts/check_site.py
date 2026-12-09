@@ -19,8 +19,15 @@ try:
 except (OSError, json.JSONDecodeError):
     ARTICLE_RECORDS = []
 
+ENGLISH_ONLY_HREFLANGS = {"en", "x-default"}
+
 def expected_hreflangs_for_path(path):
-    parts = path.replace("\\", "/").strip("/").split("/")
+    norm = path.replace("\\", "/").strip("/")
+    parts = norm.split("/") if norm else []
+    if norm == "en/games/index.html":
+        return ENGLISH_ONLY_HREFLANGS
+    if len(parts) == 3 and parts[0] == "games" and parts[2] == "index.html":
+        return ENGLISH_ONLY_HREFLANGS
     if "gaming" in parts and "article" in parts:
         article_index = parts.index("article")
         if article_index + 1 < len(parts):
@@ -134,6 +141,8 @@ for rel in pages:
             data = json.loads(script.string or script.get_text())
             if not isinstance(data, dict) or ("@type" not in data and "@graph" not in data):
                 err(rel, "jsonld without @type/@graph")
+            if data.get("@context") != "https://schema.org":
+                err(rel, "jsonld missing or invalid @context")
             serialized = json.dumps(data, ensure_ascii=False)
             if "hmodi1155.github.io" in serialized or "mvpreview" in serialized:
                 err(rel, "legacy or preview origin in JSON-LD")

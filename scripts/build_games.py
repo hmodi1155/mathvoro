@@ -25,7 +25,10 @@ def esc(value): return html.escape(str(value),quote=True)
 
 def rel(from_file,to_file):
     from_dir=os.path.dirname(from_file) or '.'
-    return os.path.relpath(to_file,from_dir).replace(os.sep,'/')
+    r=os.path.relpath(to_file,from_dir).replace(os.sep,'/')
+    if r=='index.html': return './'
+    if r.endswith('/index.html'): return r[:-len('index.html')]
+    return r
 
 UI={
 'ar':{'catalog':'ألعاب MathVoro','back':'العودة إلى المنصة','score':'النقاط','best':'أفضل نتيجة','level':'المستوى','restart':'إعادة اللعب','sound':'الصوت','muted':'صامت','easy':'مبتدئ','medium':'متقدم','hard':'خبير','how':'طريقة اللعب','similar':'ألعاب مشابهة','time':'الوقت','newBest':'رقم قياسي جديد!','play':'ابدأ اللعب','difficulty':'الصعوبة','tile':'البلاطة','moves':'الحركات','goal':'الهدف','solveFast':'حل بسرعة','round':'الجولة','correct':'الصحيح','target':'الهدف','mergeScore':'نقاط الدمج','challenge':'التحدي','choose':'اختر العدد المفقود','solution':'الحل','matches':'المطابقات','attempts':'المحاولات','hiddenCard':'بطاقة مخفية','next':'التالي','win':'أحسنت!','timeUp':'انتهى الوقت!','newBest':'أفضل نتيجة جديدة!'},
@@ -122,6 +125,7 @@ def page(lang,slug):
     mobile=rel(out,'game-mobile.css')+f'?v={GAME_ASSET_VERSION}'
     engine=rel(out,'game-engine.js')+f'?v={GAME_ASSET_VERSION}'
     icon=rel(out,'assets/mv-mark.svg')
+    apple=rel(out,'assets/favicon-192.png')
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIRS[lang]}">
 <head>
@@ -136,7 +140,7 @@ def page(lang,slug):
 <meta property="og:locale" content="{OG_LOCALES[lang]}">{og_alts}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/og-mathvoro.png">
-<link rel="icon" href="{icon}" type="image/svg+xml"><link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{mobile}">
+<link rel="icon" href="{icon}" type="image/svg+xml"><link rel="apple-touch-icon" href="{apple}"><link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{mobile}">
 <script type="application/ld+json">{json.dumps(jsonld,ensure_ascii=False)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
 <script>

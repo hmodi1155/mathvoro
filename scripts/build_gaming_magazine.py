@@ -16,6 +16,7 @@ SITE = json.load(open(os.path.join(ROOT, "scripts", "content", "site.json"), enc
 BASE = SITE["base"].rstrip("/")
 LANGS = [item["code"] for item in SITE["languages"]]
 DIRS = {item["code"]: item.get("dir", "ltr") for item in SITE["languages"]}
+OG_LOCALES = {item["code"]: item["ogLocale"] for item in SITE["languages"]}
 PATHS = {"ar": "", "pt-BR": "pt"}
 
 CSS_VER = "5"
@@ -288,7 +289,7 @@ UI = {
         "about": "Über uns", "contact": "Kontakt", "privacy": "Datenschutz",
     },
     "pt-BR": {
-        "mag": "Revista Gaming", "brand_sub": "REVISTA GAMING",
+        "mag": "Revista de Games", "brand_sub": "REVISTA DE GAMES",
         "tag": "Guias editoriais, atualizações e cobertura prática de videogames",
         "intro": "Explore guias originais, explicações e notícias verificadas sobre os jogos mais populares.",
         "browser": "Jogos de navegador", "back": "Voltar à revista", "language": "Idioma",
@@ -544,7 +545,7 @@ def render_article_card(article, lang, searchable=False):
     )
     return (
         f'<a class="article-card{extra_cls}" href="{esc(href)}" style="--cat-color:{color}"{extra_attrs}>'
-        f'<div class="article-card-cover"><img src="{esc(cover)}" alt="{esc(article.get("image_alt", article["title"]))}" loading="lazy" width="640" height="360"></div>'
+        f'<div class="article-card-cover"><img src="{esc(cover)}" alt="{esc(article.get("image_alt", article["title"]))}" loading="lazy" decoding="async" width="640" height="360"></div>'
         f'<div class="article-card-body">'
         f'<span class="mag-cat-pill">{esc(article.get("game_name", cat_slug))} · {esc(article.get("category", "Guide"))}</span>'
         f'<h3>{esc(article["title"])}</h3>'
@@ -554,22 +555,32 @@ def render_article_card(article, lang, searchable=False):
     )
 
 
-def shared_head(title, description, canonical, alternates, robots, schema, og_type="website", og_image=None):
-    img = og_image or (BASE + "/assets/og-mathvoro.png")
-    if img.startswith("/"):
-        img = BASE + img
+def shared_head(title, description, canonical, alternates, robots, schema, lang="en", og_type="website", og_image=None, image_alt=None):
+    raw_img = og_image or (BASE + "/assets/og-mathvoro.png")
+    if raw_img.startswith("/"):
+        raw_img = BASE + raw_img
+    # Open Graph / Twitter require a raster image (PNG/JPG); fall back from SVG covers to og-mathvoro.png.
+    img = BASE + "/assets/og-mathvoro.png" if raw_img.lower().endswith(".svg") else raw_img
+    img_alt = image_alt or title
+    og_loc = OG_LOCALES.get(lang, "en_US")
+    robots_val = "index,follow,max-image-preview:large" if robots == "index,follow" else robots
     return (
         f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}">'
+        f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots_val}">'
         f'<link rel="canonical" href="{esc(canonical)}">{alternates}'
         f'<meta property="og:type" content="{esc(og_type)}"><meta property="og:site_name" content="MathVoro">'
+        f'<meta property="og:locale" content="{esc(og_loc)}">'
         f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">'
         f'<meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{esc(img)}">'
+        f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(img_alt)}">'
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
-        f'<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(img)}">'
+        f'<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(img)}"><meta name="twitter:image:alt" content="{esc(img_alt)}">'
         f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+        f'<link rel="apple-touch-icon" href="/assets/favicon-192.png">'
         f'<link rel="stylesheet" href="/gaming-magazine.css?v={CSS_VER}">'
         f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>'
+        f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{window.dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-RD1XVSEEF1");</script>'
     )
 
 
@@ -601,7 +612,7 @@ def site_header(lang, current_slug=None, article_game=None):
         f'<a class="{"is-active" if current_slug == "reviews" else ""}" href="/{page_path(lang, "reviews")}">{esc(cat_copy(lang, "reviews")[0])}</a>'
         f'</nav>'
         f'<div class="topbar-right">'
-        f'<a class="mag-portal-pill" href="/{lang_path(lang)}#games">{esc(t["browser"])} ↗</a>'
+        f'<a class="mag-portal-pill" href="/{"en/games/" if lang == "en" else lang_path(lang) + "#games"}">{esc(t["browser"])} ↗</a>'
         f'<details class="language-picker"><summary>{esc(lang)}</summary><div class="language-links" aria-label="{esc(t["language"])}">{lang_links}</div></details>'
         f'</div></div>'
         f'<nav class="mag-cat-strip" aria-label="{esc(t["cats_heading"])}"><div class="mag-cat-strip-inner">{cat_chips}</div></nav>'
@@ -620,7 +631,7 @@ def site_footer(lang):
         f'<div><a href="/{lang_path(lang)}"><b>MathVoro · {esc(t["mag"])}</b></a><p>{esc(t["intro"])}</p></div>'
         f'<div class="footer-col"><h3>{esc(t["footer_sections"])}</h3><nav>{cat_links}</nav></div>'
         f'<div class="footer-col"><h3>{esc(t["footer_info"])}</h3><nav>'
-        f'<a href="/{lang_path(lang)}#games">{esc(t["browser"])}</a>'
+        f'<a href="/{"en/games/" if lang == "en" else lang_path(lang) + "#games"}">{esc(t["browser"])}</a>'
         f'<a href="/{lang_path(lang)}about.html">{esc(t["about"])}</a>'
         f'<a href="/{lang_path(lang)}contact.html">{esc(t["contact"])}</a>'
         f'<a href="/{lang_path(lang)}privacy-policy.html">{esc(t["privacy"])}</a>'
@@ -643,14 +654,15 @@ def write_magazine_home(lang):
         f_href = "/" + article_path(lang, featured["slug"])
         f_mins = t["read_time"].format(m=reading_minutes(featured))
         hero_html = (
+            f'<section class="hub-hero" style="--cat-color:{f_color};margin-bottom:18px"><p class="eyebrow">MATHVORO</p><h1>{esc(t["mag"])}</h1><p>{esc(t["tag"])}</p></section>'
             f'<section class="mag-featured-hero" style="--cat-color:{f_color}">'
             f'<a class="mag-featured-media" href="{esc(f_href)}">'
-            f'<img src="{esc(article_cover(featured))}" alt="{esc(featured.get("image_alt", featured["title"]))}" width="800" height="450">'
+            f'<img src="{esc(article_cover(featured))}" alt="{esc(featured.get("image_alt", featured["title"]))}" width="800" height="450" decoding="async" fetchpriority="high">'
             f'<span class="mag-featured-tag">{esc(t["featured_badge"])}</span>'
             f'</a>'
             f'<div class="mag-featured-body">'
             f'<span class="mag-cat-pill">{esc(featured.get("game_name", ""))} · {esc(featured.get("category", ""))}</span>'
-            f'<h1>{esc(featured["title"])}</h1>'
+            f'<h2>{esc(featured["title"])}</h2>'
             f'<p class="mag-deck">{esc(featured["summary"])}</p>'
             f'<div class="mag-meta-line">'
             f'<span>{esc(featured["author"])}</span>'
@@ -736,10 +748,21 @@ def write_magazine_home(lang):
     canonical = page_url(lang)
     alternates = "".join(f'<link rel="alternate" hreflang="{code}" href="{page_url(code)}">' for code in LANGS)
     alternates += f'<link rel="alternate" hreflang="x-default" href="{page_url(SITE.get("xDefaultLang", "en"))}">'
+    home_items = [
+        {"@type": "ListItem", "position": idx, "name": a["title"], "url": BASE + "/" + article_path(lang, a["slug"])}
+        for idx, a in enumerate(published_sorted, 1)
+    ]
     schema = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "CollectionPage", "name": title, "description": description, "url": canonical, "inLanguage": lang},
+            {
+                "@type": "CollectionPage",
+                "name": title,
+                "description": description,
+                "url": canonical,
+                "inLanguage": lang,
+                "mainEntity": {"@type": "ItemList", "itemListElement": home_items},
+            },
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "MathVoro", "item": BASE + "/" + lang_path(lang)},
                 {"@type": "ListItem", "position": 2, "name": t["mag"], "item": canonical},
@@ -749,7 +772,7 @@ def write_magazine_home(lang):
 
     html_doc = (
         f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}">'
-        f'<head>{shared_head(title, description, canonical, alternates, "index,follow", schema)}</head>'
+        f'<head>{shared_head(title, description, canonical, alternates, "index,follow", schema, lang=lang)}</head>'
         f'<body>{site_header(lang)}<main>{hero_html}{search_panel}{latest_section}{picks_section}{cats_section}{quality_section}</main>{site_footer(lang)}</body></html>'
     )
     target = os.path.join(ROOT, page_path(lang), "index.html")
@@ -790,10 +813,17 @@ def write_category_hub(lang, slug):
         f'<section class="topics" style="--cat-color:{color}"><h2>{esc(t["topics"])}</h2><ol>{topics_li}</ol></section>'
     )
 
+    hub_items = [
+        {"@type": "ListItem", "position": idx, "name": a["title"], "url": BASE + "/" + article_path(lang, a["slug"])}
+        for idx, a in enumerate(published, 1)
+    ]
+    collection_node = {"@type": "CollectionPage", "name": title, "description": description, "url": canonical, "inLanguage": lang}
+    if hub_items:
+        collection_node["mainEntity"] = {"@type": "ItemList", "itemListElement": hub_items}
     schema = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "CollectionPage", "name": title, "description": description, "url": canonical, "inLanguage": lang},
+            collection_node,
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "MathVoro", "item": BASE + "/" + lang_path(lang)},
                 {"@type": "ListItem", "position": 2, "name": t["mag"], "item": page_url(lang)},
@@ -804,7 +834,7 @@ def write_category_hub(lang, slug):
 
     html_doc = (
         f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}">'
-        f'<head>{shared_head(title, description, canonical, alternates, robots, schema)}</head>'
+        f'<head>{shared_head(title, description, canonical, alternates, robots, schema, lang=lang)}</head>'
         f'<body>{site_header(lang, current_slug=slug)}<main>{content}</main>{site_footer(lang)}</body></html>'
     )
     target = os.path.join(ROOT, page_path(lang, slug), "index.html")
@@ -838,19 +868,26 @@ def write_article_page(article):
                 "headline": article["title"],
                 "description": article["summary"],
                 "url": canonical,
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
                 "image": cover_abs,
                 "datePublished": article["published"],
                 "dateModified": article.get("updated", article["published"]),
-                "author": {"@type": "Organization", "name": article["author"]},
-                "publisher": {"@type": "Organization", "name": "MathVoro", "url": BASE + "/"},
+                "author": {"@type": "Organization", "name": article["author"], "url": BASE + "/"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "MathVoro",
+                    "url": BASE + "/",
+                    "logo": {"@type": "ImageObject", "url": BASE + "/assets/favicon-192.png"},
+                },
                 "inLanguage": lang,
             },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": t["mag"], "item": page_url(lang)},
-                    {"@type": "ListItem", "position": 2, "name": article.get("game_name", game_slug), "item": page_url(lang, game_slug)},
-                    {"@type": "ListItem", "position": 3, "name": article["title"], "item": canonical},
+                    {"@type": "ListItem", "position": 1, "name": "MathVoro", "item": BASE + "/" + lang_path(lang)},
+                    {"@type": "ListItem", "position": 2, "name": t["mag"], "item": page_url(lang)},
+                    {"@type": "ListItem", "position": 3, "name": article.get("game_name", game_slug), "item": page_url(lang, game_slug)},
+                    {"@type": "ListItem", "position": 4, "name": article["title"], "item": canonical},
                 ],
             },
         ],
@@ -903,7 +940,7 @@ def write_article_page(article):
         f'<time datetime="{esc(article.get("updated", article["published"]))}">{esc(t["updated"])}: {esc(article.get("updated", article["published"]))}</time>'
         f'<span>{esc(read_lbl)}</span>'
         f'</div></header>'
-        f'<figure class="article-cover-figure"><img src="{esc(cover)}" alt="{esc(article.get("image_alt", article["title"]))}" width="1200" height="675">'
+        f'<figure class="article-cover-figure"><img src="{esc(cover)}" alt="{esc(article.get("image_alt", article["title"]))}" width="1200" height="675" decoding="async" fetchpriority="high">'
         f'<figcaption>{esc(article.get("image_caption", article["title"]))}</figcaption></figure>'
         f'<div class="article-layout">'
         f'<div class="article-main-column"><div class="article-body">{body_html}</div>{pager_html}{sources_html}{related_html}</div>'
@@ -913,7 +950,7 @@ def write_article_page(article):
 
     html_doc = (
         f'<!doctype html><html lang="{esc(lang)}" dir="{esc(DIRS.get(lang, "ltr"))}">'
-        f'<head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema, og_type="article", og_image=cover)}</head>'
+        f'<head>{shared_head(article["title"] + " | MathVoro", article["summary"], canonical, alternates, "index,follow", schema, lang=lang, og_type="article", og_image=cover, image_alt=article.get("image_alt", article["title"]))}</head>'
         f'<body><div id="magReadProgress" class="mag-read-progress" aria-hidden="true"></div>'
         f'{site_header(lang, current_slug=slug, article_game=game_slug)}<main>{article_html}</main>{site_footer(lang)}</body></html>'
     )

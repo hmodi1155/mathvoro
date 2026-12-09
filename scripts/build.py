@@ -425,6 +425,7 @@ def build_guide_page(lang, slug):
     CURRENT_SLUG.set(slug)
     jsonld = [
         {
+            "@context": "https://schema.org",
             "@type": "Article",
             "headline": page["h1"],
             "description": page["desc"],
@@ -442,6 +443,7 @@ def build_guide_page(lang, slug):
             "image": BASE + "/assets/og-mathvoro.png",
         },
         {
+            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": nav["home"],
@@ -454,6 +456,7 @@ def build_guide_page(lang, slug):
     ]
     if page.get("faq"):
         jsonld.append({
+            "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
                 {"@type": "Question", "name": f["q"],
@@ -522,15 +525,15 @@ def build_hub(lang):
         items.append({"@type": "ListItem", "position": i, "url": url_of(page_file("guide", lang, slug)),
                       "name": p["h1"]})
     jsonld = [
-        {"@type": "CollectionPage", "name": hub["h1"], "description": hub["desc"],
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": hub["h1"], "description": hub["desc"],
          "url": url, "inLanguage": lang, "mainEntity": {"@type": "ItemList", "itemListElement": items}},
-        {"@type": "BreadcrumbList", "itemListElement": [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": nav["home"], "item": url_of(page_file("home", lang))},
             {"@type": "ListItem", "position": 2, "name": nav["guides"], "item": url},
         ]},
     ]
     if hub.get("faq"):
-        jsonld.append({"@type": "FAQPage", "mainEntity": [
+        jsonld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
             for f in hub["faq"]]})
     head = build_head("guides", lang, hub["title"], hub["desc"], url, jsonld)
@@ -587,9 +590,9 @@ def build_legal(lang, kind):
     CURRENT_SLUG.set(None)
     page_type = {"about": "AboutPage", "contact": "ContactPage"}.get(kind, "WebPage")
     jsonld = [
-        {"@type": page_type, "name": meta["title"], "description": meta["desc"], "url": url,
+        {"@context": "https://schema.org", "@type": page_type, "name": meta["title"], "description": meta["desc"], "url": url,
          "inLanguage": lang, "isPartOf": {"@type": "WebSite", "name": "MathVoro", "url": BASE + "/"}},
-        {"@type": "BreadcrumbList", "itemListElement": [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": nav["home"], "item": url_of(page_file("home", lang))},
             {"@type": "ListItem", "position": 2, "name": meta["title"], "item": url},
         ]},
@@ -615,6 +618,7 @@ def build_legal(lang, kind):
     for script in soup.find_all("script", src=True):
         if "i18n.js" in script["src"]:
             script["src"] = href(out_file, "lang.js") + f"?v={LANGJS_VERSION}"
+            script["defer"] = ""
     out_path = os.path.join(ROOT, out_file)
     os.makedirs(os.path.dirname(out_path) or ROOT, exist_ok=True)
     open(out_path, "w", encoding="utf-8").write(str(soup))
@@ -631,8 +635,9 @@ def build_404():
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f'<title>{esc(nf["title"])}</title>',
         '<meta name="robots" content="noindex,follow">',
-        f'<link rel="icon" href="favicon.svg" type="image/svg+xml">',
-        f'<link rel="stylesheet" href="style.css?v={CSS_VERSION}">',
+        f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="/assets/favicon-192.png">',
+        f'<link rel="stylesheet" href="/style.css?v={CSS_VERSION}">',
     ]
     body = f"""<!doctype html>
 <html lang="en" dir="ltr">
@@ -640,7 +645,7 @@ def build_404():
 {''.join(head)}
 </head>
 <body class="guide-page" data-page="notfound">
-<header class="site-header"><a class="brand" href="/"><img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38"><span><b>MathVoro</b><small>DAILY MATH PUZZLE</small></span></a></header>
+<header class="site-header"><a class="brand" href="/"><img class="brand-mark" src="/assets/mv-mark.svg" alt="" width="38" height="38"><span><b>MathVoro</b><small>DAILY MATH PUZZLE</small></span></a></header>
 <main class="guide-main">
 <article class="guide-article">
 <p class="eyebrow">404</p>
