@@ -19,12 +19,12 @@ const map=D[key]; if(!map)return;
 function tr(s){
 const v=s.trim();if(map[v])return s.replace(v,map[v]);
 const nums=(re,prefix)=>{const m=v.match(re);return m?s.replace(v,prefix(m[1])):null;};
-let x=nums(/^Level (\\d+)$/,(n)=>((map["Starting Level"]||"Level")+" "+n));if(x!==null)return x;
-x=nums(/^LEVEL (\\d+)$/,(n)=>((key==="ar"?"المرحلة ":key==="ja"?"レベル ":key==="zh-cn"?"第":"LEVEL ")+n));if(x!==null)return x;
-x=nums(/^Question #(\\d+)$/,(n)=>(key==="ar"?"السؤال رقم "+n:key==="ja"?"問題 "+n:key==="zh-cn"?"第"+n+"题":"Question #"+n));if(x!==null)return x;
-x=nums(/^\\((\\d+) of 20 unlocked\\)$/,(n)=>key==="ar"?"("+n+" من 20 مفتوحة)":key==="ja"?"(20中"+n+"レベル解放)":key==="zh-cn"?"(已解锁"+n+"/20)":"("+n+" / 20 unlocked)");if(x!==null)return x;
-x=nums(/^(\\d+) of 6 unlocked$/,(n)=>key==="ar"?n+" من 6 مفتوحة":key==="ja"?"6件中"+n+"件解除":key==="zh-cn"?"已解锁"+n+"/6":n+" / 6 unlocked");if(x!==null)return x;
-if(/^\\d+ \\/ \\d+ pts to Level \\d+$/.test(v)){const m=v.match(/^(\\d+) \\/ (\\d+) pts to Level (\\d+)$/);return s.replace(v,key==="ar"?m[1]+" / "+m[2]+" نقطة لفتح المرحلة "+m[3]:key==="ja"?"レベル"+m[3]+"まで "+m[1]+" / "+m[2]+"点":key==="zh-cn"?"第"+m[3]+"关还差 "+m[1]+" / "+m[2]+"分":v);}
+let x=nums(/^Level (\d+)$/,(n)=>((map["Starting Level"]||"Level")+" "+n));if(x!==null)return x;
+x=nums(/^LEVEL (\d+)$/,(n)=>((key==="ar"?"المرحلة ":key==="ja"?"レベル ":key==="zh-cn"?"第":"LEVEL ")+n));if(x!==null)return x;
+x=nums(/^Question #(\d+)$/,(n)=>(key==="ar"?"السؤال رقم "+n:key==="ja"?"問題 "+n:key==="zh-cn"?"第"+n+"题":"Question #"+n));if(x!==null)return x;
+x=nums(/^\\((\d+) of 20 unlocked\\)$/,(n)=>key==="ar"?"("+n+" من 20 مفتوحة)":key==="ja"?"(20中"+n+"レベル解放)":key==="zh-cn"?"(已解锁"+n+"/20)":"("+n+" / 20 unlocked)");if(x!==null)return x;
+x=nums(/^(\d+) of 6 unlocked$/,(n)=>key==="ar"?n+" من 6 مفتوحة":key==="ja"?"6件中"+n+"件解除":key==="zh-cn"?"已解锁"+n+"/6":n+" / 6 unlocked");if(x!==null)return x;
+if(/^\d+ \\/ \d+ pts to Level \d+$/.test(v)){const m=v.match(/^(\d+) \\/ (\d+) pts to Level (\d+)$/);return s.replace(v,key==="ar"?m[1]+" / "+m[2]+" نقطة لفتح المرحلة "+m[3]:key==="ja"?"レベル"+m[3]+"まで "+m[1]+" / "+m[2]+"点":key==="zh-cn"?"第"+m[3]+"关还差 "+m[1]+" / "+m[2]+"分":v);}
 const mode=v.match(/^(Easy|Normal|Hard) • (Addition|Subtraction|Multiply|Division|Mixed)$/);if(mode)return s.replace(v,(map[mode[1]]||mode[1])+" • "+(map[mode[2]]||mode[2]));
 const status={Cleared:key==="ar"?"مكتملة":key==="es"?"Superado":key==="fr"?"Terminé":key==="de"?"Abgeschlossen":key==="pt-br"?"Concluído":key==="tr"?"Tamamlandı":key==="hi"?"पूरा":key==="id"?"Selesai":key==="ja"?"クリア":key==="ko"?"완료":key==="zh-cn"?"已通关":"Cleared",Unlocked:key==="ar"?"مفتوحة":key==="es"?"Desbloqueado":key==="fr"?"Débloqué":key==="de"?"Freigeschaltet":key==="pt-br"?"Desbloqueado":key==="tr"?"Açık":key==="hi"?"अनलॉक":key==="id"?"Terbuka":key==="ja"?"解放済み":key==="ko"?"잠금 해제":"已解锁",Locked:key==="ar"?"مقفلة":key==="es"?"Bloqueado":key==="fr"?"Verrouillé":key==="de"?"Gesperrt":key==="pt-br"?"Bloqueado":key==="tr"?"Kilitli":key==="hi"?"बंद":key==="id"?"Terkunci":key==="ja"?"ロック中":key==="ko"?"잠김":"已锁定",Start:key==="ar"?"ابدأ":key==="es"?"Inicio":key==="fr"?"Départ":key==="de"?"Start":key==="pt-br"?"Início":key==="tr"?"Başla":key==="hi"?"शुरू":key==="id"?"Mulai":key==="ja"?"開始":key==="ko"?"시작":"开始"};if(status[v])return s.replace(v,status[v]);
 return s;
