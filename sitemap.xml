@@ -5253,6 +5253,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/2048-adventure/" />
   </url>
   <url>
+    <loc>https://mathvoro.com/games/prism-circuit/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/prism-circuit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/prism-circuit/" />
+  </url>
+  <url>
     <loc>https://mathvoro.com/gaming/minecraft/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="pc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070913"/>
+      <stop offset="55%" stop-color="#0e1730"/>
+      <stop offset="100%" stop-color="#130f2b"/>
+    </linearGradient>
+    <radialGradient id="pc-glow-c" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pc-glow-m" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pc-prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#pc-bg)"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <path d="M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180"/>
+    <path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320"/>
+  </g>
+  <circle cx="80" cy="90" r="65" fill="url(#pc-glow-c)"/>
+  <circle cx="240" cy="90" r="65" fill="url(#pc-glow-m)"/>
+  <!-- Beams -->
+  <line x1="28" y1="90" x2="122" y2="90" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  <line x1="28" y1="90" x2="122" y2="90" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="122" y1="90" x2="160" y2="42" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>
+  <line x1="122" y1="90" x2="160" y2="42" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+  <line x1="160" y1="42" x2="220" y2="90" stroke="#a855f7" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <line x1="160" y1="42" x2="220" y2="90" stroke="#e9d5ff" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="122" y1="90" x2="220" y2="90" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>
+  <line x1="122" y1="90" x2="220" y2="90" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="220" y1="90" x2="284" y2="90" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  <line x1="220" y1="90" x2="284" y2="90" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Emitter -->
+  <rect x="18" y="76" width="24" height="28" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="30" cy="90" r="5" fill="#22d3ee"/>
+  <!-- Mirror / Splitter -->
+  <line x1="112" y1="102" x2="132" y2="78" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="160,26 174,42 160,58 146,42" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <!-- Central Prism -->
+  <polygon points="220,66 244,90 220,114 196,90" fill="url(#pc-prism)" fill-opacity="0.22" stroke="#f8fafc" stroke-width="2.2"/>
+  <polygon points="220,76 234,90 220,104 206,90" fill="#ffffff" fill-opacity="0.75"/>
+  <!-- Receptor -->
+  <circle cx="284" cy="90" r="16" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5"/>
+  <circle cx="284" cy="90" r="8" fill="#f8fafc"/>
+</svg>
