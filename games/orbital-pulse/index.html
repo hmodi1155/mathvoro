@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Pulse — 60fps Skill &amp; Reflex Arcade Game | MathVoro</title>
+  <meta name="description" content="Play Orbital Pulse free online on MathVoro. Shift across three concentric orbital rings, trigger precision Phase Flips through glowing harmonic barriers, collect resonance shards, and master 8 escalating Sectors plus Endless Orbit.">
+  <link rel="canonical" href="https://mathvoro.com/games/orbital-pulse/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#060d1f">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:title" content="Orbital Pulse — 60fps Skill &amp; Reflex Arcade Game | MathVoro">
+  <meta property="og:description" content="Thread rotating barrier arcs, dodge pulse sweeps, and score Perfect Phase dashes across 8 Sectors and Endless Orbit.">
+  <meta property="og:url" content="https://mathvoro.com/games/orbital-pulse/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orbital Pulse — 60fps Skill &amp; Reflex Arcade Game | MathVoro">
+  <meta name="twitter:description" content="Test your timing and precision in Orbital Pulse: concentric rings, Phase Flip dashes, close-call grazes, and 8 arcade sectors.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://mathvoro.com/games/orbital-pulse/#game","name":"Orbital Pulse","url":"https://mathvoro.com/games/orbital-pulse/","description":"A fast 60fps skill and reflex arcade game where players shift between three concentric orbits and trigger Phase Flips to pass through harmonic barriers across 8 Sectors and Endless Orbit.","applicationCategory":"GameApplication","genre":["Arcade","Action","Reflex"],"gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"BreadcrumbList","@id":"https://mathvoro.com/games/orbital-pulse/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/en/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/en/#games"},{"@type":"ListItem","position":3,"name":"Orbital Pulse","item":"https://mathvoro.com/games/orbital-pulse/"}]}]}</script>
+</head>
+<body>
+  <div class="op-grid-aura" aria-hidden="true"></div>
+
+  <nav class="op-topbar" aria-label="Primary">
+    <a class="op-back-link" href="../../en/index.html#games">← Back to MathVoro</a>
+    <div class="op-top-actions">
+      <button type="button" id="btn-sectors" class="op-chip-btn">Sectors <span id="hud-sectors-pill">0/8</span></button>
+      <button type="button" id="btn-howto" class="op-chip-btn">How to Play</button>
+      <button type="button" id="btn-mute" class="op-chip-btn" aria-pressed="false" title="Toggle Sound (M)">Sound: On</button>
+    </div>
+  </nav>
+
+  <main class="op-shell">
+    <header class="op-header">
+      <div>
+        <p class="op-eyebrow">SKILL &amp; REFLEX CHALLENGE · 60FPS ARCADE</p>
+        <h1>Orbital Pulse</h1>
+      </div>
+
+      <div class="op-hud-row" aria-label="Arcade Telemetry">
+        <div class="op-hud-pill">
+          <span>SECTOR</span>
+          <strong id="hud-sector">1 / 8</strong>
+        </div>
+        <div class="op-hud-pill">
+          <span>SHIELD</span>
+          <strong id="hud-shields">♦♦♦</strong>
+        </div>
+        <div class="op-hud-pill">
+          <span>COMBO</span>
+          <strong id="hud-combo">×1</strong>
+        </div>
+        <div class="op-hud-pill">
+          <span>SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="op-hud-pill op-pill-best">
+          <span>BEST</span>
+          <strong id="hud-best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="op-stage-wrap" aria-label="Orbital Arena">
+      <div class="op-bar-row">
+        <div class="op-sector-info">
+          <span id="sector-name" class="op-sector-name">Sector 1 · First Orbit</span>
+          <span id="sector-timer" class="op-sector-timer">30.0s remaining</span>
+        </div>
+        <div class="op-bar-btns">
+          <button type="button" id="btn-pause" class="op-mini-btn" title="Pause (P)">Pause</button>
+          <button type="button" id="btn-restart" class="op-mini-btn" title="Restart (R)">Restart</button>
+        </div>
+      </div>
+
+      <div class="op-progress-track">
+        <div id="sector-progress-fill" class="op-progress-fill"></div>
+      </div>
+
+      <div class="op-canvas-box" id="canvas-box">
+        <canvas id="orbital-canvas" class="op-canvas" width="560" height="560" role="img" aria-label="Orbital Pulse circular reflex arena"></canvas>
+
+        <!-- Start Screen Overlay -->
+        <div id="overlay-start" class="op-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+          <div class="op-modal-card">
+            <img src="cover.svg" alt="Orbital Pulse glowing concentric orbit rings and barrier arcs" width="320" height="180" class="op-cover-img">
+            <p class="op-eyebrow">PRECISION TIMING &amp; REFLEX</p>
+            <h2 id="start-title">Thread the Orbit</h2>
+            <p class="op-modal-copy">Shift between three concentric rings, reverse spin with a <strong>Phase Flip</strong> dash to pierce neon barriers, and chain Resonance Shards up to <strong>×8</strong> combo.</p>
+            <div id="start-summary" class="op-summary-line">Sectors Cleared: 0/8 · Endless Best: 0</div>
+            <div class="op-modal-actions">
+              <button type="button" id="btn-play-sectors" class="op-btn-lime">Play Sectors</button>
+              <button type="button" id="btn-play-endless" class="op-btn-sky">Endless Orbit</button>
+              <button type="button" id="btn-start-howto" class="op-btn-ghost">Controls</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="op-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="op-modal-card">
+            <p class="op-eyebrow">ORBIT SUSPENDED</p>
+            <h2 id="pause-title">Game Paused</h2>
+            <p class="op-modal-copy">Catch your breath. Your shields, combo, and orbital angle are held in stasis.</p>
+            <div class="op-modal-actions">
+              <button type="button" id="btn-resume" class="op-btn-lime">Resume</button>
+              <button type="button" id="btn-pause-restart" class="op-btn-ghost">Restart</button>
+              <button type="button" id="btn-pause-menu" class="op-btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Overlay -->
+        <div id="overlay-result" class="op-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="op-modal-card">
+            <p class="op-eyebrow" id="result-eyebrow">SECTOR CLEARED</p>
+            <h2 id="result-title">Harmonic Lock!</h2>
+            <div id="result-rank" class="op-rank-badge">RANK S · ★★★</div>
+            <p class="op-modal-copy" id="result-copy">Clean navigation across all orbital hazards.</p>
+            <div class="op-result-metrics">
+              <div><span>Score</span><strong id="res-score">0</strong></div>
+              <div><span>Shards</span><strong id="res-shards">0</strong></div>
+              <div><span>Perfect Phases</span><strong id="res-phases">0</strong></div>
+            </div>
+            <div class="op-modal-actions">
+              <button type="button" id="btn-result-next" class="op-btn-lime">Next Sector →</button>
+              <button type="button" id="btn-result-replay" class="op-btn-ghost">Replay</button>
+              <button type="button" id="btn-result-menu" class="op-btn-ghost">Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ergonomic Touch & Click Deck -->
+      <div class="op-controls-deck" aria-label="Orbit Controls">
+        <button type="button" id="ctrl-in" class="op-ctrl-pad">
+          <strong>INWARD</strong>
+          <span>↑ / W</span>
+        </button>
+        <button type="button" id="ctrl-phase" class="op-ctrl-pad op-ctrl-phase">
+          <strong id="phase-btn-label">PHASE FLIP</strong>
+          <span id="phase-cd-label">READY · SPACE</span>
+        </button>
+        <button type="button" id="ctrl-out" class="op-ctrl-pad">
+          <strong>OUTWARD</strong>
+          <span>↓ / S</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sectors Modal -->
+    <div id="modal-sectors" class="op-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sectors-modal-title">
+      <div class="op-dialog">
+        <div class="op-dialog-head">
+          <h2 id="sectors-modal-title">Select Orbital Sector (1–8)</h2>
+          <button type="button" class="op-close-btn" data-close-modal="modal-sectors" aria-label="Close sectors">×</button>
+        </div>
+        <div id="sectors-grid" class="op-sectors-grid"></div>
+      </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="modal-howto" class="op-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+      <div class="op-dialog">
+        <div class="op-dialog-head">
+          <h2 id="howto-modal-title">How to Play Orbital Pulse</h2>
+          <button type="button" class="op-close-btn" data-close-modal="modal-howto" aria-label="Close how to play">×</button>
+        </div>
+        <div class="op-howto-grid">
+          <div><strong>Shift Rings (↑ / ↓ or W / S)</strong><p>Move your Pulse Core cleanly between the Inner, Middle, and Outer orbital rings to dodge rotating coral Barrier Arcs and Drones.</p></div>
+          <div><strong>Phase Flip Dash (Space / ← / → / A / D)</strong><p>Reverses your orbital rotation AND grants a brief 0.26s Phase Dash! Phasing cleanly through a Barrier or Pulse Sweep awards <strong>PERFECT PHASE +250</strong>.</p></div>
+          <div><strong>Close Graze &amp; Shards</strong><p>Collect sky-blue Resonance Shards to boost your combo up to <strong>×8</strong>. Every 15 shards restores 1 lost Shield pip. Skimming near hazards without hitting awards <strong>GRAZE +120</strong>.</p></div>
+          <div><strong>Mobile Controls</strong><p>Use the large <strong>INWARD</strong>, <strong>PHASE FLIP</strong>, and <strong>OUTWARD</strong> thumb buttons below the arena, or swipe up/down directly on the orbit ring.</p></div>
+        </div>
+        <div class="op-dialog-foot">
+          <button type="button" class="op-btn-lime" data-close-modal="modal-howto">Ready to Orbit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Article -->
+    <section class="op-seo-content" aria-labelledby="seo-title">
+      <p class="op-eyebrow">PRECISION REFLEX ARCADE</p>
+      <h2 id="seo-title">About Orbital Pulse on MathVoro</h2>
+      <p><strong>Orbital Pulse</strong> is a crisp 60fps skill and reflex browser game built around radial timing, rhythm anticipation, and risk-reward precision. Instead of passive dodging, aggressive players can trigger a Phase Flip directly through approaching neon barriers to earn Perfect Phase bonuses and push their score multiplier to ×8.</p>
+
+      <h3>Sector Progression &amp; Endless Mode</h3>
+      <ul>
+        <li><strong>8 Escalating Sectors:</strong> Progress from single barrier arcs in Sector 1 (<em>First Orbit</em>) to counter-rotating drones and radial Pulse Sweeps in Sector 8 (<em>Hypernova Finale</em>).</li>
+        <li><strong>Endless Orbit:</strong> Test pure endurance as rotation velocity climbs continuously while chasing competitive high scores.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="op-faq">
+        <details open>
+          <summary>What does Phase Flip do in Orbital Pulse?</summary>
+          <p>Phase Flip instantly reverses your spin direction and activates a 0.26-second invulnerable dash. Passing through a barrier during that window triggers a Perfect Phase (+250 bonus points).</p>
+        </details>
+        <details>
+          <summary>Can I play Orbital Pulse on a smartphone or tablet?</summary>
+          <p>Yes. Orbital Pulse provides responsive thumb buttons (Inward, Phase Flip, Outward) as well as vertical swipe support on the arena without scrolling the page.</p>
+        </details>
+        <details>
+          <summary>How do I recover lost Shields?</summary>
+          <p>You start every run with 3 Shield pips. Every 15 Resonance Shards you collect restores 1 lost Shield pip up to your maximum of 3.</p>
+        </details>
+      </div>
+
+      <p class="op-related">
+        More skill &amp; puzzle games on MathVoro:
+        <a href="../factor-surge/">Factor Surge</a> ·
+        <a href="../prism-circuit/">Prism Circuit</a> ·
+        <a href="../hex-dominion/">Hex Dominion</a> ·
+        <a href="../../en/games/math-rush.html">Math Rush</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

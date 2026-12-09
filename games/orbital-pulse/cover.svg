@@ -1,0 +1,29 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="op-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060d1f"/>
+      <stop offset="60%" stop-color="#0a1636"/>
+      <stop offset="100%" stop-color="#050b18"/>
+    </linearGradient>
+    <radialGradient id="op-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#op-bg)"/>
+  <circle cx="160" cy="90" r="76" fill="url(#op-sun)"/>
+  <!-- Concentric Rings -->
+  <circle cx="160" cy="90" r="66" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+  <circle cx="160" cy="90" r="46" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="160" cy="90" r="26" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- Barrier Arcs -->
+  <path d="M98 66 A66 66 0 0 1 178 26" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+  <path d="M188 126 A46 46 0 0 1 118 112" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+  <!-- Core Star -->
+  <circle cx="160" cy="90" r="10" fill="#f8fafc"/>
+  <!-- Player Pulse Node + Trail -->
+  <path d="M206 90 A46 46 0 0 1 178 132" fill="none" stroke="#a3e635" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round"/>
+  <circle cx="206" cy="90" r="8" fill="#a3e635" stroke="#f8fafc" stroke-width="2"/>
+  <!-- Resonance Shard -->
+  <polygon points="160,18 166,24 160,30 154,24" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+</svg>
