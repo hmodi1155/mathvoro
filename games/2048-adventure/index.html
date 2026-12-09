@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Play 2048 Adventure free on MathVoro. Slide and merge number tiles, choose Easy, Normal or Hard, unlock milestones and beat your best score.">
+  <title>2048 Adventure — Free Number Puzzle Game | MathVoro</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='22' font-weight='900' fill='%233b1d06'%3E2048%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://mathvoro.com/games/2048-adventure/"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative ambient background glow -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Live toast notification region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="../../index.html#games" style="position:relative;z-index:2;display:block;width:min(960px,calc(100% - 40px));margin:12px auto 0;color:#cbd5e1;text-decoration:none;font-weight:700">← Back to MathVoro</a>\n  <main class="app-shell">
+    <!-- Primary Game Arena -->
+    <section class="game-column" aria-label="2048 Adventure Game">
+      <header class="game-header">
+        <div class="brand-block">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3L31 11.5V24.5L18 33L5 24.5V11.5L18 3Z" fill="url(#emblemGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+              <path d="M18 9L25 18L18 27L11 18L18 9Z" fill="rgba(255,255,255,0.9)"/>
+              <circle cx="18" cy="18" r="3" fill="#f59e0b"/>
+              <defs>
+                <linearGradient id="emblemGrad" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fde047"/>
+                  <stop offset="0.55" stop-color="#fb923c"/>
+                  <stop offset="1" stop-color="#ec4899"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>2048 <span class="brand-accent">Adventure</span></h1>
+            <p class="brand-tagline">Combine glowing relics to forge the 2048 crown</p>
+          </div>
+        </div>
+
+        <div class="score-panel" aria-label="Score summary">
+          <div class="score-card score-card-current">
+            <span class="score-label">SCORE</span>
+            <span id="score-value" class="score-value">0</span>
+            <div id="score-delta-layer" class="score-delta-layer" aria-hidden="true"></div>
+          </div>
+          <div class="score-card score-card-best">
+            <span id="best-label" class="score-label">BEST · NORMAL</span>
+            <span id="best-value" class="score-value">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Difficulty & Action Controls -->
+      <div class="controls-bar">
+        <div class="difficulty-tabs" role="tablist" aria-label="Difficulty mode">
+          <button type="button" class="diff-btn" role="tab" id="diff-easy" data-difficulty="easy" aria-selected="false">
+            <span class="diff-dot diff-dot-easy" aria-hidden="true"></span>
+            Easy
+          </button>
+          <button type="button" class="diff-btn active" role="tab" id="diff-normal" data-difficulty="normal" aria-selected="true">
+            <span class="diff-dot diff-dot-normal" aria-hidden="true"></span>
+            Normal
+          </button>
+          <button type="button" class="diff-btn" role="tab" id="diff-hard" data-difficulty="hard" aria-selected="false">
+            <span class="diff-dot diff-dot-hard" aria-hidden="true"></span>
+            Hard
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" id="btn-undo" class="action-btn btn-undo" title="Undo last move (Z)" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5"/>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+            </svg>
+            <span class="btn-text">Undo</span>
+            <span id="undo-badge" class="undo-badge" aria-label="Remaining undos">5</span>
+          </button>
+
+          <button type="button" id="btn-restart" class="action-btn btn-restart" title="Start a new game (R)">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span class="btn-text">Restart</span>
+          </button>
+
+          <button type="button" id="btn-mute" class="action-btn btn-mute" title="Toggle sound effects (M)" aria-pressed="false" aria-label="Mute sound effects">
+            <svg id="icon-sound-on" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="icon-sound-off" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <span id="mute-label" class="btn-text">Sound</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Info & Live Run Stats -->
+      <div class="mode-strip" aria-live="polite">
+        <span id="mode-description" class="mode-description">Normal · Classic 90/10 spawn · 5 Undos</span>
+        <div class="run-stats">
+          <span class="stat-pill">Moves <strong id="moves-value">0</strong></span>
+          <span class="stat-pill">Max <strong id="max-tile-value">2</strong></span>
+        </div>
+      </div>
+
+      <!-- 4x4 Interactive Game Board -->
+      <div class="board-wrapper">
+        <div id="game-board" class="board-stage" role="application" aria-label="4 by 4 2048 game board. Use arrow keys, WASD, or swipe to move tiles." tabindex="0">
+          <!-- Static 4x4 grid background slots -->
+          <div class="grid-cells" aria-hidden="true">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+
+          <!-- Animated Tile Layer -->
+          <div id="tile-layer" class="tile-layer" aria-live="off"></div>
+
+          <!-- Particle FX Layer -->
+          <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+          <!-- Victory / Game Over Overlay -->
+          <div id="board-overlay" class="board-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+            <div class="overlay-card">
+              <div id="overlay-badge" class="overlay-badge" aria-hidden="true">🏆</div>
+              <h2 id="overlay-title" class="overlay-title">Quest Complete!</h2>
+              <p id="overlay-message" class="overlay-message">You forged the legendary 2048 tile!</p>
+              <div class="overlay-stats">
+                <div class="overlay-stat">
+                  <span>Score</span>
+                  <strong id="overlay-score">0</strong>
+                </div>
+                <div class="overlay-stat">
+                  <span>Highest Tile</span>
+                  <strong id="overlay-highest">2048</strong>
+                </div>
+              </div>
+              <div class="overlay-actions">
+                <button type="button" id="btn-keep-playing" class="overlay-btn overlay-btn-primary hidden">Keep Playing</button>
+                <button type="button" id="btn-overlay-undo" class="overlay-btn overlay-btn-secondary hidden">Undo Last Move</button>
+                <button type="button" id="btn-overlay-restart" class="overlay-btn overlay-btn-accent">New Adventure</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mobile-hint">Swipe on the board or use Arrow Keys / WASD to slide tiles.</p>
+    </section>
+
+    <!-- Adventure Sidebar: Milestones & Guide -->
+    <aside class="adventure-sidebar" aria-label="Achievements and controls">
+      <section class="panel-card milestones-card" aria-labelledby="milestones-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="milestones-heading">Adventure Milestones</h2>
+            <p class="panel-subtitle">Saved automatically to your browser</p>
+          </div>
+          <span id="milestone-progress" class="progress-pill">0 / 6</span>
+        </div>
+
+        <div class="milestone-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="milestone-progressbar">
+          <div id="milestone-bar-fill" class="milestone-bar-fill"></div>
+        </div>
+
+        <div id="milestones-grid" class="milestones-grid">
+          <!-- Rendered by game.js -->
+        </div>
+      </section>
+
+      <section class="panel-card guide-card" aria-labelledby="guide-heading">
+        <div class="panel-header">
+          <h2 id="guide-heading">Controls &amp; Rules</h2>
+        </div>
+
+        <ul class="controls-list">
+          <li>
+            <span class="key-group">
+              <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+              <span class="key-sep">or</span>
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+            </span>
+            <span class="control-desc">Slide all tiles</span>
+          </li>
+          <li>
+            <span class="key-group"><span class="swipe-pill">Swipe</span></span>
+            <span class="control-desc">Touch &amp; drag on mobile</span>
+          </li>
+          <li>
+            <span class="key-group"><kbd>Z</kbd> <kbd>R</kbd> <kbd>M</kbd></span>
+            <span class="control-desc">Undo, Restart, Mute</span>
+          </li>
+        </ul>
+
+        <div class="rules-box">
+          <p><strong>How to Play:</strong> Slide tiles across the 4×4 board. Matching numbers fuse once per move into their double value. Reach <strong>2048</strong> to claim victory, and keep going to conquer <strong>4096</strong>!</p>
+          <div class="mode-legend">
+            <div><span class="legend-tag easy">Easy</span> 95% 2s · Unlimited Undos</div>
+            <div><span class="legend-tag normal">Normal</span> 90% 2s · 5 Undos</div>
+            <div><span class="legend-tag hard">Hard</span> 65% 2s · 3 Start Tiles · 2 Undos</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
