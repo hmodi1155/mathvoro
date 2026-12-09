@@ -1,40 +1,481 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>수학 질주 — 100개 스테이지 | MathVoro</title><meta name="description" content="시간 안에 최대한 많이 푸는 계산 레이스입니다. 순서대로 진행하는 100개 스테이지, 터치 조작과 기기 내 진행 저장 지원.">
-<link rel="canonical" href="https://mathvoro.com/ko/games/math-rush.html"><link rel="alternate" hreflang="ar" href="https://mathvoro.com/games/math-rush.html"><link rel="alternate" hreflang="en" href="https://mathvoro.com/en/games/math-rush.html"><link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/math-rush.html"><link rel="alternate" hreflang="fr" href="https://mathvoro.com/fr/games/math-rush.html"><link rel="alternate" hreflang="de" href="https://mathvoro.com/de/games/math-rush.html"><link rel="alternate" hreflang="pt-BR" href="https://mathvoro.com/pt/games/math-rush.html"><link rel="alternate" hreflang="tr" href="https://mathvoro.com/tr/games/math-rush.html"><link rel="alternate" hreflang="hi" href="https://mathvoro.com/hi/games/math-rush.html"><link rel="alternate" hreflang="id" href="https://mathvoro.com/id/games/math-rush.html"><link rel="alternate" hreflang="ja" href="https://mathvoro.com/ja/games/math-rush.html"><link rel="alternate" hreflang="ko" href="https://mathvoro.com/ko/games/math-rush.html"><link rel="alternate" hreflang="zh-CN" href="https://mathvoro.com/zh-CN/games/math-rush.html"><link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/games/math-rush.html">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MathVoro">
-<meta property="og:title" content="수학 질주 — 100개 스테이지 | MathVoro"><meta property="og:description" content="시간 안에 최대한 많이 푸는 계산 레이스입니다. 순서대로 진행하는 100개 스테이지, 터치 조작과 기기 내 진행 저장 지원.">
-<meta property="og:url" content="https://mathvoro.com/ko/games/math-rush.html"><meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="수학 질주 — MathVoro">
-<meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="수학 질주 — 100개 스테이지 | MathVoro">
-<meta name="twitter:description" content="시간 안에 최대한 많이 푸는 계산 레이스입니다. 순서대로 진행하는 100개 스테이지, 터치 조작과 기기 내 진행 저장 지원."><meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
-<link rel="icon" href="../../assets/mv-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../style.css?v=43"><link rel="stylesheet" href="../../game-mobile.css?v=3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "WebApplication"], "@id": "https://mathvoro.com/ko/games/math-rush.html#game", "name": "수학 질주", "url": "https://mathvoro.com/ko/games/math-rush.html", "description": "시간 안에 최대한 많이 푸는 계산 레이스입니다. 순서대로 진행하는 100개 스테이지, 터치 조작과 기기 내 진행 저장 지원.", "applicationCategory": "GameApplication", "gamePlatform": "Web browser", "genre": "빠른 계산", "operatingSystem": "Any device with a supported web browser", "inLanguage": "ko", "isAccessibleForFree": true, "image": "https://mathvoro.com/assets/og-mathvoro.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MathVoro", "url": "https://mathvoro.com/"}, "featureList": ["100개 스테이지", "터치 조작 지원", "기기에 진행 상황 저장"], "browserRequirements": "플레이하려면 JavaScript를 켜세요. 설명은 아래에서 읽을 수 있습니다."}, {"@type": "BreadcrumbList", "@id": "https://mathvoro.com/ko/games/math-rush.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MathVoro", "item": "https://mathvoro.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "MathVoro 게임", "item": "https://mathvoro.com/ko/#games"}, {"@type": "ListItem", "position": 3, "name": "수학 질주", "item": "https://mathvoro.com/ko/games/math-rush.html"}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-RD1XVSEEF1', { send_page_view: false });
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Rush – 무료 온라인 수학 게임 | MathVoro</title>
+  <meta name="description" content="Math Rush를 무료로 플레이하세요. 시간 안에 사칙연산 문제를 풀고 20개 레벨을 잠금 해제하며 콤보 보너스를 획득하세요.">
+  <link rel="stylesheet" href="../../assets/math-rush-arcade.css">
+
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mathvoro.com/ko/games/math-rush.html">
+  <link rel="alternate" hreflang="ar" href="https://mathvoro.com/games/math-rush.html">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/en/games/math-rush.html">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/math-rush.html">
+  <link rel="alternate" hreflang="fr" href="https://mathvoro.com/fr/games/math-rush.html">
+  <link rel="alternate" hreflang="de" href="https://mathvoro.com/de/games/math-rush.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://mathvoro.com/pt/games/math-rush.html">
+  <link rel="alternate" hreflang="tr" href="https://mathvoro.com/tr/games/math-rush.html">
+  <link rel="alternate" hreflang="hi" href="https://mathvoro.com/hi/games/math-rush.html">
+  <link rel="alternate" hreflang="id" href="https://mathvoro.com/id/games/math-rush.html">
+  <link rel="alternate" hreflang="ja" href="https://mathvoro.com/ja/games/math-rush.html">
+  <link rel="alternate" hreflang="ko" href="https://mathvoro.com/ko/games/math-rush.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mathvoro.com/zh-CN/games/math-rush.html">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/games/math-rush.html">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:title" content="Math Rush – 무료 온라인 수학 게임 | MathVoro">
+  <meta property="og:description" content="Math Rush를 무료로 플레이하세요. 시간 안에 사칙연산 문제를 풀고 20개 레벨을 잠금 해제하며 콤보 보너스를 획득하세요.">
+  <meta property="og:url" content="https://mathvoro.com/ko/games/math-rush.html">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Math Rush – 무료 온라인 수학 게임 | MathVoro">
+  <meta name="twitter:description" content="Math Rush를 무료로 플레이하세요. 시간 안에 사칙연산 문제를 풀고 20개 레벨을 잠금 해제하며 콤보 보너스를 획득하세요.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://mathvoro.com/ko/games/math-rush.html#game","name":"Math Rush","url":"https://mathvoro.com/ko/games/math-rush.html","description":"A free arcade math game with three difficulty modes, five arithmetic operation settings, 20 levels, timed questions, combo bonuses and achievements.","applicationCategory":"GameApplication","genre":["Educational","Math","Arcade"],"gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/ko/"},{"@type":"ListItem","position":2,"name":"Math Rush","item":"https://mathvoro.com/ko/games/math-rush.html"}]}]}</script>
 </head>
-<body class="game-page" data-game="math-rush">
-<a class="mv-skip-link" href="#gameConsole">게임으로 건너뛰기</a>
-<header class="game-site-header"><a class="game-brand" href="../index.html"><img src="../../assets/mv-mark.svg" alt="" width="38" height="38"><span><b>MathVoro</b><small>수학과 논리 게임</small></span></a><a class="game-back" href="../index.html#games">플랫폼으로 돌아가기</a></header>
-<main class="game-page-main">
-<nav class="game-breadcrumb" aria-label="탐색 경로"><a href="../index.html">MathVoro</a><span aria-hidden="true">/</span><a href="../index.html#games">MathVoro 게임</a><span aria-hidden="true">/</span><span aria-current="page">수학 질주</span></nav>
-<section class="game-page-hero" aria-labelledby="gameHeading"><div><p class="portal-kicker">빠른 계산</p><h1 id="gameHeading">수학 질주</h1><p class="game-lead">시간 안에 최대한 많이 푸는 계산 레이스입니다.</p><div class="game-hero-badges"><span>100개 스테이지</span><span>터치 조작 지원</span><span>기기에 진행 상황 저장</span></div></div><div class="game-hero-emblem icon-math-rush" aria-hidden="true"></div></section>
-<section class="game-console" id="gameConsole" aria-label="수학 질주" tabindex="-1">
-<div class="game-console-top"><div class="game-console-title"><span class="game-console-dot" aria-hidden="true"></span><strong>수학 질주</strong></div><div class="game-console-actions"><label for="difficulty">난이도<select id="difficulty"><option value="easy">초급</option><option value="medium">프로</option><option value="hard">마스터</option></select></label><button id="gameSound" class="game-action ghost" type="button" aria-pressed="true">사운드</button><button id="restartGame" class="game-action" type="button">다시 플레이</button></div></div>
-<div class="game-stats"><div><span>점수</span><strong id="gameScore">0</strong></div><div><span>최고 점수</span><strong id="gameBest">0</strong></div><div><span>스테이지</span><strong id="gameLevel">1 / 100</strong></div><div><span>시간</span><strong id="gameTimer">—</strong></div></div>
-<div id="gameStage" class="game-stage"><p>스테이지 준비 중…</p></div><p id="gameFeedback" class="game-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-<noscript><p>플레이하려면 JavaScript를 켜세요. 설명은 아래에서 읽을 수 있습니다.</p></noscript></section>
-<section class="game-info-grid"><article class="game-info-card" aria-labelledby="gameHow"><p class="portal-kicker">01 / 플레이 방법</p><h2 id="gameHow">플레이 방법</h2><p>각 계산의 정답을 터치하세요. 정확하게 계산하고 시간이 끝나기 전에 스테이지 목표를 달성하세요.</p><p>1부터 100까지 스테이지를 순서대로 완료하세요. 성공하면 다음으로 넘어가거나 연습을 위해 다시 할 수 있습니다. 난이도 선택으로 도전 수준을 바꿀 수 있습니다.</p><p class="game-storage-note">브라우저 저장소를 사용할 수 있으면 진행 상황이 기기에 저장됩니다. 브라우저 데이터를 지우거나 기기를 바꾸면 진행 상황이 이전되지 않습니다.</p></article><article class="game-info-card" aria-labelledby="gameSimilar"><p class="portal-kicker">02 / 다른 게임</p><h2 id="gameSimilar">다른 게임</h2><div class="game-similar-grid"><a class="game-similar-card" href="math-memory.html"><span class="game-mini-icon icon-math-memory" aria-hidden="true"></span><strong>수학 메모리</strong><small>기억력과 짝 맞추기 · 100개 스테이지</small></a><a class="game-similar-card" href="number-puzzle.html"><span class="game-mini-icon icon-number-puzzle" aria-hidden="true"></span><strong>숫자 퍼즐</strong><small>숫자 슬라이드 · 100개 스테이지</small></a><a class="game-similar-card" href="logic-master.html"><span class="game-mini-icon icon-logic-master" aria-hidden="true"></span><strong>논리 마스터</strong><small>패턴과 논리 · 100개 스테이지</small></a><a class="game-similar-card" href="number-merge.html"><span class="game-mini-icon icon-number-merge" aria-hidden="true"></span><strong>숫자 합치기</strong><small>합치기와 전략 · 100개 스테이지</small></a></div></article></section>
-</main>
-<footer class="game-footer"><span>© 2026 MathVoro</span><a href="../index.html#games">플랫폼으로 돌아가기</a></footer>
-<script>window.GAME_COPY={"catalog": "MathVoro 게임", "back": "플랫폼으로 돌아가기", "score": "점수", "best": "최고 점수", "level": "레벨", "restart": "다시 플레이", "sound": "사운드", "muted": "음소거", "easy": "초급", "medium": "프로", "hard": "마스터", "how": "플레이 방법", "similar": "다른 게임", "time": "시간", "newBest": "새로운 최고 기록!", "play": "시작하기", "difficulty": "난이도", "tile": "타일", "moves": "이동", "goal": "목표", "solveFast": "빠르게 풀기", "round": "라운드", "correct": "정답", "target": "목표", "mergeScore": "합치기 점수", "challenge": "도전", "choose": "빠진 숫자를 고르세요", "solution": "해답", "matches": "매칭", "attempts": "시도", "hiddenCard": "숨겨진 카드", "next": "다음", "win": "잘했어요!", "timeUp": "시간이 끝났습니다!", "game": "수학 질주", "stage": "스테이지", "completed": "완료한 스테이지", "nextStage": "다음 스테이지", "replayStage": "스테이지 다시 하기", "progressSaved": "진행 상황은 이 브라우저에 저장됩니다.", "stages100": "100개 스테이지", "touch": "터치 조작 지원"};</script><script src="../../game-engine.js?v=3" defer></script>
-</body></html>
+<body>
+  <!-- Subtle animated arcade background -->
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-symbols">
+      <span>+</span><span>&minus;</span><span>&times;</span><span>&divide;</span>
+      <span>=</span><span>%</span><span>+</span><span>&times;</span>
+      <span>&divide;</span><span>&minus;</span>
+    </div>
+  </div>
+
+  <!-- Live Achievement Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confetti Canvas for celebrations -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main App Shell -->
+  <a href="../../en/index.html" style="position:relative;z-index:5;display:block;width:min(1100px,calc(100% - 32px));margin:12px auto;color:#dbeafe;text-decoration:none;font-weight:800">← Back to MathVoro</a>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <button id="brand-home-btn" class="brand-logo" type="button" title="Return to Start Screen">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">MATH <span class="brand-accent">RUSH</span></span>
+      </button>
+
+      <div class="top-actions">
+        <button id="open-levels-btn" class="icon-pill-btn" type="button" aria-label="View 20 Levels">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19h16"></path>
+            <path d="M6 15l4-4 4 3 5-7"></path>
+          </svg>
+          <span class="btn-label">Levels</span>
+          <span id="top-level-pill" class="mini-badge">1/20</span>
+        </button>
+
+        <button id="open-achievements-btn" class="icon-pill-btn" type="button" aria-label="View Achievements">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span class="btn-label">Awards</span>
+          <span id="top-awards-pill" class="mini-badge">0/6</span>
+        </button>
+
+        <button id="mute-toggle-btn" class="icon-btn" type="button" aria-label="Toggle sound effects" aria-pressed="false" title="Toggle Sound (M)">
+          <svg id="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="stage">
+      <!-- ==================== START SCREEN ==================== -->
+      <section id="start-screen" class="screen active" aria-label="Start Menu">
+        <div class="hero-card panel-glass">
+          <div class="hero-header">
+            <span class="arcade-kicker">ARCADE BRAIN SPRINT</span>
+            <h1 class="hero-title">MATH <span class="title-glow">RUSH</span></h1>
+            <p class="hero-subtitle">Beat the clock, chain massive combos, and conquer all 20 levels.</p>
+          </div>
+
+          <!-- Best Scores per Difficulty -->
+          <div class="best-scores-strip" aria-label="Best scores by difficulty">
+            <div class="best-score-chip" data-diff-chip="easy">
+              <span class="chip-label">Easy Best</span>
+              <strong id="best-easy" class="chip-value">0</strong>
+            </div>
+            <div class="best-score-chip" data-diff-chip="normal">
+              <span class="chip-label">Normal Best</span>
+              <strong id="best-normal" class="chip-value">0</strong>
+            </div>
+            <div class="best-score-chip" data-diff-chip="hard">
+              <span class="chip-label">Hard Best</span>
+              <strong id="best-hard" class="chip-value">0</strong>
+            </div>
+          </div>
+
+          <!-- Mode Selector -->
+          <div class="setup-group">
+            <div class="setup-header">
+              <label class="setup-label">1. Select Difficulty</label>
+              <span id="difficulty-hint" class="setup-hint">Normal: 9s timer &bull; 15 base pts</span>
+            </div>
+            <div class="difficulty-grid" role="radiogroup" aria-label="Game Difficulty">
+              <button type="button" class="mode-card" data-difficulty="easy" role="radio" aria-checked="false">
+                <span class="mode-dot dot-easy"></span>
+                <span class="mode-name">Easy</span>
+                <span class="mode-meta">12s &bull; Chill</span>
+              </button>
+              <button type="button" class="mode-card selected" data-difficulty="normal" role="radio" aria-checked="true">
+                <span class="mode-dot dot-normal"></span>
+                <span class="mode-name">Normal</span>
+                <span class="mode-meta">9s &bull; Balanced</span>
+              </button>
+              <button type="button" class="mode-card" data-difficulty="hard" role="radio" aria-checked="false">
+                <span class="mode-dot dot-hard"></span>
+                <span class="mode-name">Hard</span>
+                <span class="mode-meta">6.5s &bull; Intense</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Operation Selector -->
+          <div class="setup-group">
+            <div class="setup-header">
+              <label class="setup-label">2. Select Operation</label>
+              <span id="operation-hint" class="setup-hint">All four operations randomized</span>
+            </div>
+            <div class="operation-grid" role="radiogroup" aria-label="Math Operation">
+              <button type="button" class="op-card" data-operation="addition" role="radio" aria-checked="false">
+                <span class="op-symbol">+</span>
+                <span class="op-name">Addition</span>
+              </button>
+              <button type="button" class="op-card" data-operation="subtraction" role="radio" aria-checked="false">
+                <span class="op-symbol">&minus;</span>
+                <span class="op-name">Subtraction</span>
+              </button>
+              <button type="button" class="op-card" data-operation="multiplication" role="radio" aria-checked="false">
+                <span class="op-symbol">&times;</span>
+                <span class="op-name">Multiply</span>
+              </button>
+              <button type="button" class="op-card" data-operation="division" role="radio" aria-checked="false">
+                <span class="op-symbol">&divide;</span>
+                <span class="op-name">Division</span>
+              </button>
+              <button type="button" class="op-card op-mixed selected" data-operation="mixed" role="radio" aria-checked="true">
+                <span class="op-symbol">&plusmn;&times;&divide;</span>
+                <span class="op-name">Mixed</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Starting Level Indicator -->
+          <div class="start-level-row">
+            <div class="start-level-info">
+              <span class="start-level-tag">Starting Level</span>
+              <strong id="selected-start-level-text">Level 1</strong>
+              <span id="unlocked-summary-text" class="muted-text">(1 of 20 unlocked)</span>
+            </div>
+            <button id="change-level-btn" class="text-action-btn" type="button">Choose Level</button>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="hero-cta-row">
+            <button id="start-game-btn" class="primary-arcade-btn" type="button">
+              <span>START RUSH</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <p class="keyboard-tip">Tip: Use keys <kbd>1</kbd>–<kbd>4</kbd> to answer fast, <kbd>P</kbd> to pause, <kbd>M</kbd> to mute.</p>
+        </div>
+      </section>
+
+      <!-- ==================== GAMEPLAY SCREEN ==================== -->
+      <section id="game-screen" class="screen" aria-label="Math Rush Gameplay">
+        <!-- Top Game HUD -->
+        <div class="hud-bar panel-glass">
+          <div class="hud-stats">
+            <div class="hud-metric">
+              <span class="hud-label">Score</span>
+              <strong id="hud-score" class="hud-value score-val">0</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">Best</span>
+              <strong id="hud-best" class="hud-value best-val">0</strong>
+            </div>
+            <div class="hud-metric combo-metric">
+              <span class="hud-label">Combo</span>
+              <div class="combo-readout">
+                <strong id="hud-combo" class="hud-value combo-val">0</strong>
+                <span id="hud-multiplier" class="multiplier-pill">1x</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <button id="pause-btn" class="hud-ctrl-btn" type="button" title="Pause Game (P)" aria-label="Pause Game">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <span>Pause</span>
+            </button>
+            <button id="restart-btn" class="hud-ctrl-btn" type="button" title="Restart Game" aria-label="Restart Game">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Restart</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Level Progress Strip -->
+        <div class="level-strip panel-glass">
+          <div class="level-strip-top">
+            <div class="level-badge-group">
+              <span id="hud-level-badge" class="level-pill">LEVEL 1</span>
+              <span id="hud-mode-badge" class="mode-pill">Normal &bull; Mixed</span>
+            </div>
+            <span id="hud-level-progress-text" class="level-progress-label">0 / 40 pts to Level 2</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="level-progress-track">
+            <div id="level-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Question Countdown Timer -->
+        <div class="timer-panel panel-glass" id="timer-panel">
+          <div class="timer-header">
+            <span class="timer-title">TIME LEFT</span>
+            <div class="timer-numbers">
+              <span id="time-penalty-pop" class="time-penalty-pop" aria-hidden="true"></span>
+              <strong id="timer-seconds" class="timer-seconds">9.0s</strong>
+            </div>
+          </div>
+          <div class="timer-bar-track">
+            <div id="timer-bar-fill" class="timer-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Question Arena -->
+        <div class="question-arena panel-glass" id="question-arena">
+          <div id="level-up-banner" class="level-up-banner" aria-live="polite">LEVEL UP!</div>
+          <div id="floating-feedback" class="floating-feedback" aria-live="polite"></div>
+
+          <div class="question-meta">
+            <span id="question-counter" class="q-pill">Question #1</span>
+            <span id="question-op-tag" class="q-op-pill">Mixed</span>
+          </div>
+
+          <div id="question-display" class="question-display" aria-live="polite">
+            12 + 8 = ?
+          </div>
+
+          <!-- 4 Multiple Choice Buttons -->
+          <div id="answers-grid" class="answers-grid" role="group" aria-label="Answer choices">
+            <button type="button" class="answer-btn" data-index="0">
+              <span class="answer-key">1</span>
+              <span class="answer-text">20</span>
+            </button>
+            <button type="button" class="answer-btn" data-index="1">
+              <span class="answer-key">2</span>
+              <span class="answer-text">18</span>
+            </button>
+            <button type="button" class="answer-btn" data-index="2">
+              <span class="answer-key">3</span>
+              <span class="answer-text">22</span>
+            </button>
+            <button type="button" class="answer-btn" data-index="3">
+              <span class="answer-key">4</span>
+              <span class="answer-text">24</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Live Run Stats -->
+        <div class="run-footer panel-glass">
+          <div class="mini-stat">
+            <span class="mini-stat-dot dot-correct"></span>
+            <span>Correct: <strong id="hud-correct">0</strong></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-dot dot-wrong"></span>
+            <span>Wrong: <strong id="hud-wrong">0</strong></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-dot dot-combo"></span>
+            <span>Max Combo: <strong id="hud-max-combo">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GAME OVER SCREEN ==================== -->
+      <section id="gameover-screen" class="screen" aria-label="Game Over Summary">
+        <div class="gameover-card panel-glass">
+          <div class="gameover-header">
+            <span id="gameover-reason" class="gameover-badge">TIME'S UP</span>
+            <h2 class="gameover-title">Run Complete!</h2>
+            <p id="gameover-subtitle" class="gameover-subtitle">Great hustle — ready to beat your record?</p>
+            <div id="new-best-banner" class="new-best-banner hidden">NEW BEST SCORE!</div>
+          </div>
+
+          <div class="gameover-stats-grid">
+            <div class="stat-box stat-highlight">
+              <span class="stat-box-label">Final Score</span>
+              <strong id="go-score" class="stat-box-val">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="go-best-label" class="stat-box-label">Best (Normal)</span>
+              <strong id="go-best" class="stat-box-val">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">Level Reached</span>
+              <strong id="go-level" class="stat-box-val">1</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">Highest Combo</span>
+              <strong id="go-max-combo" class="stat-box-val">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">Correct</span>
+              <strong id="go-correct" class="stat-box-val val-green">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">Wrong</span>
+              <strong id="go-wrong" class="stat-box-val val-red">0</strong>
+            </div>
+          </div>
+
+          <!-- Session Achievements Earned -->
+          <div id="go-awards-section" class="go-awards-section hidden">
+            <h3 class="go-awards-title">Achievements Unlocked This Run</h3>
+            <div id="go-awards-list" class="go-awards-list"></div>
+          </div>
+
+          <div class="gameover-actions">
+            <button id="play-again-btn" class="primary-arcade-btn" type="button">
+              <span>PLAY AGAIN</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+            </button>
+            <button id="back-to-menu-btn" class="secondary-arcade-btn" type="button">
+              Change Mode
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 3-SECOND COUNTDOWN OVERLAY ==================== -->
+  <div id="countdown-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Starting Countdown">
+    <div class="countdown-box">
+      <p class="countdown-kicker">GET READY</p>
+      <div id="countdown-number" class="countdown-number">3</div>
+      <p id="countdown-mode-line" class="countdown-mode-line">Normal &bull; Mixed &bull; Level 1</p>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE OVERLAY ==================== -->
+  <div id="pause-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card panel-glass pause-modal">
+      <div class="pause-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </div>
+      <h2 id="pause-title" class="modal-title">Game Paused</h2>
+      <p class="modal-desc">The timer is frozen. Catch your breath and jump back in!</p>
+      <div class="pause-actions">
+        <button id="resume-btn" class="primary-arcade-btn" type="button">RESUME</button>
+        <button id="pause-restart-btn" class="secondary-arcade-btn" type="button">Restart Run</button>
+        <button id="pause-menu-btn" class="ghost-btn" type="button">Exit to Start Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVELS MODAL (1-20) ==================== -->
+  <div id="levels-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levels-modal-title">
+    <div class="modal-card panel-glass wide-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="levels-modal-title" class="modal-title">20 Levels Progression</h2>
+          <p class="modal-desc">Unlock levels by reaching target scores. Click any unlocked level to start there.</p>
+        </div>
+        <button id="close-levels-btn" class="icon-btn close-x-btn" type="button" aria-label="Close Levels">&times;</button>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ACHIEVEMENTS MODAL ==================== -->
+  <div id="achievements-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="achievements-modal-title">
+    <div class="modal-card panel-glass wide-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="achievements-modal-title" class="modal-title">Achievements</h2>
+          <p id="achievements-summary" class="modal-desc">0 of 6 unlocked</p>
+        </div>
+        <button id="close-achievements-btn" class="icon-btn close-x-btn" type="button" aria-label="Close Achievements">&times;</button>
+      </div>
+      <div id="achievements-list" class="achievements-list"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/math-rush-i18n.js"></script>
+  <script src="../../assets/math-rush-i18n.js"></script>
+  <script src="../../assets/math-rush-arcade.js" defer></script>
+<section class="mathrush-seo" style="max-width:1000px;margin:32px auto;padding:28px;color:#e5e7eb;line-height:1.7"><h1>Math Rush – Free Online Math Game</h1><p>Math Rush is a fast-paced arithmetic game that challenges you to solve questions before the timer runs out. Choose a difficulty, practise different operations and build combos as you progress through 20 levels.</p><h2>How to Play Math Rush</h2><p>Choose Easy, Normal or Hard, then select addition, subtraction, multiplication, division or mixed questions. Pick the correct answer before time expires. Correct answers increase your score and combo; incorrect answers cost valuable time.</p><h2>Game Features</h2><ul><li>Three difficulty settings with changing timers and scoring.</li><li>Five arithmetic operation modes, including mixed practice.</li><li>Twenty levels with unlockable progression.</li><li>Combo multipliers, speed bonuses and six achievements.</li><li>Pause, restart, sound controls and locally saved progress.</li></ul><h2>Math Rush Tips</h2><p>Start with a comfortable difficulty, answer accurately before chasing speed, and use the pause feature between rounds. Practise one operation at a time before trying Mixed mode.</p><h2>Frequently Asked Questions</h2><h3>Is Math Rush free?</h3><p>Yes. Math Rush is free to play in a modern web browser.</p><h3>Can I play on a phone?</h3><p>Yes. The game layout adapts to mobile and desktop screens.</p><h3>Does Math Rush save progress?</h3><p>Game progress, achievements and settings are saved locally in your browser.</p></section>
+</body>
+</html>
