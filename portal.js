@@ -46,43 +46,6 @@
   const categorySections = Array.from(document.querySelectorAll('.mv-category-block[data-category]'));
   const gameItems = Array.from(document.querySelectorAll('.mv-category-block .mv-game-item[data-game-slug]'));
 
-  // On the homepage, show category menus first and reveal games only after selection.
-  if (document.body.dataset.page === 'home') {
-    categorySections.forEach((section) => {
-      const heading = section.querySelector('.mv-category-head');
-      const gameList = section.querySelector('.mv-game-grid-v2');
-      if (!heading || !gameList) return;
-      heading.setAttribute('role', 'button');
-      heading.setAttribute('tabindex', '0');
-      heading.setAttribute('aria-expanded', 'false');
-      gameList.hidden = true;
-
-      const toggleCategory = () => {
-        const willOpen = !section.classList.contains('is-expanded');
-        categorySections.forEach((other) => {
-          other.classList.remove('is-expanded');
-          const otherHeading = other.querySelector('.mv-category-head');
-          const otherList = other.querySelector('.mv-game-grid-v2');
-          if (otherHeading) otherHeading.setAttribute('aria-expanded', 'false');
-          if (otherList) otherList.hidden = true;
-        });
-        if (willOpen) {
-          section.classList.add('is-expanded');
-          heading.setAttribute('aria-expanded', 'true');
-          gameList.hidden = false;
-        }
-      };
-
-      heading.addEventListener('click', toggleCategory);
-      heading.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggleCategory();
-        }
-      });
-    });
-  }
-
   if (!gameItems.length) return;
 
   let activeCategory = 'all';
