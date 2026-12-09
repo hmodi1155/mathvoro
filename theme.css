@@ -209,3 +209,255 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 .mv-daily-zone h2{font-size:21px}
 .mv-daily-zone .mv-btn{margin-top:13px;width:100%}
 }
+
+
+/* ===== MathVoro v2 Theme Harmony (Light & Dark) ===== */
+.mv-portal.mv-portal-v2 {
+  width: min(1320px, calc(100% - 32px));
+  margin: 24px auto 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .mv-portal.mv-portal-v2 {
+    width: calc(100% - 24px);
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+html[data-theme="light"] body[data-page="home"] {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(139, 92, 246, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 92% 12%, rgba(6, 182, 212, 0.10), transparent 60%),
+    #f5f7fb;
+  color: #182235;
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom-color: #dce3f0;
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header .brand b,
+html[data-theme="light"] .mv-section-top h2,
+html[data-theme="light"] .mv-category-head h2,
+html[data-theme="light"] .mv-featured-card h3,
+html[data-theme="light"] .mv-game-card-v2 h3,
+html[data-theme="light"] .mv-daily-zone-v2 h2,
+html[data-theme="light"] .mv-editorial-card h3,
+html[data-theme="light"] .mv-empty-results h3 {
+  color: #141d30;
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header .brand small,
+html[data-theme="light"] .mv-section-eyebrow,
+html[data-theme="light"] .mv-editorial-link,
+html[data-theme="light"] .mv-view-all-btn {
+  color: #5b3cc4;
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header nav.mv-nav-main a {
+  color: #3f4e6b;
+}
+
+html[data-theme="light"] body[data-page="home"] .site-header nav.mv-nav-main a:hover {
+  color: #4c1d95;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+html[data-theme="light"] .mv-header-search input,
+html[data-theme="light"] .mv-search-field input,
+html[data-theme="light"] body[data-page="home"] .site-header .language-select,
+html[data-theme="light"] .mv-menu-toggle {
+  background: #ffffff;
+  border-color: #cfd8e8;
+  color: #182235;
+}
+
+html[data-theme="light"] .mv-mobile-drawer {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+html[data-theme="light"] .mv-mobile-drawer nav a {
+  background: #f5f7fc;
+  border-color: #e2e8f4;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .mv-hero-v2 {
+  border-color: #d6ddf0;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(139, 92, 246, 0.14), transparent 50%),
+    linear-gradient(145deg, #ffffff 0%, #f1f5fd 70%, #eef4ff 100%);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .mv-hero-badge {
+  background: rgba(91, 60, 196, 0.08);
+  border-color: rgba(91, 60, 196, 0.24);
+  color: #5b3cc4;
+}
+
+html[data-theme="light"] .mv-hero-v2 .mv-hero-title {
+  color: #111827;
+}
+
+html[data-theme="light"] .mv-hero-v2 .mv-hero-copy,
+html[data-theme="light"] .mv-section-desc,
+html[data-theme="light"] .mv-category-head p,
+html[data-theme="light"] .mv-featured-card p,
+html[data-theme="light"] .mv-game-card-v2 p.mv-card-description,
+html[data-theme="light"] .mv-daily-zone-v2 p:not(.mv-section-eyebrow),
+html[data-theme="light"] .mv-editorial-card p,
+html[data-theme="light"] .mv-discover-meta,
+html[data-theme="light"] .mv-empty-results p {
+  color: #4b5a75;
+}
+
+html[data-theme="light"] .mv-btn-v2.secondary {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .mv-btn-v2.secondary:hover {
+  border-color: #7c3aed;
+  color: #4c1d95;
+}
+
+html[data-theme="light"] .mv-hero-facts {
+  border-top-color: #dce3f0;
+}
+
+html[data-theme="light"] .mv-hero-facts li {
+  color: #52617d;
+}
+
+html[data-theme="light"] .mv-hero-facts strong {
+  color: #141d30;
+}
+
+html[data-theme="light"] .mv-hero-visual {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: #dce3f0;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .mv-hero-tile {
+  background: #ffffff;
+  border-color: #dde4f2;
+}
+
+html[data-theme="light"] .mv-hero-tile strong {
+  color: #141d30;
+}
+
+html[data-theme="light"] .mv-featured-card,
+html[data-theme="light"] .mv-game-card-v2,
+html[data-theme="light"] .mv-editorial-card {
+  background: #ffffff;
+  border-color: #dce3f0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .mv-card-play-btn {
+  background: #f1f5fd;
+  border-color: #d6dff0;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .mv-pill.is-math {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .mv-pill.is-other {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #92400e;
+}
+
+html[data-theme="light"] .mv-discover-bar {
+  background: #ffffff;
+  border-color: #dce3f0;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .mv-filter-btn {
+  background: #f5f7fc;
+  border-color: #d6dff0;
+  color: #334155;
+}
+
+html[data-theme="light"] .mv-filter-btn.is-active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .mv-category-block.cat-math {
+  background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 100%);
+  border-color: #ddd6fe;
+}
+
+html[data-theme="light"] .mv-category-block.cat-other {
+  background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
+  border-color: #fde68a;
+}
+
+html[data-theme="light"] .cat-math .mv-category-icon {
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .cat-other .mv-category-icon {
+  color: #92400e;
+}
+
+html[data-theme="light"] .cat-math .mv-category-badge {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .cat-other .mv-category-badge {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+html[data-theme="light"] .mv-game-card-v2-stages {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+html[data-theme="light"] .mv-daily-zone-v2 {
+  border-color: #c7d2fe;
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .mv-empty-results {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] body[data-page="home"] .guides-promo .guide-card {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+html[data-theme="light"] body[data-page="home"] footer.mv-footer-v2 {
+  background: #0f172a;
+  color: #cbd5e1;
+}

@@ -51,7 +51,7 @@
       apply();
     });
     const language = header.querySelector('.language-select, #languageSelect, select.lang-btn');
-    if (language && language.parentElement === header) language.insertAdjacentElement('afterend', button);
+    if (language && language.parentElement) language.insertAdjacentElement('afterend', button);
     else header.appendChild(button);
     apply();
   };
