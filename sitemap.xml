@@ -5677,6 +5677,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/guides/how-to-play-kakuro.html" />
   </url>
   <url>
+    <loc>https://mathvoro.com/games/2048-adventure/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/2048-adventure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/2048-adventure/" />
+  </url>
+  <url>
     <loc>https://mathvoro.com/gaming/minecraft/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -6131,13 +6139,5 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://mathvoro.com/ko/gaming/article/minecraft-house-ideas/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mathvoro.com/zh-CN/gaming/article/minecraft-house-ideas/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/en/gaming/article/minecraft-house-ideas/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/2048-adventure/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/2048-adventure/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/2048-adventure/" />
   </url>
 </urlset>
