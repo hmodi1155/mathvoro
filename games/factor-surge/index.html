@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factor Surge — Fast-Paced Number Speed Challenge | MathVoro</title>
+  <meta name="description" content="Play Factor Surge free online on MathVoro. Stabilize the plasma core through rapid target pairs, missing operators, prime filters, quick comparisons, and chain overdrive across 12 stages plus Endless Surge.">
+  <link rel="canonical" href="https://mathvoro.com/games/factor-surge/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#140c09">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:title" content="Factor Surge — Fast-Paced Number Speed Challenge | MathVoro">
+  <meta property="og:description" content="Rapid mental math meets reactor telemetry. Solve 5 distinct numerical challenge types under pressure across 12 stages or Endless Surge.">
+  <meta property="og:url" content="https://mathvoro.com/games/factor-surge/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Factor Surge — Fast-Paced Number Speed Challenge | MathVoro">
+  <meta name="twitter:description" content="Test your calculation speed and accuracy with Target Pairs, Equation Forge, Prime Locks, Quick Compare, and Chain Overdrive.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://mathvoro.com/games/factor-surge/#game","name":"Factor Surge","url":"https://mathvoro.com/games/factor-surge/","description":"A fast-paced numerical speed challenge where players stabilize an overloading plasma reactor across five rotating math mechanics, 12 campaign stages, and an Endless Surge mode.","applicationCategory":"GameApplication","genre":["Math","Speed","Arcade"],"gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"BreadcrumbList","@id":"https://mathvoro.com/games/factor-surge/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/en/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/en/#games"},{"@type":"ListItem", "position":3,"name":"Factor Surge","item":"https://mathvoro.com/games/factor-surge/"}]}]}</script>
+</head>
+<body>
+  <div class="fs-ambient" aria-hidden="true">
+    <div class="fs-glow fs-glow-amber"></div>
+    <div class="fs-glow fs-glow-coral"></div>
+  </div>
+
+  <nav class="fs-topbar" aria-label="Primary">
+    <a class="fs-back-link" href="../../en/index.html#games">← Back to MathVoro</a>
+    <div class="fs-top-actions">
+      <button type="button" id="btn-stages" class="fs-pill-btn">Stages <span id="hud-stages-pill">0/12</span></button>
+      <button type="button" id="btn-howto" class="fs-pill-btn">How to Play</button>
+      <button type="button" id="btn-mute" class="fs-pill-btn" aria-pressed="false" title="Toggle Sound (M)">Sound: On</button>
+    </div>
+  </nav>
+
+  <main class="fs-shell">
+    <header class="fs-header">
+      <div class="fs-brand">
+        <div class="fs-badge-icon" aria-hidden="true">⚡</div>
+        <div>
+          <p class="fs-eyebrow">NUMBER SPEED CHALLENGE · 5 MECHANICS</p>
+          <h1>Factor Surge</h1>
+        </div>
+      </div>
+
+      <div class="fs-telemetry-bar" aria-label="Live score telemetry">
+        <div class="fs-meter-box">
+          <span>SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="fs-meter-box">
+          <span>STREAK</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+        <div class="fs-meter-box">
+          <span>ACCURACY</span>
+          <strong id="hud-accuracy">100%</strong>
+        </div>
+        <div class="fs-meter-box fs-meter-best">
+          <span>BEST</span>
+          <strong id="hud-best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="fs-deck" aria-label="Reactor Console">
+      <!-- Left Reactor Core Ring & Controls -->
+      <aside class="fs-core-panel">
+        <div class="fs-core-ring-wrap">
+          <svg class="fs-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="fs-ring-track" cx="80" cy="80" r="66"/>
+            <circle id="ring-progress" class="fs-ring-fill" cx="80" cy="80" r="66"/>
+          </svg>
+          <div class="fs-core-readout">
+            <span class="fs-core-label" id="mode-tag">STAGE 1</span>
+            <strong id="timer-display">45.0s</strong>
+            <span class="fs-multiplier" id="mult-display">×1 COMBO</span>
+          </div>
+        </div>
+
+        <div class="fs-progress-meta">
+          <div class="fs-progress-head">
+            <span id="goal-label">Clears Needed</span>
+            <strong id="goal-count">0 / 8</strong>
+          </div>
+          <div class="fs-bar-track">
+            <div id="goal-bar-fill" class="fs-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="fs-core-actions">
+          <button type="button" id="btn-pause" class="fs-ctrl-btn" title="Pause (P)">Pause</button>
+          <button type="button" id="btn-restart" class="fs-ctrl-btn" title="Restart (R)">Restart</button>
+        </div>
+
+        <div class="fs-challenge-legend">
+          <p class="fs-legend-title">Active Challenge Modules</p>
+          <div id="active-modules" class="fs-module-chips"></div>
+        </div>
+      </aside>
+
+      <!-- Main Challenge Stage -->
+      <div class="fs-console-stage">
+        <div class="fs-console-head">
+          <span id="challenge-type-badge" class="fs-type-badge">TARGET PAIR</span>
+          <span id="feedback-pill" class="fs-feedback-pill" aria-live="polite">Ready</span>
+        </div>
+
+        <div id="challenge-mount" class="fs-challenge-mount">
+          <!-- Dynamically populated by game.js -->
+        </div>
+
+        <!-- Start Screen Overlay -->
+        <div id="overlay-start" class="fs-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+          <div class="fs-modal-card">
+            <img src="cover.svg" alt="Factor Surge reactor telemetry artwork with numbers and prime node" width="320" height="180" class="fs-cover-img">
+            <p class="fs-eyebrow">HIGH-VOLTAGE ARITHMETIC</p>
+            <h2 id="start-title">Stabilize the Reactor</h2>
+            <p class="fs-modal-copy">Chain rapid calculations across five distinct number challenges: Target Pairs, Equation Forge, Prime &amp; Factor Locks, Quick Compare, and Chain Overdrive.</p>
+            <div id="start-record-line" class="fs-record-line">Campaign: 0/12 cleared · Endless Best: 0</div>
+            <div class="fs-modal-actions">
+              <button type="button" id="btn-play-campaign" class="fs-btn-primary">Play Campaign</button>
+              <button type="button" id="btn-play-endless" class="fs-btn-coral">Endless Surge</button>
+              <button type="button" id="btn-start-howto" class="fs-btn-ghost">How to Play</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="fs-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="fs-modal-card">
+            <p class="fs-eyebrow">REACTOR STANDBY</p>
+            <h2 id="pause-title">Session Paused</h2>
+            <p class="fs-modal-copy">Stability timer is frozen. Resume whenever you are ready to keep your streak alive.</p>
+            <div class="fs-modal-actions">
+              <button type="button" id="btn-resume" class="fs-btn-primary">Resume</button>
+              <button type="button" id="btn-pause-restart" class="fs-btn-ghost">Restart</button>
+              <button type="button" id="btn-pause-menu" class="fs-btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- End / Result Overlay -->
+        <div id="overlay-result" class="fs-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="fs-modal-card">
+            <p class="fs-eyebrow" id="result-eyebrow">STAGE COMPLETE</p>
+            <h2 id="result-title">Reactor Stabilized!</h2>
+            <div id="result-stars" class="fs-result-stars">★★★</div>
+            <p class="fs-modal-copy" id="result-copy">Core harmonics locked within safe limits.</p>
+            <div class="fs-result-grid">
+              <div><span>Score</span><strong id="res-score">0</strong></div>
+              <div><span>Accuracy</span><strong id="res-acc">100%</strong></div>
+              <div><span>Max Streak</span><strong id="res-streak">0</strong></div>
+              <div><span>Avg Speed</span><strong id="res-speed">0.0s</strong></div>
+            </div>
+            <div class="fs-modal-actions">
+              <button type="button" id="btn-result-primary" class="fs-btn-primary">Next Stage →</button>
+              <button type="button" id="btn-result-replay" class="fs-btn-ghost">Replay</button>
+              <button type="button" id="btn-result-menu" class="fs-btn-ghost">Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Select Modal -->
+    <div id="modal-stages" class="fs-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stages-modal-title">
+      <div class="fs-dialog">
+        <div class="fs-dialog-head">
+          <h2 id="stages-modal-title">Reactor Stages (12 Campaign + Endless)</h2>
+          <button type="button" class="fs-close-btn" data-close-modal="modal-stages" aria-label="Close stages">×</button>
+        </div>
+        <div id="stages-grid" class="fs-stages-grid"></div>
+      </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="modal-howto" class="fs-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+      <div class="fs-dialog">
+        <div class="fs-dialog-head">
+          <h2 id="howto-modal-title">How to Play Factor Surge</h2>
+          <button type="button" class="fs-close-btn" data-close-modal="modal-howto" aria-label="Close how to play">×</button>
+        </div>
+        <div class="fs-howto-list">
+          <div><strong>1. Target Pair</strong><p>Given a target Sum or Product, tap any two numbers on the 3×3 grid that combine to match it.</p></div>
+          <div><strong>2. Equation Forge</strong><p>Complete the equation by picking the missing operator (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) or missing operand.</p></div>
+          <div><strong>3. Prime &amp; Factor Lock</strong><p>Tap the single Prime number or exact Factor among four candidate energy nodes.</p></div>
+          <div><strong>4. Quick Compare</strong><p>Evaluate both expressions mentally and choose <code>LEFT &gt;</code>, <code>EQUAL =</code>, or <code>&lt; RIGHT</code>.</p></div>
+          <div><strong>5. Chain Overdrive</strong><p>Follow the 3-step calculation sequence from left to right and select the final output for bonus Surge points!</p></div>
+          <div><strong>Controls &amp; Scoring</strong><p>Use keys <code>1</code>–<code>9</code> to tap options quickly, <code>P</code> to pause, <code>R</code> to restart, and <code>M</code> to mute. Streaks boost your multiplier up to <code>×5</code>!</p></div>
+        </div>
+        <div class="fs-dialog-foot">
+          <button type="button" class="fs-btn-primary" data-close-modal="modal-howto">Start Solving</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Article -->
+    <section class="fs-seo-content" aria-labelledby="seo-title">
+      <p class="fs-eyebrow">MENTAL MATH TELEMETRY</p>
+      <h2 id="seo-title">About Factor Surge on MathVoro</h2>
+      <p><strong>Factor Surge</strong> transforms mental arithmetic into a fast-paced reactor stabilization challenge. Instead of repeating one static drill, every round rotates through five distinct mathematical skills: pair decomposition, algebraic operator deduction, prime and divisor recognition, rapid inequality comparison, and multi-step sequential chains.</p>
+
+      <h3>Campaign Stages vs. Endless Surge</h3>
+      <ul>
+        <li><strong>12 Campaign Stages:</strong> Progress from warm-up addition pairs in Stage 1 to high-speed multi-digit factors, chains, and mixed overdrive in Stage 12.</li>
+        <li><strong>Endless Surge:</strong> Race against a decaying stability ring where fast correct answers add precious seconds and build up to a ×5 Surge Multiplier.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="fs-faq">
+        <details open>
+          <summary>How is my score calculated in Factor Surge?</summary>
+          <p>Each solved challenge awards base points scaled by your active streak multiplier (up to ×5) plus a speed bonus for fast reactions. Maintaining high accuracy maximizes your stage star rating.</p>
+        </details>
+        <details>
+          <summary>Does Factor Surge work with a keyboard and on mobile?</summary>
+          <p>Yes. On desktop, number keys 1–9 map directly to grid tiles and answer switches. On mobile and tablet, large touch-friendly buttons prevent mis-taps and never scroll the screen accidentally.</p>
+        </details>
+        <details>
+          <summary>Are my stage stars and Endless best score saved?</summary>
+          <p>Yes. All campaign stage unlocks, star ratings, and personal best scores are automatically saved locally in your browser.</p>
+        </details>
+      </div>
+
+      <p class="fs-related">
+        Explore more MathVoro games:
+        <a href="../../en/games/math-rush.html">Math Rush</a> ·
+        <a href="../2048-adventure/">2048 Adventure</a> ·
+        <a href="../../en/games/number-merge.html">Number Merge</a> ·
+        <a href="../prism-circuit/">Prism Circuit</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
