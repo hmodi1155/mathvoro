@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Relics — 5-Realm Adventure &amp; Progression Game | MathVoro</title>
+  <meta name="description" content="Play Chrono Relics free online on MathVoro. Explore five ancient realms across 10 handcrafted temple stages, unlock four Chrono abilities, upgrade your explorer at camp, and defeat the Chrono Guardian.">
+  <link rel="canonical" href="https://mathvoro.com/games/chrono-relics/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0c2226">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:title" content="Chrono Relics — 5-Realm Adventure &amp; Progression Game | MathVoro">
+  <meta property="og:description" content="Unlock Chrono Dash, Time Freeze, Phase Pulse, and Aegis Shield across 5 realms and defeat the Chrono Guardian.">
+  <meta property="og:url" content="https://mathvoro.com/games/chrono-relics/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chrono Relics — 5-Realm Adventure &amp; Progression Game | MathVoro">
+  <meta name="twitter:description" content="Adventure across five sandstone and bioluminescent realms with unlockable Chrono powers, camp upgrades, and a boss finale.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://mathvoro.com/games/chrono-relics/#game","name":"Chrono Relics","url":"https://mathvoro.com/games/chrono-relics/","description":"An original turn-synchronized grid adventure across five realms and 10 stages featuring unlockable Chrono abilities, temple traps, camp upgrades, and the Chrono Guardian boss battle.","applicationCategory":"GameApplication","genre":["Adventure","Puzzle","RPG"],"gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"BreadcrumbList","@id":"https://mathvoro.com/games/chrono-relics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/en/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/en/#games"},{"@type":"ListItem","position":3,"name":"Chrono Relics","item":"https://mathvoro.com/games/chrono-relics/"}]}]}</script>
+</head>
+<body>
+  <div class="cr-backdrop" aria-hidden="true"></div>
+
+  <nav class="cr-topbar" aria-label="Primary">
+    <a class="cr-back-link" href="../../en/index.html#games">← Back to MathVoro</a>
+    <div class="cr-top-actions">
+      <button type="button" id="btn-worldmap" class="cr-pill-btn">Realm Map <span id="hud-realm-pill">0/10</span></button>
+      <button type="button" id="btn-camp" class="cr-pill-btn">Camp Upgrades</button>
+      <button type="button" id="btn-howto" class="cr-pill-btn">Guide</button>
+      <button type="button" id="btn-mute" class="cr-pill-btn" aria-pressed="false" title="Toggle Sound (M)">Sound: On</button>
+    </div>
+  </nav>
+
+  <main class="cr-shell">
+    <header class="cr-header">
+      <div class="cr-brand">
+        <div class="cr-emblem" aria-hidden="true">⌛</div>
+        <div>
+          <p class="cr-eyebrow">ADVENTURE &amp; PROGRESSION · 5 REALMS</p>
+          <h1>Chrono Relics</h1>
+        </div>
+      </div>
+
+      <div class="cr-hud-grid" aria-label="Explorer Stats">
+        <div class="cr-stat-box cr-hearts">
+          <span>HEALTH</span>
+          <strong id="hud-hearts">♥♥♥</strong>
+        </div>
+        <div class="cr-stat-box cr-energy">
+          <span>CHRONO</span>
+          <strong id="hud-energy">6 / 6</strong>
+        </div>
+        <div class="cr-stat-box cr-keys">
+          <span>KEYS</span>
+          <strong id="hud-keys">0</strong>
+        </div>
+        <div class="cr-stat-box cr-gold">
+          <span>RELIC GOLD</span>
+          <strong id="hud-gold">0</strong>
+        </div>
+        <div class="cr-stat-box">
+          <span>SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="cr-expedition" aria-label="Chrono Relics Playfield">
+      <div class="cr-stage-panel">
+        <div class="cr-stage-head">
+          <div>
+            <span class="cr-realm-tag" id="realm-tag">Realm 1 · Sunlit Courtyard</span>
+            <h2 id="stage-name">Stage 1 · Awaken the Gate</h2>
+          </div>
+          <div class="cr-stage-btns">
+            <button type="button" id="btn-wait" class="cr-mini-btn" title="Wait 1 Turn (Space)">Wait</button>
+            <button type="button" id="btn-pause" class="cr-mini-btn" title="Pause (P)">Pause</button>
+            <button type="button" id="btn-restart" class="cr-mini-btn" title="Restart Stage (R)">Restart</button>
+          </div>
+        </div>
+
+        <div id="tutorial-strip" class="cr-tutorial-strip hidden" role="status">
+          <span class="cr-tut-tag">EXPEDITION TIP</span>
+          <span id="tutorial-text">Move with Arrow Keys, WASD, or the D-Pad below. Collect the Gold Key and step onto the glowing Teal Portal!</span>
+        </div>
+
+        <div class="cr-canvas-frame">
+          <canvas id="adventure-canvas" class="cr-canvas" width="600" height="450" role="img" aria-label="Chrono Relics dungeon map"></canvas>
+
+          <!-- Start Screen Overlay -->
+          <div id="overlay-start" class="cr-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+            <div class="cr-modal-card">
+              <img src="cover.svg" alt="Chrono Relics sunlit sandstone temple and glowing turquoise hourglass relic" width="320" height="180" class="cr-cover-img">
+              <p class="cr-eyebrow">5 REALMS · 10 STAGES · 4 ABILITIES</p>
+              <h2 id="start-title">Enter the Chrono Vault</h2>
+              <p class="cr-modal-copy">Outsmart ancient sentinels, spike traps, crumble bridges, and lava rivers. Unlock four Chrono powers, upgrade at camp, and defeat the Chrono Guardian.</p>
+              <div id="start-progress-line" class="cr-progress-line">Cleared: 0/10 Stages · Gold: 0 · Best Score: 0</div>
+              <div class="cr-modal-actions">
+                <button type="button" id="btn-start-play" class="cr-btn-teal">Begin Expedition</button>
+                <button type="button" id="btn-start-map" class="cr-btn-sand">Realm Map</button>
+                <button type="button" id="btn-start-guide" class="cr-btn-ghost">Guide</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="cr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <div class="cr-modal-card">
+              <p class="cr-eyebrow">EXPEDITION PAUSED</p>
+              <h2 id="pause-title">Campfire Rest</h2>
+              <p class="cr-modal-copy">Study sentinel patrol routes and trap timings before making your next step.</p>
+              <div class="cr-modal-actions">
+                <button type="button" id="btn-resume" class="cr-btn-teal">Resume</button>
+                <button type="button" id="btn-pause-restart" class="cr-btn-ghost">Restart Stage</button>
+                <button type="button" id="btn-pause-map" class="cr-btn-ghost">Realm Map</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage Result Overlay -->
+          <div id="overlay-result" class="cr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+            <div class="cr-modal-card">
+              <p class="cr-eyebrow" id="result-eyebrow">STAGE CLEARED</p>
+              <h2 id="result-title">Portal Reached!</h2>
+              <div id="result-badge" class="cr-result-badge">★★★</div>
+              <p class="cr-modal-copy" id="result-copy">You escaped the ruins with ancient Relic Gold.</p>
+              <div class="cr-unlock-banner hidden" id="unlock-banner">New Ability Unlocked!</div>
+              <div class="cr-result-grid">
+                <div><span>Turns</span><strong id="res-turns">0</strong></div>
+                <div><span>Gold</span><strong id="res-gold">0</strong></div>
+                <div><span>Score</span><strong id="res-score">0</strong></div>
+              </div>
+              <div class="cr-modal-actions">
+                <button type="button" id="btn-result-next" class="cr-btn-teal">Next Stage →</button>
+                <button type="button" id="btn-result-camp" class="cr-btn-sand">Camp Upgrades</button>
+                <button type="button" id="btn-result-replay" class="cr-btn-ghost">Replay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cr-status-log" id="status-log" aria-live="polite">
+          Ready to explore. Use Arrows / WASD or tap adjacent tiles to move.
+        </div>
+      </div>
+
+      <!-- Abilities & Mobile D-Pad Sidebar -->
+      <aside class="cr-sidebar" aria-label="Chrono Abilities and Touch Controls">
+        <section class="cr-panel">
+          <h3>Chrono Abilities</h3>
+          <div id="abilities-list" class="cr-abilities-list"></div>
+          <p class="cr-hint-note">Press <code>1–4</code> or tap an ability. Abilities unlock as you clear Realms!</p>
+        </section>
+
+        <section class="cr-panel">
+          <h3>Touch &amp; D-Pad Controls</h3>
+          <div class="cr-dpad">
+            <span></span>
+            <button type="button" id="dpad-up" class="cr-dpad-btn" aria-label="Move Up">▲</button>
+            <span></span>
+            <button type="button" id="dpad-left" class="cr-dpad-btn" aria-label="Move Left">◀</button>
+            <button type="button" id="dpad-wait" class="cr-dpad-btn cr-dpad-wait" aria-label="Wait 1 Turn">WAIT</button>
+            <button type="button" id="dpad-right" class="cr-dpad-btn" aria-label="Move Right">▶</button>
+            <span></span>
+            <button type="button" id="dpad-down" class="cr-dpad-btn" aria-label="Move Down">▼</button>
+            <span></span>
+          </div>
+        </section>
+
+        <section class="cr-panel">
+          <h3>Tile Legend</h3>
+          <ul class="cr-legend">
+            <li><span class="leg l-key"></span> Key &amp; Locked Gate</li>
+            <li><span class="leg l-sw"></span> Crystal Switch (Toggles Gates)</li>
+            <li><span class="leg l-sp"></span> Spike Trap (Toggles every 2 turns)</li>
+            <li><span class="leg l-sn"></span> Patrol Sentinel / Turret</li>
+            <li><span class="leg l-pt"></span> Exit Portal / Boss Pillars</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Realm World Map Modal -->
+    <div id="modal-map" class="cr-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+      <div class="cr-dialog">
+        <div class="cr-dialog-head">
+          <h2 id="map-modal-title">5 Realms · World Map (10 Stages)</h2>
+          <button type="button" class="cr-close-btn" data-close-modal="modal-map" aria-label="Close world map">×</button>
+        </div>
+        <div id="worldmap-grid" class="cr-worldmap-grid"></div>
+      </div>
+    </div>
+
+    <!-- Camp Upgrades Modal -->
+    <div id="modal-camp" class="cr-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="camp-modal-title">
+      <div class="cr-dialog cr-dialog-sm">
+        <div class="cr-dialog-head">
+          <h2 id="camp-modal-title">Expedition Camp Upgrades</h2>
+          <button type="button" class="cr-close-btn" data-close-modal="modal-camp" aria-label="Close camp upgrades">×</button>
+        </div>
+        <p class="cr-camp-gold">Available Relic Gold: <strong id="camp-gold-val">0</strong></p>
+        <div id="camp-upgrades-list" class="cr-camp-list"></div>
+      </div>
+    </div>
+
+    <!-- Guide Modal -->
+    <div id="modal-howto" class="cr-dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+      <div class="cr-dialog">
+        <div class="cr-dialog-head">
+          <h2 id="howto-modal-title">Explorer's Guide</h2>
+          <button type="button" class="cr-close-btn" data-close-modal="modal-howto" aria-label="Close guide">×</button>
+        </div>
+        <div class="cr-guide-grid">
+          <div><strong>Turn-Synchronized Movement</strong><p>Each step or Wait advances traps, patrol Sentinels, and Turrets by 1 turn. Study patterns and move deliberately!</p></div>
+          <div><strong>4 Unlockable Chrono Powers</strong><p><strong>Chrono Dash</strong> (Stage 2): leap 2 tiles across pits or spikes. <strong>Time Freeze</strong> (Stage 4): freeze hazards for 3 turns. <strong>Phase Pulse</strong> (Stage 6): stun nearby sentinels &amp; flip switches. <strong>Aegis Shield</strong> (Stage 8): absorb 1 hit &amp; cross molten lava.</p></div>
+          <div><strong>Camp Progression</strong><p>Open chests and clear stages to collect Relic Gold, then visit <strong>Camp Upgrades</strong> to permanently increase Max Health, Max Chrono Energy, and Recharge speed.</p></div>
+          <div><strong>Stage 10 Boss: The Chrono Guardian</strong><p>Step onto all three glowing <strong>Chrono Pillars</strong> to shatter the Guardian's barrier and claim the Crown of Eternity!</p></div>
+        </div>
+        <div class="cr-dialog-foot">
+          <button type="button" class="cr-btn-teal" data-close-modal="modal-howto">Continue Expedition</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Article -->
+    <section class="cr-seo-content" aria-labelledby="seo-title">
+      <p class="cr-eyebrow">ADVENTURE &amp; PROGRESSION</p>
+      <h2 id="seo-title">About Chrono Relics on MathVoro</h2>
+      <p><strong>Chrono Relics</strong> blends dungeon puzzle exploration with meaningful RPG progression across five distinct realms. Every stage introduces fresh architectural hazards — from crystal gate switches and crumbling sandstone bridges to turret corridors and molten lava vaults — culminating in a multi-pillar showdown against the Chrono Guardian.</p>
+
+      <h3>The Five Realms &amp; Unlockable Powers</h3>
+      <ul>
+        <li><strong>Realm 1 — Sunlit Courtyard (Stages 1–2):</strong> Learn keys, gates, and switches; unlock <em>Chrono Dash</em>.</li>
+        <li><strong>Realm 2 — Sunken Aqueduct (Stages 3–4):</strong> Cross crumble bridges and timed spikes; unlock <em>Time Freeze</em>.</li>
+        <li><strong>Realm 3 — Ember Forge (Stages 5–6):</strong> Outmaneuver temple turrets and lava streams; unlock <em>Phase Pulse</em>.</li>
+        <li><strong>Realm 4 — Sky Observatory (Stages 7–8):</strong> Navigate sentinel gauntlets; unlock <em>Aegis Shield</em>.</li>
+        <li><strong>Realm 5 — The Chrono Vault (Stages 9–10):</strong> Survive the Hall of Echoes and shatter the <em>Chrono Guardian</em>.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="cr-faq">
+        <details open>
+          <summary>How do I unlock new abilities in Chrono Relics?</summary>
+          <p>Abilities unlock automatically as you complete key realm milestones: Chrono Dash after Stage 2, Time Freeze after Stage 4, Phase Pulse after Stage 6, and Aegis Shield after Stage 8.</p>
+        </details>
+        <details>
+          <summary>What happens if I lose all Hearts in a stage?</summary>
+          <p>If your Hearts reach zero, you can immediately restart the stage while keeping all permanently unlocked realms, abilities, and Camp Upgrades intact.</p>
+        </details>
+        <details>
+          <summary>Does Chrono Relics save my progress?</summary>
+          <p>Yes. Unlocked stages, star ratings, Relic Gold, abilities, and Camp Upgrades are saved automatically in LocalStorage.</p>
+        </details>
+      </div>
+
+      <p class="cr-related">
+        Explore all games on MathVoro:
+        <a href="../prism-circuit/">Prism Circuit</a> ·
+        <a href="../factor-surge/">Factor Surge</a> ·
+        <a href="../hex-dominion/">Hex Dominion</a> ·
+        <a href="../orbital-pulse/">Orbital Pulse</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

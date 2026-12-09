@@ -1,0 +1,31 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="cr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c2226"/>
+      <stop offset="60%" stop-color="#153237"/>
+      <stop offset="100%" stop-color="#081518"/>
+    </linearGradient>
+    <radialGradient id="cr-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cr-sand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#cr-bg)"/>
+  <circle cx="160" cy="90" r="80" fill="url(#cr-teal)"/>
+  <!-- Temple Arch -->
+  <path d="M88 150V62a72 72 0 0 1 144 0v88" fill="none" stroke="#e6b17e" stroke-opacity="0.35" stroke-width="8"/>
+  <path d="M104 150V68a56 56 0 0 1 112 0v82" fill="none" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Ancient Hourglass / Chrono Relic -->
+  <polygon points="160,34 196,90 160,146 124,90" fill="#0f2b30" stroke="#2dd4bf" stroke-width="3"/>
+  <polygon points="160,52 180,90 160,128 140,90" fill="#2dd4bf" fill-opacity="0.28"/>
+  <circle cx="160" cy="90" r="10" fill="url(#cr-sand)"/>
+  <!-- Side Runes -->
+  <circle cx="60" cy="90" r="16" fill="#132d32" stroke="#f97316" stroke-width="2"/>
+  <text x="60" y="96" text-anchor="middle" fill="#fdba74" font-family="Georgia,serif" font-size="16" font-weight="700">✦</text>
+  <circle cx="260" cy="90" r="16" fill="#132d32" stroke="#c084fc" stroke-width="2"/>
+  <text x="260" y="96" text-anchor="middle" fill="#e9d5ff" font-family="Georgia,serif" font-size="16" font-weight="700">◈</text>
+</svg>
