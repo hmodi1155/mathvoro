@@ -17,7 +17,7 @@ ko:{"← Back to MathVoro":"← MathVoro로 돌아가기","Levels":"레벨","Awa
 const key=L==="pt-br"?"pt-br":L==="zh-cn"?"zh-cn":L;
 const map=D[key]; if(!map)return;
 function tr(s){
-const v=s.trim();if(map[v])return s.replace(v,map[v]);
+const v=s.trim();if(map[v])return s.replace(v,map[v]);if(v==="GO!")return s.replace(v,key==="ar"?"انطلق!":key==="es"?"¡YA!":key==="fr"?"GO !":key==="de"?"LOS!":key==="pt-br"?"VAI!":key==="tr"?"BAŞLA!":key==="hi"?"चलें!":key==="id"?"MULAI!":key==="ja"?"スタート！":key==="ko"?"시작!":key==="zh-cn"?"开始！":"GO!");
 const nums=(re,prefix)=>{const m=v.match(re);return m?s.replace(v,prefix(m[1])):null;};
 let x=nums(/^Level (\d+)$/,(n)=>((map["Starting Level"]||"Level")+" "+n));if(x!==null)return x;
 x=nums(/^LEVEL (\d+)$/,(n)=>((key==="ar"?"المرحلة ":key==="ja"?"レベル ":key==="zh-cn"?"第":"LEVEL ")+n));if(x!==null)return x;
@@ -30,7 +30,7 @@ const status={Cleared:key==="ar"?"مكتملة":key==="es"?"Superado":key==="fr"
 return s;
 }
 function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const x=tr(n.nodeValue);if(x!==n.nodeValue)n.nodeValue=x;}}
-function apply(){if(key==="ar")document.documentElement.dir="rtl";walk(document.body);const h=document.querySelector(".mathrush-seo h1");if(h)h.textContent=document.title.replace(/ \\| MathVoro$/,"");const p=document.querySelector(".mathrush-seo > p");const m=document.querySelector('meta[name="description"]');if(p&&m)p.textContent=m.content;const go=document.querySelector("#countdown-number");if(go&&go.textContent.trim()==="GO!")go.textContent=key==="ar"?"انطلق!":key==="es"?"¡YA!":key==="fr"?"GO !":key==="de"?"LOS!":key==="pt-br"?"VAI!":key==="tr"?"BAŞLA!":key==="hi"?"चलें!":key==="id"?"MULAI!":key==="ja"?"スタート！":key==="ko"?"시작!":key==="zh-cn"?"开始！":"GO!";}
+function apply(){if(key==="ar")document.documentElement.dir="rtl";walk(document.body);const h=document.querySelector(".mathrush-seo h1");if(h)h.textContent=document.title.replace(/ \| MathVoro$/,"");const p=document.querySelector(".mathrush-seo > p");const m=document.querySelector('meta[name="description"]');if(p&&m)p.textContent=m.content;const go=document.querySelector("#countdown-number");if(go&&go.textContent.trim()==="GO!")go.textContent=key==="ar"?"انطلق!":key==="es"?"¡YA!":key==="fr"?"GO !":key==="de"?"LOS!":key==="pt-br"?"VAI!":key==="tr"?"BAŞLA!":key==="hi"?"चलें!":key==="id"?"MULAI!":key==="ja"?"スタート！":key==="ko"?"시작!":key==="zh-cn"?"开始！":"GO!";}
 apply();
 new MutationObserver(rs=>rs.forEach(r=>{if(r.type==="characterData"){const x=tr(r.target.nodeValue);if(x!==r.target.nodeValue)r.target.nodeValue=x;}else r.addedNodes.forEach(n=>{if(n.nodeType===3){const x=tr(n.nodeValue);if(x!==n.nodeValue)n.nodeValue=x;}else if(n.nodeType===1)walk(n);});})).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
