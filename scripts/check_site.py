@@ -86,6 +86,19 @@ for rel in pages:
         if not robots or "noindex" not in str(robots.get("content", "")):
             err(rel, "404 page must be noindex")
         continue
+    if soup.find("meta", attrs={"name": "mv-redirect"}):
+        robots = soup.find("meta", attrs={"name": "robots"})
+        if not robots or "noindex" not in str(robots.get("content", "")):
+            err(rel, "redirect stub must be noindex")
+        canon = soup.find("link", rel="canonical")
+        chref = str(canon.get("href", "")) if canon else ""
+        check_local_url(rel, chref, "redirect canonical")
+        if re.match(r"^https?://[^/]+//", chref):
+            err(rel, f"double slash in redirect canonical: {chref!r}")
+        refresh = soup.find("meta", attrs={"http-equiv": "refresh"})
+        if not refresh or chref not in str(refresh.get("content", "")):
+            err(rel, "redirect stub missing matching meta refresh")
+        continue
     robots_tag = soup.find("meta", attrs={"name": "robots"})
     is_noindex = bool(robots_tag and "noindex" in str(robots_tag.get("content", "")).lower())
     if not is_noindex:
