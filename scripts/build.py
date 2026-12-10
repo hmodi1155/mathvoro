@@ -35,7 +35,7 @@ for lang in LANGS:
     p = os.path.join(CONTENT, f"guides.{lang}.json")
     GUIDES[lang] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
-I18N_VERSION = "37"
+I18N_VERSION = "38"
 APP_VERSION = "72"
 SPOT_VERSION = "1"
 LANGJS_VERSION = "3"

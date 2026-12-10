@@ -850,20 +850,20 @@
     const ix = lang === 'es' ? 1 : 0;
     const dynamic = [
       [/^حللت (\d+) ألغاز خلال 60 ثانية\.$/, {
-        en: n => You solved  puzzles in 60 seconds.,
-        es: n => Resolviste  acertijos en 60 segundos.
+        en: n => 'You solved ' + n + ' puzzles in 60 seconds.',
+        es: n => 'Resolviste ' + n + ' acertijos en 60 segundos.'
       }],
       [/^المحاولة (\d+) من 6$/, {
-        en: n => Attempt  of 6,
-        es: n => Intento  de 6
+        en: n => 'Attempt ' + n + ' of 6',
+        es: n => 'Intento ' + n + ' de 6'
       }],
       [/^الوقت: (\d+) ث$/, {
-        en: n => Time: s,
-        es: n => Tiempo:  s
+        en: n => 'Time: ' + n + 's',
+        es: n => 'Tiempo: ' + n + ' s'
       }],
       [/^أكمل المعادلة: (\d+) خانات\.$/, {
-        en: n => Complete the equation:  tiles.,
-        es: n => Completa la ecuación:  casillas.
+        en: n => 'Complete the equation: ' + n + ' tiles.',
+        es: n => 'Completa la ecuación: ' + n + ' casillas.'
       }]
     ];
     for (const [re, translations] of dynamic) {
