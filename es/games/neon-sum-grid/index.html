@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Sum Grid — Juego de Sumas en Cuadrícula Gratis Online | MathVoro</title>
+  <meta name="description" content="Juega gratis a Neon Sum Grid online: tacha números en cuadrículas 4x4, 5x5 y 6x6 hasta que cada fila y columna alcance su suma objetivo. 25 niveles, Modo Infinito, sonido y guardado automático.">
+  <meta name="keywords" content="juego de sumas en cuadrícula gratis, acertijo de sumas por filas y columnas, puzzle de matemáticas en navegador sin descargar, juego tipo sumplete online, entrenamiento mental de sumas diario">
+  <link rel="canonical" href="https://mathvoro.com/es/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070d1c">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Neon Sum Grid — Juego de Sumas en Cuadrícula Gratis | MathVoro">
+  <meta property="og:description" content="Tacha los números sobrantes para que cada fila y columna alcance su suma objetivo exacta. 25 niveles + Modo Infinito con guardado automático.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/neon-sum-grid/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neon Sum Grid — Puzzle de Sumas por Filas y Columnas | MathVoro">
+  <meta name="twitter:description" content="Tacha los números sobrantes hasta igualar todas las sumas objetivo. Juego HTML5 gratuito con guardado automático en tu navegador.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/neon-sum-grid/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/neon-sum-grid/#game","name":"Neon Sum Grid","url":"https://mathvoro.com/es/games/neon-sum-grid/","image":"https://mathvoro.com/games/neon-sum-grid/cover.svg","description":"Juego gratuito de lógica matemática donde tachas números en una cuadrícula hasta igualar las sumas objetivo de cada fila y columna, con 25 niveles, Modo Infinito y guardado automático.","applicationCategory":"GameApplication","genre":["Puzzle","Math","Educational"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Neon Sum Grid","item":"https://mathvoro.com/es/games/neon-sum-grid/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega a Neon Sum Grid?","acceptedAnswer":{"@type":"Answer","text":"Cada fila y columna muestra una suma objetivo en el borde. Toca los números para tacharlos hasta que las casillas activas restantes sumen exactamente el objetivo en todas las filas y columnas."}},{"@type":"Question","name":"¿Es parecido a Sumplete o Kakuro?","acceptedAnswer":{"@type":"Answer","text":"Sí. Combina la mecánica rápida de eliminar casillas estilo Sumplete con la deducción lógica de Kakuro, añadiendo sumas actuales en vivo, herramienta de fijar y 25 niveles progresivos."}},{"@type":"Question","name":"¿Se guarda automáticamente mi progreso en el navegador?","acceptedAnswer":{"@type":"Answer","text":"Sí. Tus niveles desbloqueados, estrellas, racha del Modo Infinito e incluso tu partida en curso se guardan automáticamente en localStorage para que continúes cuando quieras."}},{"@type":"Question","name":"¿Puedo jugar desde el móvil sin descargar aplicaciones?","acceptedAnswer":{"@type":"Answer","text":"Sí. El tablero se adapta perfectamente a móviles, tabletas y ordenadores sin necesidad de descargas ni registro."}},{"@type":"Question","name":"¿Cuál es el mejor truco para resolver cuadrículas 6x6 rápido?","acceptedAnswer":{"@type":"Answer","text":"Empieza tachando cualquier número mayor que el objetivo de su fila o columna, resta el objetivo a la suma actual para saber cuánto debes eliminar y fija con ✓ las líneas ya resueltas."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="nsg-ambient" aria-hidden="true">
+    <div class="nsg-glow nsg-glow-1"></div>
+    <div class="nsg-glow nsg-glow-2"></div>
+  </div>
+
+  <nav class="nsg-topbar" aria-label="Principal">
+    <a class="nsg-back" href="/es/#games">← MathVoro</a>
+    <div class="nsg-top-actions">
+      <button type="button" id="btn-stages" class="nsg-pill">Niveles <span id="hud-stages-pill">0/25</span></button>
+      <button type="button" id="btn-mute" class="nsg-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="nsg-pill" href="/games/neon-sum-grid/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="nsg-shell">
+    <nav class="nsg-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Neon Sum Grid</span>
+    </nav>
+
+    <header class="nsg-hero">
+      <div class="nsg-brand">
+        <div class="nsg-icon" aria-hidden="true">Σ</div>
+        <div>
+          <p class="nsg-eyebrow">LÓGICA MATEMÁTICA · SUMAS POR FILAS Y COLUMNAS</p>
+          <h1>Neon Sum Grid</h1>
+        </div>
+      </div>
+      <div class="nsg-stats" aria-label="Estadísticas del jugador">
+        <div class="nsg-stat"><span>Resueltos</span><strong id="hud-solved">0</strong></div>
+        <div class="nsg-stat is-accent"><span>Estrellas</span><strong id="hud-stars">0/75</strong></div>
+        <div class="nsg-stat"><span>Racha</span><strong id="hud-streak">0</strong></div>
+        <div class="nsg-stat"><span>Récord</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="nsg-stage-card" aria-label="Tablero de Neon Sum Grid">
+      <div class="nsg-controls-bar">
+        <div class="nsg-mode-tabs" role="tablist">
+          <button type="button" id="tab-campaign" class="nsg-mode-tab is-active" role="tab">25 Niveles</button>
+          <button type="button" id="tab-endless" class="nsg-mode-tab" role="tab">Infinito</button>
+        </div>
+        <div class="nsg-tool-group">
+          <button type="button" id="btn-tool-cross" class="nsg-tool-btn is-active" title="Atajo: X">× Tachar</button>
+          <button type="button" id="btn-tool-pin" class="nsg-tool-btn is-pin" title="Atajo: X">✓ Fijar</button>
+          <button type="button" id="btn-undo" class="nsg-tool-btn" title="Atajo: Z">↶ Deshacer</button>
+          <button type="button" id="btn-hint" class="nsg-tool-btn" title="Atajo: H">💡 Pista</button>
+          <button type="button" id="btn-reset" class="nsg-tool-btn" title="Atajo: R">↻ Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="endless-sizes" class="nsg-endless-sizes" hidden>
+        <button type="button" class="nsg-tool-btn is-active" data-endless-size="4">4×4 Rápido</button>
+        <button type="button" class="nsg-tool-btn" data-endless-size="5">5×5 Clásico</button>
+        <button type="button" class="nsg-tool-btn" data-endless-size="6">6×6 Maestro</button>
+      </div>
+
+      <div class="nsg-level-strip">
+        <span class="nsg-level-title" id="level-title">Nivel 1/25 · 4×4</span>
+        <div class="nsg-level-meta">
+          <span id="hud-time">0:00</span>
+          <span id="hud-hints">Pistas: 0</span>
+        </div>
+      </div>
+
+      <div class="nsg-board-wrap">
+        <div id="nsg-grid" class="nsg-grid" role="grid" aria-label="Cuadrícula de sumas"></div>
+      </div>
+
+      <p class="nsg-tip-bar" id="tip-bar">Toca las casillas para tacharlas hasta que cada fila y columna alcance su suma objetivo. Clic derecho para fijar.</p>
+
+      <div id="overlay-win" class="nsg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="nsg-modal-card">
+          <p class="nsg-eyebrow" id="win-eyebrow">CUADRÍCULA SINCRONIZADA</p>
+          <h2 id="win-title">¡Nivel completado!</h2>
+          <div class="nsg-stars" id="win-stars">★★★</div>
+          <p id="win-copy">Todas las filas y columnas alcanzaron su suma exacta.</p>
+          <div class="nsg-res-grid">
+            <div><span>Tiempo</span><strong id="res-time">0:00</strong></div>
+            <div><span>Movimientos</span><strong id="res-moves">0</strong></div>
+            <div><span>Pistas</span><strong id="res-hints">0</strong></div>
+          </div>
+          <div class="nsg-actions">
+            <button type="button" id="btn-next" class="nsg-btn-primary">Siguiente nivel →</button>
+            <button type="button" id="btn-replay" class="nsg-btn-ghost">Repetir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-stages" class="nsg-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stages-heading">
+      <div class="nsg-dialog">
+        <div class="nsg-dialog-head">
+          <h2 id="stages-heading">Niveles de Campaña (25 Cuadrículas)</h2>
+          <button type="button" class="nsg-close" data-close-modal="modal-stages" aria-label="Cerrar">×</button>
+        </div>
+        <div id="stages-grid" class="nsg-stages-grid"></div>
+      </div>
+    </div>
+
+    <section class="nsg-seo" aria-labelledby="seo-heading">
+      <p class="nsg-eyebrow">GUÍA DEL JUEGO Y ESTRATEGIA</p>
+      <h2 id="seo-heading">Sobre Neon Sum Grid — Acertijo de Sumas por Filas y Columnas</h2>
+      <p><strong>Neon Sum Grid</strong> es un <strong>juego de sumas en cuadrícula gratis</strong> diseñado para entrenar el cálculo mental rápido y la deducción lógica directamente en el navegador. Inspirado en el estilo Sumplete y Kakuro, te reta a tachar los números sobrantes hasta que todas las filas y columnas coincidan con su objetivo iluminado en verde.</p>
+
+      <div class="nsg-seo-grid">
+        <div class="nsg-seo-box">
+          <strong>25 Niveles Progresivos + Infinito</strong>
+          <p>Comienza en cuadrículas ágiles de 4×4, sube el reto en tableros 5×5 y domina cuadrículas 6×6, o disfruta de rondas ilimitadas en el Modo Infinito.</p>
+        </div>
+        <div class="nsg-seo-box">
+          <strong>Herramientas de Tachar y Fijar</strong>
+          <p>Tacha números con un toque y fija los números confirmados con ✓ (o clic derecho en PC) para no perder tus deducciones en tableros grandes.</p>
+        </div>
+        <div class="nsg-seo-box">
+          <strong>Guardado Automático y Sonido</strong>
+          <p>Tu progreso, estrellas, racha y hasta la partida sin terminar se guardan solos en <code>localStorage</code>, acompañados de efectos sonoros suaves activables al instante.</p>
+        </div>
+      </div>
+
+      <h3>Consejos para Resolver Más Rápido</h3>
+      <ul>
+        <li><strong>Eliminaciones inmediatas:</strong> Si un número es mayor que la suma objetivo de su fila o columna, táchalo al instante porque nunca puede quedar activo.</li>
+        <li><strong>Calcula lo que sobra:</strong> Resta el objetivo a la suma actual de la línea para descubrir exactamente qué cantidad debes eliminar.</li>
+        <li><strong>Bloquea líneas completas:</strong> Cuando una fila o columna se ilumine en verde, fija sus números activos con ✓ para facilitar los cruces restantes.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="nsg-faq">
+        <details open>
+          <summary>¿Cómo se juega a Neon Sum Grid?</summary>
+          <p>Cada fila y columna muestra un número objetivo en el borde. Toca los números de la cuadrícula para tacharlos hasta que los números activos restantes sumen exactamente el objetivo en todas las filas y columnas.</p>
+        </details>
+        <details>
+          <summary>¿Es similar a Sumplete o Kakuro?</summary>
+          <p>Sí. Reúne la rapidez de eliminar fichas de un juego tipo Sumplete online con la lógica cruzada de Kakuro, incluyendo sumas actuales en tiempo real y 25 tableros verificados.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda mi partida si cierro el navegador?</summary>
+          <p>Sí. Los niveles desbloqueados, estrellas, rachas y tu cuadrícula en progreso se guardan automáticamente en tu navegador mediante <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>¿Tiene atajos de teclado en ordenador?</summary>
+          <p>Sí. Usa <code>X</code> para cambiar entre Tachar y Fijar, <code>Z</code> para deshacer, <code>H</code> para pedir pista, <code>R</code> para reiniciar y <code>M</code> para silenciar el sonido.</p>
+        </details>
+        <details>
+          <summary>¿Se puede jugar gratis en móvil y tablet?</summary>
+          <p>Totalmente gratis, sin descargas ni registros. Sus casillas táctiles amplias funcionan con fluidez en cualquier pantalla.</p>
+        </details>
+      </div>
+
+      <div class="nsg-keywords" aria-label="Temas relacionados">
+        <span class="nsg-kw">juego de sumas en cuadrícula gratis</span>
+        <span class="nsg-kw">acertijo de sumas por filas y columnas</span>
+        <span class="nsg-kw">puzzle de matemáticas en navegador sin descargar</span>
+        <span class="nsg-kw">juego tipo sumplete online</span>
+        <span class="nsg-kw">entrenamiento mental de sumas diario</span>
+        <span class="nsg-kw">alternativa a kakuro gratis</span>
+      </div>
+    </section>
+
+    <footer class="nsg-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="nsg-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/">Guías</a>
+        <a href="/games/neon-sum-grid/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/neon-sum-grid/game.js?v=1"></script>
+</body>
+</html>

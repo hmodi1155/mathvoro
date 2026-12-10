@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Sum Grid — Free Row &amp; Column Sum Puzzle Game Online | MathVoro</title>
+  <meta name="description" content="Play Neon Sum Grid free online: cross out numbers on a glowing 4x4, 5x5, or 6x6 grid until every row and column hits its exact target sum. 25 levels, Endless mode, sound effects, and auto-saved progress.">
+  <meta name="keywords" content="number sum grid puzzle online, row and column sum puzzle free, sumplete style browser game, mental addition grid brain teaser, no download math elimination puzzle">
+  <link rel="canonical" href="https://mathvoro.com/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070d1c">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Neon Sum Grid — Free Row &amp; Column Sum Puzzle Game | MathVoro">
+  <meta property="og:description" content="Cross out extra numbers so every row and column hits its glowing target sum. 25 progressive stages + Endless mode with instant browser auto-save.">
+  <meta property="og:url" content="https://mathvoro.com/games/neon-sum-grid/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neon Sum Grid — Free Row &amp; Column Sum Puzzle | MathVoro">
+  <meta name="twitter:description" content="Cross out extra numbers so every row and column hits its glowing target sum. Free HTML5 math logic puzzle with auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/neon-sum-grid/#game","name":"Neon Sum Grid","url":"https://mathvoro.com/games/neon-sum-grid/","image":"https://mathvoro.com/games/neon-sum-grid/cover.svg","description":"A free row-and-column number sum elimination puzzle game with 25 progressive campaign grids, Endless mode, Web Audio sound feedback, and automatic browser progress saving.","applicationCategory":"GameApplication","genre":["Puzzle","Math","Educational"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Neon Sum Grid","item":"https://mathvoro.com/games/neon-sum-grid/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Neon Sum Grid?","acceptedAnswer":{"@type":"Answer","text":"Every row and column displays a glowing target sum. Tap numbers to cross them out so the remaining active numbers in each row and column add up to their exact target sums simultaneously."}},{"@type":"Question","name":"Is Neon Sum Grid similar to Sumplete or Kakuro?","acceptedAnswer":{"@type":"Answer","text":"Yes. Neon Sum Grid blends the quick tap-to-eliminate feel of Sumplete with the deduction depth of Kakuro, adding live current-sum indicators, pin locking, Web Audio chimes, and 25 curated stages."}},{"@type":"Question","name":"Does Neon Sum Grid save my progress automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your unlocked stages, star ratings, Endless streak, sound setting, and even your current unfinished board are saved automatically in your browser using localStorage."}},{"@type":"Question","name":"Can I play Neon Sum Grid on my phone without downloading an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. The grid scales cleanly for touchscreens on iOS, Android, tablets, and desktops with zero downloads or sign-ups."}},{"@type":"Question","name":"What is the fastest strategy to solve 6x6 sum grids?","acceptedAnswer":{"@type":"Answer","text":"Start with rows or columns whose target sum is very small or close to the full line sum. Eliminate any single number larger than its row or column target, pin guaranteed numbers, and recalculate intersecting lines."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="nsg-ambient" aria-hidden="true">
+    <div class="nsg-glow nsg-glow-1"></div>
+    <div class="nsg-glow nsg-glow-2"></div>
+  </div>
+
+  <nav class="nsg-topbar" aria-label="Primary">
+    <a class="nsg-back" href="/#games">← MathVoro</a>
+    <div class="nsg-top-actions">
+      <button type="button" id="btn-stages" class="nsg-pill">Stages <span id="hud-stages-pill">0/25</span></button>
+      <button type="button" id="btn-mute" class="nsg-pill" aria-pressed="false">Sound: On</button>
+      <a class="nsg-pill" href="/es/games/neon-sum-grid/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="nsg-shell">
+    <nav class="nsg-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Neon Sum Grid</span>
+    </nav>
+
+    <header class="nsg-hero">
+      <div class="nsg-brand">
+        <div class="nsg-icon" aria-hidden="true">Σ</div>
+        <div>
+          <p class="nsg-eyebrow">MATH LOGIC · ROW &amp; COLUMN SUM PUZZLE</p>
+          <h1>Neon Sum Grid</h1>
+        </div>
+      </div>
+      <div class="nsg-stats" aria-label="Player statistics">
+        <div class="nsg-stat"><span>Solved</span><strong id="hud-solved">0</strong></div>
+        <div class="nsg-stat is-accent"><span>Stars</span><strong id="hud-stars">0/75</strong></div>
+        <div class="nsg-stat"><span>Streak</span><strong id="hud-streak">0</strong></div>
+        <div class="nsg-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="nsg-stage-card" aria-label="Neon Sum Grid board">
+      <div class="nsg-controls-bar">
+        <div class="nsg-mode-tabs" role="tablist">
+          <button type="button" id="tab-campaign" class="nsg-mode-tab is-active" role="tab">25 Stages</button>
+          <button type="button" id="tab-endless" class="nsg-mode-tab" role="tab">Endless</button>
+        </div>
+        <div class="nsg-tool-group">
+          <button type="button" id="btn-tool-cross" class="nsg-tool-btn is-active" title="Shortcut: X">× Cross</button>
+          <button type="button" id="btn-tool-pin" class="nsg-tool-btn is-pin" title="Shortcut: X">✓ Pin</button>
+          <button type="button" id="btn-undo" class="nsg-tool-btn" title="Shortcut: Z">↶ Undo</button>
+          <button type="button" id="btn-hint" class="nsg-tool-btn" title="Shortcut: H">💡 Hint</button>
+          <button type="button" id="btn-reset" class="nsg-tool-btn" title="Shortcut: R">↻ Reset</button>
+        </div>
+      </div>
+
+      <div id="endless-sizes" class="nsg-endless-sizes" hidden>
+        <button type="button" class="nsg-tool-btn is-active" data-endless-size="4">4×4 Quick</button>
+        <button type="button" class="nsg-tool-btn" data-endless-size="5">5×5 Classic</button>
+        <button type="button" class="nsg-tool-btn" data-endless-size="6">6×6 Master</button>
+      </div>
+
+      <div class="nsg-level-strip">
+        <span class="nsg-level-title" id="level-title">Stage 1/25 · 4×4</span>
+        <div class="nsg-level-meta">
+          <span id="hud-time">0:00</span>
+          <span id="hud-hints">Hints used: 0</span>
+        </div>
+      </div>
+
+      <div class="nsg-board-wrap">
+        <div id="nsg-grid" class="nsg-grid" role="grid" aria-label="Number sum grid"></div>
+      </div>
+
+      <p class="nsg-tip-bar" id="tip-bar">Tap tiles to cross them out so every row and column matches its glowing target sum. Right-click to pin.</p>
+
+      <div id="overlay-win" class="nsg-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="nsg-modal-card">
+          <p class="nsg-eyebrow" id="win-eyebrow">GRID SYNCHRONIZED</p>
+          <h2 id="win-title">Stage Complete!</h2>
+          <div class="nsg-stars" id="win-stars">★★★</div>
+          <p id="win-copy">Every row and column hit its exact target sum.</p>
+          <div class="nsg-res-grid">
+            <div><span>Time</span><strong id="res-time">0:00</strong></div>
+            <div><span>Moves</span><strong id="res-moves">0</strong></div>
+            <div><span>Hints</span><strong id="res-hints">0</strong></div>
+          </div>
+          <div class="nsg-actions">
+            <button type="button" id="btn-next" class="nsg-btn-primary">Next Stage →</button>
+            <button type="button" id="btn-replay" class="nsg-btn-ghost">Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-stages" class="nsg-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stages-heading">
+      <div class="nsg-dialog">
+        <div class="nsg-dialog-head">
+          <h2 id="stages-heading">Campaign Stages (25 Grids)</h2>
+          <button type="button" class="nsg-close" data-close-modal="modal-stages" aria-label="Close">×</button>
+        </div>
+        <div id="stages-grid" class="nsg-stages-grid"></div>
+      </div>
+    </div>
+
+    <section class="nsg-seo" aria-labelledby="seo-heading">
+      <p class="nsg-eyebrow">GAME GUIDE &amp; STRATEGY</p>
+      <h2 id="seo-heading">About Neon Sum Grid — Row &amp; Column Sum Puzzle</h2>
+      <p><strong>Neon Sum Grid</strong> is a free, no-download <strong>number sum grid puzzle online</strong> built for quick daily brain training on mobile and desktop. Inspired by classic Kakuro logic and modern Sumplete-style elimination boards, every level challenges you to remove extra tiles until all row targets and column targets light up green at the same time.</p>
+
+      <div class="nsg-seo-grid">
+        <div class="nsg-seo-box">
+          <strong>25 Progressive Grids + Endless</strong>
+          <p>Start on breezy 4×4 warm-up boards, advance through tactical 5×5 puzzles, and conquer brain-bending 6×6 grids—or jump into infinite Endless rounds at any time.</p>
+        </div>
+        <div class="nsg-seo-box">
+          <strong>Pin &amp; Cross Precision Controls</strong>
+          <p>Cross out unwanted numbers with a single tap and pin confirmed tiles (via Pin Mode or right-click) so you never lose your logical deductions.</p>
+        </div>
+        <div class="nsg-seo-box">
+          <strong>Automatic Browser Save &amp; Audio</strong>
+          <p>Every move, unlocked stage, 3-star rating, and Endless streak is stored automatically in your browser’s <code>localStorage</code> with toggleable harmonic Web Audio chimes.</p>
+        </div>
+      </div>
+
+      <h3>Winning Tips for Mental Addition Grid Puzzles</h3>
+      <ul>
+        <li><strong>Spot instant eliminations first:</strong> Any number strictly greater than its row target or column target can never be kept—cross it out immediately.</li>
+        <li><strong>Check the difference from the total:</strong> Instead of guessing which numbers to keep, subtract the target sum from the line’s current sum to see the exact value you need to remove.</li>
+        <li><strong>Lock solved lines with Pin Mode:</strong> Once a row or column glows emerald green, pin its remaining active numbers so intersecting lines become effortless to solve.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="nsg-faq">
+        <details open>
+          <summary>How do you play Neon Sum Grid?</summary>
+          <p>Every row and column shows a target sum at the edge of the board. Tap tiles to cross them out so that the remaining active numbers in each row and each column add up to their exact targets at the same time.</p>
+        </details>
+        <details>
+          <summary>Is Neon Sum Grid similar to Sumplete or Kakuro?</summary>
+          <p>Yes! It combines the fast tap-to-eliminate mechanics of a Sumplete-style browser game with the intersecting sum constraints of Kakuro, plus real-time running sums and guaranteed solvable puzzles.</p>
+        </details>
+        <details>
+          <summary>Does my progress save automatically if I close the browser?</summary>
+          <p>Yes. Unlocked levels, stars, Endless streaks, and even your current mid-puzzle board state are automatically saved in <code>localStorage</code> so you can continue anytime on the same device.</p>
+        </details>
+        <details>
+          <summary>Are keyboard shortcuts supported on desktop?</summary>
+          <p>Yes. Press <code>X</code> to switch between Cross and Pin tools, <code>Z</code> to undo, <code>H</code> for a hint, <code>R</code> to reset the grid, and <code>M</code> to toggle sound effects.</p>
+        </details>
+        <details>
+          <summary>Is Neon Sum Grid free to play on mobile and tablets?</summary>
+          <p>Completely free with no account or download required. Large touch tiles and responsive layouts make it smooth on phones, tablets, and desktop monitors.</p>
+        </details>
+      </div>
+
+      <div class="nsg-keywords" aria-label="Related topics">
+        <span class="nsg-kw">number sum grid puzzle online</span>
+        <span class="nsg-kw">row and column sum puzzle free</span>
+        <span class="nsg-kw">sumplete style browser game</span>
+        <span class="nsg-kw">mental addition grid brain teaser</span>
+        <span class="nsg-kw">no download math elimination puzzle</span>
+        <span class="nsg-kw">daily kakuro alternative online</span>
+      </div>
+    </section>
+
+    <footer class="nsg-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="nsg-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/">Guides</a>
+        <a href="/es/games/neon-sum-grid/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>

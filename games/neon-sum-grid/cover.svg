@@ -1,0 +1,69 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon Sum Grid cover art">
+  <defs>
+    <linearGradient id="nsg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071a2e"/>
+      <stop offset="55%" stop-color="#0d1b3d"/>
+      <stop offset="100%" stop-color="#081022"/>
+    </linearGradient>
+    <linearGradient id="nsg-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="nsg-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="nsg-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="320" height="180" fill="url(#nsg-bg)"/>
+  <circle cx="58" cy="36" r="64" fill="#22d3ee" fill-opacity="0.14"/>
+  <circle cx="272" cy="148" r="70" fill="#10b981" fill-opacity="0.14"/>
+  <!-- Grid Board -->
+  <rect x="66" y="16" width="188" height="148" rx="18" fill="#0b1328" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="2"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-weight="800" text-anchor="middle">
+    <!-- Row 1 -->
+    <rect x="80" y="28" width="34" height="30" rx="8" fill="url(#nsg-cyan)" filter="url(#nsg-glow)"/>
+    <text x="97" y="49" fill="#041322" font-size="16">7</text>
+    <rect x="120" y="28" width="34" height="30" rx="8" fill="#141e38" stroke="#334155" stroke-dasharray="3 2"/>
+    <text x="137" y="49" fill="#475569" font-size="15">4</text>
+    <path d="M128 36l18 14M146 36l-18 14" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+    <rect x="160" y="28" width="34" height="30" rx="8" fill="url(#nsg-cyan)"/>
+    <text x="177" y="49" fill="#041322" font-size="16">5</text>
+    <rect x="204" y="28" width="36" height="30" rx="15" fill="url(#nsg-green)"/>
+    <text x="222" y="49" fill="#032016" font-size="14">12</text>
+
+    <!-- Row 2 -->
+    <rect x="80" y="64" width="34" height="30" rx="8" fill="#141e38" stroke="#334155" stroke-dasharray="3 2"/>
+    <text x="97" y="85" fill="#475569" font-size="15">9</text>
+    <path d="M88 72l18 14M106 72l-18 14" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+    <rect x="120" y="64" width="34" height="30" rx="8" fill="url(#nsg-cyan)"/>
+    <text x="137" y="85" fill="#041322" font-size="16">6</text>
+    <rect x="160" y="64" width="34" height="30" rx="8" fill="url(#nsg-cyan)"/>
+    <text x="177" y="85" fill="#041322" font-size="16">3</text>
+    <rect x="204" y="64" width="36" height="30" rx="15" fill="url(#nsg-green)"/>
+    <text x="222" y="85" fill="#032016" font-size="14">9</text>
+
+    <!-- Row 3 -->
+    <rect x="80" y="100" width="34" height="30" rx="8" fill="url(#nsg-cyan)"/>
+    <text x="97" y="121" fill="#041322" font-size="16">2</text>
+    <rect x="120" y="100" width="34" height="30" rx="8" fill="url(#nsg-cyan)"/>
+    <text x="137" y="121" fill="#041322" font-size="16">8</text>
+    <rect x="160" y="100" width="34" height="30" rx="8" fill="#141e38" stroke="#334155" stroke-dasharray="3 2"/>
+    <text x="177" y="121" fill="#475569" font-size="15">5</text>
+    <path d="M168 108l18 14M186 108l-18 14" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+    <rect x="204" y="100" width="36" height="30" rx="15" fill="url(#nsg-green)"/>
+    <text x="222" y="121" fill="#032016" font-size="14">10</text>
+
+    <!-- Column targets -->
+    <rect x="80" y="136" width="34" height="20" rx="10" fill="#10b981" fill-opacity="0.24" stroke="#34d399"/>
+    <text x="97" y="150" fill="#6ee7b7" font-size="12">9</text>
+    <rect x="120" y="136" width="34" height="20" rx="10" fill="#10b981" fill-opacity="0.24" stroke="#34d399"/>
+    <text x="137" y="150" fill="#6ee7b7" font-size="12">14</text>
+    <rect x="160" y="136" width="34" height="20" rx="10" fill="#10b981" fill-opacity="0.24" stroke="#34d399"/>
+    <text x="177" y="150" fill="#6ee7b7" font-size="12">8</text>
+    <text x="222" y="151" fill="#22d3ee" font-size="15">Σ</text>
+  </g>
+</svg>

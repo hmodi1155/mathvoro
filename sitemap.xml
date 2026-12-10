@@ -552,4 +552,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
   </url>
+  <url>
+    <loc>https://mathvoro.com/games/neon-sum-grid/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/games/neon-sum-grid/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
+  </url>
 </urlset>
