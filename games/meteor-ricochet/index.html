@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteor Ricochet — Free Aim &amp; Bounce Brick Breaker Arcade Online | MathVoro</title>
+  <meta name="description" content="Play Meteor Ricochet free online: aim glowing bounce trajectories, fire huge chains of plasma balls at numbered monoliths, collect +1 orbs and laser beams, with 60fps physics and auto-saved waves.">
+  <meta name="keywords" content="aim and bounce brick breaker online, ball chain physics arcade browser game, numbered block ricochet game free, endless ball launcher puzzle arcade, one hand mobile brick breaker web game">
+  <link rel="canonical" href="https://mathvoro.com/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/meteor-ricochet/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070917">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Meteor Ricochet — Free Aim &amp; Bounce Brick Breaker | MathVoro">
+  <meta property="og:description" content="Aim wall-bank ricochet angles, grow massive ball chains, trigger row/column laser beams, and survive endless waves with automatic browser save.">
+  <meta property="og:url" content="https://mathvoro.com/games/meteor-ricochet/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meteor Ricochet — Physics Ball Chain Brick Breaker | MathVoro">
+  <meta name="twitter:description" content="Free HTML5 aim-and-bounce brick breaker with trajectory preview, laser power-ups, harmonic sound effects, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/meteor-ricochet/#game","name":"Meteor Ricochet","url":"https://mathvoro.com/games/meteor-ricochet/","image":"https://mathvoro.com/games/meteor-ricochet/cover.svg","description":"A 60fps aim-and-bounce ball-chain brick breaker where players bank shots off walls, collect +1 orbs and laser nodes, and shatter numbered monolith waves with automatic browser save.","applicationCategory":"GameApplication","genre":["Arcade","Action","Puzzle"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Meteor Ricochet","item":"https://mathvoro.com/games/meteor-ricochet/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Meteor Ricochet?","acceptedAnswer":{"@type":"Answer","text":"Drag anywhere on the arena to aim your dotted bounce line, then release to fire a stream of plasma orbs. Each hit subtracts 1 from a block's number until it shatters."}},{"@type":"Question","name":"What do the +1 orbs and laser icons do?","acceptedAnswer":{"@type":"Answer","text":"Hitting a green +1 orb permanently adds another plasma ball to your launcher chain. Hitting a cyan ↔ or ↕ laser node fires a beam across the entire row or column, damaging every monolith in its path."}},{"@type":"Question","name":"Does Meteor Ricochet save my current wave automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. After every completed wave, your exact block layout, ball chain count, score, and best wave are saved automatically in your browser's localStorage so you can continue anytime."}},{"@type":"Question","name":"Can I speed up long volleys or recall balls early?","acceptedAnswer":{"@type":"Answer","text":"Yes! Toggle Speed: 2× for double-time bounces, or tap Recall Balls anytime during a volley to immediately pull all balls back and advance to your next shot."}},{"@type":"Question","name":"What is the best strategy to survive past Wave 30?","acceptedAnswer":{"@type":"Answer","text":"Aim shallow bank shots into narrow gaps behind the top row so your entire ball chain traps itself above the blocks and bounces dozens of times per shot."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="mr-ambient" aria-hidden="true">
+    <div class="mr-glow mr-glow-1"></div>
+    <div class="mr-glow mr-glow-2"></div>
+  </div>
+
+  <nav class="mr-topbar" aria-label="Primary">
+    <a class="mr-back" href="/#games">← MathVoro</a>
+    <div class="mr-top-actions">
+      <button type="button" id="btn-mute" class="mr-pill" aria-pressed="false">Sound: On</button>
+      <a class="mr-pill" href="/es/games/meteor-ricochet/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="mr-shell">
+    <nav class="mr-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Meteor Ricochet</span>
+    </nav>
+
+    <header class="mr-hero">
+      <div class="mr-brand">
+        <div class="mr-icon" aria-hidden="true">☄</div>
+        <div>
+          <p class="mr-eyebrow">PHYSICS ARCADE · BALL-CHAIN BRICK BREAKER</p>
+          <h1>Meteor Ricochet</h1>
+        </div>
+      </div>
+      <div class="mr-stats" aria-label="Live stats">
+        <div class="mr-stat"><span>Wave</span><strong id="hud-wave">1</strong></div>
+        <div class="mr-stat is-cyan"><span>Balls</span><strong id="hud-balls">×3</strong></div>
+        <div class="mr-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="mr-stat"><span>Best Wave</span><strong id="hud-best">1</strong></div>
+      </div>
+    </header>
+
+    <section class="mr-stage" aria-label="Meteor Ricochet Arena">
+      <div class="mr-controls">
+        <div class="mr-tool-group">
+          <button type="button" id="btn-speed" class="mr-tool">Speed: 1×</button>
+          <button type="button" id="btn-recall" class="mr-tool" disabled>⬇ Recall Balls</button>
+        </div>
+        <div class="mr-tool-group">
+          <button type="button" id="btn-restart" class="mr-tool">↻ New Run</button>
+        </div>
+      </div>
+
+      <div class="mr-canvas-wrap">
+        <canvas id="mr-canvas" width="420" height="560" aria-label="Meteor Ricochet game canvas"></canvas>
+      </div>
+
+      <p class="mr-tip">Drag anywhere on the arena to aim your glowing bounce line, then release to fire your plasma ball chain!</p>
+
+      <div id="overlay-over" class="mr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+        <div class="mr-modal-card">
+          <p class="mr-eyebrow">WAVE COMPLETE</p>
+          <h2 id="over-title">Defense Breached!</h2>
+          <p>A monolith reached the bottom line. Aim shallow bank shots along the top wall to maximize chain bounces!</p>
+          <div class="mr-res-grid">
+            <div><span>Wave</span><strong id="res-wave">1</strong></div>
+            <div><span>Score</span><strong id="res-score">0</strong></div>
+            <div><span>Best Wave</span><strong id="res-best">1</strong></div>
+          </div>
+          <button type="button" id="btn-over-restart" class="mr-btn-primary">Launch New Run</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-seo" aria-labelledby="seo-heading">
+      <p class="mr-eyebrow">GAME GUIDE &amp; STRATEGY</p>
+      <h2 id="seo-heading">About Meteor Ricochet — Physics Ball-Chain Brick Breaker</h2>
+      <p><strong>Meteor Ricochet</strong> is a crisp 60fps <strong>aim and bounce brick breaker online</strong> built for instant one-hand play on mobile and pinpoint mouse precision on desktop. Every shot launches a growing chain of glowing plasma orbs that ricochet off walls and numbered monolith blocks, climbing a musical pentatonic scale with every hit.</p>
+
+      <div class="mr-seo-grid">
+        <div class="mr-seo-box">
+          <strong>Wall-Bank Trajectory Preview</strong>
+          <p>Drag to inspect your dotted firing angle—including the first wall bounce—so you can thread narrow alleys and trap balls behind high-HP blocks.</p>
+        </div>
+        <div class="mr-seo-box">
+          <strong>+1 Orbs &amp; Plasma Laser Nodes</strong>
+          <p>Collect green <code>+1</code> orbs every wave to expand your volley into massive 40+ ball streams, and trigger cyan <code>↔</code>/<code>↕</code> lasers to slice whole lines at once.</p>
+        </div>
+        <div class="mr-seo-box">
+          <strong>Wave Auto-Save &amp; 2× Fast Mode</strong>
+          <p>Your wave progress, exact monolith grid, ball count, and high score save automatically in <code>localStorage</code> after every volley—plus a 2× speed toggle and instant Recall button.</p>
+        </div>
+      </div>
+
+      <h3>Pro Angles for Endless High-Wave Runs</h3>
+      <ul>
+        <li><strong>Hunt the top-wall gap:</strong> Look for a single open column leading to the ceiling; bouncing your chain above the blocks multiplies damage exponentially.</li>
+        <li><strong>Prioritize +1 orbs early:</strong> Growing your chain from 3 balls to 15+ balls in the opening waves makes mid-game heavy monoliths melt effortlessly.</li>
+        <li><strong>Position your next launcher spot:</strong> Remember that the very first ball to hit the bottom floor sets your launcher X position for the next wave!</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="mr-faq">
+        <details open>
+          <summary>How do you play Meteor Ricochet?</summary>
+          <p>Click or touch and drag on the canvas to aim your trajectory preview line, then release to fire your stream of plasma orbs. Destroy numbered monoliths before any block drops across the red danger line.</p>
+        </details>
+        <details>
+          <summary>What do the +1 orbs and laser icons do?</summary>
+          <p>Green <code>+1</code> orbs permanently add another ball to your launcher chain on the next turn. Cyan <code>↔</code> and <code>↕</code> nodes fire instant plasma beams across an entire row or column.</p>
+        </details>
+        <details>
+          <summary>Does Meteor Ricochet save my wave if I close the browser?</summary>
+          <p>Yes! After every wave ends, your exact board state, wave number, ball count, score, and best wave are automatically saved in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>How do Speed 2× and Recall Balls work?</summary>
+          <p>Click <strong>Speed: 2×</strong> to double ball velocity during huge volleys, or click <strong>Recall Balls</strong> to instantly pull stray balls back to the floor so you can fire your next shot immediately.</p>
+        </details>
+        <details>
+          <summary>Can I play Meteor Ricochet on mobile with one thumb?</summary>
+          <p>Yes. It is designed as a one-hand mobile brick breaker web game with smooth pointer capture and zero screen scrolling while aiming.</p>
+        </details>
+      </div>
+
+      <div class="mr-keywords" aria-label="Related topics">
+        <span class="mr-kw">aim and bounce brick breaker online</span>
+        <span class="mr-kw">ball chain physics arcade browser game</span>
+        <span class="mr-kw">numbered block ricochet game free</span>
+        <span class="mr-kw">endless ball launcher puzzle arcade</span>
+        <span class="mr-kw">one hand mobile brick breaker web game</span>
+        <span class="mr-kw">html5 ballz style arcade unblocked</span>
+      </div>
+    </section>
+
+    <footer class="mr-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="mr-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/">Guides</a>
+        <a href="/es/games/meteor-ricochet/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>

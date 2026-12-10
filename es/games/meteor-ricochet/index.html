@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteor Ricochet — Juego de Romper Bloques con Rebotes Gratis | MathVoro</title>
+  <meta name="description" content="Juega gratis a Meteor Ricochet online: apunta ángulos de rebote, dispara cadenas de bolas de plasma contra bloques numerados, recoge +1 bolas y rayos láser con física 60fps y guardado automático.">
+  <meta name="keywords" content="juego de romper bloques con rebotes gratis, arcade de física y disparos en navegador, juego de bolas rebotando con números online, rompebloques infinito para móvil y pc, juego de puntería y ángulos gratis">
+  <link rel="canonical" href="https://mathvoro.com/es/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/meteor-ricochet/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/meteor-ricochet/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070917">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Meteor Ricochet — Rompebloques con Rebotes y Física Gratis | MathVoro">
+  <meta property="og:description" content="Apunta rebotes contra las paredes, haz crecer tu cadena de bolas, dispara rayos láser y sobrevive oleadas infinitas con guardado automático.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/meteor-ricochet/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meteor Ricochet — Juego de Bolas Rebotando Gratis | MathVoro">
+  <meta name="twitter:description" content="Arcade HTML5 gratuito de puntería y rebotes con vista previa de trayectoria, láseres, sonido musical y guardado automático.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/meteor-ricochet/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/meteor-ricochet/#game","name":"Meteor Ricochet","url":"https://mathvoro.com/es/games/meteor-ricochet/","image":"https://mathvoro.com/games/meteor-ricochet/cover.svg","description":"Juego arcade de física a 60fps donde apuntas y disparas cadenas de bolas que rebotan rompiendo bloques numerados, con potenciadores +1, láseres y guardado automático.","applicationCategory":"GameApplication","genre":["Arcade","Action","Puzzle"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Meteor Ricochet","item":"https://mathvoro.com/es/games/meteor-ricochet/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega a Meteor Ricochet?","acceptedAnswer":{"@type":"Answer","text":"Arrastra en la pantalla para apuntar la línea punteada de rebote y suelta para lanzar tu cadena de bolas de plasma. Cada golpe resta 1 punto al número del bloque hasta destruirlo."}},{"@type":"Question","name":"¿Qué hacen los orbes +1 y los nodos láser?","acceptedAnswer":{"@type":"Answer","text":"Tocar un orbe verde +1 suma una bola permanente a tu lanzador. Tocar un nodo cian ↔ o ↕ dispara un rayo láser que daña toda la fila o columna a la vez."}},{"@type":"Question","name":"¿Se guarda mi oleada automáticamente si cierro la página?","acceptedAnswer":{"@type":"Answer","text":"Sí. Al terminar cada turno se guardan automáticamente tus bloques, cantidad de bolas, oleada, puntos y récord en localStorage."}},{"@type":"Question","name":"¿Puedo acelerar los rebotes o recoger las bolas rápido?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pulsa Velocidad: 2× para duplicar el ritmo de las bolas o pulsa Recoger Bolas para terminar el disparo al instante."}},{"@type":"Question","name":"¿Cuál es el mejor truco para superar la oleada 30?","acceptedAnswer":{"@type":"Answer","text":"Busca huecos estrechos hacia la pared superior para atrapar tu cadena de bolas detrás de los bloques y multiplicar decenas de impactos en un solo tiro."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="mr-ambient" aria-hidden="true">
+    <div class="mr-glow mr-glow-1"></div>
+    <div class="mr-glow mr-glow-2"></div>
+  </div>
+
+  <nav class="mr-topbar" aria-label="Principal">
+    <a class="mr-back" href="/es/#games">← MathVoro</a>
+    <div class="mr-top-actions">
+      <button type="button" id="btn-mute" class="mr-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="mr-pill" href="/games/meteor-ricochet/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="mr-shell">
+    <nav class="mr-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Meteor Ricochet</span>
+    </nav>
+
+    <header class="mr-hero">
+      <div class="mr-brand">
+        <div class="mr-icon" aria-hidden="true">☄</div>
+        <div>
+          <p class="mr-eyebrow">ARCADE DE FÍSICA · ROMPEBLOQUES DE CADENA</p>
+          <h1>Meteor Ricochet</h1>
+        </div>
+      </div>
+      <div class="mr-stats" aria-label="Estadísticas">
+        <div class="mr-stat"><span>Oleada</span><strong id="hud-wave">1</strong></div>
+        <div class="mr-stat is-cyan"><span>Bolas</span><strong id="hud-balls">×3</strong></div>
+        <div class="mr-stat"><span>Puntos</span><strong id="hud-score">0</strong></div>
+        <div class="mr-stat"><span>Récord</span><strong id="hud-best">1</strong></div>
+      </div>
+    </header>
+
+    <section class="mr-stage" aria-label="Arena de Meteor Ricochet">
+      <div class="mr-controls">
+        <div class="mr-tool-group">
+          <button type="button" id="btn-speed" class="mr-tool">Velocidad: 1×</button>
+          <button type="button" id="btn-recall" class="mr-tool" disabled>⬇ Recoger Bolas</button>
+        </div>
+        <div class="mr-tool-group">
+          <button type="button" id="btn-restart" class="mr-tool">↻ Nueva Partida</button>
+        </div>
+      </div>
+
+      <div class="mr-canvas-wrap">
+        <canvas id="mr-canvas" width="420" height="560" aria-label="Lienzo de juego Meteor Ricochet"></canvas>
+      </div>
+
+      <p class="mr-tip">Arrastra sobre la arena para apuntar la línea de rebote y suelta para disparar tu cadena de bolas de plasma.</p>
+
+      <div id="overlay-over" class="mr-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+        <div class="mr-modal-card">
+          <p class="mr-eyebrow">FIN DE LA OLEADA</p>
+          <h2 id="over-title">¡Defensa superada!</h2>
+          <p>Un monolito llegó a la línea inferior. ¡Usa ángulos cerrados contra la pared superior para multiplicar rebotes!</p>
+          <div class="mr-res-grid">
+            <div><span>Oleada</span><strong id="res-wave">1</strong></div>
+            <div><span>Puntos</span><strong id="res-score">0</strong></div>
+            <div><span>Récord</span><strong id="res-best">1</strong></div>
+          </div>
+          <button type="button" id="btn-over-restart" class="mr-btn-primary">Lanzar nueva partida</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-seo" aria-labelledby="seo-heading">
+      <p class="mr-eyebrow">GUÍA DEL JUEGO Y ESTRATEGIA</p>
+      <h2 id="seo-heading">Sobre Meteor Ricochet — Rompebloques de Física y Rebotes</h2>
+      <p><strong>Meteor Ricochet</strong> es un <strong>juego de romper bloques con rebotes gratis</strong> a 60fps diseñado para jugar con una sola mano en móvil o con máxima precisión en PC. Cada disparo lanza una cadena cada vez más larga de esferas de plasma que rebotan entre paredes y monolitos numerados produciendo notas musicales crecientes.</p>
+
+      <div class="mr-seo-grid">
+        <div class="mr-seo-box">
+          <strong>Vista Previa de Rebote en Pared</strong>
+          <p>Al apuntar verás la trayectoria punteada incluyendo el primer rebote lateral para colar disparos por huecos estrechos.</p>
+        </div>
+        <div class="mr-seo-box">
+          <strong>Orbes +1 y Rayos Láser</strong>
+          <p>Recoge orbes verdes <code>+1</code> en cada oleada para disparar cadenas de más de 40 bolas y activa nodos <code>↔</code>/<code>↕</code> para barrer líneas enteras.</p>
+        </div>
+        <div class="mr-seo-box">
+          <strong>Guardado Automático y Modo 2×</strong>
+          <p>Tu oleada, tablero exacto, número de bolas y récord se guardan automáticamente en <code>localStorage</code> tras cada disparo, con botón de velocidad 2× y recogida rápida.</p>
+        </div>
+      </div>
+
+      <h3>Consejos para Llegar a Oleadas Altas</h3>
+      <ul>
+        <li><strong>Apunta al techo:</strong> Colar tus bolas por encima de la fila superior multiplica los rebotes en cadena dentro de un solo turno.</li>
+        <li><strong>Recoge siempre los +1 al inicio:</strong> Aumentar tu cadena temprano hace que los bloques con mucha vida caigan mucho más rápido.</li>
+        <li><strong>Controla el punto de aterrizaje:</strong> La primera bola que regresa al suelo fija la posición del cañón para tu siguiente disparo.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="mr-faq">
+        <details open>
+          <summary>¿Cómo se juega a Meteor Ricochet?</summary>
+          <p>Arrastra sobre la arena para elegir el ángulo de disparo con la línea punteada y suelta para lanzar todas tus bolas. Destruye los bloques numerados antes de que crucen la línea roja inferior.</p>
+        </details>
+        <details>
+          <summary>¿Qué hacen los orbes +1 y los nodos láser?</summary>
+          <p>Cada orbe verde <code>+1</code> añade una bola extra permanente a tu cadena. Los nodos cian <code>↔</code> y <code>↕</code> disparan un rayo láser que daña toda la fila o columna.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda automáticamente mi oleada en el navegador?</summary>
+          <p>Sí. Al terminar cada turno se guarda tu partida exacta en <code>localStorage</code> para que continúes exactamente donde lo dejaste.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funcionan Velocidad 2× y Recoger Bolas?</summary>
+          <p>Velocidad 2× acelera los disparos largos y Recoger Bolas devuelve todas las bolas inmediatamente para pasar al siguiente turno sin esperar.</p>
+        </details>
+        <details>
+          <summary>¿Es compatible con móvil sin descargar nada?</summary>
+          <p>Sí, es un rompebloques infinito HTML5 optimizado para jugar con un solo pulgar en cualquier móvil, tablet u ordenador.</p>
+        </details>
+      </div>
+
+      <div class="mr-keywords" aria-label="Temas relacionados">
+        <span class="mr-kw">juego de romper bloques con rebotes gratis</span>
+        <span class="mr-kw">arcade de física y disparos en navegador</span>
+        <span class="mr-kw">juego de bolas rebotando con números online</span>
+        <span class="mr-kw">rompebloques infinito para móvil y pc</span>
+        <span class="mr-kw">juego de puntería y ángulos gratis</span>
+        <span class="mr-kw">juego estilo ballz sin descargar</span>
+      </div>
+    </section>
+
+    <footer class="mr-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="mr-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/">Guías</a>
+        <a href="/games/meteor-ricochet/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/meteor-ricochet/game.js?v=1"></script>
+</body>
+</html>
