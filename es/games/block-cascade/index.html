@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block Cascade — Juego de Encajar Bloques 8x8 Gratis Online | MathVoro</title>
+  <meta name="description" content="Juega gratis a Block Cascade online: coloca bloques de gemas en un tablero 8x8 sin tiempo, limpia filas y columnas en combos explosivos, supera 15 misiones y guarda tu partida automáticamente.">
+  <meta name="keywords" content="juego de encajar bloques 8x8 gratis, puzzle de bloques sin tiempo online, juego estilo block blast en navegador, rompecabezas espacial de estrategia gratis, juego de limpiar filas y columnas online">
+  <link rel="canonical" href="https://mathvoro.com/es/games/block-cascade/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#080b1a">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Block Cascade — Juego de Encajar Bloques 8x8 Gratis | MathVoro">
+  <meta property="og:description" content="Encaja figuras de gemas en un tablero 8x8, activa combos múltiples y completa 15 misiones o el Modo Infinito con guardado automático.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/block-cascade/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Block Cascade — Puzzle de Bloques Sin Tiempo Online | MathVoro">
+  <meta name="twitter:description" content="Rompecabezas de lógica espacial estilo Block Blast gratis en navegador con combos, sonido y guardado automático.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/block-cascade/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/block-cascade/#game","name":"Block Cascade","url":"https://mathvoro.com/es/games/block-cascade/","image":"https://mathvoro.com/games/block-cascade/cover.svg","description":"Juego gratuito de estrategia espacial en cuadrícula 8x8 donde encajas bloques para despejar filas y columnas, con combos múltiples, 15 misiones, sonido y guardado automático.","applicationCategory":"GameApplication","genre":["Puzzle","Strategy","Logic"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Block Cascade","item":"https://mathvoro.com/es/games/block-cascade/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega a Block Cascade?","acceptedAnswer":{"@type":"Answer","text":"Arrastra cualquiera de las tres piezas de gemas hacia el tablero 8x8 o toca una pieza y luego una casilla. Completa filas o columnas enteras para despejarlas y multiplicar tu puntuación."}},{"@type":"Question","name":"¿Block Cascade tiene límite de tiempo?","acceptedAnswer":{"@type":"Answer","text":"No. Es un puzzle de bloques sin tiempo online para que pienses cada jugada con calma y prepares combos dobles o triples."}},{"@type":"Question","name":"¿Cómo funcionan las fichas de Cambiar Piezas?","acceptedAnswer":{"@type":"Answer","text":"Empiezas cada partida con 1 cambio disponible y ganas otro cada 5 líneas limpiadas (hasta 3). Úsalo cuando necesites nuevas formas para salvar el tablero."}},{"@type":"Question","name":"¿Se guarda mi partida si cierro la pestaña?","acceptedAnswer":{"@type":"Answer","text":"Sí. Tu tablero 8x8 actual, las piezas pendientes, tu récord y las 15 misiones completadas se guardan automáticamente en localStorage."}},{"@type":"Question","name":"¿Qué truco ayuda a conseguir puntuaciones más altas?","acceptedAnswer":{"@type":"Answer","text":"Reserva siempre un hueco abierto de 3x3 para bloques grandes y busca despejar dos o más líneas al mismo tiempo o en turnos consecutivos para disparar el multiplicador."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="bc-ambient" aria-hidden="true">
+    <div class="bc-glow bc-glow-1"></div>
+    <div class="bc-glow bc-glow-2"></div>
+  </div>
+
+  <nav class="bc-topbar" aria-label="Principal">
+    <a class="bc-back" href="/es/#games">← MathVoro</a>
+    <div class="bc-top-actions">
+      <button type="button" id="btn-missions" class="bc-pill">Misiones <span id="hud-missions-pill">0/15</span></button>
+      <button type="button" id="btn-mute" class="bc-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="bc-pill" href="/games/block-cascade/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="bc-shell">
+    <nav class="bc-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Block Cascade</span>
+    </nav>
+
+    <header class="bc-hero">
+      <div class="bc-brand">
+        <div class="bc-icon" aria-hidden="true">❖</div>
+        <div>
+          <p class="bc-eyebrow">LÓGICA ESPACIAL · ESTRATEGIA 8×8</p>
+          <h1>Block Cascade</h1>
+        </div>
+      </div>
+      <div class="bc-stats" aria-label="Marcador en vivo">
+        <div class="bc-stat"><span>Puntos</span><strong id="hud-score">0</strong></div>
+        <div class="bc-stat"><span>Líneas</span><strong id="hud-lines">0</strong></div>
+        <div class="bc-stat"><span>Combo</span><strong id="hud-combo">×1</strong></div>
+        <div class="bc-stat is-gold"><span>Récord</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="bc-stage" aria-label="Tablero de Block Cascade">
+      <div class="bc-controls">
+        <div class="bc-tabs" role="tablist">
+          <button type="button" id="tab-endless" class="bc-tab is-active" role="tab">Infinito</button>
+          <button type="button" id="tab-missions" class="bc-tab" role="tab">15 Misiones</button>
+        </div>
+        <div class="bc-tool-group">
+          <button type="button" id="btn-swap" class="bc-tool is-swap">🔀 Cambiar Piezas (1)</button>
+          <button type="button" id="btn-restart" class="bc-tool" title="Atajo: R">↻ Nueva partida</button>
+        </div>
+      </div>
+
+      <div id="mission-bar" class="bc-mission-bar" hidden>
+        <span id="mission-desc">#1 Calentamiento: Limpia 3 filas o columnas</span>
+        <span class="bc-mission-progress" id="mission-progress">0 / 3</span>
+      </div>
+
+      <div class="bc-play-area">
+        <div id="bc-board-wrap" class="bc-board-wrap">
+          <div id="bc-board" class="bc-board" role="grid" aria-label="Tablero de 8 por 8"></div>
+        </div>
+        <div class="bc-tray-panel">
+          <p class="bc-tray-title">Arrastra o toca una pieza</p>
+          <div id="bc-tray" class="bc-tray" aria-label="Piezas disponibles"></div>
+        </div>
+      </div>
+
+      <p class="bc-tip">Arrastra cualquier bloque al tablero 8×8 o toca una pieza y luego una casilla. ¡Completa filas o columnas para despejar!</p>
+
+      <div id="overlay-end" class="bc-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="bc-modal-card">
+          <p class="bc-eyebrow" id="end-eyebrow">SIN MOVIMIENTOS</p>
+          <h2 id="end-title">¡Tablero lleno!</h2>
+          <p id="end-copy">Deja espacios abiertos de 3×3 para piezas grandes y encadena varias líneas seguidas.</p>
+          <div class="bc-res-grid">
+            <div><span>Puntos</span><strong id="res-score">0</strong></div>
+            <div><span>Líneas</span><strong id="res-lines">0</strong></div>
+            <div><span>Récord</span><strong id="res-best">0</strong></div>
+          </div>
+          <div class="bc-actions">
+            <button type="button" id="btn-end-primary" class="bc-btn-primary">Nueva partida</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="bc-drag-floater" class="bc-drag-floater" aria-hidden="true"></div>
+
+    <div id="modal-missions" class="bc-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="missions-title">
+      <div class="bc-dialog">
+        <div class="bc-dialog-head">
+          <h2 id="missions-title">15 Misiones Tácticas</h2>
+          <button type="button" class="bc-close" data-close-modal="modal-missions" aria-label="Cerrar">×</button>
+        </div>
+        <div id="missions-list" class="bc-missions-grid"></div>
+      </div>
+    </div>
+
+    <section class="bc-seo" aria-labelledby="seo-heading">
+      <p class="bc-eyebrow">GUÍA DEL JUEGO Y ESTRATEGIA</p>
+      <h2 id="seo-heading">Sobre Block Cascade — Juego de Encajar Bloques 8×8</h2>
+      <p><strong>Block Cascade</strong> es un <strong>juego de encajar bloques 8x8 gratis</strong> pensado para sesiones adictivas y relajantes en móvil, tablet u ordenador. Sin reloj que te presione, con vista previa dorada de líneas a punto de despejarse, combos encadenados y cambios tácticos de bandeja, cada turno pone a prueba tu visión espacial.</p>
+
+      <div class="bc-seo-grid">
+        <div class="bc-seo-box">
+          <strong>Vista Previa de Combos en Vivo</strong>
+          <p>Al mover una pieza sobre la cuadrícula verás iluminarse en dorado las filas y columnas exactas que explotarán al soltarla.</p>
+        </div>
+        <div class="bc-seo-box">
+          <strong>15 Misiones Tácticas + Infinito</strong>
+          <p>Supera tu propio récord en Modo Infinito o completa las 15 misiones progresivas, desde Doble Sinergia hasta rachas de 4 turnos seguidos.</p>
+        </div>
+        <div class="bc-seo-box">
+          <strong>Guardado Automático y Audio</strong>
+          <p>Si cierras el navegador no pierdes nada: tu tablero, piezas, puntuación y misiones completadas se guardan automáticamente en <code>localStorage</code> con acordes interactivos.</p>
+        </div>
+      </div>
+
+      <h3>Trucos para Conseguir Grandes Combos</h3>
+      <ul>
+        <li><strong>Cuida un hueco de 3×3:</strong> Los bloques cuadrados grandes o barras largas suelen cerrar la partida si dispersas piezas sin orden.</li>
+        <li><strong>Despejes cruzados:</strong> Limpiar 2 líneas a la vez multiplica tu recompensa por 4 y limpiar 3 líneas a la vez la multiplica por 9.</li>
+        <li><strong>Ahorra tu ficha de cambio:</strong> Cada 5 líneas despejadas obtienes un cambio de bandeja extra; guárdalo para momentos críticos.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="bc-faq">
+        <details open>
+          <summary>¿Cómo se juega a Block Cascade?</summary>
+          <p>Arrastra cualquiera de las tres piezas de gemas hacia el tablero 8×8, o toca una pieza y luego la casilla donde quieres colocarla. Al completar filas o columnas completas desaparecen y sumas puntos.</p>
+        </details>
+        <details>
+          <summary>¿Tiene límite de tiempo?</summary>
+          <p>No. Es un puzzle de bloques sin tiempo online para que planifiques con calma y construyas grandes combos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona el botón Cambiar Piezas?</summary>
+          <p>Comienzas con 1 cambio y recibes 1 adicional por cada 5 líneas limpiadas (máximo 3). Te permite renovar las tres piezas de la bandeja si ninguna te conviene.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda automáticamente mi partida en el navegador?</summary>
+          <p>Sí. Tanto la partida en curso (tablero y bandeja) como tu mejor puntuación y las 15 misiones quedan guardadas en <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>¿Funciona bien en teléfono móvil?</summary>
+          <p>Sí. Al arrastrar en pantalla táctil la pieza se eleva ligeramente sobre tu dedo para apuntar con precisión, y también puedes jugar con toques rápidos.</p>
+        </details>
+      </div>
+
+      <div class="bc-keywords" aria-label="Temas relacionados">
+        <span class="bc-kw">juego de encajar bloques 8x8 gratis</span>
+        <span class="bc-kw">puzzle de bloques sin tiempo online</span>
+        <span class="bc-kw">juego estilo block blast en navegador</span>
+        <span class="bc-kw">rompecabezas espacial de estrategia gratis</span>
+        <span class="bc-kw">juego de limpiar filas y columnas online</span>
+        <span class="bc-kw">juego de bloques html5 sin descargar</span>
+      </div>
+    </section>
+
+    <footer class="bc-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="bc-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/">Guías</a>
+        <a href="/games/block-cascade/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/block-cascade/game.js?v=1"></script>
+</body>
+</html>

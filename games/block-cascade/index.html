@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block Cascade — Free 8x8 Block Placement Strategy Puzzle Online | MathVoro</title>
+  <meta name="description" content="Play Block Cascade free online: drag glowing polyomino blocks onto an 8x8 grid, clear full rows and columns for combo blasts, complete 15 tactical missions, and enjoy automatic progress saving.">
+  <meta name="keywords" content="8x8 block placement puzzle free, no timer polyomino grid game online, block blast style browser puzzle, spatial logic block clearing game, relaxing strategy block puzzle unblocked">
+  <link rel="canonical" href="https://mathvoro.com/games/block-cascade/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#080b1a">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Block Cascade — Free 8x8 Block Placement Strategy Puzzle | MathVoro">
+  <meta property="og:description" content="Fit gem polyomino shapes onto an 8x8 board, trigger multi-line combo blasts, and conquer 15 missions or Endless mode with auto-save.">
+  <meta property="og:url" content="https://mathvoro.com/games/block-cascade/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Block Cascade — Free 8x8 Block Placement Puzzle | MathVoro">
+  <meta name="twitter:description" content="No-timer spatial strategy block puzzle with multi-line combos, tray swaps, sound effects, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/block-cascade/#game","name":"Block Cascade","url":"https://mathvoro.com/games/block-cascade/","image":"https://mathvoro.com/games/block-cascade/cover.svg","description":"A relaxing yet addictive 8x8 polyomino block placement strategy game with multi-line combo blasts, 15 tactical missions, Endless mode, Web Audio sound effects, and automatic browser save.","applicationCategory":"GameApplication","genre":["Puzzle","Strategy","Logic"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Block Cascade","item":"https://mathvoro.com/games/block-cascade/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Block Cascade?","acceptedAnswer":{"@type":"Answer","text":"Drag any of the three gem blocks from the tray onto the 8x8 grid—or tap a piece and tap the board. Complete full horizontal rows or vertical columns to blast them away and earn combo points."}},{"@type":"Question","name":"Is there a timer in Block Cascade?","acceptedAnswer":{"@type":"Answer","text":"No. Block Cascade is a no-timer polyomino grid game so you can think ahead, set up double or triple clears, and play at your own pace."}},{"@type":"Question","name":"How do Swap Tray tokens work?","acceptedAnswer":{"@type":"Answer","text":"Every run starts with 1 Swap Tray token and you earn another every 5 lines cleared (up to 3 stored). Use Swap Tray to replace difficult pieces with three fresh shapes."}},{"@type":"Question","name":"Does Block Cascade save my board if I close the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your active 8x8 board, tray pieces, score, high score, and all 15 mission completions are saved automatically in your browser's localStorage."}},{"@type":"Question","name":"How can I score higher in Block Cascade?","acceptedAnswer":{"@type":"Answer","text":"Always preserve at least one 3x3 open zone for large square or L-shaped blocks, and try to clear two or more lines simultaneously or on consecutive turns to trigger massive combo multipliers."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="bc-ambient" aria-hidden="true">
+    <div class="bc-glow bc-glow-1"></div>
+    <div class="bc-glow bc-glow-2"></div>
+  </div>
+
+  <nav class="bc-topbar" aria-label="Primary">
+    <a class="bc-back" href="/#games">← MathVoro</a>
+    <div class="bc-top-actions">
+      <button type="button" id="btn-missions" class="bc-pill">Missions <span id="hud-missions-pill">0/15</span></button>
+      <button type="button" id="btn-mute" class="bc-pill" aria-pressed="false">Sound: On</button>
+      <a class="bc-pill" href="/es/games/block-cascade/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="bc-shell">
+    <nav class="bc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Block Cascade</span>
+    </nav>
+
+    <header class="bc-hero">
+      <div class="bc-brand">
+        <div class="bc-icon" aria-hidden="true">❖</div>
+        <div>
+          <p class="bc-eyebrow">SPATIAL LOGIC · 8×8 POLYOMINO STRATEGY</p>
+          <h1>Block Cascade</h1>
+        </div>
+      </div>
+      <div class="bc-stats" aria-label="Live score">
+        <div class="bc-stat"><span>Score</span><strong id="hud-score">0</strong></div>
+        <div class="bc-stat"><span>Lines</span><strong id="hud-lines">0</strong></div>
+        <div class="bc-stat"><span>Combo</span><strong id="hud-combo">×1</strong></div>
+        <div class="bc-stat is-gold"><span>Best</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="bc-stage" aria-label="Block Cascade Game Board">
+      <div class="bc-controls">
+        <div class="bc-tabs" role="tablist">
+          <button type="button" id="tab-endless" class="bc-tab is-active" role="tab">Endless</button>
+          <button type="button" id="tab-missions" class="bc-tab" role="tab">15 Missions</button>
+        </div>
+        <div class="bc-tool-group">
+          <button type="button" id="btn-swap" class="bc-tool is-swap">🔀 Swap Tray (1)</button>
+          <button type="button" id="btn-restart" class="bc-tool" title="Shortcut: R">↻ New Run</button>
+        </div>
+      </div>
+
+      <div id="mission-bar" class="bc-mission-bar" hidden>
+        <span id="mission-desc">#1 Warm-Up Blast: Clear 3 full rows or columns</span>
+        <span class="bc-mission-progress" id="mission-progress">0 / 3</span>
+      </div>
+
+      <div class="bc-play-area">
+        <div id="bc-board-wrap" class="bc-board-wrap">
+          <div id="bc-board" class="bc-board" role="grid" aria-label="8 by 8 block grid"></div>
+        </div>
+        <div class="bc-tray-panel">
+          <p class="bc-tray-title">Drag or Tap a Block</p>
+          <div id="bc-tray" class="bc-tray" aria-label="Available blocks"></div>
+        </div>
+      </div>
+
+      <p class="bc-tip">Drag any block onto the 8×8 board — or tap a piece then tap the grid. Fill full rows or columns to blast!</p>
+
+      <div id="overlay-end" class="bc-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="bc-modal-card">
+          <p class="bc-eyebrow" id="end-eyebrow">NO MOVES LEFT</p>
+          <h2 id="end-title">Board Full!</h2>
+          <p id="end-copy">Try leaving 3×3 open zones for big blocks and chaining consecutive line clears.</p>
+          <div class="bc-res-grid">
+            <div><span>Score</span><strong id="res-score">0</strong></div>
+            <div><span>Lines</span><strong id="res-lines">0</strong></div>
+            <div><span>Best</span><strong id="res-best">0</strong></div>
+          </div>
+          <div class="bc-actions">
+            <button type="button" id="btn-end-primary" class="bc-btn-primary">New Game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="bc-drag-floater" class="bc-drag-floater" aria-hidden="true"></div>
+
+    <div id="modal-missions" class="bc-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="missions-title">
+      <div class="bc-dialog">
+        <div class="bc-dialog-head">
+          <h2 id="missions-title">15 Tactical Missions</h2>
+          <button type="button" class="bc-close" data-close-modal="modal-missions" aria-label="Close">×</button>
+        </div>
+        <div id="missions-list" class="bc-missions-grid"></div>
+      </div>
+    </div>
+
+    <section class="bc-seo" aria-labelledby="seo-heading">
+      <p class="bc-eyebrow">GAME GUIDE &amp; STRATEGY</p>
+      <h2 id="seo-heading">About Block Cascade — 8×8 Spatial Block Placement Puzzle</h2>
+      <p><strong>Block Cascade</strong> is a free, instant-play <strong>8x8 block placement puzzle</strong> designed for smooth flow on phones, tablets, and desktop browsers. With no countdown stress, glowing clear-line previews, combo chains, and tactical Swap Tray tokens, every move rewards forward planning and spatial intuition.</p>
+
+      <div class="bc-seo-grid">
+        <div class="bc-seo-box">
+          <strong>Live Multi-Line Clear Preview</strong>
+          <p>Hover or drag any gem shape over the board and watch every row and column that will explode light up in gold before you drop it.</p>
+        </div>
+        <div class="bc-seo-box">
+          <strong>15 Tactical Missions + Endless</strong>
+          <p>Chase your personal record in Endless mode or unlock all 15 skill missions—from Double Synergy blasts to 4-turn Unstoppable Flow streaks.</p>
+        </div>
+        <div class="bc-seo-box">
+          <strong>Auto-Save &amp; Harmonic Audio</strong>
+          <p>Close the browser anytime without losing your board! Every tile, score, combo, and unlocked mission is auto-saved in <code>localStorage</code> with toggleable synth sound effects.</p>
+        </div>
+      </div>
+
+      <h3>Pro Tips for Higher Combo Scores</h3>
+      <ul>
+        <li><strong>Protect a 3×3 corner:</strong> Large 3×3 squares and 5-tile bars end runs quickly if you scatter pieces randomly. Keep one clean open pocket ready.</li>
+        <li><strong>Cross-clear for quadratic bonuses:</strong> Clearing 2 lines at once scores 4× a single line, and clearing 3 lines at once scores 9×!</li>
+        <li><strong>Save your Swap Tray token:</strong> Earn extra Swap tokens every 5 cleared lines and save them for tight boards when a bulky block threatens to lock you out.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="bc-faq">
+        <details open>
+          <summary>How do you play Block Cascade?</summary>
+          <p>Drag any of the three polyomino shapes onto the 8×8 board—or tap a piece to select it and tap the grid. Fill complete rows or columns to blast them clear and keep room open for future shapes.</p>
+        </details>
+        <details>
+          <summary>Is there a time limit in Block Cascade?</summary>
+          <p>No! Block Cascade is a relaxing, no-timer polyomino grid game so you can analyze every placement and craft huge double or triple cascades.</p>
+        </details>
+        <details>
+          <summary>How do Swap Tray tokens work?</summary>
+          <p>You begin each game with 1 Swap Tray token and gain 1 more for every 5 lines cleared (up to 3 max). Click Swap Tray to deal three fresh shapes without ending your run.</p>
+        </details>
+        <details>
+          <summary>Will my current board be saved if I leave the page?</summary>
+          <p>Yes. Your exact 8×8 board layout, current tray pieces, score, best record, and completed missions save automatically in your browser’s <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Can I play Block Cascade on mobile with one hand?</summary>
+          <p>Yes! Touch dragging lifts the piece slightly above your finger so you can see exactly where it lands, and tap-to-place works effortlessly with one thumb.</p>
+        </details>
+      </div>
+
+      <div class="bc-keywords" aria-label="Related topics">
+        <span class="bc-kw">8x8 block placement puzzle free</span>
+        <span class="bc-kw">no timer polyomino grid game online</span>
+        <span class="bc-kw">block blast style browser puzzle</span>
+        <span class="bc-kw">spatial logic block clearing game</span>
+        <span class="bc-kw">relaxing strategy block puzzle unblocked</span>
+        <span class="bc-kw">html5 combo block game no download</span>
+      </div>
+    </section>
+
+    <footer class="bc-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="bc-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/">Guides</a>
+        <a href="/es/games/block-cascade/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
