@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Hopper — Free Endless Vertical Platform Jumper Online | MathVoro</title>
+  <meta name="description" content="Play Sky Hopper free online: 60fps endless neon platform jumper with spring coils, plasma jetpacks, Star Shards, 4 permanent upgrades (Magnet, Shield, Springs, Multiplier), and auto-save.">
+  <meta name="keywords" content="endless vertical platform jumper browser game, doodle jump style neon web game free, one hand mobile jump arcade html5, upgradeable endless space jumper online, 60fps reflex platform hopper no download">
+  <link rel="canonical" href="https://mathvoro.com/games/sky-hopper/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/sky-hopper/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/sky-hopper/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/sky-hopper/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#060a18">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Sky Hopper — Free 60fps Vertical Space Jumper | MathVoro">
+  <meta property="og:description" content="Bounce up endless neon platforms, grab plasma jetpacks and Star Shards, and unlock 4 permanent upgrades saved in your browser.">
+  <meta property="og:url" content="https://mathvoro.com/games/sky-hopper/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sky Hopper — Upgradeable Endless Platform Jumper | MathVoro">
+  <meta name="twitter:description" content="Free 60fps HTML5 vertical jumper with spring pads, jetpacks, Star Magnet, Rescue Shield, sound effects, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/sky-hopper/#game","name":"Sky Hopper","url":"https://mathvoro.com/games/sky-hopper/","image":"https://mathvoro.com/games/sky-hopper/cover.svg","description":"A 60fps endless vertical neon platform jumper featuring springs, plasma jetpacks, screen-edge wrapping, 4 permanent localStorage upgrades, and crisp Web Audio sound effects.","applicationCategory":"GameApplication","genre":["Arcade","Action","Platformer"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Sky Hopper","item":"https://mathvoro.com/games/sky-hopper/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you steer in Sky Hopper on mobile and PC?","acceptedAnswer":{"@type":"Answer","text":"On desktop use Arrow keys (←/→) or A/D keys, or drag with your mouse inside the arena. On phones and tablets, simply slide your finger left or right anywhere on the canvas."}},{"@type":"Question","name":"Do upgrades stay unlocked permanently?","acceptedAnswer":{"@type":"Answer","text":"Yes! Your Star Shard wallet and all four permanent Hangar upgrades (Super Springs, Star Magnet, Rescue Shield, and Star Multiplier) save automatically in localStorage across every session."}},{"@type":"Question","name":"What does the Rescue Shield upgrade do?","acceptedAnswer":{"@type":"Answer","text":"Each Rescue Shield level automatically fires an emergency upward rescue boost if you fall off the bottom of the screen, saving high-altitude runs."}},{"@type":"Question","name":"Can you wrap around the left and right edges of the screen?","acceptedAnswer":{"@type":"Answer","text":"Yes! Flying off the left edge teleports you cleanly onto the right edge (and vice versa), opening rapid cross-screen shortcuts to distant platforms."}},{"@type":"Question","name":"What are the different platform colors in Sky Hopper?","acceptedAnswer":{"@type":"Answer","text":"Cyan pads are solid standard platforms, Violet pads glide horizontally, Amber cracked pads shatter after a single bounce, and Emerald coils launch you sky-high."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="sh-ambient" aria-hidden="true">
+    <div class="sh-glow sh-glow-1"></div>
+    <div class="sh-glow sh-glow-2"></div>
+  </div>
+
+  <nav class="sh-topbar" aria-label="Primary">
+    <a class="sh-back" href="/#games">← MathVoro</a>
+    <div class="sh-top-actions">
+      <a class="sh-pill" href="/guides/sky-hopper-guide.html">Strategy Guide</a>
+      <button type="button" id="btn-mute" class="sh-pill" aria-pressed="false">Sound: On</button>
+      <a class="sh-pill" href="/es/games/sky-hopper/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="sh-shell">
+    <nav class="sh-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Sky Hopper</span>
+    </nav>
+
+    <header class="sh-hero">
+      <div class="sh-brand">
+        <div class="sh-icon" aria-hidden="true">🚀</div>
+        <div>
+          <p class="sh-eyebrow">VERTICAL ARCADE · UPGRADEABLE 60FPS SPACE JUMPER</p>
+          <h1>Sky Hopper</h1>
+        </div>
+      </div>
+      <div class="sh-stats" aria-label="Flight telemetry">
+        <div class="sh-stat"><span>Altitude</span><strong id="hud-alt">0m</strong></div>
+        <div class="sh-stat is-gold"><span>Stars</span><strong id="hud-stars">★ 0</strong></div>
+        <div class="sh-stat"><span>Best</span><strong id="hud-best">0m</strong></div>
+        <div class="sh-stat"><span>Shields</span><strong id="hud-shields">0</strong></div>
+      </div>
+    </header>
+
+    <section class="sh-stage" aria-label="Sky Hopper Arena">
+      <div class="sh-play-grid">
+        <div class="sh-canvas-wrap">
+          <canvas id="sh-canvas" width="400" height="560" aria-label="Sky Hopper game canvas"></canvas>
+          <div id="overlay-over" class="sh-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+            <div class="sh-modal-card">
+              <p class="sh-eyebrow">FLIGHT COMPLETE</p>
+              <h2 id="over-title">Orbit Run Ended!</h2>
+              <p>Spend your Star Shards in the Upgrade Hangar to unlock Rescue Shields, Star Magnets, and stronger springs!</p>
+              <div class="sh-res-grid">
+                <div><span>Altitude</span><strong id="res-alt">0m</strong></div>
+                <div><span>Earned</span><strong id="res-stars">+0</strong></div>
+                <div><span>Best</span><strong id="res-best">0m</strong></div>
+              </div>
+              <button type="button" id="btn-over-restart" class="sh-btn-primary">Launch Again</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sh-shop" aria-label="Upgrade Hangar">
+          <div class="sh-shop-head">
+            <h2>Upgrade Hangar</h2>
+            <span class="sh-wallet" id="shop-wallet">★ 0</span>
+          </div>
+          <div id="sh-upg-list" class="sh-upg-list"></div>
+        </aside>
+      </div>
+
+      <p class="sh-tip">Steer with ← / →, A / D, or drag smoothly with mouse/touch. Wrap around left &amp; right edges to catch distant pads!</p>
+    </section>
+
+    <section class="sh-seo" aria-labelledby="seo-heading">
+      <p class="sh-eyebrow">GAME GUIDE &amp; UPGRADE PATH</p>
+      <h2 id="seo-heading">About Sky Hopper — Upgradeable Endless Vertical Jumper</h2>
+      <p><strong>Sky Hopper</strong> is an addictive 60fps <strong>endless vertical platform jumper browser game</strong> that blends classic Doodle Jump-style edge wrapping with a permanent Star Shard Upgrade Hangar. Bounce across solid cyan pads, gliding violet hover platforms, fragile amber glass ledges, emerald super springs, and blazing plasma jetpacks—while banking Star Shards permanently into your browser. Check our full <a href="/guides/sky-hopper-guide.html">Sky Hopper Upgrade &amp; 3,000m Altitude Guide</a> for optimal build order.</p>
+
+      <div class="sh-seo-grid">
+        <div class="sh-seo-box">
+          <strong>4 Permanent Hangar Upgrades</strong>
+          <p>Invest Star Shards into <strong>Super Springs</strong>, <strong>Star Magnet</strong>, <strong>Rescue Shield</strong>, and <strong>Star Multiplier</strong>—saved forever in <code>localStorage</code>.</p>
+        </div>
+        <div class="sh-seo-box">
+          <strong>Screen-Edge Wrap Shortcuts</strong>
+          <p>Exit off the left edge to instantly reappear on the right—turning impossible cross-screen jumps into effortless shortcuts.</p>
+        </div>
+        <div class="sh-seo-box">
+          <strong>Crisp Audio &amp; Dual Controls</strong>
+          <p>Responsive keyboard arrows/WASD on PC and buttery one-finger drag steering on phones with toggleable Web Audio bounces and jetpack roars.</p>
+        </div>
+      </div>
+
+      <h3>Smart Tips for Reaching 3,000m+</h3>
+      <ul>
+        <li><strong>Upgrade Star Multiplier &amp; Magnet first:</strong> Earning 2–4× more Star Shards per run funds your Rescue Shields and Super Springs twice as fast.</li>
+        <li><strong>Wrap the screen edge:</strong> Whenever the next high spring pad sits on the opposite edge, hop through the closer side wall instead of flying across the whole canvas.</li>
+        <li><strong>Buy at least 1 Rescue Shield early:</strong> One emergency bottom-screen save routinely doubles your best altitude on tense high-speed climbs.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="sh-faq">
+        <details open>
+          <summary>How do I steer Sky Hopper on desktop and mobile?</summary>
+          <p>Use Left/Right arrows or <code>A</code>/<code>D</code> on desktop, or touch/click and drag horizontally anywhere inside the game screen.</p>
+        </details>
+        <details>
+          <summary>Are my Hangar upgrades saved permanently?</summary>
+          <p>Yes! Your Star Shards, all four upgrade levels, and your personal best altitude save automatically in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>How does the Rescue Shield work?</summary>
+          <p>Each level of Rescue Shield grants one automatic mid-air emergency boost per run whenever you slip below the bottom of the screen.</p>
+        </details>
+        <details>
+          <summary>Can I cross through the left and right walls?</summary>
+          <p>Yes! Horizontal screen wrapping lets you shortcut immediately from one side of the sky to the other.</p>
+        </details>
+        <details>
+          <summary>What do the four platform colors mean?</summary>
+          <p>Cyan = solid pad, Violet = horizontally moving pad, Cracked Amber = breaks after 1 bounce, and Green coil = Super Spring launcher!</p>
+        </details>
+      </div>
+
+      <div class="sh-keywords" aria-label="Related topics">
+        <span class="sh-kw">endless vertical platform jumper browser game</span>
+        <span class="sh-kw">doodle jump style neon web game free</span>
+        <span class="sh-kw">one hand mobile jump arcade html5</span>
+        <span class="sh-kw">upgradeable endless space jumper online</span>
+        <span class="sh-kw">60fps reflex platform hopper no download</span>
+        <span class="sh-kw">jetpack vertical jumper localstorage save</span>
+      </div>
+    </section>
+
+    <footer class="sh-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="sh-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/sky-hopper-guide.html">Strategy Guide</a>
+        <a href="/es/games/sky-hopper/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
