@@ -750,4 +750,112 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/guides/neon-mines-guide.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/guides/neon-mines-guide.html" />
   </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/minecraft/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/minecraft/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/minecraft/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/minecraft/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/minecraft/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/minecraft/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/minecraft/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/minecraft/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/news/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/news/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/news/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/news/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/news/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/news/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/news/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/news/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/guides-tips/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/guides-tips/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/guides-tips/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/guides-tips/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/guides-tips/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/guides-tips/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/guides-tips/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/guides-tips/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/article/minecraft-house-ideas/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-house-ideas/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-house-ideas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-house-ideas/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/article/minecraft-house-ideas/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-house-ideas/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-house-ideas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-house-ideas/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/article/best-minecraft-seeds/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/best-minecraft-seeds/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/best-minecraft-seeds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/best-minecraft-seeds/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/article/best-minecraft-seeds/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/best-minecraft-seeds/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/best-minecraft-seeds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/best-minecraft-seeds/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
+  </url>
 </urlset>
