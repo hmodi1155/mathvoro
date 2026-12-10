@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Sudoku — Free 6x6 &amp; 9x9 Dark-Mode Sudoku Online | MathVoro</title>
+  <meta name="description" content="Play Cyber Sudoku free online: crisp dark-mode 6x6 Quick and 9x9 Classic Sudoku with Pencil Notes, auto-clearing candidates, same-number highlighting, smart hints, sound, and auto-save.">
+  <meta name="keywords" content="dark mode 6x6 and 9x9 sudoku online free, pencil notes sudoku browser game auto save, instant sudoku puzzle no ads no login, daily mini 6x6 sudoku warm up game, mobile touch sudoku with number highlight">
+  <link rel="canonical" href="https://mathvoro.com/games/cyber-sudoku/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/cyber-sudoku/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/cyber-sudoku/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/cyber-sudoku/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070a18">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cyber Sudoku — Free 6x6 &amp; 9x9 Dark-Mode Sudoku | MathVoro">
+  <meta property="og:description" content="Play fast 6x6 Mini Sudoku or classic 9x9 Easy, Medium, and Expert boards with Pencil Notes, live highlights, and automatic localStorage save.">
+  <meta property="og:url" content="https://mathvoro.com/games/cyber-sudoku/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cyber Sudoku — 6x6 &amp; 9x9 Online Sudoku with Notes | MathVoro">
+  <meta name="twitter:description" content="Free dark-mode HTML5 Sudoku with auto-clearing pencil notes, same-digit glow, sound effects, and automatic progress save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/cyber-sudoku/#game","name":"Cyber Sudoku","url":"https://mathvoro.com/games/cyber-sudoku/","image":"https://mathvoro.com/games/cyber-sudoku/cover.svg","description":"A fast dark-mode 6x6 and 9x9 Sudoku browser game with Pencil Notes, automatic peer note cleanup, same-number highlighting, smart hints, sound effects, and localStorage auto-save.","applicationCategory":"GameApplication","genre":["Puzzle","Math","Logic"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem", "position":3,"name":"Cyber Sudoku","item":"https://mathvoro.com/games/cyber-sudoku/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is 6x6 Quick Sudoku in Cyber Sudoku?","acceptedAnswer":{"@type":"Answer","text":"6x6 Quick Sudoku uses digits 1 through 6 across six 2x3 boxes, delivering a crisp 2-minute logical warm-up before jumping into full 9x9 Classic boards."}},{"@type":"Question","name":"How does Pencil Notes mode work?","acceptedAnswer":{"@type":"Answer","text":"Toggle Notes (or press N on desktop) to mark candidate digits inside empty cells. Whenever you place a confirmed digit, Cyber Sudoku automatically removes that digit from neighboring notes in the same row, column, and box."}},{"@type":"Question","name":"Does Cyber Sudoku save unfinished puzzles automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your active grid, pencil notes, elapsed timer, mistakes, total solves, and best times across all 4 modes save automatically in localStorage."}},{"@type":"Question","name":"Can I use my desktop keyboard to play faster?","acceptedAnswer":{"@type":"Answer","text":"Yes! Click any square and press keys 1–9 to enter digits, N to toggle Notes, Backspace to erase, Z to undo, and M to toggle sound."}},{"@type":"Question","name":"How does same-number highlighting help me solve faster?","acceptedAnswer":{"@type":"Answer","text":"Selecting any placed digit lights up every identical digit across the entire board, making cross-hatching rows and columns effortless."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="cs-ambient" aria-hidden="true">
+    <div class="cs-glow cs-glow-1"></div>
+    <div class="cs-glow cs-glow-2"></div>
+  </div>
+
+  <nav class="cs-topbar" aria-label="Primary">
+    <a class="cs-back" href="/#games">← MathVoro</a>
+    <div class="cs-top-actions">
+      <a class="cs-pill" href="/guides/cyber-sudoku-guide.html">Strategy Guide</a>
+      <button type="button" id="btn-mute" class="cs-pill" aria-pressed="false">Sound: On</button>
+      <a class="cs-pill" href="/es/games/cyber-sudoku/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="cs-shell">
+    <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Cyber Sudoku</span>
+    </nav>
+
+    <header class="cs-hero">
+      <div class="cs-brand">
+        <div class="cs-icon" aria-hidden="true">9</div>
+        <div>
+          <p class="cs-eyebrow">NUMBER LOGIC · 6×6 QUICK &amp; 9×9 CLASSIC SUDOKU</p>
+          <h1>Cyber Sudoku</h1>
+        </div>
+      </div>
+      <div class="cs-stats" aria-label="Player statistics">
+        <div class="cs-stat"><span>Time</span><strong id="hud-time">0:00</strong></div>
+        <div class="cs-stat"><span>Mistakes</span><strong id="hud-mistakes">0</strong></div>
+        <div class="cs-stat is-emerald"><span>Solved</span><strong id="hud-solved">0</strong></div>
+        <div class="cs-stat"><span>Best</span><strong id="hud-best">—</strong></div>
+      </div>
+    </header>
+
+    <section class="cs-stage" aria-label="Cyber Sudoku Board">
+      <div class="cs-controls">
+        <div class="cs-tabs" role="tablist">
+          <button type="button" class="cs-tab is-active" data-mode="mini6" role="tab">6×6 Quick</button>
+          <button type="button" class="cs-tab" data-mode="easy9" role="tab">9×9 Easy</button>
+          <button type="button" class="cs-tab" data-mode="med9" role="tab">9×9 Medium</button>
+          <button type="button" class="cs-tab" data-mode="exp9" role="tab">9×9 Expert</button>
+        </div>
+        <div class="cs-tool-group">
+          <button type="button" id="btn-notes" class="cs-tool" title="Shortcut: N">✎ Notes: OFF</button>
+          <button type="button" id="btn-undo" class="cs-tool" title="Shortcut: Z">↶ Undo</button>
+          <button type="button" id="btn-erase" class="cs-tool">⌫ Erase</button>
+          <button type="button" id="btn-hint" class="cs-tool">💡 Hint</button>
+          <button type="button" id="btn-restart" class="cs-tool">↻ New</button>
+        </div>
+      </div>
+
+      <div class="cs-play-wrap">
+        <div id="cs-board" class="cs-board" role="grid" aria-label="Sudoku grid"></div>
+        <div id="cs-numpad" class="cs-numpad" aria-label="Number keypad"></div>
+      </div>
+
+      <p class="cs-tip">Tap any cell and press a number (or type 1–9 on keyboard). Toggle Notes (N) to pencil candidate digits.</p>
+
+      <div id="overlay-win" class="cs-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="cs-modal-card">
+          <p class="cs-eyebrow">GRID VERIFIED</p>
+          <h2 id="win-title">Sudoku Complete!</h2>
+          <p>Every row, column, and box aligned with zero conflicts.</p>
+          <div class="cs-res-grid">
+            <div><span>Time</span><strong id="res-time">0:00</strong></div>
+            <div><span>Mistakes</span><strong id="res-mistakes">0</strong></div>
+            <div><span>Best</span><strong id="res-best">—</strong></div>
+          </div>
+          <button type="button" id="btn-win-next" class="cs-btn-primary">Play Next Puzzle</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-seo" aria-labelledby="seo-heading">
+      <p class="cs-eyebrow">GAME GUIDE &amp; SUDOKU LOGIC</p>
+      <h2 id="seo-heading">About Cyber Sudoku — Dark-Mode 6×6 &amp; 9×9 Sudoku Online</h2>
+      <p><strong>Cyber Sudoku</strong> delivers an ultra-clean, eye-friendly <strong>dark mode 6x6 and 9x9 sudoku online free</strong> in your browser. Switch seamlessly between snappy 6×6 Quick puzzles and classic 9×9 Easy, Medium, and Expert boards with automatic candidate cleanup, same-digit illumination, and instant browser saving. Explore our full <a href="/guides/cyber-sudoku-guide.html">Cyber Sudoku Strategy Guide</a> for cross-hatching, naked pairs, and Expert speed tips.</p>
+
+      <div class="cs-seo-grid">
+        <div class="cs-seo-box">
+          <strong>4 Difficulty Tiers</strong>
+          <p>Start with 2-minute 6×6 Quick boards (digits 1–6 in 2×3 boxes) or dive straight into full 9×9 Easy, Medium, and Expert grids.</p>
+        </div>
+        <div class="cs-seo-box">
+          <strong>Auto-Cleaning Pencil Notes</strong>
+          <p>Mark candidate possibilities inside empty tiles—placing a real digit automatically erases matching pencil notes across its row, column, and box.</p>
+        </div>
+        <div class="cs-seo-box">
+          <strong>Auto-Save &amp; Remaining Counters</strong>
+          <p>Every keypad button shows how many instances of that digit remain on the board, and unfinished games auto-save seamlessly in <code>localStorage</code>.</p>
+        </div>
+      </div>
+
+      <h3>Fast Sudoku Solving Habits</h3>
+      <ul>
+        <li><strong>Start with high-count digits:</strong> Glance at the keypad counters—any digit with only 1 or 2 copies left to place is the easiest win on the board.</li>
+        <li><strong>Cross-hatch boxes with highlights:</strong> Tap a placed digit to illuminate every copy across the grid and spot the last legal tile inside an empty box.</li>
+        <li><strong>Use Pencil Notes for Naked Pairs:</strong> When two cells in the same box hold the exact same two candidates (like <code>3, 8</code>), eliminate 3 and 8 from all other cells in that box.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="cs-faq">
+        <details open>
+          <summary>What is 6×6 Quick Sudoku?</summary>
+          <p>6×6 Quick Sudoku uses digits 1–6 inside six 2×3 boxes—ideal for fast 2-minute coffee-break brain training before tackling classic 9×9 boards.</p>
+        </details>
+        <details>
+          <summary>How do Pencil Notes work in Cyber Sudoku?</summary>
+          <p>Toggle <strong>Notes</strong> (or press <code>N</code>) to jot mini candidate numbers inside empty squares. Placing a confirmed digit automatically removes matching notes from its row, column, and box.</p>
+        </details>
+        <details>
+          <summary>Does Cyber Sudoku save my unfinished puzzle if I close the tab?</summary>
+          <p>Yes! Your active board, pencil notes, timer, mistakes, solves, and personal best times per difficulty save automatically in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Are keyboard shortcuts supported on desktop?</summary>
+          <p>Yes: click a cell and type <code>1</code>–<code>9</code>, press <code>N</code> for Notes, <code>Z</code> to undo, <code>Backspace</code> to erase, and <code>M</code> to toggle sound.</p>
+        </details>
+        <details>
+          <summary>Is Cyber Sudoku free on phones and tablets?</summary>
+          <p>Completely free with no login or download required—responsive dark-mode tiles and large keypad buttons work cleanly on any screen size.</p>
+        </details>
+      </div>
+
+      <div class="cs-keywords" aria-label="Related topics">
+        <span class="cs-kw">dark mode 6x6 and 9x9 sudoku online free</span>
+        <span class="cs-kw">pencil notes sudoku browser game auto save</span>
+        <span class="cs-kw">instant sudoku puzzle no ads no login</span>
+        <span class="cs-kw">daily mini 6x6 sudoku warm up game</span>
+        <span class="cs-kw">mobile touch sudoku with number highlight</span>
+        <span class="cs-kw">expert 9x9 sudoku solver training</span>
+      </div>
+    </section>
+
+    <footer class="cs-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="cs-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/cyber-sudoku-guide.html">Strategy Guide</a>
+        <a href="/es/games/cyber-sudoku/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
