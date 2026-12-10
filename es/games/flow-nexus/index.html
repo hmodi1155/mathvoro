@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Nexus — Juego de Conectar Puntos de Colores Sin Cruzar Gratis | MathVoro</title>
+  <meta name="description" content="Juega gratis a Flow Nexus online: une nodos de energía del mismo color sin cruzar tuberías y llena el 100% del tablero en 24 niveles (5x5 a 7x7) y Modo Infinito con sonido y guardado automático.">
+  <meta name="keywords" content="juego de conectar puntos de colores sin cruzar, puzzle de tuberías y caminos online gratis, juego estilo flow free en navegador, rompecabezas de unir pares en cuadrícula, juego de lógica relajante sin descargar">
+  <link rel="canonical" href="https://mathvoro.com/es/games/flow-nexus/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/flow-nexus/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/flow-nexus/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/flow-nexus/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070a18">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Flow Nexus — Conectar Puntos de Colores Gratis | MathVoro">
+  <meta property="og:description" content="Une pares de colores sin cruzar caminos cubriendo el 100% de la cuadrícula en 24 niveles verificados y Modo Infinito con guardado automático.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/flow-nexus/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flow Nexus — Puzzle de Tuberías y Caminos Online | MathVoro">
+  <meta name="twitter:description" content="Rompecabezas de lógica estilo Flow Free y Numberlink en navegador con 24 niveles, audio armónico y guardado automático.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/flow-nexus/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/flow-nexus/#game","name":"Flow Nexus","url":"https://mathvoro.com/es/games/flow-nexus/","image":"https://mathvoro.com/games/flow-nexus/cover.svg","description":"Puzzle relajante de circuitos donde unes puntos de colores sin cruzar tuberías cubriendo el 100% del tablero en 24 niveles y Modo Infinito con guardado automático.","applicationCategory":"GameApplication","genre":["Puzzle","Logic","Strategy"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Flow Nexus","item":"https://mathvoro.com/es/games/flow-nexus/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega a Flow Nexus?","acceptedAnswer":{"@type":"Answer","text":"Arrastra desde cualquier nodo brillante hasta su pareja del mismo color en línea horizontal o vertical sin cruzar otras tuberías. Cubre el 100% de las casillas para sellar el circuito."}},{"@type":"Question","name":"¿Todos los tableros tienen solución al 100%?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada nivel de campaña y cada tablero del Modo Infinito se genera mediante una partición completa verificada, garantizando que siempre es posible cubrir todas las casillas sin cruces."}},{"@type":"Question","name":"¿Cómo puedo corregir o acortar una tubería?","acceptedAnswer":{"@type":"Answer","text":"Simplemente arrastra hacia atrás sobre tu trazo o toca cualquier casilla de una tubería para recortarla hasta ese punto."}},{"@type":"Question","name":"¿Se guarda automáticamente mi progreso en el navegador?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los niveles desbloqueados, estrellas, rachas e incluso las tuberías dibujadas a mitad de partida se guardan automáticamente en localStorage."}},{"@type":"Question","name":"¿Cuál es el mejor truco para tableros 7x7?","acceptedAnswer":{"@type":"Answer","text":"Resuelve primero las esquinas y los bordes exteriores: las esquinas solo tienen dos salidas, lo que revela inmediatamente el recorrido obligado de los nodos cercanos."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="fn-ambient" aria-hidden="true">
+    <div class="fn-glow fn-glow-1"></div>
+    <div class="fn-glow fn-glow-2"></div>
+  </div>
+
+  <nav class="fn-topbar" aria-label="Principal">
+    <a class="fn-back" href="/es/#games">← MathVoro</a>
+    <div class="fn-top-actions">
+      <button type="button" id="btn-levels" class="fn-pill">Niveles <span id="hud-levels-pill">0/24</span></button>
+      <button type="button" id="btn-mute" class="fn-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="fn-pill" href="/games/flow-nexus/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="fn-shell">
+    <nav class="fn-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Flow Nexus</span>
+    </nav>
+
+    <header class="fn-hero">
+      <div class="fn-brand">
+        <div class="fn-icon" aria-hidden="true">◈</div>
+        <div>
+          <p class="fn-eyebrow">LÓGICA DE CIRCUITOS · UNIR CAMINOS</p>
+          <h1>Flow Nexus</h1>
+        </div>
+      </div>
+      <div class="fn-stats" aria-label="Estadísticas">
+        <div class="fn-stat"><span>Resueltos</span><strong id="hud-solved">0</strong></div>
+        <div class="fn-stat is-emerald"><span>Estrellas</span><strong id="hud-stars">0/72</strong></div>
+        <div class="fn-stat"><span>Racha</span><strong id="hud-streak">0</strong></div>
+        <div class="fn-stat"><span>Récord</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="fn-stage" aria-label="Tablero de Flow Nexus">
+      <div class="fn-controls">
+        <div class="fn-tabs" role="tablist">
+          <button type="button" id="tab-campaign" class="fn-tab is-active" role="tab">24 Niveles</button>
+          <button type="button" id="tab-endless" class="fn-tab" role="tab">Infinito</button>
+        </div>
+        <div class="fn-tool-group">
+          <button type="button" id="btn-hint" class="fn-tool">💡 Pista</button>
+          <button type="button" id="btn-reset" class="fn-tool">↻ Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="sizes-bar" class="fn-sizes" hidden>
+        <button type="button" class="fn-tool is-active" data-size="5">5×5 Relajado</button>
+        <button type="button" class="fn-tool" data-size="6">6×6 Táctico</button>
+        <button type="button" class="fn-tool" data-size="7">7×7 Maestro</button>
+      </div>
+
+      <div class="fn-info-strip">
+        <span class="fn-info-title" id="info-title">Nivel 1/24 · 5×5</span>
+        <div class="fn-info-meta">
+          <span id="info-flows">Flujos: 0/4</span>
+          <span id="info-fill">Tablero: 0%</span>
+        </div>
+      </div>
+
+      <div class="fn-canvas-wrap">
+        <canvas id="fn-canvas" width="448" height="448" aria-label="Tablero de circuitos Flow Nexus"></canvas>
+      </div>
+
+      <p class="fn-tip" id="fn-tip">Arrastra desde cualquier nodo brillante hasta su pareja del mismo color sin cruzar tuberías. ¡Llena el 100% del tablero!</p>
+
+      <div id="overlay-win" class="fn-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="fn-modal-card">
+          <p class="fn-eyebrow" id="win-eyebrow">NEXO SELLADO · 100% LLENO</p>
+          <h2 id="win-title">¡Circuito completado!</h2>
+          <div class="fn-stars" id="win-stars">★★★</div>
+          <p id="win-copy">Todos los pares conectados sin cruces y cubriendo toda la cuadrícula.</p>
+          <div class="fn-actions">
+            <button type="button" id="btn-next" class="fn-btn-primary">Siguiente nivel →</button>
+            <button type="button" id="btn-replay" class="fn-btn-ghost">Repetir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-levels" class="fn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+      <div class="fn-dialog">
+        <div class="fn-dialog-head">
+          <h2 id="levels-title">24 Niveles de Circuitos</h2>
+          <button type="button" class="fn-close" data-close-modal="modal-levels" aria-label="Cerrar">×</button>
+        </div>
+        <div id="levels-grid" class="fn-levels-grid"></div>
+      </div>
+    </div>
+
+    <section class="fn-seo" aria-labelledby="seo-heading">
+      <p class="fn-eyebrow">GUÍA DEL JUEGO Y ESTRATEGIA</p>
+      <h2 id="seo-heading">Sobre Flow Nexus — Juego de Conectar Puntos de Colores Sin Cruzar</h2>
+      <p><strong>Flow Nexus</strong> es un <strong>juego de conectar puntos de colores sin cruzar</strong> diseñado para disfrutar de sesiones fluidas y adictivas desde móvil o PC. Inspirado en Numberlink y el clásico estilo Flow Free, te desafía a trazar tuberías luminosas entre cada pareja de nodos cubriendo el 100% de la cuadrícula.</p>
+
+      <div class="fn-seo-grid">
+        <div class="fn-seo-box">
+          <strong>24 Niveles Verificados + Infinito</strong>
+          <p>Empieza en tableros ágiles 5×5, pasa a circuitos 6×6 y domina cuadrículas 7×7, o crea tableros infinitos siempre resolubles.</p>
+        </div>
+        <div class="fn-seo-box">
+          <strong>Trazado Suave y Retroceso Instantáneo</strong>
+          <p>Desliza con ratón o dedo para dibujar, retrocede para corregir, toca cualquier segmento para acortarlo o usa Pista para completar un color.</p>
+        </div>
+        <div class="fn-seo-box">
+          <strong>Guardado Automático y Notas Armónicas</strong>
+          <p>Tus niveles, estrellas, rachas y circuitos a medio trazar se guardan solos en <code>localStorage</code> acompañados de notas musicales suaves.</p>
+        </div>
+      </div>
+
+      <h3>Consejos para Completar el 100% del Tablero</h3>
+      <ul>
+        <li><strong>Empieza por las esquinas:</strong> Cada esquina solo tiene dos salidas posibles, lo que casi siempre define el camino exacto del color cercano.</li>
+        <li><strong>Evita huecos aislados:</strong> No dejes ninguna casilla solitaria de 1×1 sin entrada y salida.</li>
+        <li><strong>Rodea por los bordes:</strong> Conectar pares alejados bordeando el perímetro deja el centro libre para los demás colores.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="fn-faq">
+        <details open>
+          <summary>¿Cómo se juega a Flow Nexus?</summary>
+          <p>Arrastra desde cualquier nodo de color hasta su pareja idéntica en horizontal o vertical sin cruzar otros caminos. Une todos los colores y llena el 100% de las casillas.</p>
+        </details>
+        <details>
+          <summary>¿Todos los niveles tienen solución garantizada al 100%?</summary>
+          <p>Sí. Cada tablero se construye con una partición completa verificada que cubre cada casilla sin cruces.</p>
+        </details>
+        <details>
+          <summary>¿Cómo borro o acorto un camino ya trazado?</summary>
+          <p>Retrocede con el dedo o ratón sobre tu propia línea, toca un punto intermedio para recortarla o vuelve a empezar desde su nodo.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda automáticamente mi progreso?</summary>
+          <p>Sí. Niveles desbloqueados, estrellas, rachas y tu partida en curso se guardan automáticamente en <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>¿Se puede jugar en móvil sin descargar ninguna app?</summary>
+          <p>Sí, es un juego HTML5 gratuito optimizado para arrastrar suavemente en pantallas táctiles sin mover la página.</p>
+        </details>
+      </div>
+
+      <div class="fn-keywords" aria-label="Temas relacionados">
+        <span class="fn-kw">juego de conectar puntos de colores sin cruzar</span>
+        <span class="fn-kw">puzzle de tuberías y caminos online gratis</span>
+        <span class="fn-kw">juego estilo flow free en navegador</span>
+        <span class="fn-kw">rompecabezas de unir pares en cuadrícula</span>
+        <span class="fn-kw">juego de lógica relajante sin descargar</span>
+        <span class="fn-kw">alternativa a numberlink gratis</span>
+      </div>
+    </section>
+
+    <footer class="fn-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="fn-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/">Guías</a>
+        <a href="/games/flow-nexus/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/flow-nexus/game.js?v=1"></script>
+</body>
+</html>

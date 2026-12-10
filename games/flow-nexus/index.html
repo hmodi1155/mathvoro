@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Nexus — Free Color Dot &amp; Pipe Path Puzzle Online | MathVoro</title>
+  <meta name="description" content="Play Flow Nexus free online: connect matching colored energy nodes without crossing pipes and fill 100% of the grid across 24 levels (5x5 to 7x7) and Endless mode with sound and auto-save.">
+  <meta name="keywords" content="connect matching dots without crossing online, color pipe flow grid puzzle free, numberlink browser logic game, fill the grid path connection puzzle, relaxing dot linking brain game no download">
+  <link rel="canonical" href="https://mathvoro.com/games/flow-nexus/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/flow-nexus/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/flow-nexus/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/flow-nexus/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070a18">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Flow Nexus — Free Color Dot &amp; Pipe Path Puzzle | MathVoro">
+  <meta property="og:description" content="Link matching color nodes without crossing paths and cover 100% of the board across 24 verified levels and Endless mode with auto-save.">
+  <meta property="og:url" content="https://mathvoro.com/games/flow-nexus/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flow Nexus — Connect Matching Dots Without Crossing | MathVoro">
+  <meta name="twitter:description" content="Relaxing Numberlink & Flow-style HTML5 logic puzzle with 24 levels, Endless mode, harmonic audio, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/flow-nexus/#game","name":"Flow Nexus","url":"https://mathvoro.com/games/flow-nexus/","image":"https://mathvoro.com/games/flow-nexus/cover.svg","description":"A smooth color-node circuit connection puzzle where players link matching dots without crossing paths and fill 100% of the grid across 24 levels and Endless mode with automatic browser save.","applicationCategory":"GameApplication","genre":["Puzzle","Logic","Strategy"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Flow Nexus","item":"https://mathvoro.com/games/flow-nexus/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Flow Nexus?","acceptedAnswer":{"@type":"Answer","text":"Drag from any colored energy node to its matching twin node across horizontal and vertical tiles without crossing any other color's pipe. Fill 100% of the grid cells to lock the circuit and win."}},{"@type":"Question","name":"Is every Flow Nexus board guaranteed to have a 100% full-grid solution?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every campaign level and Endless board is generated via a full-grid Hamiltonian partition, guaranteeing that all color pairs can be connected simultaneously using 100% of the cells."}},{"@type":"Question","name":"How do I undo or shorten a single pipe?","acceptedAnswer":{"@type":"Answer","text":"Simply drag backward along your pipe, or tap any cell on an existing pipe to trim it back to that point. Starting from a node cleanly redraws that color."}},{"@type":"Question","name":"Does Flow Nexus save my levels and drawn pipes automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlocked levels, 3-star ratings, Endless streaks, and even your partially drawn pipes on an unfinished board are automatically saved in localStorage."}},{"@type":"Question","name":"What is the best strategy for 7x7 Flow Nexus grids?","acceptedAnswer":{"@type":"Answer","text":"Solve corner and outer-edge pairs first! Because every cell must be filled, corner tiles only have two exits—forcing the exact path of nearby nodes."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="fn-ambient" aria-hidden="true">
+    <div class="fn-glow fn-glow-1"></div>
+    <div class="fn-glow fn-glow-2"></div>
+  </div>
+
+  <nav class="fn-topbar" aria-label="Primary">
+    <a class="fn-back" href="/#games">← MathVoro</a>
+    <div class="fn-top-actions">
+      <button type="button" id="btn-levels" class="fn-pill">Levels <span id="hud-levels-pill">0/24</span></button>
+      <button type="button" id="btn-mute" class="fn-pill" aria-pressed="false">Sound: On</button>
+      <a class="fn-pill" href="/es/games/flow-nexus/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="fn-shell">
+    <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Flow Nexus</span>
+    </nav>
+
+    <header class="fn-hero">
+      <div class="fn-brand">
+        <div class="fn-icon" aria-hidden="true">◈</div>
+        <div>
+          <p class="fn-eyebrow">CIRCUIT LOGIC · PATH-LINKING PUZZLE</p>
+          <h1>Flow Nexus</h1>
+        </div>
+      </div>
+      <div class="fn-stats" aria-label="Player stats">
+        <div class="fn-stat"><span>Solved</span><strong id="hud-solved">0</strong></div>
+        <div class="fn-stat is-emerald"><span>Stars</span><strong id="hud-stars">0/72</strong></div>
+        <div class="fn-stat"><span>Streak</span><strong id="hud-streak">0</strong></div>
+        <div class="fn-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="fn-stage" aria-label="Flow Nexus Board">
+      <div class="fn-controls">
+        <div class="fn-tabs" role="tablist">
+          <button type="button" id="tab-campaign" class="fn-tab is-active" role="tab">24 Levels</button>
+          <button type="button" id="tab-endless" class="fn-tab" role="tab">Endless</button>
+        </div>
+        <div class="fn-tool-group">
+          <button type="button" id="btn-hint" class="fn-tool">💡 Hint</button>
+          <button type="button" id="btn-reset" class="fn-tool">↻ Reset</button>
+        </div>
+      </div>
+
+      <div id="sizes-bar" class="fn-sizes" hidden>
+        <button type="button" class="fn-tool is-active" data-size="5">5×5 Relaxed</button>
+        <button type="button" class="fn-tool" data-size="6">6×6 Tactical</button>
+        <button type="button" class="fn-tool" data-size="7">7×7 Master</button>
+      </div>
+
+      <div class="fn-info-strip">
+        <span class="fn-info-title" id="info-title">Level 1/24 · 5×5</span>
+        <div class="fn-info-meta">
+          <span id="info-flows">Flows: 0/4</span>
+          <span id="info-fill">Board: 0%</span>
+        </div>
+      </div>
+
+      <div class="fn-canvas-wrap">
+        <canvas id="fn-canvas" width="448" height="448" aria-label="Flow Nexus circuit board"></canvas>
+      </div>
+
+      <p class="fn-tip" id="fn-tip">Drag from any glowing node to its matching color twin without crossing pipes. Fill 100% of the grid to lock the Nexus!</p>
+
+      <div id="overlay-win" class="fn-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="fn-modal-card">
+          <p class="fn-eyebrow" id="win-eyebrow">NEXUS LOCKED · 100% FILL</p>
+          <h2 id="win-title">Circuit Complete!</h2>
+          <div class="fn-stars" id="win-stars">★★★</div>
+          <p id="win-copy">All color nodes linked with zero crossings and full grid coverage.</p>
+          <div class="fn-actions">
+            <button type="button" id="btn-next" class="fn-btn-primary">Next Level →</button>
+            <button type="button" id="btn-replay" class="fn-btn-ghost">Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-levels" class="fn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+      <div class="fn-dialog">
+        <div class="fn-dialog-head">
+          <h2 id="levels-title">24 Circuit Levels</h2>
+          <button type="button" class="fn-close" data-close-modal="modal-levels" aria-label="Close">×</button>
+        </div>
+        <div id="levels-grid" class="fn-levels-grid"></div>
+      </div>
+    </div>
+
+    <section class="fn-seo" aria-labelledby="seo-heading">
+      <p class="fn-eyebrow">GAME GUIDE &amp; STRATEGY</p>
+      <h2 id="seo-heading">About Flow Nexus — Connect Matching Dots Without Crossing</h2>
+      <p><strong>Flow Nexus</strong> is a smooth, relaxing <strong>color pipe flow grid puzzle free</strong> to play in any mobile or desktop browser. Inspired by classic Numberlink and Flow-style logic boards, each level challenges you to draw luminous energy pipes between matching node pairs without crossing—while filling 100% of the grid cells.</p>
+
+      <div class="fn-seo-grid">
+        <div class="fn-seo-box">
+          <strong>24 Verified Levels + Endless</strong>
+          <p>Warm up on crisp 5×5 boards, advance to 6×6 tactical circuits, and master 7×7 boards—or generate infinite solvable grids in Endless mode.</p>
+        </div>
+        <div class="fn-seo-box">
+          <strong>Silky Drag &amp; Backtrack Controls</strong>
+          <p>Glide effortlessly with mouse or finger; slide backward to retract, tap a pipe to trim it, or press Hint to auto-complete one verified flow.</p>
+        </div>
+        <div class="fn-seo-box">
+          <strong>Auto-Saved Circuits &amp; Synth Chimes</strong>
+          <p>Every unlocked level, 3-star rating, Endless streak, and even half-finished pipe drawing saves automatically in <code>localStorage</code> with toggleable harmonic audio.</p>
+        </div>
+      </div>
+
+      <h3>Pro Strategies for 100% Grid Coverage</h3>
+      <ul>
+        <li><strong>Trace the perimeter first:</strong> Corners only have two adjacent cells, so any pipe passing through an empty corner has only one legal turn.</li>
+        <li><strong>Avoid trapping single empty pockets:</strong> Every non-node cell needs both an entrance and an exit—never leave an isolated 1×1 dead-end cell behind.</li>
+        <li><strong>Route outer pairs around inner pairs:</strong> If two matching dots sit near opposite edges, hugging the board boundary keeps the center clean for remaining colors.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="fn-faq">
+        <details open>
+          <summary>How do you play Flow Nexus?</summary>
+          <p>Drag from any colored node to its matching color twin horizontally or vertically without crossing other pipes. Connect every pair and fill 100% of the grid to complete the circuit.</p>
+        </details>
+        <details>
+          <summary>Is every Flow Nexus board guaranteed solvable at 100% fill?</summary>
+          <p>Yes! Every level and Endless grid is built from a mathematically verified full-grid partition, so every single tile can be covered cleanly with zero crossings.</p>
+        </details>
+        <details>
+          <summary>How do I edit or shorten a pipe I already drew?</summary>
+          <p>Drag backward along the pipe, tap anywhere along its length to trim it back, or drag directly from either endpoint to redraw it cleanly.</p>
+        </details>
+        <details>
+          <summary>Does Flow Nexus save my progress automatically?</summary>
+          <p>Yes. Unlocked levels, star ratings, Endless streaks, and your active board pipes are stored automatically in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Can I play Flow Nexus on a phone without downloading an app?</summary>
+          <p>Yes! Touch dragging is locked cleanly inside the canvas with zero accidental page scrolling on iOS and Android.</p>
+        </details>
+      </div>
+
+      <div class="fn-keywords" aria-label="Related topics">
+        <span class="fn-kw">connect matching dots without crossing online</span>
+        <span class="fn-kw">color pipe flow grid puzzle free</span>
+        <span class="fn-kw">numberlink browser logic game</span>
+        <span class="fn-kw">fill the grid path connection puzzle</span>
+        <span class="fn-kw">relaxing dot linking brain game no download</span>
+        <span class="fn-kw">flow free alternative web game</span>
+      </div>
+    </section>
+
+    <footer class="fn-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="fn-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/">Guides</a>
+        <a href="/es/games/flow-nexus/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
