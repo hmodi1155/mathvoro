@@ -35,27 +35,14 @@
       <img class="brand-mark" src="../assets/mv-mark.svg" alt="" width="38" height="38">
       <span><b>MathVoro</b><small>JUEGOS GRATIS EN TU NAVEGADOR</small></span>
     </a>
-    <nav class="mv-primary-nav" aria-label="Primary">
-      <a href="#games">Todos los juegos</a>
-      <a href="#gameShell">Reto Diario</a>
-      <a href="guides/">Guías</a>
-      <a href="gaming/">Revista Gaming</a>
-    </nav>
     <div class="mv-header-tools">
       <div class="mv-search-wrap mv-header-search">
         <input id="mvHeaderSearch" type="search" placeholder="Buscar entre 11 juegos..." aria-label="Buscar juegos" autocomplete="off">
         <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="Limpiar búsqueda">×</button>
       </div>
       <select class="lang-btn language-select" id="languageSelect" aria-label="Elegir idioma"><option value="en">English</option><option value="es" selected>Español</option></select>
-      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileNav" aria-label="Abrir menú de navegación">☰</button>
     </div>
   </div>
-  <nav class="mv-mobile-nav" id="mvMobileNav" hidden aria-label="Mobile navigation">
-    <a href="#games">Todos los juegos</a>
-    <a href="#gameShell">Reto Diario</a>
-    <a href="guides/">Guías</a>
-    <a href="gaming/">Revista Gaming</a>
-  </nav>
 </header>
 <main>
 <section class="mv-portal-v2" id="mvPortal">
@@ -229,39 +216,6 @@
 <div class="spot-flaw-stats"><div><strong id="spotFlawRounds">0</strong><span id="spotFlawRoundsLabel">Partidas</span></div><div><strong id="spotFlawWins">0</strong><span id="spotFlawWinsLabel">Victorias</span></div><div><strong id="spotFlawBestStreak">0</strong><span id="spotFlawBestStreakLabel">Mejor racha</span></div></div>
 <div class="spot-flaw-round"><p class="spot-flaw-attempts" id="spotFlawAttempts">Intentos restantes: 3</p><div aria-label="Ecuación matemática" class="spot-flaw-equation" id="spotFlawEquation" role="group"></div><p aria-live="polite" class="spot-flaw-instruction" id="spotFlawInstruction">Selecciona el símbolo o el número sospechoso.</p><div class="spot-flaw-choice-wrap" hidden="" id="spotFlawChoiceWrap"><p class="spot-flaw-instruction" id="spotFlawChoiceInstruction">Selecciona la corrección.</p><div aria-label="Selecciona la corrección." class="spot-flaw-choices" id="spotFlawChoices" role="group"></div></div><div class="spot-flaw-controls"><button class="secondary" id="spotFlawNoError" type="button">La ecuación es correcta</button><button class="primary" disabled="" id="spotFlawSubmit" type="button">Comprueba la respuesta</button></div><p aria-live="polite" class="spot-flaw-feedback" id="spotFlawFeedback" role="status"></p><div class="spot-flaw-solution" hidden="" id="spotFlawSolution"><strong id="spotFlawSolutionLabel">Solución correcta:</strong><div class="spot-flaw-correct-equation" dir="ltr" id="spotFlawCorrectEquation"></div><strong id="spotFlawExplanationLabel">Explicación:</strong><p id="spotFlawExplanation"></p></div><button class="primary spot-flaw-new-round" hidden="" id="spotFlawNewRound" type="button">Nueva ronda</button></div>
 </div></section>
-<section class="player-profile" id="playerProfile">
-<div class="profile-avatar">M</div>
-<div class="profile-info">
-<p class="eyebrow">PERFIL DEL JUGADOR</p>
-<h2 id="profileName">Perfil del jugador</h2>
-<p class="profile-id" id="profileId">Progreso guardado localmente en este navegador</p>
-</div>
-<div class="profile-stat"><b id="profileWins">0</b><span>Tus victorias en este dispositivo</span></div>
-<button class="secondary" id="editProfileName" onclick="window.mathvoroEditProfile()" type="button">Editar nombre</button>
-</section>
-<section class="extras-shell" id="dailyRewards">
-<div class="daily-reward-card">
-<div class="daily-reward-copy"><p class="eyebrow">BONO DIARIO DE MATHVORO</p><h2 id="dailyRewardTitle">Recompensa del día</h2><p aria-live="polite" id="dailyRewardStatus">Obtén tu recompensa diaria</p></div>
-<div class="daily-reward-stars"><strong id="bonusStars">0</strong><span id="bonusStarsLabel">Tus estrellas</span></div>
-<button class="primary" id="claimDailyReward" type="button">Obtén 10 estrellas</button>
-</div>
-<div class="achievements-panel">
-<div class="achievements-heading"><p class="eyebrow">HITOS DE MATHVORO</p><h2 id="achievementsTitle">Tus logros</h2></div>
-<div class="achievement-list" id="achievementList"></div>
-</div>
-</section>
-<section aria-labelledby="progressTitle" class="progress-hub" id="progressHub">
-<div class="progress-top">
-<div><p class="eyebrow">TRAYECTORIA DEL JUGADOR MATHVORO</p><h2 id="progressTitle">Tu viaje en MathVoro</h2><p id="progressSubtitle">Tu progreso, tus tareas diarias y el historial de tus últimas partidas</p></div>
-<div class="level-orb"><strong id="playerLevel">1</strong><span id="levelCaption">Nivel</span></div>
-</div>
-<div class="xp-track"><div class="xp-track-fill" id="xpFill"></div></div>
-<div class="xp-meta"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP para el siguiente nivel</span></div>
-<div class="progress-columns">
-<article class="progress-card"><h3 id="missionsTitle">Tareas del día</h3><p id="missionsSubtitle">Completa las tareas para conseguir estrellas gratuitas</p><div class="mission-list" id="dailyMissionList"></div></article>
-<article class="progress-card"><h3 id="historyTitle">Últimas partidas</h3><p id="historySubtitle">Registra tus resultados recientes en este dispositivo</p><div class="history-list" id="gameHistoryList"></div></article>
-</div>
-</section>
 <section class="content-wrap" id="guide"><div class="guide-block"><article><p class="eyebrow">01 / GUÍA</p><h2>Reglas del juego y cómo jugar</h2><p>En MathVoro, descubre una ecuación válida en seis intentos. Cada casilla representa un número o símbolo. Tu intento debe tener la longitud del modo elegido y exactamente un signo igual.</p><div class="rule-grid"><div><b>Verde</b><span>El símbolo es correcto y está en la posición adecuada.</span></div><div><b class="amber">Ámbar</b><span>El símbolo está, pero en otra posición.</span></div><div><b class="slate">Gris</b><span>El símbolo no está en la solución.</span></div></div></article><article><p class="eyebrow">02 / ESTRATEGIA</p><h2>Estrategias inteligentes para resolver el reto con menos intentos</h2><p>Empieza con un intento equilibrado que pruebe distintos números y una operación. Usa los colores como pistas: descarta los símbolos grises, conserva los verdes y mueve los ámbar. Recuerda que la multiplicación y la división van antes que la suma y la resta.</p><blockquote>«La mejor apuesta no es la más compleja, sino la que aporta más información».</blockquote></article><article><p class="eyebrow">03 / BENEFICIOS</p><h2>Beneficios de los retos matemáticos diarios</h2><p>Unos minutos de cálculo mental ejercitan la memoria de trabajo, la atención y la flexibilidad cognitiva. Con la práctica, mejorarás al estimar resultados y detectar patrones sin papel ni calculadora.</p></article><article id="faq"><p class="eyebrow">04 / FAQ</p><h2>Preguntas frecuentes</h2><details open=""><summary>¿Todos reciben el mismo reto?</summary><p>Sí. El reto diario es igual para todos en una fecha determinada. El modo libre ofrece rondas adicionales.</p></details><details><summary>¿Puedo usar el teclado?</summary><p>Sí. Escribe números y símbolos directamente. Pulsa Enter para enviar y Retroceso para borrar.</p></details><details><summary>¿Por qué se rechazó mi intento?</summary><p>Debe tener la longitud del modo, un signo igual y ser matemáticamente válido.</p></details><details><summary>¿Guardan mis resultados?</summary><p>Tu progreso, rachas y estadísticas personales se guardan localmente en tu navegador mediante localStorage. No se requiere cuenta ni sincronización con bases de datos externas.</p></details><details><summary>¿El juego es gratis?</summary><p>Sí. MathVoro es gratis en teléfonos y ordenadores.</p></details></article></div></section><section class="content-wrap guides-promo" id="guides-promo"><div class="guides-promo-head"><p class="eyebrow">GUÍAS DE MATHVORO</p><h2>Juegos de acertijos matemáticos que entrenan tu mente cada día</h2><p>Juega gratis a juegos de acertijos matemáticos en línea. Resuelve un nuevo rompecabezas de ecuaciones diario en seis intentos.</p></div><div class="guide-card-grid"><a class="guide-card" href="guides/how-to-solve-number-puzzles.html"><h3>Cómo resolver acertijos numéricos: un método paso a paso</h3><p>Aprende a resolver acertijos numéricos con un método claro: lee las reglas, enumera las restricciones, usa la retroalimentación y verifica antes de adivinar.</p><span>Leer guía →</span></a><a class="guide-card" href="guides/math-puzzle-strategies.html"><h3>10 estrategias para resolver acertijos matemáticos</h3><p>Diez estrategias prácticas: aperturas equilibradas, pistas de color, eliminación, orden de operaciones y hábitos de revisión que te ayudan a resolver más rápido.</p><span>Leer guía →</span></a><a class="guide-card" href="guides/mental-math-practice.html"><h3>Práctica de cálculo mental: cómo mejorar tus habilidades</h3><p>Mejora el cálculo mental con siete técnicas prácticas y una rutina diaria de 10 minutos para suma, resta, multiplicación y estimación.</p><span>Leer guía →</span></a></div><div class="guides-promo-actions"><a class="mv-btn-v2 primary" href="guides/">Ver todas las guías <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="mv-footer-v2">

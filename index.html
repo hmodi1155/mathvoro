@@ -35,27 +35,14 @@
       <img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38">
       <span><b>MathVoro</b><small>FREE BROWSER GAMES</small></span>
     </a>
-    <nav class="mv-primary-nav" aria-label="Primary">
-      <a href="#games">All Games</a>
-      <a href="#gameShell">Daily Puzzle</a>
-      <a href="guides/">Guides</a>
-      <a href="gaming/">Gaming Magazine</a>
-    </nav>
     <div class="mv-header-tools">
       <div class="mv-search-wrap mv-header-search">
         <input id="mvHeaderSearch" type="search" placeholder="Search 11 games..." aria-label="Search games" autocomplete="off">
         <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="Clear search">×</button>
       </div>
       <select class="lang-btn language-select" id="languageSelect" aria-label="Choose language"><option value="en" selected>English</option><option value="es">Español</option></select>
-      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileNav" aria-label="Open navigation menu">☰</button>
     </div>
   </div>
-  <nav class="mv-mobile-nav" id="mvMobileNav" hidden aria-label="Mobile navigation">
-    <a href="#games">All Games</a>
-    <a href="#gameShell">Daily Puzzle</a>
-    <a href="guides/">Guides</a>
-    <a href="gaming/">Gaming Magazine</a>
-  </nav>
 </header>
 <main>
 <section class="mv-portal-v2" id="mvPortal">
@@ -229,39 +216,6 @@
 <div class="spot-flaw-stats"><div><strong id="spotFlawRounds">0</strong><span id="spotFlawRoundsLabel">Games</span></div><div><strong id="spotFlawWins">0</strong><span id="spotFlawWinsLabel">Wins</span></div><div><strong id="spotFlawBestStreak">0</strong><span id="spotFlawBestStreakLabel">Best streak</span></div></div>
 <div class="spot-flaw-round"><p class="spot-flaw-attempts" id="spotFlawAttempts">Attempts remaining: 3</p><div aria-label="Math equation" class="spot-flaw-equation" id="spotFlawEquation" role="group"></div><p aria-live="polite" class="spot-flaw-instruction" id="spotFlawInstruction">Select the suspected symbol or number.</p><div class="spot-flaw-choice-wrap" hidden="" id="spotFlawChoiceWrap"><p class="spot-flaw-instruction" id="spotFlawChoiceInstruction">Choose the correction.</p><div aria-label="Choose the correction." class="spot-flaw-choices" id="spotFlawChoices" role="group"></div></div><div class="spot-flaw-controls"><button class="secondary" id="spotFlawNoError" type="button">The equation is correct</button><button class="primary" disabled="" id="spotFlawSubmit" type="button">Check answer</button></div><p aria-live="polite" class="spot-flaw-feedback" id="spotFlawFeedback" role="status"></p><div class="spot-flaw-solution" hidden="" id="spotFlawSolution"><strong id="spotFlawSolutionLabel">Correct solution:</strong><div class="spot-flaw-correct-equation" dir="ltr" id="spotFlawCorrectEquation"></div><strong id="spotFlawExplanationLabel">Explanation:</strong><p id="spotFlawExplanation"></p></div><button class="primary spot-flaw-new-round" hidden="" id="spotFlawNewRound" type="button">New round</button></div>
 </div></section>
-<section class="player-profile" id="playerProfile">
-<div class="profile-avatar">M</div>
-<div class="profile-info">
-<p class="eyebrow">PLAYER PROFILE</p>
-<h2 id="profileName">Player profile</h2>
-<p class="profile-id" id="profileId">Progress saved locally in this browser</p>
-</div>
-<div class="profile-stat"><b id="profileWins">0</b><span>Your wins on this device</span></div>
-<button class="secondary" id="editProfileName" onclick="window.mathvoroEditProfile()" type="button">Edit name</button>
-</section>
-<section class="extras-shell" id="dailyRewards">
-<div class="daily-reward-card">
-<div class="daily-reward-copy"><p class="eyebrow">MATHVORO DAILY BONUS</p><h2 id="dailyRewardTitle">Today's reward</h2><p aria-live="polite" id="dailyRewardStatus">Claim your daily reward</p></div>
-<div class="daily-reward-stars"><strong id="bonusStars">0</strong><span id="bonusStarsLabel">Your stars</span></div>
-<button class="primary" id="claimDailyReward" type="button">Get 10 stars</button>
-</div>
-<div class="achievements-panel">
-<div class="achievements-heading"><p class="eyebrow">MATHVORO MILESTONES</p><h2 id="achievementsTitle">Your achievements</h2></div>
-<div class="achievement-list" id="achievementList"></div>
-</div>
-</section>
-<section aria-labelledby="progressTitle" class="progress-hub" id="progressHub">
-<div class="progress-top">
-<div><p class="eyebrow">MATHVORO PLAYER JOURNEY</p><h2 id="progressTitle">Your MathVoro journey</h2><p id="progressSubtitle">Your progress, daily tasks, and recent rounds history</p></div>
-<div class="level-orb"><strong id="playerLevel">1</strong><span id="levelCaption">Level</span></div>
-</div>
-<div class="xp-track"><div class="xp-track-fill" id="xpFill"></div></div>
-<div class="xp-meta"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP to next level</span></div>
-<div class="progress-columns">
-<article class="progress-card"><h3 id="missionsTitle">Today's tasks</h3><p id="missionsSubtitle">Complete tasks to earn free stars</p><div class="mission-list" id="dailyMissionList"></div></article>
-<article class="progress-card"><h3 id="historyTitle">Recent Rounds</h3><p id="historySubtitle">View your recent results on this device</p><div class="history-list" id="gameHistoryList"></div></article>
-</div>
-</section>
 <section class="content-wrap" id="guide"><div class="guide-block"><article><p class="eyebrow">01 / GUIDE</p><h2>How to play and game rules</h2><p>In <strong>MathVoro</strong>, crack a valid math equation in six attempts. Every tile is a digit or symbol; your guess must match the selected mode length and contain exactly one equals sign.</p><div class="rule-grid"><div><b>Green</b><span>The symbol is correct and in the right position.</span></div><div><b class="amber">Amber</b><span>The symbol exists, but belongs elsewhere.</span></div><div><b class="slate">Slate</b><span>The symbol is not in the cipher.</span></div></div></article><article><p class="eyebrow">02 / STRATEGY</p><h2>Smart strategies for fewer attempts</h2><p>Start with a balanced guess that tests varied digits and an operation. Read the colors as clues: eliminate slate symbols, lock green tiles, then move amber symbols. Remember that multiplication and division come before addition and subtraction.</p><blockquote>“The best guess is not the most complex one, but the one that teaches you the most.”</blockquote></article><article><p class="eyebrow">03 / BENEFITS</p><h2>Why daily math puzzles help</h2><p>A few minutes of mental arithmetic gently exercises working memory, attention and cognitive flexibility. With practice, you become faster at estimating results and spotting patterns without paper or a calculator.</p></article><article id="faq-en"><p class="eyebrow">04 / FAQ</p><h2>Frequently asked questions</h2><details open=""><summary>Does everyone get the same puzzle?</summary><p>Yes. The daily puzzle is deterministic by date, while Free Practice offers extra rounds.</p></details><details><summary>Can I use my physical keyboard?</summary><p>Yes. Type digits and symbols directly, press Enter to submit and Backspace to erase.</p></details><details><summary>Why was my guess rejected?</summary><p>It must have the exact mode length, one equals sign and a mathematically valid result.</p></details><details><summary>Do you store my results?</summary><p>Your game progress, streaks, and personal statistics are saved locally in your browser using localStorage. No account or external database syncing is required.</p></details><details><summary>Is the game free?</summary><p>Yes. MathVoro is free to play on phone and desktop.</p></details></article></div></section><section class="content-wrap guides-promo" id="guides-promo"><div class="guides-promo-head"><p class="eyebrow">MATHVORO GUIDES</p><h2>Math Puzzle Games That Train Your Brain Every Day</h2><p>Play free math puzzle games online. Solve a new daily equation puzzle in six tries, train mental math and explore guides on strategies and brain training.</p></div><div class="guide-card-grid"><a class="guide-card" href="guides/how-to-solve-number-puzzles.html"><h3>How to Solve Number Logic Puzzles: A Step-by-Step Method</h3><p>Learn how to solve number logic puzzles with a clear, repeatable method: read the rules, list constraints, use feedback and verify your answer before guessing.</p><span>Read guide →</span></a><a class="guide-card" href="guides/math-puzzle-strategies.html"><h3>10 Math Puzzle Strategies That Actually Work</h3><p>Ten practical math puzzle strategies: balanced openers, colour clues, elimination, order of operations and review habits that help you solve faster.</p><span>Read guide →</span></a><a class="guide-card" href="guides/mental-math-practice.html"><h3>Mental Math Practice: How to Improve Mental Math Skills</h3><p>Improve mental math with seven practical techniques and a 10-minute daily practice routine for addition, subtraction, multiplication and estimation.</p><span>Read guide →</span></a></div><div class="guides-promo-actions"><a class="mv-btn-v2 primary" href="guides/">View All Guides <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="mv-footer-v2">
