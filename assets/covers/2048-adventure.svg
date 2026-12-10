@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="a2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#422006"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0b1124"/></linearGradient>
+  <linearGradient id="a2-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+</defs>
+<rect width="320" height="180" fill="url(#a2-bg)"/>
+<circle cx="160" cy="90" r="70" fill="#fbbf24" fill-opacity="0.18"/>
+<rect x="36" y="64" width="54" height="54" rx="12" fill="#27274a" stroke="#fbbf24" stroke-opacity="0.35"/>
+<text x="63" y="98" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="18" font-weight="800">512</text>
+<rect x="230" y="64" width="54" height="54" rx="12" fill="#312e59" stroke="#fb923c" stroke-opacity="0.45"/>
+<text x="257" y="98" text-anchor="middle" fill="#fed7aa" font-family="system-ui,sans-serif" font-size="17" font-weight="800">1024</text>
+<rect x="104" y="34" width="112" height="112" rx="22" fill="url(#a2-gold)" stroke="#fef08a" stroke-width="2.5"/>
+<text x="160" y="102" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="34" font-weight="900">2048</text>
+</svg>
