@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack Surge — Free One-Tap Precision Tower Stacker Online | MathVoro</title>
+  <meta name="description" content="Play Stack Surge free online: 60fps one-tap neon tower stacking arcade with physics slicing, Perfect-Drop slab expansion combos, unlockable neon themes, musical chimes, and auto-save.">
+  <meta name="keywords" content="precision block stacking tower game online, one tap neon tower stacker html5, timing reflex stack game free browser, perfect drop combo tower arcade, endless reflex stacking game mobile pc">
+  <link rel="canonical" href="https://mathvoro.com/games/stack-surge/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/stack-surge/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/stack-surge/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/stack-surge/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070918">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Stack Surge — Free 60fps Precision Tower Stacker | MathVoro">
+  <meta property="og:description" content="Tap or press Space at the exact millisecond to stack glowing slabs, expand width with 3+ Perfect combos, and unlock 4 neon themes.">
+  <meta property="og:url" content="https://mathvoro.com/games/stack-surge/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stack Surge — One-Tap Neon Tower Stacker | MathVoro">
+  <meta name="twitter:description" content="60fps HTML5 timing reflex tower stacker with Perfect-Drop combos, harmonic notes, unlockable themes, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/stack-surge/#game","name":"Stack Surge","url":"https://mathvoro.com/games/stack-surge/","image":"https://mathvoro.com/games/stack-surge/cover.svg","description":"A 60fps one-tap precision neon tower stacker with physics overhang slicing, Perfect-Drop slab expansion, 4 unlockable color palettes, harmonic audio, and automatic browser save.","applicationCategory":"GameApplication","genre":["Arcade","Action","Casual"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Stack Surge","item":"https://mathvoro.com/games/stack-surge/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Perfect-Drop slab expansion work in Stack Surge?","acceptedAnswer":{"@type":"Answer","text":"Dropping a slab flush within the exact alignment window triggers a Perfect Drop. Chain 3 or more Perfect Drops in a row and your narrow slab actually expands wider (+12px) to help you recover!"}},{"@type":"Question","name":"How do I unlock the 4 neon tower themes?","acceptedAnswer":{"@type":"Answer","text":"Prism is unlocked from the start, Solar unlocks at Floor 10, Mint unlocks at Floor 20, and Supernova unlocks at Floor 35—saved permanently in localStorage."}},{"@type":"Question","name":"Can I play Stack Surge with Spacebar on desktop?","acceptedAnswer":{"@type":"Answer","text":"Yes! Press Space or Enter to drop slabs with zero latency on desktop, or tap anywhere on the canvas on mobile and tablet."}},{"@type":"Question","name":"Does Stack Surge save my tower if I close the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your best height, best perfect streak, unlocked themes, total stacked floors, and even your current active tower climb save automatically in localStorage."}},{"@type":"Question","name":"What happens when part of a slab hangs off the edge?","acceptedAnswer":{"@type":"Answer","text":"Any overhanging portion cleanly slices off and tumbles away with gravity, narrowing your landing zone for the next floor."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="ss-ambient" aria-hidden="true">
+    <div class="ss-glow ss-glow-1"></div>
+    <div class="ss-glow ss-glow-2"></div>
+  </div>
+
+  <nav class="ss-topbar" aria-label="Primary">
+    <a class="ss-back" href="/#games">← MathVoro</a>
+    <div class="ss-top-actions">
+      <a class="ss-pill" href="/guides/stack-surge-guide.html">Strategy Guide</a>
+      <button type="button" id="btn-mute" class="ss-pill" aria-pressed="false">Sound: On</button>
+      <a class="ss-pill" href="/es/games/stack-surge/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="ss-shell">
+    <nav class="ss-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Stack Surge</span>
+    </nav>
+
+    <header class="ss-hero">
+      <div class="ss-brand">
+        <div class="ss-icon" aria-hidden="true">▤</div>
+        <div>
+          <p class="ss-eyebrow">REFLEX ARCADE · 60FPS PRECISION STACKER</p>
+          <h1>Stack Surge</h1>
+        </div>
+      </div>
+      <div class="ss-stats" aria-label="Tower stats">
+        <div class="ss-stat"><span>Floor</span><strong id="hud-floor">0</strong></div>
+        <div class="ss-stat is-gold"><span>Perfect</span><strong id="hud-combo">×0</strong></div>
+        <div class="ss-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+        <div class="ss-stat"><span>Total</span><strong id="hud-total">0</strong></div>
+      </div>
+    </header>
+
+    <section class="ss-stage" aria-label="Stack Surge Arena">
+      <div class="ss-controls">
+        <div class="ss-themes" aria-label="Unlockable tower themes">
+          <button type="button" class="ss-theme-btn is-active" data-theme="prism">Prism</button>
+          <button type="button" class="ss-theme-btn" data-theme="solar" disabled>Solar (10)</button>
+          <button type="button" class="ss-theme-btn" data-theme="mint" disabled>Mint (20)</button>
+          <button type="button" class="ss-theme-btn" data-theme="nova" disabled>Nova (35)</button>
+        </div>
+        <button type="button" id="btn-restart" class="ss-tool">↻ Restart</button>
+      </div>
+
+      <div class="ss-canvas-wrap">
+        <canvas id="ss-canvas" width="420" height="540" aria-label="Stack Surge game canvas"></canvas>
+      </div>
+
+      <p class="ss-tip">Tap anywhere or press Space to drop! Chain 3+ Perfect Drops in a row to expand your slab wider!</p>
+
+      <div id="overlay-over" class="ss-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+        <div class="ss-modal-card">
+          <p class="ss-eyebrow">CLIMB COMPLETE</p>
+          <h2 id="over-title">Tower Complete!</h2>
+          <p>Chain 3+ Perfect Drops in a row to expand your slab wider and climb higher into orbit!</p>
+          <div class="ss-res-grid">
+            <div><span>Floor</span><strong id="res-floor">0</strong></div>
+            <div><span>Max Combo</span><strong id="res-perfect">0</strong></div>
+            <div><span>Best</span><strong id="res-best">0</strong></div>
+          </div>
+          <button type="button" id="btn-over-restart" class="ss-btn-primary">Stack Again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-seo" aria-labelledby="seo-heading">
+      <p class="ss-eyebrow">GAME GUIDE &amp; TIMING TIPS</p>
+      <h2 id="seo-heading">About Stack Surge — One-Tap Precision Neon Tower Stacker</h2>
+      <p><strong>Stack Surge</strong> is a hypnotic 60fps <strong>precision block stacking tower game online</strong> designed for instant one-tap flow on mobile and lightning-fast Spacebar timing on desktop. Every overhang slices off cleanly with real physics gravity, while consecutive Perfect Drops climb a musical scale and physically widen your slab for thrilling comebacks. Read our <a href="/guides/stack-surge-guide.html">Stack Surge Rhythm &amp; Floor 50 Guide</a> to master edge-locking and unlock all four neon themes.</p>
+
+      <div class="ss-seo-grid">
+        <div class="ss-seo-box">
+          <strong>3+ Perfect Combo Expansion</strong>
+          <p>Hit three exact drops in a row and your platform regrows +12 pixels wider with emerald sparks—rewarding calm rhythm even on razor-thin ledges.</p>
+        </div>
+        <div class="ss-seo-box">
+          <strong>4 Unlockable Neon Palettes</strong>
+          <p>Reach Floor 10 (Solar), Floor 20 (Mint), and Floor 35 (Supernova) to permanently unlock custom glowing slab palettes stored in your browser.</p>
+        </div>
+        <div class="ss-seo-box">
+          <strong>Harmonic Scale Audio &amp; Auto-Save</strong>
+          <p>Every Perfect Drop steps up an uplifting musical scale, while your best floor, combos, unlocked themes, and active climb auto-save in <code>localStorage</code>.</p>
+        </div>
+      </div>
+
+      <h3>Pro Timing Habits for Floor 50+</h3>
+      <ul>
+        <li><strong>Watch one edge, not the center:</strong> Lock your eyes onto the left edge of the top tower block and tap the instant the gliding slab's left corner aligns cleanly.</li>
+        <li><strong>Use the bounce rhythm:</strong> Let an overly fast slab bounce off the wall once if you need half a second to sync with its cadence.</li>
+        <li><strong>Play with audio on:</strong> The ascending Perfect Drop notes act like a metronome that locks your tap timing into effortless muscle memory.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="ss-faq">
+        <details open>
+          <summary>How do you grow your slab wider in Stack Surge?</summary>
+          <p>Land 3 or more Perfect Drops consecutively! Starting on your 3rd straight Perfect Drop, your slab expands wider (+12px per streak step up to full base width).</p>
+        </details>
+        <details>
+          <summary>How do I unlock all 4 tower color themes?</summary>
+          <p>Reach Floor 10 to unlock <strong>Solar</strong>, Floor 20 for <strong>Mint</strong>, and Floor 35 for <strong>Nova</strong>. Unlocked themes stay saved permanently in your browser.</p>
+        </details>
+        <details>
+          <summary>Can I use my keyboard on PC?</summary>
+          <p>Yes! Press <code>Space</code> or <code>Enter</code> for instant zero-lag drops, and press <code>M</code> to toggle sound effects.</p>
+        </details>
+        <details>
+          <summary>Does Stack Surge save my progress automatically?</summary>
+          <p>Yes. Your best floor, best Perfect streak, total floors stacked, unlocked themes, and even your current mid-climb tower are saved in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Does Stack Surge run smoothly at 60fps on mobile phones?</summary>
+          <p>Yes! Lightweight HTML5 Canvas physics runs at a locked 60fps with instant single-thumb tapping and zero download required.</p>
+        </details>
+      </div>
+
+      <div class="ss-keywords" aria-label="Related topics">
+        <span class="ss-kw">precision block stacking tower game online</span>
+        <span class="ss-kw">one tap neon tower stacker html5</span>
+        <span class="ss-kw">timing reflex stack game free browser</span>
+        <span class="ss-kw">perfect drop combo tower arcade</span>
+        <span class="ss-kw">endless reflex stacking game mobile pc</span>
+        <span class="ss-kw">60fps stack style web game unblocked</span>
+      </div>
+    </section>
+
+    <footer class="ss-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="ss-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/stack-surge-guide.html">Strategy Guide</a>
+        <a href="/es/games/stack-surge/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack Surge — Juego de Apilar Bloques de Precisión Gratis Online | MathVoro</title>
+  <meta name="description" content="Juega gratis a Stack Surge online: apilador de torre neón a 60fps con un solo toque, cortes físicos, expansión de bloque por combos Perfectos, 4 temas desbloqueables y guardado automático.">
+  <meta name="keywords" content="juego de apilar bloques de precision gratis, torre de bloques neon a un toque online, juego arcade de reflejos y ritmo navegador, apilador de torre infinito movil y pc, juego de precision con combos gratis">
+  <link rel="canonical" href="https://mathvoro.com/es/games/stack-surge/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/stack-surge/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/stack-surge/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/stack-surge/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070918">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Stack Surge — Torre de Bloques Neón 60fps Gratis | MathVoro">
+  <meta property="og:description" content="Toca o pulsa Espacio en el milisegundo exacto para apilar bloques, agrandar tu base con rachas Perfectas y desbloquear 4 paletas neón.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/stack-surge/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stack Surge — Apilador de Torre Neón a Un Toque | MathVoro">
+  <meta name="twitter:description" content="Arcade HTML5 de reflejos a 60fps con combos Perfectos, escala musical, temas desbloqueables y guardado automático.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/stack-surge/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/stack-surge/#game","name":"Stack Surge","url":"https://mathvoro.com/es/games/stack-surge/","image":"https://mathvoro.com/games/stack-surge/cover.svg","description":"Apilador de torres neón a 60fps con un solo toque, física de corte de bordes, expansión por combos Perfectos, 4 temas desbloqueables y guardado automático.","applicationCategory":"GameApplication","genre":["Arcade","Action","Casual"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Stack Surge","item":"https://mathvoro.com/es/games/stack-surge/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo ensancho mi bloque en Stack Surge?","acceptedAnswer":{"@type":"Answer","text":"Encadena 3 o más caídas Perfectas consecutivas: a partir de la tercera racha exacta tu plataforma crece +12px más ancha para ayudarte a remontar."}},{"@type":"Question","name":"¿Cómo desbloqueo los 4 temas de color neón?","acceptedAnswer":{"@type":"Answer","text":"Prism viene libre desde el inicio, Solar se desbloquea en el Piso 10, Mint en el Piso 20 y Nova en el Piso 35, guardándose de forma permanente en localStorage."}},{"@type":"Question","name":"¿Puedo jugar con la barra espaciadora en ordenador?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pulsa Espacio o Enter en PC para soltar bloques sin retardo, o toca cualquier punto de la arena en móvil y tablet."}},{"@type":"Question","name":"¿Se guarda automáticamente mi torre y mis récords?","acceptedAnswer":{"@type":"Answer","text":"Sí. Tu récord de altura, mejor racha Perfecta, pisos totales, temas desbloqueados e incluso tu torre actual se guardan en localStorage."}},{"@type":"Question","name":"¿Qué ocurre si un bloque sobresale del borde?","acceptedAnswer":{"@type":"Answer","text":"La parte sobrante se corta limpiamente y cae por gravedad, reduciendo el ancho disponible para el siguiente piso."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="ss-ambient" aria-hidden="true">
+    <div class="ss-glow ss-glow-1"></div>
+    <div class="ss-glow ss-glow-2"></div>
+  </div>
+
+  <nav class="ss-topbar" aria-label="Principal">
+    <a class="ss-back" href="/es/#games">← MathVoro</a>
+    <div class="ss-top-actions">
+      <a class="ss-pill" href="/es/guides/stack-surge-guide.html">Guía y Trucos</a>
+      <button type="button" id="btn-mute" class="ss-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="ss-pill" href="/games/stack-surge/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="ss-shell">
+    <nav class="ss-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Stack Surge</span>
+    </nav>
+
+    <header class="ss-hero">
+      <div class="ss-brand">
+        <div class="ss-icon" aria-hidden="true">▤</div>
+        <div>
+          <p class="ss-eyebrow">ARCADE DE REFLEJOS · APILADOR 60FPS</p>
+          <h1>Stack Surge</h1>
+        </div>
+      </div>
+      <div class="ss-stats" aria-label="Estadísticas de torre">
+        <div class="ss-stat"><span>Piso</span><strong id="hud-floor">0</strong></div>
+        <div class="ss-stat is-gold"><span>Perfecto</span><strong id="hud-combo">×0</strong></div>
+        <div class="ss-stat"><span>Récord</span><strong id="hud-best">0</strong></div>
+        <div class="ss-stat"><span>Total</span><strong id="hud-total">0</strong></div>
+      </div>
+    </header>
+
+    <section class="ss-stage" aria-label="Arena de Stack Surge">
+      <div class="ss-controls">
+        <div class="ss-themes" aria-label="Temas desbloqueables">
+          <button type="button" class="ss-theme-btn is-active" data-theme="prism">Prism</button>
+          <button type="button" class="ss-theme-btn" data-theme="solar" disabled>Solar (10)</button>
+          <button type="button" class="ss-theme-btn" data-theme="mint" disabled>Mint (20)</button>
+          <button type="button" class="ss-theme-btn" data-theme="nova" disabled>Nova (35)</button>
+        </div>
+        <button type="button" id="btn-restart" class="ss-tool">↻ Reiniciar</button>
+      </div>
+
+      <div class="ss-canvas-wrap">
+        <canvas id="ss-canvas" width="420" height="540" aria-label="Lienzo de Stack Surge"></canvas>
+      </div>
+
+      <p class="ss-tip">¡Toca o pulsa Espacio para soltar! Encadena 3+ caídas Perfectas seguidas para ensanchar tu bloque.</p>
+
+      <div id="overlay-over" class="ss-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+        <div class="ss-modal-card">
+          <p class="ss-eyebrow">ASCENSO COMPLETADO</p>
+          <h2 id="over-title">¡Torre terminada!</h2>
+          <p>¡Encadena 3 o más caídas Perfectas seguidas para ensanchar el bloque y llegar más alto!</p>
+          <div class="ss-res-grid">
+            <div><span>Piso</span><strong id="res-floor">0</strong></div>
+            <div><span>Max Combo</span><strong id="res-perfect">0</strong></div>
+            <div><span>Récord</span><strong id="res-best">0</strong></div>
+          </div>
+          <button type="button" id="btn-over-restart" class="ss-btn-primary">Apilar de nuevo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-seo" aria-labelledby="seo-heading">
+      <p class="ss-eyebrow">GUÍA DEL JUEGO Y RITMO</p>
+      <h2 id="seo-heading">Sobre Stack Surge — Torre de Bloques Neón a Un Toque</h2>
+      <p><strong>Stack Surge</strong> es un adictivo <strong>juego de apilar bloques de precisión gratis</strong> a 60fps ideal para partidas rápidas con un solo pulgar en móvil o barra espaciadora en PC. Cada borde sobrante cae con física real, mientras que las rachas Perfectas suben una escala musical y ensanchan tu plataforma. Lee nuestra <a href="/es/guides/stack-surge-guide.html">Guía de Stack Surge para Superar el Piso 50</a> y desbloquear los 4 temas neón.</p>
+
+      <div class="ss-seo-grid">
+        <div class="ss-seo-box">
+          <strong>Expansión por Combo 3+</strong>
+          <p>Al lograr tres caídas Perfectas seguidas, tu bloque recupera +12 píxeles de ancho con destellos esmeralda para remontadas épicas.</p>
+        </div>
+        <div class="ss-seo-box">
+          <strong>4 Paletas Neón Desbloqueables</strong>
+          <p>Supera el Piso 10 (Solar), Piso 20 (Mint) y Piso 35 (Nova) para desbloquear permanentemente nuevos colores para tu torre.</p>
+        </div>
+        <div class="ss-seo-box">
+          <strong>Escala Musical y Guardado Automático</strong>
+          <p>Cada caída Perfecta eleva el tono armónico y tu récord, rachas, temas y torre activa se guardan automáticamente en <code>localStorage</code>.</p>
+        </div>
+      </div>
+
+      <h3>Consejos para Llegar al Piso 50+</h3>
+      <ul>
+        <li><strong>Fija la vista en un solo borde:</strong> Mira la esquina izquierda del bloque superior y pulsa en el instante exacto en que se alinean.</li>
+        <li><strong>Sincroniza con el rebote:</strong> Si un bloque va rápido, déjalo rebotar una vez para captar su ritmo exacto antes de soltarlo.</li>
+        <li><strong>Juega con sonido:</strong> Las notas crecientes funcionan como metrónomo natural para encadenar rachas largas.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="ss-faq">
+        <details open>
+          <summary>¿Cómo puedo hacer más ancho mi bloque?</summary>
+          <p>Consigue 3 o más caídas Perfectas seguidas: a partir de la tercera racha exacta tu plataforma crece +12px por cada acierto consecutivo.</p>
+        </details>
+        <details>
+          <summary>¿Cómo desbloqueo los 4 temas de color?</summary>
+          <p>Alcanza el Piso 10 para <strong>Solar</strong>, el Piso 20 para <strong>Mint</strong> y el Piso 35 para <strong>Nova</strong>; quedan desbloqueados para siempre en tu navegador.</p>
+        </details>
+        <details>
+          <summary>¿Funciona con teclado en PC?</summary>
+          <p>Sí, usa <code>Espacio</code> o <code>Enter</code> para soltar sin latencia y <code>M</code> para activar o silenciar el audio.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda mi récord automáticamente?</summary>
+          <p>Sí. Altura máxima, racha Perfecta, pisos totales, temas y torre en curso se guardan solos en <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>¿Funciona fluido a 60fps en móvil?</summary>
+          <p>Sí, está construido en Canvas HTML5 ligero para correr a 60fps estables con un solo toque en cualquier teléfono.</p>
+        </details>
+      </div>
+
+      <div class="ss-keywords" aria-label="Temas relacionados">
+        <span class="ss-kw">juego de apilar bloques de precision gratis</span>
+        <span class="ss-kw">torre de bloques neon a un toque online</span>
+        <span class="ss-kw">juego arcade de reflejos y ritmo navegador</span>
+        <span class="ss-kw">apilador de torre infinito movil y pc</span>
+        <span class="ss-kw">juego de precision con combos gratis</span>
+        <span class="ss-kw">juego estilo stack html5 sin descargar</span>
+      </div>
+    </section>
+
+    <footer class="ss-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="ss-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/stack-surge-guide.html">Guía y Trucos</a>
+        <a href="/games/stack-surge/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/stack-surge/game.js?v=1"></script>
+</body>
+</html>
