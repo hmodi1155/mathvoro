@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Nonogram — Nonograma Picross Gratis Online (5x5 a 10x10) | MathVoro</title>
+  <meta name="description" content="Juega gratis a Pixel Nonogram online: resuelve 18 nonogramas tipo Picross de 5x5, 7x7 y 10x10 para descubrir arte pixel oculto con pintado por arrastre, sonido y guardado automático.">
+  <meta name="keywords" content="nonograma pixel gratis online sin descargar, juego tipo picross 5x5 y 10x10 en navegador, acertijo logico de dibujos con numeros gratis, nonogramas con guardado automatico movil, puzzle japones de cuadricula pixel art">
+  <link rel="canonical" href="https://mathvoro.com/es/games/pixel-nonogram/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/pixel-nonogram/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/pixel-nonogram/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/pixel-nonogram/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070b18">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Pixel Nonogram — Nonograma Picross Gratis Online | MathVoro">
+  <meta property="og:description" content="Descubre 18 dibujos pixel art siguiendo pistas numéricas en tableros 5x5, 7x7 y 10x10 con guardado automático.">
+  <meta property="og:url" content="https://mathvoro.com/es/games/pixel-nonogram/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pixel Nonogram — Picross 5x5, 7x7 y 10x10 Gratis | MathVoro">
+  <meta name="twitter:description" content="Nonograma HTML5 modo oscuro con 18 diseños pixel art, arrastre fluido, audio y guardado automático.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="../../../games/pixel-nonogram/style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/es/games/pixel-nonogram/#game","name":"Pixel Nonogram","url":"https://mathvoro.com/es/games/pixel-nonogram/","image":"https://mathvoro.com/games/pixel-nonogram/cover.svg","description":"Nonograma estilo Picross con 18 dibujos pixel art hechos a mano en cuadrículas 5x5, 7x7 y 10x10, pintado por arrastre, pistas iluminadas y guardado automático.","applicationCategory":"GameApplication","genre":["Puzzle","Logic","Art"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Cualquier dispositivo con navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"Pixel Nonogram","item":"https://mathvoro.com/es/games/pixel-nonogram/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se leen las pistas numéricas en Pixel Nonogram?","acceptedAnswer":{"@type":"Answer","text":"Cada número indica el largo de un bloque continuo de píxeles pintados en orden. Por ejemplo, '2 1' significa un bloque de 2 cuadros, al menos un espacio vacío, y luego un bloque de 1 cuadro."}},{"@type":"Question","name":"¿Cuántos dibujos pixel art incluye la galería?","acceptedAnswer":{"@type":"Answer","text":"Incluye 18 diseños artesanales: seis de 5x5, seis de 7x7 y seis tableros expertos de 10x10."}},{"@type":"Question","name":"¿Se puede arrastrar para pintar varias casillas seguidas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Mantén pulsado y desliza para pintar líneas completas de píxeles o marcas × de un solo trazo."}},{"@type":"Question","name":"¿Se guarda automáticamente mi galería y mi tablero actual?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada diseño revelado, sus estrellas y hasta tu lienzo a medio pintar se guardan automáticamente en localStorage."}},{"@type":"Question","name":"¿Qué significa cuando una pista se ilumina en verde?","acceptedAnswer":{"@type":"Answer","text":"Indica que los bloques pintados en esa fila o columna ya coinciden exactamente con la pista numérica."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="pn-ambient" aria-hidden="true">
+    <div class="pn-glow pn-glow-1"></div>
+    <div class="pn-glow pn-glow-2"></div>
+  </div>
+
+  <nav class="pn-topbar" aria-label="Principal">
+    <a class="pn-back" href="/es/#games">← MathVoro</a>
+    <div class="pn-top-actions">
+      <button type="button" id="btn-gallery" class="pn-pill">Galería <span id="hud-gallery-pill">0/18</span></button>
+      <a class="pn-pill" href="/es/guides/pixel-nonogram-guide.html">Guía y Trucos</a>
+      <button type="button" id="btn-mute" class="pn-pill" aria-pressed="false">Sonido: Sí</button>
+      <a class="pn-pill" href="/games/pixel-nonogram/" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="pn-shell">
+    <nav class="pn-breadcrumb" aria-label="Ruta">
+      <a href="/es/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/es/#games">Juegos</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Pixel Nonogram</span>
+    </nav>
+
+    <header class="pn-hero">
+      <div class="pn-brand">
+        <div class="pn-icon" aria-hidden="true">▦</div>
+        <div>
+          <p class="pn-eyebrow">LÓGICA PIXEL · 18 DISEÑOS PICROSS ARTESANALES</p>
+          <h1>Pixel Nonogram</h1>
+        </div>
+      </div>
+      <div class="pn-stats" aria-label="Estadísticas">
+        <div class="pn-stat is-emerald"><span>Resueltos</span><strong id="hud-solved">0/18</strong></div>
+        <div class="pn-stat"><span>Estrellas</span><strong id="hud-stars">0/54</strong></div>
+        <div class="pn-stat"><span>Tamaño</span><strong id="hud-size">5×5</strong></div>
+        <div class="pn-stat"><span>Pistas</span><strong id="hud-hints">0</strong></div>
+      </div>
+    </header>
+
+    <section class="pn-stage" aria-label="Lienzo de Pixel Nonogram">
+      <div class="pn-controls">
+        <span class="pn-level-label" id="level-label">Diseño #1/18 · 5×5</span>
+        <div class="pn-tool-group">
+          <button type="button" id="btn-tool-fill" class="pn-tool is-fill is-active">■ Pintar</button>
+          <button type="button" id="btn-tool-cross" class="pn-tool is-cross">× Vacío</button>
+          <button type="button" id="btn-hint" class="pn-tool">💡 Pista</button>
+          <button type="button" id="btn-reset" class="pn-tool">↻ Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="pn-board-scroll">
+        <div id="pn-matrix" class="pn-matrix sz-5" role="grid" aria-label="Cuadrícula de nonograma"></div>
+      </div>
+
+      <p class="pn-tip" id="pn-tip">Modo Pintar: toca o arrastra para rellenar píxeles. Clic derecho marca casillas vacías con ×.</p>
+
+      <div id="overlay-win" class="pn-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="pn-modal-card">
+          <p class="pn-eyebrow" id="win-eyebrow">¡ARTE PIXEL REVELADO!</p>
+          <h2 id="win-title">Corazón Neón</h2>
+          <div class="pn-stars" id="win-stars">★★★</div>
+          <p id="win-copy">Todas las pistas numéricas de filas y columnas coinciden a la perfección.</p>
+          <div class="pn-actions">
+            <button type="button" id="btn-next" class="pn-btn-primary">Siguiente diseño →</button>
+            <button type="button" id="btn-replay" class="pn-btn-ghost">Repetir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-gallery" class="pn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <div class="pn-dialog">
+        <div class="pn-dialog-head">
+          <h2 id="gallery-title">Galería Pixel Art (18 Diseños)</h2>
+          <button type="button" class="pn-close" data-close-modal="modal-gallery" aria-label="Cerrar">×</button>
+        </div>
+        <div id="gallery-grid" class="pn-gallery"></div>
+      </div>
+    </div>
+
+    <section class="pn-seo" aria-labelledby="seo-heading">
+      <p class="pn-eyebrow">GUÍA DEL JUEGO Y PICROSS</p>
+      <h2 id="seo-heading">Sobre Pixel Nonogram — Nonograma Picross Gratis Online</h2>
+      <p><strong>Pixel Nonogram</strong> es un <strong>nonograma pixel gratis online sin descargar</strong> con 18 dibujos pixel art hechos a mano en cuadrículas de 5×5, 7×7 y 10×10. Usa las pistas numéricas de cada fila y columna para pintar bloques luminosos y descartar espacios vacíos con <code>×</code> hasta descubrir la figura oculta. Consulta nuestra <a href="/es/guides/pixel-nonogram-guide.html">Guía de Estrategia de Pixel Nonogram</a> para dominar la regla de solapamiento en 10×10.</p>
+
+      <div class="pn-seo-grid">
+        <div class="pn-seo-box">
+          <strong>18 Obras Pixel Art Desbloqueables</strong>
+          <p>Desde corazones y coronas 5×5 hasta cohetes 7×7 y gatos, robots y castillos 10×10.</p>
+        </div>
+        <div class="pn-seo-box">
+          <strong>Pintado por Arrastre y Pistas Verdes</strong>
+          <p>Desliza para pintar barras enteras de golpe y escucha un acorde suave cada vez que una fila o columna queda perfecta.</p>
+        </div>
+        <div class="pn-seo-box">
+          <strong>Galería y Guardado Automático</strong>
+          <p>Tu colección de diseños revelados, estrellas y hasta tu tablero a medio pintar se guardan solos en <code>localStorage</code>.</p>
+        </div>
+      </div>
+
+      <h3>Reglas Rápidas de Deducción Picross</h3>
+      <ul>
+        <li><strong>Empieza por líneas llenas y ceros:</strong> En 10×10, una pista <code>10</code> se pinta entera de inmediato y un <code>0</code> se marca todo con <code>×</code>.</li>
+        <li><strong>Regla de Solapamiento:</strong> En una línea de 10 con pista <code>7</code>, contar 7 desde la izquierda y 7 desde la derecha siempre coincide en las 4 casillas centrales.</li>
+        <li><strong>Marca las vacías con ×:</strong> Descartar casillas vacías acorta el espacio libre y revela los cruces perpendiculares al instante.</li>
+      </ul>
+
+      <h3>Preguntas Frecuentes</h3>
+      <div class="pn-faq">
+        <details open>
+          <summary>¿Cómo se leen los números en Pixel Nonogram?</summary>
+          <p>Cada número indica cuántos píxeles seguidos deben pintarse en orden, separados por al menos una casilla vacía.</p>
+        </details>
+        <details>
+          <summary>¿Cuántos niveles incluye la galería?</summary>
+          <p>18 diseños hechos a mano: seis de 5×5, seis de 7×7 y seis de 10×10.</p>
+        </details>
+        <details>
+          <summary>¿Puedo arrastrar para pintar varias casillas a la vez?</summary>
+          <p>Sí, mantén pulsado y arrastra tanto en ratón como en pantalla táctil para pintar o marcar <code>×</code> rápidamente.</p>
+        </details>
+        <details>
+          <summary>¿Se guarda mi progreso automáticamente?</summary>
+          <p>Sí, tus obras reveladas, estrellas y el lienzo actual se guardan automáticamente en <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>¿Es adecuado para principiantes en Picross?</summary>
+          <p>Sí, los seis primeros niveles 5×5 enseñan la lógica paso a paso antes de pasar a 7×7 y 10×10.</p>
+        </details>
+      </div>
+
+      <div class="pn-keywords" aria-label="Temas relacionados">
+        <span class="pn-kw">nonograma pixel gratis online sin descargar</span>
+        <span class="pn-kw">juego tipo picross 5x5 y 10x10 en navegador</span>
+        <span class="pn-kw">acertijo logico de dibujos con numeros gratis</span>
+        <span class="pn-kw">nonogramas con guardado automatico movil</span>
+        <span class="pn-kw">puzzle japones de cuadricula pixel art</span>
+        <span class="pn-kw">griddlers online gratis español</span>
+      </div>
+    </section>
+
+    <footer class="pn-footer">
+      <span>© 2026 MathVoro — Juegos Gratis en tu Navegador</span>
+      <div class="pn-footer-links">
+        <a href="/es/">Todos los juegos</a>
+        <a href="/es/guides/pixel-nonogram-guide.html">Guía y Trucos</a>
+        <a href="/games/pixel-nonogram/">English Version</a>
+        <a href="/es/privacy-policy.html">Privacidad</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="../../../games/pixel-nonogram/game.js?v=1"></script>
+</body>
+</html>
