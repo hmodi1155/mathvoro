@@ -1,0 +1,37 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equation Alchemy cover art">
+  <defs>
+    <linearGradient id="ea-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#062825"/>
+      <stop offset="55%" stop-color="#0f1d35"/>
+      <stop offset="100%" stop-color="#080e1d"/>
+    </linearGradient>
+    <linearGradient id="ea-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+    <linearGradient id="ea-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="ea-orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#111d38"/></linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#ea-bg)"/>
+  <circle cx="160" cy="48" r="68" fill="#fbbf24" fill-opacity="0.16"/>
+  <circle cx="64" cy="144" r="56" fill="#10b981" fill-opacity="0.16"/>
+  <circle cx="264" cy="144" r="56" fill="#2dd4bf" fill-opacity="0.14"/>
+  <!-- Connecting Fusion Arcs -->
+  <path d="M84 126 Q122 86 160 66" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 4" stroke-opacity="0.8"/>
+  <path d="M236 126 Q198 86 160 66" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 4" stroke-opacity="0.8"/>
+  <!-- Target Elixir Orb -->
+  <circle cx="160" cy="54" r="34" fill="url(#ea-gold)" stroke="#fef9c3" stroke-width="2.5"/>
+  <text x="160" y="45" text-anchor="middle" fill="#451a03" font-family="system-ui,sans-serif" font-size="9" font-weight="800" letter-spacing="1">TARGET</text>
+  <text x="160" y="68" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="25" font-weight="950">24</text>
+  <!-- Left Rune -->
+  <circle cx="76" cy="128" r="28" fill="url(#ea-orb)" stroke="#34d399" stroke-width="2.5"/>
+  <text x="76" y="137" text-anchor="middle" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="24" font-weight="900">8</text>
+  <!-- Operator Badge -->
+  <circle cx="160" cy="128" r="20" fill="url(#ea-mint)" stroke="#ecfdf5" stroke-width="2"/>
+  <text x="160" y="136" text-anchor="middle" fill="#042f2e" font-family="system-ui,sans-serif" font-size="22" font-weight="950">×</text>
+  <!-- Right Rune -->
+  <circle cx="244" cy="128" r="28" fill="url(#ea-orb)" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="244" y="137" text-anchor="middle" fill="#fef08a" font-family="system-ui,sans-serif" font-size="24" font-weight="900">3</text>
+  <!-- Sparkles -->
+  <circle cx="114" cy="40" r="3" fill="#fde047"/>
+  <circle cx="208" cy="42" r="2.5" fill="#5eead4"/>
+  <circle cx="122" cy="96" r="2.5" fill="#6ee7b7"/>
+  <circle cx="198" cy="96" r="2.5" fill="#fde047"/>
+</svg>

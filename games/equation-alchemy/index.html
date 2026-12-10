@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equation Alchemy — Free Number Fusion &amp; 24-Style Math Puzzle | MathVoro</title>
+  <meta name="description" content="Play Equation Alchemy free online: fuse glowing number runes using +, −, ×, and ÷ to forge the exact target elixir across 30 verified chapters and Endless Brew mode with sound and auto-save.">
+  <meta name="keywords" content="24 game number fusion puzzle online, combine numbers to reach target game, interactive arithmetic alchemy browser game, four numbers target math challenge free, mental math card combining puzzle">
+  <link rel="canonical" href="https://mathvoro.com/games/equation-alchemy/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/equation-alchemy/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/equation-alchemy/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/equation-alchemy/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#061018">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Equation Alchemy — Free Number Fusion Math Puzzle | MathVoro">
+  <meta property="og:description" content="Combine glowing number runes with +, −, ×, and ÷ to forge exact target numbers across 30 alchemy chapters and Endless mode.">
+  <meta property="og:url" content="https://mathvoro.com/games/equation-alchemy/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Equation Alchemy — Combine Numbers to Reach Target | MathVoro">
+  <meta name="twitter:description" content="Interactive 24-style and Digits-style number fusion puzzle with 30 verified chapters, hints, sound effects, and localStorage auto-save.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/equation-alchemy/#game","name":"Equation Alchemy","url":"https://mathvoro.com/games/equation-alchemy/","image":"https://mathvoro.com/games/equation-alchemy/cover.svg","description":"A tactile number-fusion arithmetic puzzle inspired by the 24 Game and Digits, featuring 30 verified chapters, Endless Brew mode, step hints, harmonic sound effects, and automatic browser save.","applicationCategory":"GameApplication","genre":["Puzzle","Math","Educational"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Equation Alchemy","item":"https://mathvoro.com/games/equation-alchemy/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Equation Alchemy?","acceptedAnswer":{"@type":"Answer","text":"Tap any glowing number rune, select an operation (+, −, ×, or ÷), and tap a second rune to fuse them into a single result orb. Repeat until one rune matches the exact golden Target number."}},{"@type":"Question","name":"Is every puzzle in Equation Alchemy guaranteed to be solvable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every chapter and Endless Brew puzzle is constructed from a verified step-by-step whole-number recipe, so every target is 100% reachable without fractions or negatives."}},{"@type":"Question","name":"Do I have to use every single rune to win?","acceptedAnswer":{"@type":"Answer","text":"No! As soon as any fusion produces the exact Target Elixir number, you instantly complete the formula and earn your stars."}},{"@type":"Question","name":"Does Equation Alchemy save my chapters and streaks automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlocked chapters, 3-star ratings, Endless streaks, and your current active runes are automatically saved in your browser via localStorage."}},{"@type":"Question","name":"Is Equation Alchemy good for mental math practice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Working backwards from a target number strengthens factoring, multiplication intuition, and flexible arithmetic planning far better than rote flashcards."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="ea-ambient" aria-hidden="true">
+    <div class="ea-glow ea-glow-1"></div>
+    <div class="ea-glow ea-glow-2"></div>
+  </div>
+
+  <nav class="ea-topbar" aria-label="Primary">
+    <a class="ea-back" href="/#games">← MathVoro</a>
+    <div class="ea-top-actions">
+      <button type="button" id="btn-chapters" class="ea-pill">Chapters <span id="hud-chapters-pill">0/30</span></button>
+      <button type="button" id="btn-mute" class="ea-pill" aria-pressed="false">Sound: On</button>
+      <a class="ea-pill" href="/es/games/equation-alchemy/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="ea-shell">
+    <nav class="ea-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Equation Alchemy</span>
+    </nav>
+
+    <header class="ea-hero">
+      <div class="ea-brand">
+        <div class="ea-icon" aria-hidden="true">⚗</div>
+        <div>
+          <p class="ea-eyebrow">ARITHMETIC FUSION · 24-STYLE ALCHEMY PUZZLE</p>
+          <h1>Equation Alchemy</h1>
+        </div>
+      </div>
+      <div class="ea-stats" aria-label="Player stats">
+        <div class="ea-stat"><span>Brewed</span><strong id="hud-brewed">0</strong></div>
+        <div class="ea-stat is-gold"><span>Stars</span><strong id="hud-stars">0/90</strong></div>
+        <div class="ea-stat"><span>Streak</span><strong id="hud-streak">0</strong></div>
+        <div class="ea-stat"><span>Best</span><strong id="hud-best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="ea-stage" aria-label="Equation Alchemy Table">
+      <div class="ea-controls">
+        <div class="ea-tabs" role="tablist">
+          <button type="button" id="tab-chapters" class="ea-tab is-active" role="tab">30 Chapters</button>
+          <button type="button" id="tab-endless" class="ea-tab" role="tab">Endless Brew</button>
+        </div>
+        <div class="ea-tool-group">
+          <button type="button" id="btn-undo" class="ea-tool">↶ Undo</button>
+          <button type="button" id="btn-hint" class="ea-tool">💡 Hint</button>
+          <button type="button" id="btn-reset" class="ea-tool">↻ Reset</button>
+        </div>
+      </div>
+
+      <div id="diff-bar" class="ea-diff-bar" hidden>
+        <button type="button" class="ea-tool is-active" data-diff="4">4 Runes</button>
+        <button type="button" class="ea-tool" data-diff="5">5 Runes</button>
+        <button type="button" class="ea-tool" data-diff="6">6 Runes</button>
+      </div>
+
+      <div class="ea-cauldron">
+        <p class="ea-chapter-label" id="chapter-label">Chapter 1 / 30</p>
+        <div class="ea-target-orb">
+          <span>Target</span>
+          <strong id="target-value">24</strong>
+        </div>
+        <p class="ea-status-msg" id="status-msg" role="status">Tap a number rune, choose +, −, ×, or ÷, then tap a second rune to fuse them.</p>
+      </div>
+
+      <div id="ea-runes" class="ea-runes" aria-label="Number runes"></div>
+
+      <div class="ea-ops" role="group" aria-label="Math operators">
+        <button type="button" class="ea-op" data-op="+">+</button>
+        <button type="button" class="ea-op" data-op="−">−</button>
+        <button type="button" class="ea-op" data-op="×">×</button>
+        <button type="button" class="ea-op" data-op="÷">÷</button>
+      </div>
+
+      <div id="ea-log" class="ea-log" aria-label="Fusion history"></div>
+
+      <div id="overlay-win" class="ea-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="ea-modal-card">
+          <p class="ea-eyebrow" id="win-eyebrow">ELIXIR FORGED!</p>
+          <h2 id="win-title">Formula Complete!</h2>
+          <div class="ea-stars" id="win-stars">★★★</div>
+          <p id="win-copy">Exact target forged with pure arithmetic alchemy.</p>
+          <p id="win-formula" style="color:#a7f3d0;font-weight:700;font-size:13.5px;"></p>
+          <div class="ea-actions">
+            <button type="button" id="btn-next" class="ea-btn-primary">Next Chapter →</button>
+            <button type="button" id="btn-replay" class="ea-btn-ghost">Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-chapters" class="ea-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chapters-title">
+      <div class="ea-dialog">
+        <div class="ea-dialog-head">
+          <h2 id="chapters-title">30 Alchemy Chapters</h2>
+          <button type="button" class="ea-close" data-close-modal="modal-chapters" aria-label="Close">×</button>
+        </div>
+        <div id="chapters-grid" class="ea-chapters-grid"></div>
+      </div>
+    </div>
+
+    <section class="ea-seo" aria-labelledby="seo-heading">
+      <p class="ea-eyebrow">GAME GUIDE &amp; STRATEGY</p>
+      <h2 id="seo-heading">About Equation Alchemy — Interactive Number Fusion Puzzle</h2>
+      <p><strong>Equation Alchemy</strong> is a tactile <strong>combine numbers to reach target game</strong> inspired by the beloved 24 Game, Countdown Numbers, and NYT Digits. Instead of typing long formulas, simply tap two glowing number runes and an operator (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) to watch them fuse into a single glowing result until you hit the exact golden target.</p>
+
+      <div class="ea-seo-grid">
+        <div class="ea-seo-box">
+          <strong>30 Verified Chapters + Endless</strong>
+          <p>Progress from cozy 4-rune warm-ups to clever 5-rune brews and 6-rune master targets—every single puzzle is guaranteed solvable in whole numbers.</p>
+        </div>
+        <div class="ea-seo-box">
+          <strong>Step-by-Step Fusion Log &amp; Hints</strong>
+          <p>Track every step you forge, undo freely at any moment, or tap Hint to reveal a verified next step without spoiling the entire formula.</p>
+        </div>
+        <div class="ea-seo-box">
+          <strong>Auto-Saved Progress &amp; Harp Audio</strong>
+          <p>All 30 chapter unlocks, stars, Endless streaks, and active runes save automatically in <code>localStorage</code> with toggleable chime effects.</p>
+        </div>
+      </div>
+
+      <h3>Smart Strategies for 24-Style Target Puzzles</h3>
+      <ul>
+        <li><strong>Factor the target first:</strong> If the target is <code>48</code>, ask whether you can craft <code>6 × 8</code> or <code>4 × 12</code> from the runes on the table.</li>
+        <li><strong>Get close with multiplication, fine-tune with +/−:</strong> Multiply two medium numbers to land near the target, then add or subtract the remaining small runes.</li>
+        <li><strong>Use exact division to shrink big products:</strong> Division turns oversized combinations back into nimble stepping stones.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="ea-faq">
+        <details open>
+          <summary>How do you play Equation Alchemy?</summary>
+          <p>Tap one number rune, pick an operator (<code>+</code>, <code>−</code>, <code>×</code>, or <code>÷</code>), and tap a second rune to fuse them into their result. Keep fusing until a rune equals the exact golden Target number.</p>
+        </details>
+        <details>
+          <summary>Is every Equation Alchemy puzzle guaranteed to be solvable?</summary>
+          <p>Yes! Every chapter and Endless Brew puzzle is constructed from a verified integer-only alchemy recipe, guaranteeing a valid whole-number solution every time.</p>
+        </details>
+        <details>
+          <summary>Do I need to use every rune on the table?</summary>
+          <p>No—the moment any fusion creates the exact Target number, you win immediately!</p>
+        </details>
+        <details>
+          <summary>Does my progress save automatically in the browser?</summary>
+          <p>Yes. Unlocked chapters, 3-star scores, Endless Brew streaks, and even your current unfinished brew are stored automatically in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Can I play Equation Alchemy on my phone without an account?</summary>
+          <p>Yes. It runs 100% free in any mobile or desktop browser with large touch-friendly runes and zero sign-up required.</p>
+        </details>
+      </div>
+
+      <div class="ea-keywords" aria-label="Related topics">
+        <span class="ea-kw">24 game number fusion puzzle online</span>
+        <span class="ea-kw">combine numbers to reach target game</span>
+        <span class="ea-kw">interactive arithmetic alchemy browser game</span>
+        <span class="ea-kw">four numbers target math challenge free</span>
+        <span class="ea-kw">mental math card combining puzzle</span>
+        <span class="ea-kw">nyt digits alternative free online</span>
+      </div>
+    </section>
+
+    <footer class="ea-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="ea-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/">Guides</a>
+        <a href="/es/games/equation-alchemy/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
