@@ -1,0 +1,8 @@
+name = "mathvoro-redirects"
+main = "redirect-worker.js"
+compatibility_date = "2026-12-10"
+
+routes = [
+  { pattern = "mathvoro.com/*", zone_name = "mathvoro.com" },
+  { pattern = "www.mathvoro.com/*", zone_name = "mathvoro.com" }
+]
