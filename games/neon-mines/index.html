@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Mines — Free Modern Minesweeper Online (Safe First Click) | MathVoro</title>
+  <meta name="description" content="Play Neon Mines free online: dark-mode Minesweeper with guaranteed safe first click, chord-reveal, Sonar scanner hints, 9x9 to 16x16 grids, Web Audio sound effects, and localStorage auto-save.">
+  <meta name="keywords" content="neon minesweeper online free no download, safe first click mine logic puzzle, mobile friendly minesweeper with chord reveal, modern dark mode minesweeper browser game, flag and dig logic grid puzzle">
+  <link rel="canonical" href="https://mathvoro.com/games/neon-mines/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-mines/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-mines/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-mines/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#070c1a">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathVoro">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Neon Mines — Free Dark-Mode Minesweeper Online | MathVoro">
+  <meta property="og:description" content="Sweep 9x9, 12x12, and 16x16 neon minefields with guaranteed safe first click, chord-reveal, Sonar hints, and automatic browser save.">
+  <meta property="og:url" content="https://mathvoro.com/games/neon-mines/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neon Mines — Safe First Click Minesweeper | MathVoro">
+  <meta name="twitter:description" content="Modern mobile-friendly HTML5 Minesweeper with chord reveal, Sonar scanner, sound effects, and auto-saved boards.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"VideoGame","@id":"https://mathvoro.com/games/neon-mines/#game","name":"Neon Mines","url":"https://mathvoro.com/games/neon-mines/","image":"https://mathvoro.com/games/neon-mines/cover.svg","description":"A sleek dark-mode Minesweeper logic puzzle with guaranteed safe first click, chord-reveal, Sonar scanner hints, 3 board sizes, Web Audio chimes, and automatic localStorage save.","applicationCategory":"GameApplication","genre":["Puzzle","Logic","Strategy"],"playMode":"SinglePlayer","gamePlatform":"Web browser","operatingSystem":"Any device with a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"Neon Mines","item":"https://mathvoro.com/games/neon-mines/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the first click always safe in Neon Mines?","acceptedAnswer":{"@type":"Answer","text":"Yes! Mines are generated only after your first tap, guaranteeing an open 3x3 safe clearing around your opening tile so you never lose on Move 1."}},{"@type":"Question","name":"How does Chord-Reveal work in Neon Mines?","acceptedAnswer":{"@type":"Answer","text":"Once you plant the exact number of flags around an open clue number, simply tap that number to automatically reveal all remaining safe neighbor tiles in one click."}},{"@type":"Question","name":"What does the Sonar button do?","acceptedAnswer":{"@type":"Answer","text":"Every board gives you 2 Sonar pings that safely scan and reveal one unflagged safe tile (and any zero-cascade attached to it) when you face a tricky 50/50 split."}},{"@type":"Question","name":"Does Neon Mines save my unfinished board if I close the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your active board state, flags, timer, win count, and personal best times per difficulty are automatically saved in localStorage."}},{"@type":"Question","name":"How do I plant flags on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Tap the Flag button in the toolbar to switch to Flag Mode, then tap any hidden square to place or remove a warning flag—no awkward long-pressing needed."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <div class="nm-ambient" aria-hidden="true">
+    <div class="nm-glow nm-glow-1"></div>
+    <div class="nm-glow nm-glow-2"></div>
+  </div>
+
+  <nav class="nm-topbar" aria-label="Primary">
+    <a class="nm-back" href="/#games">← MathVoro</a>
+    <div class="nm-top-actions">
+      <a class="nm-pill" href="/guides/neon-mines-guide.html">Strategy Guide</a>
+      <button type="button" id="btn-mute" class="nm-pill" aria-pressed="false">Sound: On</button>
+      <a class="nm-pill" href="/es/games/neon-mines/" hreflang="es">Español</a>
+    </div>
+  </nav>
+
+  <main class="nm-shell">
+    <nav class="nm-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">MathVoro</a><span aria-hidden="true">/</span>
+      <a href="/#games">Games</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Neon Mines</span>
+    </nav>
+
+    <header class="nm-hero">
+      <div class="nm-brand">
+        <div class="nm-icon" aria-hidden="true">🚩</div>
+        <div>
+          <p class="nm-eyebrow">DEDUCTION LOGIC · SAFE-FIRST-CLICK MINESWEEPER</p>
+          <h1>Neon Mines</h1>
+        </div>
+      </div>
+      <div class="nm-stats" aria-label="Live telemetry">
+        <div class="nm-stat is-rose"><span>Mines</span><strong id="hud-mines">10</strong></div>
+        <div class="nm-stat"><span>Time</span><strong id="hud-time">0:00</strong></div>
+        <div class="nm-stat is-emerald"><span>Wins</span><strong id="hud-wins">0</strong></div>
+        <div class="nm-stat"><span>Best</span><strong id="hud-best">—</strong></div>
+      </div>
+    </header>
+
+    <section class="nm-stage" aria-label="Neon Mines Board">
+      <div class="nm-controls">
+        <div class="nm-tabs" role="tablist">
+          <button type="button" class="nm-tab is-active" data-diff="easy" role="tab">9×9 (10)</button>
+          <button type="button" class="nm-tab" data-diff="medium" role="tab">12×12 (22)</button>
+          <button type="button" class="nm-tab" data-diff="expert" role="tab">16×16 (40)</button>
+        </div>
+        <div class="nm-tool-group">
+          <button type="button" id="btn-tool-dig" class="nm-tool is-dig is-active" title="Shortcut: F">⛏ Dig</button>
+          <button type="button" id="btn-tool-flag" class="nm-tool is-flag" title="Shortcut: F">🚩 Flag</button>
+          <button type="button" id="btn-sonar" class="nm-tool">📡 Sonar (2)</button>
+          <button type="button" id="btn-restart" class="nm-tool" title="Shortcut: R">↻ New</button>
+        </div>
+      </div>
+
+      <div class="nm-board-scroll">
+        <div id="nm-grid" class="nm-grid sz-9" role="grid" aria-label="Minesweeper grid"></div>
+      </div>
+
+      <p class="nm-tip" id="nm-tip">First click is always 100% safe! Right-click (or toggle Flag) to mark mines. Tap a satisfied number to chord-open neighbors.</p>
+
+      <div id="overlay-end" class="nm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="nm-modal-card">
+          <p class="nm-eyebrow" id="end-eyebrow">SECTOR CLEARED!</p>
+          <h2 id="end-title">Minefield Neutralized!</h2>
+          <p id="end-copy">Every safe tile swept with pure logical deduction.</p>
+          <div class="nm-res-grid">
+            <div><span>Time</span><strong id="res-time">0:00</strong></div>
+            <div><span>Wins</span><strong id="res-wins">0</strong></div>
+            <div><span>Best</span><strong id="res-best">—</strong></div>
+          </div>
+          <button type="button" id="btn-end-restart" class="nm-btn-primary">New Board</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-seo" aria-labelledby="seo-heading">
+      <p class="nm-eyebrow">GAME GUIDE &amp; DEDUCTION TIPS</p>
+      <h2 id="seo-heading">About Neon Mines — Modern Dark-Mode Minesweeper Online</h2>
+      <p><strong>Neon Mines</strong> brings the timeless deduction rush of classic Minesweeper into a fast, zero-lag <strong>modern dark mode minesweeper browser game</strong>. Every game guarantees a clean 3×3 safe opening on your first click, supports instant chord-reveals when your flags match a clue number, and includes 2 tactical Sonar pings per board for tough end-game splits. Read our full <a href="/guides/neon-mines-guide.html">Neon Mines Strategy Guide</a> to master 1-2-1 patterns and sub-60-second clears.</p>
+
+      <div class="nm-seo-grid">
+        <div class="nm-seo-box">
+          <strong>3 Precision Grid Sizes</strong>
+          <p>Warm up on 9×9 (10 mines), sharpen deduction on 12×12 (22 mines), or test pure speed on 16×16 Expert (40 mines) with independent best-time records.</p>
+        </div>
+        <div class="nm-seo-box">
+          <strong>One-Tap Flag Toggle &amp; Chord Reveal</strong>
+          <p>Switch cleanly between Dig and Flag modes on phones, right-click to flag on PC, and tap satisfied numbers to sweep all adjacent safe squares at once.</p>
+        </div>
+        <div class="nm-seo-box">
+          <strong>Auto-Save &amp; Web Audio Chimes</strong>
+          <p>Your active mid-game board, flags, timer, win streak, and best times save automatically in <code>localStorage</code> with toggleable harmonic feedback.</p>
+        </div>
+      </div>
+
+      <h3>Essential Minesweeper Logic Patterns</h3>
+      <ul>
+        <li><strong>The 1-1 Wall Rule:</strong> When two 1s sit side by side against a flat wall of hidden tiles, the third tile extending away from the wall is guaranteed safe.</li>
+        <li><strong>The 1-2-1 Rule:</strong> Whenever you spot <code>1-2-1</code> along a straight boundary, mines MUST sit directly opposite both 1s, while the tile opposite the 2 is always safe!</li>
+        <li><strong>Use Chord-Reveal constantly:</strong> Tapping solved numbers eliminates slow single-square clicking and slashes your completion time in half.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="nm-faq">
+        <details open>
+          <summary>Is the first click always safe in Neon Mines?</summary>
+          <p>Yes! Mines are placed strictly after your opening click, keeping your first square and all 8 surrounding neighbors 100% mine-free.</p>
+        </details>
+        <details>
+          <summary>How does Chord-Reveal work?</summary>
+          <p>When an open clue number (such as 2) already touches 2 red flags, simply click or tap that number to immediately reveal every remaining unflagged neighbor around it.</p>
+        </details>
+        <details>
+          <summary>What is the Sonar button for?</summary>
+          <p>Each board grants 2 Sonar charges that safely reveal one guaranteed mine-free tile—ideal for escaping late-game 50/50 guesses without losing a streak.</p>
+        </details>
+        <details>
+          <summary>Does Neon Mines save my unfinished board automatically?</summary>
+          <p>Yes. Your exact board layout, flags, elapsed time, wins, and best times across all three difficulties save automatically in <code>localStorage</code>.</p>
+        </details>
+        <details>
+          <summary>Can I play Neon Mines comfortably on a phone?</summary>
+          <p>Yes! Dedicated Dig and Flag mode buttons let you sweep boards quickly with one thumb without struggling with mobile long-press menus.</p>
+        </details>
+      </div>
+
+      <div class="nm-keywords" aria-label="Related topics">
+        <span class="nm-kw">neon minesweeper online free no download</span>
+        <span class="nm-kw">safe first click mine logic puzzle</span>
+        <span class="nm-kw">mobile friendly minesweeper with chord reveal</span>
+        <span class="nm-kw">modern dark mode minesweeper browser game</span>
+        <span class="nm-kw">flag and dig logic grid puzzle</span>
+        <span class="nm-kw">minesweeper with auto save localstorage</span>
+      </div>
+    </section>
+
+    <footer class="nm-footer">
+      <span>© 2026 MathVoro — Free Browser Games</span>
+      <div class="nm-footer-links">
+        <a href="/">All Games</a>
+        <a href="/guides/neon-mines-guide.html">Strategy Guide</a>
+        <a href="/es/games/neon-mines/">Versión en Español</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="game.js?v=1"></script>
+</body>
+</html>
