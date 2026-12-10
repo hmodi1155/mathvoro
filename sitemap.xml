@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mathvoro.com/</loc>
@@ -463,114 +463,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
   </url>
   <url>
-    <loc>https://mathvoro.com/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/block-cascade/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/block-cascade/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/block-cascade/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/block-cascade/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/block-cascade/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/block-cascade/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/meteor-ricochet/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/meteor-ricochet/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/meteor-ricochet/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/meteor-ricochet/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/meteor-ricochet/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/meteor-ricochet/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/meteor-ricochet/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/meteor-ricochet/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/neon-sum-grid/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/neon-sum-grid/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/neon-sum-grid/" />
-  </url>
-  <url>
     <loc>https://mathvoro.com/games/block-cascade/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -821,5 +713,23 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/games/flow-nexus/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/flow-nexus/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/flow-nexus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/flow-nexus/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/games/flow-nexus/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/flow-nexus/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/flow-nexus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/flow-nexus/" />
   </url>
 </urlset>
