@@ -427,14 +427,27 @@ def render_header(lang, out_file):
       <img class="brand-mark" src="{esc(logo_src)}" alt="" width="38" height="38">
       <span><b>MathVoro</b><small>{esc(c['brandSub'])}</small></span>
     </a>
+    <nav class="mv-primary-nav" aria-label="Primary">
+      <a href="#games">{esc(c['navGames'])}</a>
+      <a href="#gameShell">{esc(c['navDaily'])}</a>
+      <a href="{esc(guides_href)}">{esc(c['navGuides'])}</a>
+      <a href="{esc(gaming_href)}">{esc(c['navMagazine'])}</a>
+    </nav>
     <div class="mv-header-tools">
       <div class="mv-search-wrap mv-header-search">
         <input id="mvHeaderSearch" type="search" placeholder="{esc(c['searchPlaceholder'])}" aria-label="{esc(c['searchLabel'])}" autocomplete="off">
         <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="{esc(c['clearSearch'])}">×</button>
       </div>
       <select class="lang-btn language-select" id="languageSelect" aria-label="{esc(c['langLabel'])}">{options}</select>
+      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileNav" aria-label="{esc(c['menuLabel'])}">☰</button>
     </div>
   </div>
+  <nav class="mv-mobile-nav" id="mvMobileNav" hidden aria-label="Mobile navigation">
+    <a href="#games">{esc(c['navGames'])}</a>
+    <a href="#gameShell">{esc(c['navDaily'])}</a>
+    <a href="{esc(guides_href)}">{esc(c['navGuides'])}</a>
+    <a href="{esc(gaming_href)}">{esc(c['navMagazine'])}</a>
+  </nav>
 </header>'''
 
 

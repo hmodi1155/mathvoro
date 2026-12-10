@@ -26,7 +26,7 @@
 <meta content="https://mathvoro.com/assets/og-mathvoro.png" name="twitter:image"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/favicon-192.png" rel="apple-touch-icon"/>
-<link href="style.css?v=44" rel="stylesheet"/>
+<link href="style.css?v=45" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mathvoro.com/#website", "url": "https://mathvoro.com/", "name": "MathVoro", "inLanguage": "en", "description": "Play MathVoro free: a new daily math equation puzzle in six tries. Train mental math and logic with quick challenges, Genius mode and twelve languages."}, {"@type": "VideoGame", "@id": "https://mathvoro.com/#game", "name": "MathVoro", "url": "https://mathvoro.com/", "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "genre": "Puzzle", "gamePlatform": "Web", "inLanguage": "en", "description": "Play MathVoro free: a new daily math equation puzzle in six tries. Train mental math and logic with quick challenges, Genius mode and twelve languages.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MathVoro", "url": "https://mathvoro.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does everyone get the same puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The daily puzzle is deterministic by date, while Free Practice offers extra rounds."}}, {"@type": "Question", "name": "Can I use my physical keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type digits and symbols directly, press Enter to submit and Backspace to erase."}}, {"@type": "Question", "name": "Why was my guess rejected?", "acceptedAnswer": {"@type": "Answer", "text": "It must have the exact mode length, one equals sign and a mathematically valid result."}}, {"@type": "Question", "name": "Do you store my results?", "acceptedAnswer": {"@type": "Answer", "text": "Your game progress, streaks, and personal statistics are saved locally in your browser using localStorage. No account or external database syncing is required."}}, {"@type": "Question", "name": "Is the game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MathVoro is free to play on phone and desktop."}}]}]}</script><script data-portal-schema="catalog" type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mathvoro.com/#organization", "name": "MathVoro", "url": "https://mathvoro.com/", "logo": {"@type": "ImageObject", "url": "https://mathvoro.com/assets/favicon-192.png"}}, {"@type": "ItemList", "@id": "https://mathvoro.com/#catalog", "name": "All 11 Browser Games", "numberOfItems": 11, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Factor Surge", "url": "https://mathvoro.com/games/factor-surge/"}, {"@type": "ListItem", "position": 2, "name": "Prism Circuit", "url": "https://mathvoro.com/games/prism-circuit/"}, {"@type": "ListItem", "position": 3, "name": "Hex Dominion", "url": "https://mathvoro.com/games/hex-dominion/"}, {"@type": "ListItem", "position": 4, "name": "Orbital Pulse", "url": "https://mathvoro.com/games/orbital-pulse/"}, {"@type": "ListItem", "position": 5, "name": "Chrono Relics", "url": "https://mathvoro.com/games/chrono-relics/"}, {"@type": "ListItem", "position": 6, "name": "2048 Adventure", "url": "https://mathvoro.com/games/2048-adventure/"}, {"@type": "ListItem", "position": 7, "name": "Math Rush", "url": "https://mathvoro.com/games/math-rush.html"}, {"@type": "ListItem", "position": 8, "name": "Math Memory", "url": "https://mathvoro.com/games/math-memory.html"}, {"@type": "ListItem", "position": 9, "name": "Number Puzzle", "url": "https://mathvoro.com/games/number-puzzle.html"}, {"@type": "ListItem", "position": 10, "name": "Number Merge", "url": "https://mathvoro.com/games/number-merge.html"}, {"@type": "ListItem", "position": 11, "name": "Logic Master", "url": "https://mathvoro.com/games/logic-master.html"}]}]}</script></head>
 <body data-page="home">
 <header class="site-header">
@@ -35,14 +35,27 @@
       <img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38">
       <span><b>MathVoro</b><small>FREE BROWSER GAMES</small></span>
     </a>
+    <nav class="mv-primary-nav" aria-label="Primary">
+      <a href="#games">All Games</a>
+      <a href="#gameShell">Daily Puzzle</a>
+      <a href="guides/">Guides</a>
+      <a href="gaming/">Gaming Magazine</a>
+    </nav>
     <div class="mv-header-tools">
       <div class="mv-search-wrap mv-header-search">
         <input id="mvHeaderSearch" type="search" placeholder="Search 11 games..." aria-label="Search games" autocomplete="off">
         <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="Clear search">×</button>
       </div>
       <select class="lang-btn language-select" id="languageSelect" aria-label="Choose language"><option value="en" selected>English</option><option value="es">Español</option></select>
+      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileNav" aria-label="Open navigation menu">☰</button>
     </div>
   </div>
+  <nav class="mv-mobile-nav" id="mvMobileNav" hidden aria-label="Mobile navigation">
+    <a href="#games">All Games</a>
+    <a href="#gameShell">Daily Puzzle</a>
+    <a href="guides/">Guides</a>
+    <a href="gaming/">Gaming Magazine</a>
+  </nav>
 </header>
 <main>
 <section class="mv-portal-v2" id="mvPortal">
