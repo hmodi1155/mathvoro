@@ -1,4 +1,5 @@
-(()=>{'use strict';
+(() => {
+  'use strict';
   const themeSource = document.currentScript && document.currentScript.src;
   if (themeSource && !document.querySelector('script[data-mv-theme]')) {
     const themeLoader = document.createElement('script');
@@ -20,2457 +21,1015 @@
     document.head.appendChild(gaScript);
   }
 
-const langs=['en','es','fr','de','pt-BR','tr','hi','id','ja','ko','zh-CN'];
-const dict={
+  const langs = ['en', 'es'];
+  const dict = {
   "الدليل": [
     "Guide",
-    "Guía",
-    "Guide",
-    "Anleitung",
-    "Guia",
-    "Rehber",
-    "मार्गदर्शिका",
-    "Panduan",
-    "ガイド",
-    "가이드",
-    "指南"
+    "Guía"
   ],
   "الأسئلة الشائعة": [
     "Frequently asked questions",
-    "Preguntas frecuentes",
-    "Questions fréquentes",
-    "Häufig gestellte Fragen",
-    "Perguntas frequentes",
-    "Sık sorulan sorular",
-    "अक्सर पूछे जाने वाले प्रश्न",
-    "Pertanyaan umum",
-    "よくある質問",
-    "자주 묻는 질문",
-    "常见问题"
+    "Preguntas frecuentes"
   ],
   "من نحن": [
     "About",
-    "Acerca de",
-    "À propos",
-    "Über uns",
-    "Sobre",
-    "Hakkımızda",
-    "हमारे बारे में",
-    "Tentang",
-    "概要",
-    "소개",
-    "关于我们"
+    "Acerca de"
   ],
   "لغز رياضي جديد كل يوم": [
     "A new math puzzle every day",
-    "Un nuevo reto matemático cada día",
-    "Un nouveau défi mathématique chaque jour",
-    "Jeden Tag ein neues Mathe-Rätsel",
-    "Um desafio matemático novo todos os dias",
-    "Her gün yeni bir matematik bulmacası",
-    "हर दिन एक नई गणित पहेली",
-    "Teka-teki matematika baru setiap hari",
-    "毎日新しい数学パズル",
-    "매일 새로운 수학 퍼즐",
-    "每天一道全新的数学谜题"
+    "Un nuevo reto matemático cada día"
   ],
   "فكّر. احسب. اكسر الشفرة.": [
     "Think. Calculate. Crack the cipher.",
-    "Piensa. Calcula. Descifra el código.",
-    "Réfléchis. Calcule. Déchiffre le code.",
-    "Denke. Rechne. Knacke den Code.",
-    "Pense. Calcule. Decifre o código.",
-    "Düşün. Hesapla. Şifreyi çöz.",
-    "सोचें। गणना करें। कोड तोड़ें।",
-    "Pikirkan. Hitung. Pecahkan kode.",
-    "考えて、計算して、暗号を解こう。",
-    "생각하세요. 계산하세요. 암호를 푸세요.",
-    "思考。计算。破解密码。"
+    "Piensa. Calcula. Descifra el código."
   ],
   "ست خانات، ست محاولات، ومعادلة واحدة تنتظر أن تكتشفها.": [
     "Six tiles, six attempts, one equation to discover.",
-    "Seis casillas, seis intentos y una ecuación por descubrir.",
-    "Six cases, six essais et une équation à découvrir.",
-    "Sechs Felder, sechs Versuche und eine Gleichung zum Entdecken.",
-    "Seis casas, seis tentativas e uma equação para descobrir.",
-    "Altı kutu, altı deneme ve keşfedilmeyi bekleyen bir denklem.",
-    "छह खाने, छह प्रयास और खोजने के लिए एक समीकरण।",
-    "Enam kotak, enam percobaan, dan satu persamaan untuk ditemukan.",
-    "6つのマス、6回の挑戦、解き明かすべき1つの式。",
-    "여섯 칸, 여섯 번의 기회, 그리고 풀어야 할 하나의 방정식.",
-    "六个格子，六次机会，一道等你发现的方程。"
+    "Seis casillas, seis intentos y una ecuación por descubrir."
   ],
   "السلسلة": [
     "Streak",
-    "Racha",
-    "Série",
-    "Serie",
-    "Sequência",
-    "Seri",
-    "लगातार जीत",
-    "Rentetan",
-    "連続記録",
-    "연속 기록",
-    "连续纪录"
+    "Racha"
   ],
   "نسبة الفوز": [
     "Win rate",
-    "Tasa de victorias",
-    "Taux de victoire",
-    "Gewinnquote",
-    "Taxa de vitórias",
-    "Kazanma oranı",
-    "जीत दर",
-    "Tingkat kemenangan",
-    "勝率",
-    "승률",
-    "获胜率"
+    "Tasa de victorias"
   ],
   "اليومي": [
     "Daily",
-    "Diario",
-    "Quotidien",
-    "Täglich",
-    "Diário",
-    "Günlük",
-    "दैनिक",
-    "Harian",
-    "デイリー",
-    "오늘의 퍼즐",
-    "每日"
+    "Diario"
   ],
   "العباقرة": [
     "Genius",
-    "Genios",
-    "Génie",
-    "Genie",
-    "Gênios",
-    "Dâhiler",
-    "जीनियस",
-    "Jenius",
-    "上級",
-    "천재 모드",
-    "天才模式"
+    "Genios"
   ],
   "5 خانات": [
     "5 tiles",
-    "5 casillas",
-    "5 cases",
-    "5 Felder",
-    "5 casas",
-    "5 kutu",
-    "5 खाने",
-    "5 kotak",
-    "5マス",
-    "5칸",
-    "5个格子"
+    "5 casillas"
   ],
   "8 خانات": [
     "8 tiles",
-    "8 casillas",
-    "8 cases",
-    "8 Felder",
-    "8 casas",
-    "8 kutu",
-    "8 खाने",
-    "8 kotak",
-    "8マス",
-    "8칸",
-    "8个格子"
+    "8 casillas"
   ],
   "السريع": [
     "Quick",
-    "Rápido",
-    "Rapide",
-    "Schnell",
-    "Rápido",
-    "Hızlı",
-    "तेज़",
-    "Cepat",
-    "スピード",
-    "빠르게",
-    "快速"
+    "Rápido"
   ],
   "60 ثانية": [
     "60 seconds",
-    "60 segundos",
-    "60 secondes",
-    "60 Sekunden",
-    "60 segundos",
-    "60 saniye",
-    "60 सेकंड",
-    "60 detik",
-    "60秒",
-    "60초",
-    "60秒"
+    "60 segundos"
   ],
   "لعب حر": [
     "Free play",
-    "Juego libre",
-    "Jeu libre",
-    "Freies Spiel",
-    "Jogo livre",
-    "Serbest oyun",
-    "मुक्त खेल",
-    "Permainan bebas",
-    "フリープレイ",
-    "자유 플레이",
-    "自由游戏"
+    "Juego libre"
   ],
   "إرسال": [
     "Enter",
-    "Enviar",
-    "Valider",
-    "Eingabe",
-    "Enviar",
-    "Gönder",
-    "जमा करें",
-    "Kirim",
-    "送信",
-    "입력",
-    "输入"
+    "Enviar"
   ],
   "جولة جديدة": [
     "New round",
-    "Nueva ronda",
-    "Nouvelle manche",
-    "Neue Runde",
-    "Nova rodada",
-    "Yeni tur",
-    "नया दौर",
-    "Babak baru",
-    "新しいラウンド",
-    "새 라운드",
-    "新一轮"
-  ],
-  "المتصدرون": [
-    "Leaderboard",
-    "Clasificación",
-    "Classement",
-    "Bestenliste",
-    "Classificação",
-    "Liderlik tablosu",
-    "लीडरबोर्ड",
-    "Papan peringkat",
-    "ランキング",
-    "순위표",
-    "排行榜"
+    "Nueva ronda"
   ],
   "نافس اللاعبين واجمع الانتصارات": [
     "Compete with players and collect wins",
-    "Compite y consigue victorias",
-    "Affrontez les joueurs et cumulez les victoires",
-    "Tritt gegen Spieler an und sammle Siege",
-    "Compita com jogadores e conquiste vitórias",
-    "Oyuncularla yarış ve zaferler kazan",
-    "खिलाड़ियों से मुकाबला करें और जीत हासिल करें",
-    "Bersaing dan kumpulkan kemenangan",
-    "プレイヤーと競い、勝利を重ねよう",
-    "플레이어들과 경쟁하고 승리를 쌓아 보세요",
-    "与其他玩家竞争，赢取胜利"
+    "Compite y consigue victorias"
   ],
   "تحديث": [
     "Refresh",
-    "Actualizar",
-    "Actualiser",
-    "Aktualisieren",
-    "Atualizar",
-    "Yenile",
-    "रीफ़्रेश करें",
-    "Segarkan",
-    "更新",
-    "새로고침",
-    "刷新"
+    "Actualizar"
   ],
   "اليوم": [
     "Today",
-    "Hoy",
-    "Aujourd’hui",
-    "Heute",
-    "Hoje",
-    "Bugün",
-    "आज",
-    "Hari ini",
-    "今日",
-    "오늘",
-    "今天"
+    "Hoy"
   ],
   "الأسبوع": [
     "Week",
-    "Semana",
-    "Semaine",
-    "Woche",
-    "Semana",
-    "Hafta",
-    "सप्ताह",
-    "Minggu",
-    "週",
-    "이번 주",
-    "本周"
+    "Semana"
   ],
   "الإجمالي": [
     "All time",
-    "Total",
-    "Total",
-    "Gesamt",
-    "Total",
-    "Tümü",
-    "कुल",
-    "Sepanjang waktu",
-    "累計",
-    "전체 기간",
-    "总计"
+    "Total"
   ],
   "ملف اللاعب": [
     "Player profile",
-    "Perfil del jugador",
-    "Profil du joueur",
-    "Spielerprofil",
-    "Perfil do jogador",
-    "Oyuncu profili",
-    "खिलाड़ी प्रोफ़ाइल",
-    "Profil pemain",
-    "プレイヤープロフィール",
-    "플레이어 프로필",
-    "玩家资料"
+    "Perfil del jugador"
   ],
   "انتصاراتك على هذا الجهاز": [
     "Your wins on this device",
-    "Tus victorias en este dispositivo",
-    "Vos victoires sur cet appareil",
-    "Deine Siege auf diesem Gerät",
-    "Suas vitórias neste dispositivo",
-    "Bu cihazdaki galibiyetlerin",
-    "इस डिवाइस पर आपकी जीत",
-    "Kemenangan Anda di perangkat ini",
-    "この端末での勝利数",
-    "이 기기에서의 승리 횟수",
-    "你在这台设备上的胜利次数"
+    "Tus victorias en este dispositivo"
   ],
   "تعديل الاسم": [
     "Edit name",
-    "Editar nombre",
-    "Modifier le nom",
-    "Name bearbeiten",
-    "Editar nome",
-    "İsmi düzenle",
-    "नाम बदलें",
-    "Ubah nama",
-    "名前を変更",
-    "이름 수정",
-    "修改名称"
+    "Editar nombre"
   ],
   "شارك النتيجة": [
     "Share result",
-    "Compartir resultado",
-    "Partager le résultat",
-    "Ergebnis teilen",
-    "Compartilhar resultado",
-    "Sonucu paylaş",
-    "परिणाम साझा करें",
-    "Bagikan hasil",
-    "結果を共有",
-    "결과 공유",
-    "分享结果"
+    "Compartir resultado"
   ],
   "تحدي صديق": [
     "Challenge a friend",
-    "Desafiar a un amigo",
-    "Défier un ami",
-    "Freund herausfordern",
-    "Desafiar um amigo",
-    "Arkadaşına meydan oku",
-    "मित्र को चुनौती दें",
-    "Tantang teman",
-    "友達に挑戦",
-    "친구에게 도전하기",
-    "挑战好友"
+    "Retar a un amigo"
   ],
   "أحسنت! لقد كسرت الشفرة.": [
     "Excellent! You cracked the code.",
-    "¡Muy bien! Descifraste el código.",
-    "Bravo ! Vous avez déchiffré le code.",
-    "Ausgezeichnet! Du hast den Code geknackt.",
-    "Muito bem! Você decifrou o código.",
-    "Harika! Şifreyi çözdün.",
-    "शाबाश! आपने कोड तोड़ दिया।",
-    "Bagus! Anda berhasil memecahkan kode.",
-    "おめでとう！暗号を解読しました。",
-    "훌륭해요! 코드를 풀었어요.",
-    "太棒了！你破解了密码。"
+    "¡Muy bien! Descifraste el código."
   ],
   "محاولة رائعة!": [
     "Great effort!",
-    "¡Buen intento!",
-    "Bel essai !",
-    "Guter Versuch!",
-    "Boa tentativa!",
-    "Güzel deneme!",
-    "शानदार प्रयास!",
-    "Usaha yang bagus!",
-    "よく頑張りました！",
-    "정말 잘했어요!",
-    "表现不错！"
+    "¡Buen intento!"
   ],
   "المعادلة الصحيحة هي": [
     "The correct equation is",
-    "La ecuación correcta es",
-    "L’équation correcte est",
-    "Die richtige Gleichung lautet",
-    "A equação correta é",
-    "Doğru denklem",
-    "सही समीकरण है",
-    "Persamaan yang benar adalah",
-    "正しい式は",
-    "정답은 다음과 같습니다",
-    "正确的等式是"
+    "La ecuación correcta es"
   ],
   "المحاولات": [
     "Attempts",
-    "Intentos",
-    "Essais",
-    "Versuche",
-    "Tentativas",
-    "Denemeler",
-    "प्रयास",
-    "Percobaan",
-    "挑戦回数",
-    "시도 횟수",
-    "尝试次数"
+    "Intentos"
   ],
   "الجولات": [
     "Games",
-    "Partidas",
-    "Parties",
-    "Spiele",
-    "Partidas",
-    "Oyunlar",
-    "खेल",
-    "Permainan",
-    "ゲーム",
-    "게임 수",
-    "游戏局数"
+    "Partidas"
   ],
   "تمت مشاركة نتيجتك.": [
     "Your result was shared.",
-    "Tu resultado se compartió.",
-    "Votre résultat a été partagé.",
-    "Dein Ergebnis wurde geteilt.",
-    "Seu resultado foi compartilhado.",
-    "Sonucun paylaşıldı.",
-    "आपका परिणाम साझा किया गया।",
-    "Hasil Anda telah dibagikan.",
-    "結果を共有しました。",
-    "결과가 공유되었습니다.",
-    "你的结果已分享。"
+    "Tu resultado se compartió."
   ],
   "انتهى التحدي السريع!": [
     "Quick challenge finished!",
-    "¡Reto rápido terminado!",
-    "Défi rapide terminé !",
-    "Schnelle Herausforderung beendet!",
-    "Desafio rápido concluído!",
-    "Hızlı mücadele bitti!",
-    "तेज़ चुनौती समाप्त!",
-    "Tantangan cepat selesai!",
-    "スピードチャレンジ終了！",
-    "빠른 도전이 끝났어요!",
-    "快速挑战已完成！"
+    "¡Reto rápido terminado!"
   ],
   "ألغاز محلولة": [
     "Solved puzzles",
-    "Acertijos resueltos",
-    "Énigmes résolues",
-    "Gelöste Rätsel",
-    "Enigmas resolvidos",
-    "Çözülen bulmaca",
-    "हल की गई पहेलियाँ",
-    "Teka-teki terpecahkan",
-    "解いたパズル",
-    "푼 퍼즐",
-    "已解谜题"
+    "Acertijos resueltos"
   ],
   "ألغاز لم تُحل": [
     "Unsolved puzzles",
-    "Acertijos sin resolver",
-    "Énigmes non résolues",
-    "Ungelöste Rätsel",
-    "Enigmas não resolvidos",
-    "Çözülemeyen bulmaca",
-    "अनसुलझी पहेलियाँ",
-    "Teka-teki belum terpecahkan",
-    "未解決のパズル",
-    "풀지 못한 퍼즐",
-    "未解谜题"
+    "Acertijos sin resolver"
   ],
   "العب مرة أخرى": [
     "Play again",
-    "Jugar de nuevo",
-    "Rejouer",
-    "Erneut spielen",
-    "Jogar novamente",
-    "Tekrar oyna",
-    "फिर से खेलें",
-    "Main lagi",
-    "もう一度プレイ",
-    "다시 플레이",
-    "再玩一次"
+    "Jugar de nuevo"
   ],
   "العودة لليومي": [
     "Back to daily",
-    "Volver al diario",
-    "Retour au quotidien",
-    "Zurück zum Tagesrätsel",
-    "Voltar ao diário",
-    "Günlük moda dön",
-    "दैनिक पर वापस जाएँ",
-    "Kembali ke harian",
-    "デイリーに戻る",
-    "오늘의 퍼즐로 돌아가기",
-    "返回每日挑战"
+    "Volver al diario"
   ],
   "انتهى الوقت": [
     "Time is up",
-    "Se acabó el tiempo",
-    "Temps écoulé",
-    "Zeit abgelaufen",
-    "O tempo acabou",
-    "Süre doldu",
-    "समय समाप्त",
-    "Waktu habis",
-    "時間切れ",
-    "시간이 다 됐어요",
-    "时间到"
-  ],
-  "جارٍ تحميل المتصدرين...": [
-    "Loading leaderboard...",
-    "Cargando clasificación...",
-    "Chargement du classement...",
-    "Bestenliste wird geladen...",
-    "Carregando classificação...",
-    "Liderlik tablosu yükleniyor...",
-    "लीडरबोर्ड लोड हो रहा है...",
-    "Memuat papan peringkat...",
-    "ランキングを読み込み中...",
-    "순위표를 불러오는 중...",
-    "正在加载排行榜..."
+    "Se acabó el tiempo"
   ],
   "لا توجد نتائج مسجلة حتى الآن.": [
     "No results have been recorded yet.",
-    "Todavía no hay resultados registrados.",
-    "Aucun résultat n’a encore été enregistré.",
-    "Bisher wurden keine Ergebnisse aufgezeichnet.",
-    "Ainda não há resultados registrados.",
-    "Henüz sonuç kaydedilmedi.",
-    "अभी तक कोई परिणाम दर्ज नहीं हुआ है।",
-    "Belum ada hasil yang tercatat.",
-    "まだ結果は記録されていません。",
-    "아직 기록된 결과가 없습니다.",
-    "尚无记录结果。"
+    "Todavía no hay resultados registrados."
   ],
   "لا توجد تحديات محلولة مسجلة حتى الآن.": [
     "No completed challenges recorded yet.",
-    "Aún no hay retos completados.",
-    "Aucun défi terminé enregistré.",
-    "Noch keine abgeschlossenen Herausforderungen.",
-    "Nenhum desafio concluído registrado.",
-    "Henüz tamamlanmış mücadele yok.",
-    "अभी तक कोई चुनौती पूरी नहीं हुई।",
-    "Belum ada tantangan yang tercatat selesai.",
-    "完了したチャレンジはまだありません。",
-    "아직 완료한 도전이 기록되지 않았습니다.",
-    "尚无已完成挑战的记录。"
+    "Aún no hay retos completados."
   ],
   "أكثر اللاعبين حلًّا للتحديات": [
     "Top challenge solvers",
-    "Los jugadores que más retos resuelven",
-    "Meilleurs joueurs en défis",
-    "Die besten Rätsellöser",
-    "Quem mais resolve desafios",
-    "En çok mücadele çözenler",
-    "सबसे अधिक चुनौतियाँ हल करने वाले",
-    "Pemain dengan tantangan terbanyak",
-    "チャレンジ最多クリアプレイヤー",
-    "챌린지를 가장 잘 푼 플레이어",
-    "挑战赛解题高手"
+    "Los jugadores que más retos resuelven"
   ],
   "اللاعب": [
     "Player",
-    "Jugador",
-    "Joueur",
-    "Spieler",
-    "Jogador",
-    "Oyuncu",
-    "खिलाड़ी",
-    "Pemain",
-    "プレイヤー",
-    "플레이어",
-    "玩家"
+    "Jugador"
   ],
   "مساحة إعلانية": [
     "Ad space",
-    "Espacio publicitario",
-    "Espace publicitaire",
-    "Werbefläche",
-    "Espaço publicitário",
-    "Reklam alanı",
-    "विज्ञापन स्थान",
-    "Ruang iklan",
-    "広告スペース",
-    "광고 공간",
-    "广告位"
+    "Espacio publicitario"
   ],
   "مساعدة": [
     "Help",
-    "Ayuda",
-    "Aide",
-    "Hilfe",
-    "Ajuda",
-    "Yardım",
-    "सहायता",
-    "Bantuan",
-    "ヘルプ",
-    "도움말",
-    "帮助"
+    "Ayuda"
   ],
   "إحصاءات": [
     "Statistics",
-    "Estadísticas",
-    "Statistiques",
-    "Statistiken",
-    "Estatísticas",
-    "İstatistikler",
-    "आँकड़े",
-    "Statistik",
-    "統計",
-    "통계",
-    "统计数据"
+    "Estadísticas"
   ],
   "لاعب": [
     "Player",
-    "Jugador",
-    "Joueur",
-    "Spieler",
-    "Jogador",
-    "Oyuncu",
-    "खिलाड़ी",
-    "Pemain",
-    "プレイヤー",
-    "플레이어",
-    "玩家"
+    "Jugador"
   ],
   "رمز اللاعب:": [
     "Player ID:",
-    "ID del jugador:",
-    "ID du joueur :",
-    "Spieler-ID:",
-    "ID do jogador:",
-    "Oyuncu Kimliği:",
-    "खिलाड़ी आईडी:",
-    "ID pemain:",
-    "プレイヤーID：",
-    "플레이어 ID:",
-    "玩家 ID："
+    "ID del jugador:"
   ],
   "سيظهر رمز اللاعب بعد تسجيل أول فوز": [
     "Your player ID appears after your first win",
-    "Tu ID aparecerá después de tu primera victoria",
-    "Votre identifiant apparaîtra après votre première victoire",
-    "Deine Spieler-ID erscheint nach deinem ersten Sieg",
-    "Seu ID aparecerá após sua primeira vitória",
-    "Oyuncu kimliğiniz ilk galibiyetinizden sonra görünür",
-    "पहली जीत के बाद आपकी खिलाड़ी आईडी दिखाई देगी",
-    "ID pemain muncul setelah kemenangan pertama",
-    "初勝利後にプレイヤーIDが表示されます",
-    "첫 승리를 거두면 플레이어 ID가 표시됩니다",
-    "首次获胜后，你的玩家 ID 就会显示在这里"
+    "Tu ID aparecerá después de tu primera victoria"
   ],
   "النقاط": [
     "Points",
-    "Puntos",
-    "Points",
-    "Punkte",
-    "Pontos",
-    "Puanlar",
-    "अंक",
-    "Poin",
-    "ポイント",
-    "점수",
-    "积分"
+    "Puntos"
   ],
   "الانتصارات": [
     "Wins",
-    "Victorias",
-    "Victoires",
-    "Siege",
-    "Vitórias",
-    "Galibiyetler",
-    "जीत",
-    "Kemenangan",
-    "勝利",
-    "승리 수",
-    "胜场"
+    "Victorias"
   ],
   "متوسط المحاولات": [
     "Average attempts",
-    "Intentos promedio",
-    "Essais moyens",
-    "Durchschnittliche Versuche",
-    "Tentativas médias",
-    "Ortalama deneme",
-    "औसत प्रयास",
-    "Rata-rata percobaan",
-    "平均挑戦回数",
-    "평균 시도 횟수",
-    "平均尝试次数"
+    "Intentos promedio"
   ],
   "متوسط الوقت": [
     "Average time",
-    "Tiempo promedio",
-    "Temps moyen",
-    "Durchschnittliche Zeit",
-    "Tempo médio",
-    "Ortalama süre",
-    "औसत समय",
-    "Waktu rata-rata",
-    "平均時間",
-    "평균 시간",
-    "平均用时"
+    "Tiempo promedio"
   ],
   "انتهت مهلة الاتصال بعد 10 ثوانٍ": [
     "Connection timed out after 10 seconds",
-    "La conexión agotó el tiempo tras 10 segundos",
-    "Délai de connexion dépassé après 10 secondes",
-    "Zeitüberschreitung nach 10 Sekunden",
-    "A conexão expirou após 10 segundos",
-    "Bağlantı 10 saniye içinde zaman aşımına uğradı",
-    "10 सेकंड बाद कनेक्शन का समय समाप्त",
-    "Koneksi habis setelah 10 detik",
-    "接続が10秒でタイムアウトしました",
-    "10초 후 연결 시간이 초과되었습니다",
-    "连接在 10 秒后超时"
-  ],
-  "الاتصال بـ Supabase تأخر أكثر من 10 ثوانٍ. اضغط تحديث وحاول مرة أخرى.": [
-    "Supabase connection took over 10 seconds. Refresh and try again.",
-    "La conexión a Supabase tardó más de 10 segundos. Actualiza e inténtalo de nuevo.",
-    "La connexion à Supabase a pris plus de 10 secondes. Actualisez et réessayez.",
-    "Die Supabase-Verbindung dauerte länger als 10 Sekunden. Aktualisieren Sie und versuchen Sie es erneut.",
-    "A conexão com o Supabase levou mais de 10 segundos. Atualize e tente novamente.",
-    "Supabase bağlantısı 10 saniyeden uzun sürdü. Yenileyip tekrar deneyin.",
-    "Supabase कनेक्शन में 10 सेकंड से अधिक लगे। रीफ़्रेश करके पुनः प्रयास करें।",
-    "Koneksi Supabase memakan waktu lebih dari 10 detik. Segarkan dan coba lagi.",
-    "Supabaseへの接続に10秒以上かかりました。更新して再試行してください。",
-    "Supabase 연결에 10초 넘게 걸렸습니다. 새로고침한 후 다시 시도하세요.",
-    "Supabase 连接耗时超过 10 秒。请刷新后重试。"
+    "La conexión agotó el tiempo tras 10 segundos"
   ],
   "لم تسجل اسمك بعد": [
     "You haven't registered a name yet",
-    "Aún no has registrado un nombre",
-    "Vous n’avez pas encore enregistré de nom",
-    "Du hast noch keinen Namen registriert",
-    "Você ainda não registrou um nome",
-    "Henüz bir ad kaydetmediniz",
-    "आपने अभी तक नाम दर्ज नहीं किया है",
-    "Anda belum mendaftarkan nama",
-    "まだ名前を登録していません",
-    "아직 이름을 등록하지 않았습니다",
-    "你还没有登记姓名"
+    "Aún no has registrado un nombre"
   ],
   "مزامنة فوز اليوم": [
     "Sync today's win",
-    "Sincronizar victoria de hoy",
-    "Synchroniser la victoire du jour",
-    "Heutigen Sieg synchronisieren",
-    "Sincronizar vitória de hoje",
-    "Bugünkü galibiyeti eşitle",
-    "आज की जीत सिंक करें",
-    "Sinkronkan kemenangan hari ini",
-    "今日の勝利を同期",
-    "오늘의 승리 동기화",
-    "同步今日胜利"
+    "Sincronizar victoria de hoy"
   ],
   "تُحتسب الانتصارات عند حل اللغز اليومي أو لغز العباقرة، مرة واحدة لكل وضع في اليوم.": [
     "Wins count when you solve the Daily or Genius puzzle, once per mode each day.",
-    "Las victorias cuentan al resolver el reto Diario o Genios, una vez por modo al día.",
-    "Les victoires sont comptées en résolvant le défi quotidien ou Génie, une fois par mode et par jour.",
-    "Siege zählen beim Lösen des Tages- oder Genie-Rätsels, einmal pro Modus und Tag.",
-    "As vitórias contam ao resolver o desafio Diário ou Gênio, uma vez por modo ao dia.",
-    "Galibiyetler Günlük veya Dahi bulmacasını çözünce, her mod için günde bir kez sayılır.",
-    "दैनिक या जीनियस पहेली हल करने पर हर मोड में दिन में एक बार जीत गिनी जाती है।",
-    "Kemenangan dihitung saat menyelesaikan teka-teki Harian atau Jenius, sekali per mode setiap hari.",
-    "勝利はデイリーまたは上級パズルを解くと、各モード1日1回カウントされます。",
-    "Daily 또는 Genius 퍼즐을 풀면 승리 횟수가 집계됩니다. 하루에 각 모드별로 한 번씩만 집계됩니다.",
-    "每天在每日谜题或天才谜题模式中各解出一次谜题，即可计为一次胜利。"
+    "Las victorias cuentan al resolver el reto Diario o Genios, una vez por modo al día."
   ],
   "فكرة صغيرة. تمرين يومي. عقل أكثر يقظة.": [
     "A small idea. A daily workout. A sharper mind.",
-    "Una pequeña idea. Un ejercicio diario. Una mente más despierta.",
-    "Une petite idée. Un exercice quotidien. Un esprit plus vif.",
-    "Eine kleine Idee. Ein tägliches Training. Ein wacherer Geist.",
-    "Uma pequena ideia. Um exercício diário. Uma mente mais alerta.",
-    "Küçük bir fikir. Günlük egzersiz. Daha zinde bir zihin.",
-    "एक छोटा विचार। दैनिक अभ्यास। अधिक सतर्क मन।",
-    "Ide kecil. Latihan harian. Pikiran lebih tajam.",
-    "小さなアイデア。毎日のトレーニング。より冴えた頭脳。",
-    "작은 아이디어. 매일 하는 훈련. 더 날카로워지는 사고력.",
-    "一个小小的点子。每日锻炼。更敏锐的头脑。"
+    "Una pequeña idea. Un ejercicio diario. Una mente más despierta."
   ],
   "سياسة الخصوصية": [
     "Privacy policy",
-    "Política de privacidad",
-    "Politique de confidentialité",
-    "Datenschutzerklärung",
-    "Política de privacidade",
-    "Gizlilik politikası",
-    "गोपनीयता नीति",
-    "Kebijakan privasi",
-    "プライバシーポリシー",
-    "개인정보 처리방침",
-    "隐私政策"
+    "Política de privacidad"
   ],
   "شروط الاستخدام": [
     "Terms of use",
-    "Términos de uso",
-    "Conditions d’utilisation",
-    "Nutzungsbedingungen",
-    "Termos de uso",
-    "Kullanım koşulları",
-    "उपयोग की शर्तें",
-    "Ketentuan penggunaan",
-    "利用規約",
-    "이용 약관",
-    "使用条款"
+    "Términos de uso"
   ],
   "اتصل بنا": [
     "Contact us",
-    "Contáctanos",
-    "Nous contacter",
-    "Kontakt",
-    "Fale conosco",
-    "Bize ulaşın",
-    "संपर्क करें",
-    "Hubungi kami",
-    "お問い合わせ",
-    "문의하기",
-    "联系我们"
+    "Contáctanos"
   ],
   "موافق": [
     "Accept",
-    "Aceptar",
-    "Accepter",
-    "Akzeptieren",
-    "Aceitar",
-    "Kabul et",
-    "स्वीकार करें",
-    "Setuju",
-    "同意する",
-    "수락",
-    "接受"
+    "Aceptar"
   ],
   "نستخدم التخزين المحلي لحفظ تقدمك وتحسين التجربة.": [
     "We use local storage to save your progress and improve your experience.",
-    "Usamos el almacenamiento local para guardar tu progreso y mejorar tu experiencia.",
-    "Nous utilisons le stockage local pour enregistrer votre progression et améliorer votre expérience.",
-    "Wir verwenden lokalen Speicher, um deinen Fortschritt zu sichern und dein Erlebnis zu verbessern.",
-    "Usamos o armazenamento local para salvar seu progresso e melhorar sua experiência.",
-    "İlerlemenizi kaydetmek ve deneyimi geliştirmek için yerel depolama kullanıyoruz.",
-    "हम आपकी प्रगति सहेजने और अनुभव बेहतर बनाने के लिए स्थानीय संग्रहण का उपयोग करते हैं।",
-    "Kami menggunakan penyimpanan lokal untuk menyimpan progres dan meningkatkan pengalaman Anda.",
-    "進行状況の保存と体験向上のためにローカルストレージを使用します。",
-    "진행 상황을 저장하고 더 나은 경험을 제공하기 위해 로컬 저장소를 사용합니다.",
-    "我们会使用本地存储来保存你的进度，并改善你的使用体验。"
+    "Usamos el almacenamiento local para guardar tu progreso y mejorar tu experiencia."
   ],
   "اعرف المزيد": [
     "Learn more",
-    "Más información",
-    "En savoir plus",
-    "Mehr erfahren",
-    "Saiba mais",
-    "Daha fazla bilgi",
-    "और जानें",
-    "Pelajari selengkapnya",
-    "詳しくはこちら",
-    "자세히 알아보기",
-    "了解更多"
+    "Más información"
   ],
   "أكمل المعادلة: 5 خانات.": [
     "Complete the equation: 5 tiles.",
-    "Completa la ecuación: 5 casillas.",
-    "Complétez l’équation : 5 cases.",
-    "Vervollständige die Gleichung: 5 Felder.",
-    "Complete a equação: 5 casas.",
-    "Denklemi tamamla: 5 kutu.",
-    "समीकरण पूरा करें: 5 खाने।",
-    "Lengkapi persamaan: 5 kotak.",
-    "式を完成させてください：5マス。",
-    "수식을 완성하세요: 타일 5개.",
-    "完成等式：5 个方块。"
+    "Completa la ecuación: 5 casillas."
   ],
   "أكمل المعادلة: 8 خانات.": [
     "Complete the equation: 8 tiles.",
-    "Completa la ecuación: 8 casillas.",
-    "Complétez l’équation : 8 cases.",
-    "Vervollständige die Gleichung: 8 Felder.",
-    "Complete a equação: 8 casas.",
-    "Denklemi tamamla: 8 kutu.",
-    "समीकरण पूरा करें: 8 खाने।",
-    "Lengkapi persamaan: 8 kotak.",
-    "式を完成させてください：8マス。",
-    "수식을 완성하세요: 타일 8개.",
-    "完成等式：8 个方块。"
+    "Completa la ecuación: 8 casillas."
   ],
   "هذه ليست معادلة صحيحة. جرّب ترتيبًا آخر.": [
     "That is not a valid equation. Try another arrangement.",
-    "Esa no es una ecuación válida. Prueba otro orden.",
-    "Ce n’est pas une équation valide. Essayez un autre ordre.",
-    "Das ist keine gültige Gleichung. Versuche eine andere Anordnung.",
-    "Essa não é uma equação válida. Tente outra ordem.",
-    "Bu geçerli bir denklem değil. Başka bir sıralama deneyin.",
-    "यह मान्य समीकरण नहीं है। दूसरा क्रम आज़माएँ।",
-    "Itu bukan persamaan yang valid. Coba susunan lain.",
-    "有効な式ではありません。別の並びを試してください。",
-    "올바른 수식이 아닙니다. 다른 배열을 시도하세요.",
-    "这不是一个有效的等式。请尝试其他排列方式。"
-  ],
-  "اختر اسمًا يظهر في قائمة المتصدرين (من 2 إلى 20 حرفًا):": [
-    "Choose a name for the leaderboard (2–20 characters):",
-    "Elige un nombre para la clasificación (2–20 caracteres):",
-    "Choisissez un nom pour le classement (2 à 20 caractères) :",
-    "Wähle einen Namen für die Bestenliste (2–20 Zeichen):",
-    "Escolha um nome para a classificação (2 a 20 caracteres):",
-    "Liderlik tablosu için bir ad seçin (2–20 karakter):",
-    "लीडरबोर्ड के लिए नाम चुनें (2–20 अक्षर):",
-    "Pilih nama untuk papan peringkat (2–20 karakter):",
-    "ランキングに表示する名前を選択（2～20文字）：",
-    "순위표에 표시할 이름을 정하세요(2~20자):",
-    "为排行榜选择一个名称（2–20 个字符）："
+    "Esa no es una ecuación válida. Prueba otro orden."
   ],
   "اكتب اسم اللاعب الجديد (من 2 إلى 20 حرفًا):": [
     "Enter the new player name (2–20 characters):",
-    "Escribe el nuevo nombre del jugador (2–20 caracteres):",
-    "Saisissez le nouveau nom du joueur (2 à 20 caractères) :",
-    "Gib den neuen Spielernamen ein (2–20 Zeichen):",
-    "Digite o novo nome do jogador (2 a 20 caracteres):",
-    "Yeni oyuncu adını girin (2–20 karakter):",
-    "नया खिलाड़ी नाम दर्ज करें (2–20 अक्षर):",
-    "Masukkan nama pemain baru (2–20 karakter):",
-    "新しいプレイヤー名を入力（2～20文字）：",
-    "새 플레이어 이름을 입력하세요(2~20자):",
-    "输入新的玩家名称（2–20 个字符）："
+    "Escribe el nuevo nombre del jugador (2–20 caracteres):"
   ],
   "الاسم يجب أن يكون حرفين على الأقل.": [
     "Name must be at least two characters.",
-    "El nombre debe tener al menos dos caracteres.",
-    "Le nom doit comporter au moins deux caractères.",
-    "Der Name muss mindestens zwei Zeichen lang sein.",
-    "O nome deve ter pelo menos dois caracteres.",
-    "Ad en az iki karakter olmalıdır.",
-    "नाम कम से कम दो अक्षरों का होना चाहिए।",
-    "Nama harus terdiri dari minimal dua karakter.",
-    "名前は2文字以上にしてください。",
-    "이름은 최소 두 글자여야 합니다.",
-    "名称至少需要两个字符。"
+    "El nombre debe tener al menos dos caracteres."
   ],
   "اكتب البريد الإلكتروني لصديقك:": [
     "Enter your friend's email address:",
-    "Escribe el correo electrónico de tu amigo:",
-    "Saisissez l’adresse e-mail de votre ami :",
-    "Gib die E-Mail-Adresse deines Freundes ein:",
-    "Digite o e-mail do seu amigo:",
-    "Arkadaşınızın e-posta adresini girin:",
-    "अपने मित्र का ईमेल पता दर्ज करें:",
-    "Masukkan email teman Anda:",
-    "友達のメールアドレスを入力：",
-    "친구의 이메일 주소를 입력하세요:",
-    "输入你朋友的电子邮箱地址："
+    "Escribe el correo electrónico de tu amigo:"
   ],
   "البريد الإلكتروني غير صحيح.": [
     "Invalid email address.",
-    "Correo electrónico no válido.",
-    "Adresse e-mail invalide.",
-    "Ungültige E-Mail-Adresse.",
-    "E-mail inválido.",
-    "Geçersiz e-posta adresi.",
-    "अमान्य ईमेल पता।",
-    "Alamat email tidak valid.",
-    "メールアドレスが正しくありません。",
-    "잘못된 이메일 주소입니다.",
-    "电子邮件地址无效。"
+    "Correo electrónico no válido."
   ],
   "الأخضر صحيح في مكانه، الكهرماني موجود بمكان آخر، والرمادي غير موجود.": [
     "Green is correct and in place, amber is elsewhere, and gray is absent.",
-    "Verde está en su sitio, ámbar está en otro lugar y gris no aparece.",
-    "Le vert est bien placé, l’ambre est ailleurs et le gris est absent.",
-    "Grün ist richtig platziert, Bernstein ist woanders und Grau fehlt.",
-    "Verde está no lugar certo, âmbar está em outro lugar e cinza não existe.",
-    "Yeşil doğru yerde, kehribar başka yerde, gri ise yok.",
-    "हरा सही स्थान पर है, पीला दूसरी जगह है और धूसर मौजूद नहीं है।",
-    "Hijau tepat di tempatnya, kuning ada di tempat lain, dan abu-abu tidak ada.",
-    "緑は正しい位置、琥珀色は別の位置、灰色は含まれません。",
-    "초록색은 정답이며 위치도 맞습니다. 주황색은 다른 위치에 있고, 회색은 없습니다.",
-    "绿色表示正确且位置正确，琥珀色表示存在但位置不对，灰色表示不存在。"
+    "Verde está en su sitio, ámbar está en otro lugar y gris no aparece."
   ],
   "جارٍ تحميل منافسة التحديات...": [
     "Loading challenge race...",
-    "Cargando retos...",
-    "Chargement des défis...",
-    "Herausforderungen werden geladen...",
-    "Carregando desafios...",
-    "Mücadele yarışı yükleniyor...",
-    "चुनौतियाँ लोड हो रही हैं...",
-    "Memuat tantangan...",
-    "チャレンジを読み込み中...",
-    "챌린지 순위를 불러오는 중...",
-    "正在加载挑战赛排名..."
+    "Cargando retos..."
   ],
   "أحسنت! حصلت على 10 نقاط في هذا التحدي.": [
     "Well done! You earned 10 points in this challenge.",
-    "¡Bien hecho! Has ganado 10 puntos en este reto.",
-    "Bravo ! Vous avez gagné 10 points dans ce défi.",
-    "Gut gemacht! Du hast 10 Punkte in dieser Herausforderung verdient.",
-    "Muito bem! Você ganhou 10 pontos neste desafio.",
-    "Aferin! Bu mücadelede 10 puan kazandın.",
-    "शाबाश! आपने इस चुनौती में 10 अंक अर्जित किए।",
-    "Bagus! Anda mendapat 10 poin dalam tantangan ini.",
-    "おめでとう！このチャレンジで10ポイント獲得しました。",
-    "잘하셨습니다! 이 도전에서 10점을 획득했습니다.",
-    "做得好！你在本次挑战中获得了 10 分。"
+    "¡Bien hecho! Has ganado 10 puntos en este reto."
   ],
   "قواعد اللعبة وطريقة اللعب": [
     "Game rules and how to play",
-    "Reglas del juego y cómo jugar",
-    "Règles du jeu et mode d’emploi",
-    "Spielregeln und Spielanleitung",
-    "Regras do jogo e como jogar",
-    "Oyun kuralları ve nasıl oynanır",
-    "खेल के नियम और खेलने का तरीका",
-    "Aturan permainan dan cara bermain",
-    "遊び方とルール",
-    "게임 규칙 및 플레이 방법",
-    "游戏规则与玩法"
+    "Reglas del juego y cómo jugar"
   ],
   "في MathVoro تحاول اكتشاف معادلة رياضية صحيحة خلال ست محاولات. كل خانة تمثّل رقمًا أو رمزًا، ويجب أن يطابق تخمينك طول الوضع المختار وأن يحتوي على علامة مساواة واحدة.": [
     "In MathVoro, discover a valid equation in six attempts. Each tile is a digit or symbol. Your guess must match the selected mode length and contain exactly one equals sign.",
-    "En MathVoro, descubre una ecuación válida en seis intentos. Cada casilla representa un número o símbolo. Tu intento debe tener la longitud del modo elegido y exactamente un signo igual.",
-    "Dans MathVoro, trouvez une équation correcte en six essais. Chaque case représente un chiffre ou un symbole. Votre proposition doit respecter la longueur du mode choisi et contenir un seul signe égal.",
-    "Entdecke in MathVoro eine gültige Gleichung in sechs Versuchen. Jedes Feld steht für eine Zahl oder ein Symbol. Dein Tipp muss der Länge des gewählten Modus entsprechen und genau ein Gleichheitszeichen enthalten.",
-    "No MathVoro, descubra uma equação válida em seis tentativas. Cada casa representa um número ou símbolo. Sua tentativa deve corresponder ao tamanho do modo escolhido e conter exatamente um sinal de igual.",
-    "MathVoro'da altı denemede geçerli bir denklem bulun. Her kutu bir rakamı veya sembolü temsil eder. Tahmininiz seçilen modun uzunluğunda ve tam olarak bir eşittir işareti içermelidir.",
-    "MathVoro में छह प्रयासों में सही समीकरण खोजें। हर खाने में अंक या चिह्न होता है। आपका अनुमान चुने गए मोड की लंबाई का और ठीक एक बराबर चिह्न वाला होना चाहिए।",
-    "Di MathVoro, temukan persamaan yang benar dalam enam percobaan. Setiap kotak mewakili angka atau simbol. Tebakan harus sesuai panjang mode yang dipilih dan memiliki tepat satu tanda sama dengan.",
-    "MathVoroでは6回以内に正しい数式を見つけます。各マスは数字または記号です。選んだモードと同じ長さで、等号を1つだけ含めてください。",
-    "MathVoro에서는 여섯 번의 시도 안에 올바른 수식을 찾아야 합니다. 각 타일은 숫자 또는 기호입니다. 입력한 답은 선택한 모드의 길이와 일치해야 하며 등호를 정확히 하나 포함해야 합니다.",
-    "在 MathVoro 中，你有六次机会找出一个有效等式。每个方块都是一个数字或符号。你的猜测必须符合所选模式的长度，并且恰好包含一个等号。"
+    "En MathVoro, descubre una ecuación válida en seis intentos. Cada casilla representa un número o símbolo. Tu intento debe tener la longitud del modo elegido y exactamente un signo igual."
   ],
   "الأخضر": [
     "Green",
-    "Verde",
-    "Vert",
-    "Grün",
-    "Verde",
-    "Yeşil",
-    "हरा",
-    "Hijau",
-    "緑",
-    "초록색",
-    "绿色"
+    "Verde"
   ],
   "الرمز صحيح وفي مكانه الصحيح.": [
     "The symbol is correct and in the right position.",
-    "El símbolo es correcto y está en la posición adecuada.",
-    "Le symbole est correct et bien placé.",
-    "Das Symbol ist richtig und an der richtigen Stelle.",
-    "O símbolo está correto e na posição certa.",
-    "Sembol doğru ve doğru konumda.",
-    "चिह्न सही है और सही स्थान पर है।",
-    "Simbol benar dan berada di posisi yang tepat.",
-    "記号が正しく、位置も合っています。",
-    "기호가 정확하며 올바른 위치에 있습니다.",
-    "该符号正确，位置也正确。"
+    "El símbolo es correcto y está en la posición adecuada."
   ],
   "الكهرماني": [
     "Amber",
-    "Ámbar",
-    "Ambre",
-    "Bernstein",
-    "Âmbar",
-    "Kehribar",
-    "पीला",
-    "Kuning",
-    "琥珀色",
-    "황색",
-    "琥珀色"
+    "Ámbar"
   ],
   "الرمز موجود، لكن في مكان مختلف.": [
     "The symbol is present, but in a different position.",
-    "El símbolo está, pero en otra posición.",
-    "Le symbole est présent, mais à une autre position.",
-    "Das Symbol ist vorhanden, aber an einer anderen Stelle.",
-    "O símbolo existe, mas está em outra posição.",
-    "Sembol mevcut ancak farklı bir konumda.",
-    "चिह्न मौजूद है, लेकिन दूसरी जगह पर है।",
-    "Simbol ada, tetapi berada di posisi lain.",
-    "記号は含まれていますが、位置が違います。",
-    "기호가 있지만 다른 위치에 있습니다.",
-    "该符号存在，但位置不同。"
+    "El símbolo está, pero en otra posición."
   ],
   "الرمز غير موجود في الشفرة.": [
     "The symbol is not in the solution.",
-    "El símbolo no está en la solución.",
-    "Le symbole ne figure pas dans la solution.",
-    "Das Symbol kommt in der Lösung nicht vor.",
-    "O símbolo não está na solução.",
-    "Sembol çözümde bulunmuyor.",
-    "चिह्न समाधान में नहीं है।",
-    "Simbol tidak ada dalam jawaban.",
-    "その記号は答えに含まれていません。",
-    "기호가 정답에 포함되어 있지 않습니다.",
-    "答案中不包含该符号。"
+    "El símbolo no está en la solución."
   ],
   "استراتيجيات ذكية لحل اللغز بأقل محاولات": [
     "Smart strategies to solve the puzzle in fewer attempts",
-    "Estrategias inteligentes para resolver el reto con menos intentos",
-    "Stratégies pour résoudre l’énigme en moins d’essais",
-    "Clevere Strategien für weniger Versuche",
-    "Estratégias inteligentes para resolver com menos tentativas",
-    "Daha az denemeyle çözmek için akıllı stratejiler",
-    "कम प्रयासों में पहेली हल करने की स्मार्ट रणनीतियाँ",
-    "Strategi cerdas untuk memecahkan teka-teki dengan lebih sedikit percobaan",
-    "少ない挑戦回数で解くための戦略",
-    "더 적은 횟수로 퍼즐을 푸는 스마트한 전략",
-    "用聪明策略，以更少的尝试解开谜题"
+    "Estrategias inteligentes para resolver el reto con menos intentos"
   ],
   "ابدأ بتخمين متوازن يختبر أرقامًا متنوعة وعلامة عملية مختلفة. راقب الألوان لا الكلمات فقط: استبعد الرموز الرمادية، وثبّت الخانات الخضراء، ثم حرّك الرموز الكهرمانية. تذكّر أن الضرب والقسمة يُحسبان قبل الجمع والطرح.": [
     "Start with a balanced guess using varied digits and an operation. Read the colors as clues: eliminate gray symbols, keep green tiles fixed, and move amber symbols. Remember that multiplication and division come before addition and subtraction.",
-    "Empieza con un intento equilibrado que pruebe distintos números y una operación. Usa los colores como pistas: descarta los símbolos grises, conserva los verdes y mueve los ámbar. Recuerda que la multiplicación y la división van antes que la suma y la resta.",
-    "Commencez par une proposition équilibrée avec différents chiffres et une opération. Utilisez les couleurs comme indices : éliminez le gris, gardez le vert en place et déplacez l’ambre. La multiplication et la division sont prioritaires sur l’addition et la soustraction.",
-    "Beginne mit einem ausgewogenen Tipp aus verschiedenen Ziffern und einer Rechenoperation. Nutze die Farben als Hinweise: Schließe graue Symbole aus, behalte grüne Felder bei und verschiebe bernsteinfarbene Symbole. Punktrechnung geht vor Strichrechnung.",
-    "Comece com uma tentativa equilibrada, usando números variados e uma operação. Use as cores como pistas: elimine os símbolos cinza, mantenha os verdes e mova os âmbar. Lembre-se de que multiplicação e divisão vêm antes de adição e subtração.",
-    "Farklı rakamlar ve bir işlem içeren dengeli bir tahminle başlayın. Renkleri ipucu olarak kullanın: gri sembolleri eleyin, yeşilleri sabitleyin ve kehribar sembolleri taşıyın. Çarpma ve bölmenin toplama ve çıkarmadan önce geldiğini unutmayın.",
-    "विभिन्न अंकों और एक संक्रिया वाला संतुलित अनुमान लगाएँ। रंगों को संकेत मानें: धूसर चिह्न हटाएँ, हरे खाने स्थिर रखें और पीले चिह्नों को स्थानांतरित करें। गुणा और भाग, जोड़ और घटाव से पहले होते हैं।",
-    "Mulailah dengan tebakan seimbang yang menguji beragam angka dan satu operasi. Gunakan warna sebagai petunjuk: singkirkan simbol abu-abu, pertahankan kotak hijau, lalu pindahkan simbol kuning. Perkalian dan pembagian didahulukan daripada penjumlahan dan pengurangan.",
-    "異なる数字と演算子を試すバランスのよい予想から始めましょう。色を手掛かりに、灰色を除外し、緑を固定し、琥珀色を移動します。掛け算と割り算は足し算と引き算より先に計算します。",
-    "서로 다른 숫자와 연산자를 사용해 균형 잡힌 추측으로 시작하세요. 색상을 단서로 활용하세요. 회색 기호는 제외하고, 초록색 타일은 그대로 두며, 황색 기호는 위치를 바꿔 보세요. 곱셈과 나눗셈이 덧셈과 뺄셈보다 먼저 계산된다는 점도 기억하세요.",
-    "先用不同的数字和一个运算符，给出一个均衡的猜测。根据颜色获取线索：排除灰色符号，固定绿色方块的位置，并移动琥珀色符号。记住，乘法和除法优先于加法和减法。"
+    "Empieza con un intento equilibrado que pruebe distintos números y una operación. Usa los colores como pistas: descarta los símbolos grises, conserva los verdes y mueve los ámbar. Recuerda que la multiplicación y la división van antes que la suma y la resta."
   ],
   "«أفضل تخمين ليس الأكثر تعقيدًا، بل الأكثر معلومات.»": [
     "“The best guess is not the most complex, but the most informative.”",
-    "«La mejor apuesta no es la más compleja, sino la que aporta más información».",
-    "«La meilleure proposition n’est pas la plus complexe, mais la plus informative.»",
-    "„Der beste Tipp ist nicht der komplizierteste, sondern der aufschlussreichste.“",
-    "“A melhor tentativa não é a mais complexa, mas a que oferece mais informações.”",
-    "“En iyi tahmin en karmaşık olan değil, en çok bilgi verendir.”",
-    "“सबसे अच्छा अनुमान सबसे जटिल नहीं, बल्कि सबसे अधिक जानकारी देने वाला है।”",
-    "“Tebakan terbaik bukan yang paling rumit, melainkan yang paling informatif.”",
-    "「最良の予想は最も複雑なものではなく、最も多くの情報を与えるものです。」",
-    "“가장 좋은 추측은 가장 복잡한 추측이 아니라, 가장 많은 정보를 주는 추측입니다.”",
-    "“最好的猜测不在于复杂，而在于提供的信息最多。”"
+    "«La mejor apuesta no es la más compleja, sino la que aporta más información»."
   ],
   "فوائد ألغاز الرياضيات اليومية": [
     "Benefits of daily math puzzles",
-    "Beneficios de los retos matemáticos diarios",
-    "Les bienfaits des énigmes mathématiques quotidiennes",
-    "Vorteile täglicher Mathe-Rätsel",
-    "Benefícios dos desafios matemáticos diários",
-    "Günlük matematik bulmacalarının faydaları",
-    "दैनिक गणित पहेलियों के लाभ",
-    "Manfaat teka-teki matematika harian",
-    "毎日の数学パズルのメリット",
-    "매일 수학 퍼즐을 풀면 좋은 점",
-    "每日数学谜题的益处"
+    "Beneficios de los retos matemáticos diarios"
   ],
   "تمنحك الدقائق القليلة من الحساب الذهني تمرينًا خفيفًا للذاكرة العاملة والانتباه والمرونة المعرفية. ومع تكرار اللعب، تتطور قدرتك على تقدير النتائج واكتشاف الأنماط دون ورقة أو آلة حاسبة.": [
     "A few minutes of mental arithmetic gently exercise working memory, attention and cognitive flexibility. With practice, you can estimate results and spot patterns without paper or a calculator.",
-    "Unos minutos de cálculo mental ejercitan la memoria de trabajo, la atención y la flexibilidad cognitiva. Con la práctica, mejorarás al estimar resultados y detectar patrones sin papel ni calculadora.",
-    "Quelques minutes de calcul mental stimulent la mémoire de travail, l’attention et la flexibilité cognitive. Avec la pratique, vous estimerez mieux les résultats et repérerez les motifs sans papier ni calculatrice.",
-    "Wenige Minuten Kopfrechnen trainieren Arbeitsgedächtnis, Aufmerksamkeit und geistige Flexibilität. Mit etwas Übung erkennst du Muster und schätzt Ergebnisse ohne Papier oder Taschenrechner ein.",
-    "Alguns minutos de cálculo mental exercitam a memória de trabalho, a atenção e a flexibilidade cognitiva. Com a prática, você melhora a estimativa de resultados e a identificação de padrões sem papel ou calculadora.",
-    "Birkaç dakikalık zihinden işlem, çalışma belleğini, dikkati ve bilişsel esnekliği destekler. Pratik yaptıkça kâğıt veya hesap makinesi olmadan sonuçları tahmin etme ve örüntüleri fark etme beceriniz gelişir.",
-    "कुछ मिनट का मानसिक गणित कार्यशील स्मृति, ध्यान और संज्ञानात्मक लचीलेपन का हल्का अभ्यास है। अभ्यास से आप बिना कागज़ या कैलकुलेटर के परिणामों का अनुमान और पैटर्न पहचान सकते हैं।",
-    "Beberapa menit berhitung mental melatih memori kerja, perhatian, dan fleksibilitas kognitif. Dengan latihan, Anda semakin baik memperkirakan hasil dan mengenali pola tanpa kertas atau kalkulator.",
-    "数分の暗算はワーキングメモリー、注意力、認知的柔軟性を穏やかに鍛えます。続けることで、紙や電卓を使わずに結果を予測し、パターンを見つける力が高まります。",
-    "몇 분간의 암산은 작업 기억력, 집중력, 인지적 유연성을 부담 없이 단련해 줍니다. 연습을 거듭하면 종이나 계산기 없이도 결과를 어림하고 패턴을 알아볼 수 있습니다.",
-    "每天花几分钟做心算，可以温和地锻炼工作记忆、注意力和认知灵活性。通过练习，你可以不借助纸笔或计算器估算结果并发现规律。"
+    "Unos minutos de cálculo mental ejercitan la memoria de trabajo, la atención y la flexibilidad cognitiva. Con la práctica, mejorarás al estimar resultados y detectar patrones sin papel ni calculadora."
   ],
   "هل اللغز نفسه للجميع؟": [
     "Does everyone get the same puzzle?",
-    "¿Todos reciben el mismo reto?",
-    "Tout le monde reçoit-il la même énigme ?",
-    "Erhalten alle dasselbe Rätsel?",
-    "Todos recebem o mesmo desafio?",
-    "Herkes aynı bulmacayı mı alır?",
-    "क्या सभी को एक ही पहेली मिलती है?",
-    "Apakah semua pemain mendapat teka-teki yang sama?",
-    "全員が同じパズルに挑戦しますか？",
-    "모두가 같은 퍼즐을 받나요?",
-    "每个人拿到的谜题都一样吗？"
+    "¿Todos reciben el mismo reto?"
   ],
   "نعم، اللغز اليومي موحّد وحتمي حسب التاريخ، بينما يتيح اللعب الحر جولات إضافية.": [
     "Yes. The daily puzzle is the same for everyone on a given date. Free Play offers additional rounds.",
-    "Sí. El reto diario es igual para todos en una fecha determinada. El modo libre ofrece rondas adicionales.",
-    "Oui. L’énigme quotidienne est identique pour tous à une date donnée. Le jeu libre propose des manches supplémentaires.",
-    "Ja. Das Tagesrätsel ist an einem bestimmten Datum für alle gleich. Im freien Spiel gibt es zusätzliche Runden.",
-    "Sim. O desafio diário é igual para todos em uma data específica. O modo livre oferece rodadas extras.",
-    "Evet. Günlük bulmaca belirli bir tarihte herkes için aynıdır. Serbest oyun ek turlar sunar.",
-    "हाँ। किसी तारीख पर दैनिक पहेली सभी के लिए समान होती है। मुक्त खेल अतिरिक्त राउंड देता है।",
-    "Ya. Teka-teki harian sama untuk semua orang pada tanggal tertentu. Mode bebas menyediakan ronde tambahan.",
-    "はい。デイリーパズルは同じ日なら全員共通です。フリープレイでは追加ラウンドを楽しめます。",
-    "네. 특정 날짜의 오늘의 퍼즐은 모두에게 동일합니다. 자유 플레이에서는 추가 라운드를 즐길 수 있습니다.",
-    "是的，同一天的每日谜题对所有人都相同。自由游戏还提供额外回合。"
+    "Sí. El reto diario es igual para todos en una fecha determinada. El modo libre ofrece rondas adicionales."
   ],
   "هل يمكنني استخدام لوحة المفاتيح؟": [
     "Can I use my keyboard?",
-    "¿Puedo usar el teclado?",
-    "Puis-je utiliser mon clavier ?",
-    "Kann ich meine Tastatur verwenden?",
-    "Posso usar o teclado?",
-    "Klavyemi kullanabilir miyim?",
-    "क्या मैं कीबोर्ड का उपयोग कर सकता हूँ?",
-    "Bisakah saya menggunakan keyboard?",
-    "キーボードを使えますか？",
-    "키보드를 사용할 수 있나요?",
-    "可以使用键盘吗？"
+    "¿Puedo usar el teclado?"
   ],
   "نعم. اكتب الأرقام والرموز مباشرة، واضغط Enter للإرسال وBackspace للحذف.": [
     "Yes. Type numbers and symbols directly. Press Enter to submit and Backspace to delete.",
-    "Sí. Escribe números y símbolos directamente. Pulsa Enter para enviar y Retroceso para borrar.",
-    "Oui. Saisissez directement les chiffres et symboles. Appuyez sur Entrée pour valider et Retour arrière pour effacer.",
-    "Ja. Gib Zahlen und Symbole direkt ein. Drücke Enter zum Senden und Rücktaste zum Löschen.",
-    "Sim. Digite números e símbolos diretamente. Pressione Enter para enviar e Backspace para apagar.",
-    "Evet. Sayıları ve sembolleri doğrudan yazın. Göndermek için Enter, silmek için Backspace tuşuna basın.",
-    "हाँ। सीधे अंक और चिह्न लिखें। भेजने के लिए Enter और हटाने के लिए Backspace दबाएँ।",
-    "Ya. Ketik angka dan simbol secara langsung. Tekan Enter untuk mengirim dan Backspace untuk menghapus.",
-    "はい。数字と記号を直接入力できます。Enterで送信、Backspaceで削除します。",
-    "네. 숫자와 기호를 직접 입력하세요. Enter를 눌러 제출하고 Backspace를 눌러 삭제할 수 있습니다.",
-    "可以。直接输入数字和符号。按 Enter 提交，按 Backspace 删除。"
+    "Sí. Escribe números y símbolos directamente. Pulsa Enter para enviar y Retroceso para borrar."
   ],
   "لماذا رُفض تخميني؟": [
     "Why was my guess rejected?",
-    "¿Por qué se rechazó mi intento?",
-    "Pourquoi ma proposition a-t-elle été refusée ?",
-    "Warum wurde mein Tipp abgelehnt?",
-    "Por que minha tentativa foi rejeitada?",
-    "Tahminim neden reddedildi?",
-    "मेरा अनुमान क्यों अस्वीकार हुआ?",
-    "Mengapa tebakan saya ditolak?",
-    "予想が拒否されたのはなぜですか？",
-    "추측이 거부된 이유는 무엇인가요?",
-    "为什么我的猜测被拒绝了？"
+    "¿Por qué se rechazó mi intento?"
   ],
   "يجب أن يكون بطول الوضع، وأن يحتوي على مساواة واحدة، وأن تكون المعادلة صحيحة رياضيًا.": [
     "It must match the mode length, contain one equals sign and be mathematically valid.",
-    "Debe tener la longitud del modo, un signo igual y ser matemáticamente válido.",
-    "Il doit respecter la longueur du mode, contenir un signe égal et être mathématiquement valide.",
-    "Er muss der Moduslänge entsprechen, ein Gleichheitszeichen enthalten und mathematisch korrekt sein.",
-    "Deve corresponder ao tamanho do modo, conter um sinal de igual e ser matematicamente válida.",
-    "Mod uzunluğunda olmalı, bir eşittir işareti içermeli ve matematiksel olarak doğru olmalıdır.",
-    "यह मोड की लंबाई का होना चाहिए, इसमें एक बराबर चिह्न होना चाहिए और गणितीय रूप से सही होना चाहिए।",
-    "Tebakan harus sesuai panjang mode, memiliki satu tanda sama dengan, dan benar secara matematika.",
-    "選択モードの長さと一致し、等号を1つ含む正しい数式である必要があります。",
-    "추측은 모드의 길이에 맞아야 하며, 등호를 하나 포함하고 수학적으로 유효해야 합니다.",
-    "猜测必须符合当前模式的长度，包含一个等号，并且在数学上有效。"
+    "Debe tener la longitud del modo, un signo igual y ser matemáticamente válido."
   ],
   "هل تحفظون نتائجي؟": [
     "Do you save my results?",
-    "¿Guardan mis resultados?",
-    "Enregistrez-vous mes résultats ?",
-    "Speichert ihr meine Ergebnisse?",
-    "Vocês salvam meus resultados?",
-    "Sonuçlarımı kaydediyor musunuz?",
-    "क्या आप मेरे परिणाम सहेजते हैं?",
-    "Apakah hasil saya disimpan?",
-    "結果は保存されますか？",
-    "내 결과를 저장하나요?",
-    "你们会保存我的结果吗？"
-  ],
-  "تُحفظ بعض الإحصاءات على جهازك عبر localStorage. أما الانتصارات والنتائج التي تظهر في لوحة المتصدرين فتُرسل إلى Supabase لحفظها ومزامنتها.": [
-    "Some statistics are stored on your device using localStorage. Wins and results shown on the leaderboard are sent to Supabase for storage and synchronization.",
-    "Algunas estadísticas se guardan en tu dispositivo mediante localStorage. Las victorias y los resultados que aparecen en la clasificación se envían a Supabase para almacenarlos y sincronizarlos.",
-    "Certaines statistiques sont enregistrées sur votre appareil avec localStorage. Les victoires et les résultats affichés dans le classement sont envoyés à Supabase pour être stockés et synchronisés.",
-    "Einige Statistiken werden mithilfe von localStorage auf deinem Gerät gespeichert. Siege und Ergebnisse in der Bestenliste werden zur Speicherung und Synchronisierung an Supabase gesendet.",
-    "Algumas estatísticas são armazenadas no seu dispositivo usando localStorage. As vitórias e os resultados exibidos na classificação são enviados ao Supabase para armazenamento e sincronização.",
-    "Bazı istatistikler localStorage kullanılarak cihazınızda saklanır. Liderlik tablosunda gösterilen galibiyetler ve sonuçlar depolama ve eşitleme için Supabase'e gönderilir.",
-    "कुछ आँकड़े localStorage का उपयोग करके आपके डिवाइस पर सहेजे जाते हैं। लीडरबोर्ड पर दिखने वाली जीत और परिणाम संग्रहण और समन्वयन के लिए Supabase को भेजे जाते हैं।",
-    "Beberapa statistik disimpan di perangkat Anda menggunakan localStorage. Kemenangan dan hasil yang ditampilkan di papan peringkat dikirim ke Supabase untuk disimpan dan disinkronkan.",
-    "一部の統計はlocalStorageを使って端末に保存されます。ランキングに表示される勝利数や結果は、保存と同期のためにSupabaseへ送信されます。",
-    "일부 통계는 localStorage를 사용해 기기에 저장됩니다. 리더보드에 표시되는 승리 기록과 결과는 저장 및 동기화를 위해 Supabase로 전송됩니다.",
-    "部分统计数据会使用 localStorage 存储在你的设备上。排行榜上显示的胜利记录和结果会发送到 Supabase，以便存储和同步。"
+    "¿Guardan mis resultados?"
   ],
   "هل اللعبة مجانية؟": [
     "Is the game free?",
-    "¿El juego es gratis?",
-    "Le jeu est-il gratuit ?",
-    "Ist das Spiel kostenlos?",
-    "O jogo é gratuito?",
-    "Oyun ücretsiz mi?",
-    "क्या खेल मुफ़्त है?",
-    "Apakah game ini gratis?",
-    "ゲームは無料ですか？",
-    "게임은 무료인가요?",
-    "游戏免费吗？"
+    "¿El juego es gratis?"
   ],
   "نعم، MathVoro مجانية للعب على الهاتف والحاسوب.": [
     "Yes. MathVoro is free to play on phones and computers.",
-    "Sí. MathVoro es gratis en teléfonos y ordenadores.",
-    "Oui. MathVoro est gratuit sur téléphone et ordinateur.",
-    "Ja. MathVoro kann kostenlos auf Smartphones und Computern gespielt werden.",
-    "Sim. MathVoro é gratuito em celulares e computadores.",
-    "Evet. MathVoro telefonlarda ve bilgisayarlarda ücretsizdir.",
-    "हाँ। MathVoro मोबाइल और कंप्यूटर पर मुफ़्त है।",
-    "Ya. MathVoro gratis dimainkan di ponsel dan komputer.",
-    "はい。MathVoroはスマートフォンとパソコンで無料で遊べます。",
-    "네. MathVoro는 휴대폰과 컴퓨터에서 무료로 즐길 수 있습니다.",
-    "是的。MathVoro 可在手机和电脑上免费畅玩。"
+    "Sí. MathVoro es gratis en teléfonos y ordenadores."
   ],
   "العودة للعبة": [
     "Back to game",
-    "Volver al juego",
-    "Retour au jeu",
-    "Zurück zum Spiel",
-    "Voltar ao jogo",
-    "Oyuna dön",
-    "खेल पर वापस जाएँ",
-    "Kembali ke permainan",
-    "ゲームに戻る",
-    "게임으로 돌아가기",
-    "返回游戏"
+    "Volver al juego"
   ],
   "مهمتنا": [
     "Our mission",
-    "Nuestra misión",
-    "Notre mission",
-    "Unsere Mission",
-    "Nossa missão",
-    "Misyonumuz",
-    "हमारा मिशन",
-    "Misi kami",
-    "私たちの使命",
-    "우리의 사명",
-    "我们的使命"
+    "Nuestra misión"
   ],
   "قيمنا": [
     "Our values",
-    "Nuestros valores",
-    "Nos valeurs",
-    "Unsere Werte",
-    "Nossos valores",
-    "Değerlerimiz",
-    "हमारे मूल्य",
-    "Nilai kami",
-    "私たちの価値観",
-    "우리의 가치",
-    "我们的价值观"
+    "Nuestros valores"
   ],
   "منصة تعليمية وترفيهية مستقلة تحوّل الحساب الذهني إلى عادة يومية ممتعة. نؤمن أن التعلّم لا يحتاج إلى شاشة مزدحمة؛ أحيانًا يكفي لغز صغير، وفضول كبير، ودقائق من التركيز.": [
     "MathVoro is an independent educational and entertainment platform that turns mental arithmetic into an enjoyable daily habit. Learning does not need a crowded screen; sometimes a small puzzle, curiosity and a few focused minutes are enough.",
-    "MathVoro es una plataforma educativa y recreativa independiente que convierte el cálculo mental en un hábito diario divertido. Aprender no requiere una pantalla saturada; a veces bastan un pequeño reto, curiosidad y unos minutos de concentración.",
-    "MathVoro est une plateforme éducative et ludique indépendante qui transforme le calcul mental en une habitude quotidienne agréable. Apprendre ne nécessite pas un écran encombré : une petite énigme, de la curiosité et quelques minutes de concentration peuvent suffire.",
-    "MathVoro ist eine unabhängige Lern- und Unterhaltungsplattform, die Kopfrechnen zu einer angenehmen täglichen Gewohnheit macht. Lernen braucht keinen überladenen Bildschirm; manchmal genügen ein kleines Rätsel, Neugier und ein paar konzentrierte Minuten.",
-    "MathVoro é uma plataforma independente de educação e entretenimento que transforma o cálculo mental em um hábito diário agradável. Aprender não exige uma tela cheia; às vezes, um pequeno desafio, curiosidade e alguns minutos de concentração são suficientes.",
-    "MathVoro, zihinden işlem yapmayı keyifli bir günlük alışkanlığa dönüştüren bağımsız bir eğitim ve eğlence platformudur. Öğrenmek için karmaşık bir ekrana gerek yoktur; bazen küçük bir bulmaca, merak ve birkaç dakikalık odaklanma yeterlidir.",
-    "MathVoro एक स्वतंत्र शैक्षिक और मनोरंजन मंच है जो मानसिक गणना को मज़ेदार दैनिक आदत बनाता है। सीखने के लिए भरी हुई स्क्रीन ज़रूरी नहीं; कभी-कभी एक छोटी पहेली, जिज्ञासा और कुछ मिनटों का ध्यान ही काफ़ी है।",
-    "MathVoro adalah platform pendidikan dan hiburan independen yang menjadikan berhitung mental sebagai kebiasaan harian yang menyenangkan. Belajar tidak memerlukan layar yang penuh; terkadang teka-teki kecil, rasa ingin tahu, dan beberapa menit fokus sudah cukup.",
-    "MathVoroは暗算を楽しい毎日の習慣に変える、独立した教育・エンターテインメントプラットフォームです。学習に画面いっぱいの情報は必要ありません。小さなパズル、好奇心、そして数分の集中で十分なこともあります。",
-    "MathVoro는 암산을 즐거운 일상의 습관으로 만들어 주는 독립적인 교육·엔터테인먼트 플랫폼입니다. 학습을 위해 복잡한 화면이 필요한 것은 아닙니다. 때로는 작은 퍼즐 하나와 호기심, 그리고 몇 분간의 집중만으로도 충분합니다.",
-    "MathVoro 是一个独立的教育与娱乐平台，致力于让心算成为令人愉快的日常习惯。学习不需要拥挤的屏幕；有时，一道小谜题、一份好奇心和几分钟的专注就足够了。"
+    "MathVoro es una plataforma educativa y recreativa independiente que convierte el cálculo mental en un hábito diario divertido. Aprender no requiere una pantalla saturada; a veces bastan un pequeño reto, curiosidad y unos minutos de concentración."
   ],
   "نصمم ألغازًا مجانية وواضحة تساعد اللاعبين على ممارسة التفكير المنطقي واكتشاف الأنماط، مع تجربة عربية أصيلة ودعم كامل للإنجليزية.": [
     "We create free, clear puzzles that help players practice logical thinking and discover patterns, with an authentic Arabic experience and full English support.",
-    "Creamos retos gratuitos y claros que ayudan a practicar el razonamiento lógico y descubrir patrones, con una experiencia árabe auténtica y compatibilidad completa con inglés.",
-    "Nous créons des énigmes gratuites et claires pour exercer le raisonnement logique et découvrir des motifs, avec une expérience arabe authentique et une prise en charge complète de l’anglais.",
-    "Wir entwickeln kostenlose, verständliche Rätsel, mit denen Spieler logisches Denken und Mustererkennung üben können – mit authentischem Arabisch und vollständiger Englisch-Unterstützung.",
-    "Criamos desafios gratuitos e claros para praticar o raciocínio lógico e descobrir padrões, com uma experiência árabe autêntica e suporte completo ao inglês.",
-    "Mantık yürütmeyi ve örüntüleri keşfetmeyi destekleyen ücretsiz, anlaşılır bulmacalar tasarlıyoruz. Özgün Arapça deneyimi ve tam İngilizce desteği sunuyoruz.",
-    "हम ऐसे मुफ़्त और स्पष्ट पहेली बनाते हैं जो तार्किक सोच और पैटर्न पहचानने का अभ्यास कराती हैं; साथ में प्रामाणिक अरबी अनुभव और पूर्ण अंग्रेज़ी समर्थन है।",
-    "Kami membuat teka-teki gratis dan jelas untuk melatih pemikiran logis serta menemukan pola, dengan pengalaman bahasa Arab yang autentik dan dukungan penuh bahasa Inggris.",
-    "論理的思考やパターン発見を練習できる、無料で分かりやすいパズルを制作しています。自然なアラビア語体験と英語の完全サポートを提供します。",
-    "진정한 아랍어 경험과 완벽한 영어 지원을 바탕으로, 논리적 사고를 연습하고 패턴을 발견하는 데 도움이 되는 간결하고 명확한 퍼즐을 무료로 제공합니다.",
-    "我们创作免费、清晰的谜题，帮助玩家锻炼逻辑思维、发现规律，并提供原汁原味的阿拉伯语体验和完整的英语支持。"
+    "Creamos retos gratuitos y claros que ayudan a practicar el razonamiento lógico y descubrir patrones, con una experiencia árabe auténtica y compatibilidad completa con inglés."
   ],
   "البساطة، الخصوصية، وإتاحة المعرفة للجميع. لا نطلب إنشاء حساب، ونحفظ تقدمك محليًا على جهازك.": [
     "Simplicity, privacy and access to knowledge for everyone. No account is required, and your progress is saved locally on your device.",
-    "Sencillez, privacidad y conocimiento para todos. No pedimos crear una cuenta y guardamos tu progreso localmente en tu dispositivo.",
-    "Simplicité, confidentialité et accès au savoir pour tous. Aucun compte n’est requis et votre progression est enregistrée localement sur votre appareil.",
-    "Einfachheit, Datenschutz und Wissen für alle. Es ist kein Konto erforderlich; dein Fortschritt wird lokal auf deinem Gerät gespeichert.",
-    "Simplicidade, privacidade e conhecimento acessível a todos. Não exigimos conta e salvamos seu progresso localmente no dispositivo.",
-    "Sadelik, gizlilik ve herkes için bilgiye erişim. Hesap oluşturmanız gerekmez; ilerlemeniz cihazınızda yerel olarak saklanır.",
-    "सरलता, गोपनीयता और सभी के लिए ज्ञान की उपलब्धता। खाता बनाने की आवश्यकता नहीं है; आपकी प्रगति आपके डिवाइस पर स्थानीय रूप से सहेजी जाती है।",
-    "Kesederhanaan, privasi, dan akses pengetahuan untuk semua. Tidak perlu akun; progres disimpan secara lokal di perangkat Anda.",
-    "シンプルさ、プライバシー、すべての人への知識の提供を大切にしています。アカウントは不要で、進行状況は端末内に保存されます。",
-    "단순함, 개인정보 보호, 그리고 모두를 위한 지식 접근성. 계정은 필요하지 않으며, 진행 상황은 기기에 로컬로 저장됩니다.",
-    "我们坚持简洁、保护隐私，并让每个人都能获取知识。无需注册账号，你的进度会保存在设备本地。"
+    "Sencillez, privacidad y conocimiento para todos. No pedimos crear una cuenta y guardamos tu progreso localmente en tu dispositivo."
   ],
   "آخر تحديث: 3 ديسمبر 2026": [
     "Last updated: December 3, 2026",
-    "Última actualización: 3 de diciembre de 2026",
-    "Dernière mise à jour : 3 décembre 2026",
-    "Zuletzt aktualisiert: 3. Dezember 2026",
-    "Última atualização: 3 de dezembro de 2026",
-    "Son güncelleme: 3 Aralık 2026",
-    "अंतिम अपडेट: 3 दिसंबर 2026",
-    "Terakhir diperbarui: 3 Desember 2026",
-    "最終更新日：2026年12月3日",
-    "최종 업데이트: 2026년 12월 3일",
-    "最后更新：2026 年 12 月 3 日"
+    "Última actualización: 3 de diciembre de 2026"
   ],
   "المعلومات التي نحتفظ بها": [
     "Information we retain",
-    "Información que conservamos",
-    "Informations que nous conservons",
-    "Gespeicherte Informationen",
-    "Informações que mantemos",
-    "Sakladığımız bilgiler",
-    "हम कौन-सी जानकारी रखते हैं",
-    "Informasi yang kami simpan",
-    "保持する情報",
-    "보관하는 정보",
-    "我们保留的信息"
+    "Información que conservamos"
   ],
   "لا يتطلب الموقع حسابًا ولا يجمع اسمك أو بريدك أو نتائجك على خادم. تُحفظ تفضيلات اللغة وإحصاءات اللعب في localStorage على جهازك ويمكن حذفها عبر إعدادات المتصفح.": [
     "The site does not require an account or collect your name, email or results on a server. Language preferences and game statistics are stored in localStorage on your device and can be deleted through your browser settings.",
-    "El sitio no requiere una cuenta ni recopila tu nombre, correo o resultados en un servidor. Las preferencias de idioma y estadísticas se guardan en localStorage en tu dispositivo y puedes eliminarlas desde la configuración del navegador.",
-    "Le site ne nécessite aucun compte et ne collecte pas votre nom, votre e-mail ou vos résultats sur un serveur. Les préférences linguistiques et statistiques sont stockées dans localStorage sur votre appareil et peuvent être supprimées dans les paramètres du navigateur.",
-    "Die Website benötigt kein Konto und sammelt weder deinen Namen noch deine E-Mail oder Ergebnisse auf einem Server. Spracheinstellungen und Spielstatistiken werden lokal gespeichert und können in den Browsereinstellungen gelöscht werden.",
-    "O site não exige conta nem coleta seu nome, e-mail ou resultados em um servidor. Preferências de idioma e estatísticas são armazenadas no localStorage do dispositivo e podem ser excluídas nas configurações do navegador.",
-    "Site hesap gerektirmez ve adınızı, e-postanızı veya sonuçlarınızı sunucuda toplamaz. Dil tercihleri ve oyun istatistikleri cihazınızdaki localStorage alanında tutulur ve tarayıcı ayarlarından silinebilir.",
-    "साइट को खाते की आवश्यकता नहीं है और यह आपका नाम, ईमेल या परिणाम सर्वर पर एकत्र नहीं करती। भाषा प्राथमिकताएँ और खेल आँकड़े आपके डिवाइस के localStorage में सहेजे जाते हैं और ब्राउज़र सेटिंग से हटाए जा सकते हैं।",
-    "Situs tidak memerlukan akun dan tidak mengumpulkan nama, email, atau hasil Anda di server. Preferensi bahasa dan statistik permainan disimpan di localStorage perangkat dan dapat dihapus melalui pengaturan browser.",
-    "このサイトではアカウントは不要で、名前、メールアドレス、結果をサーバーに収集しません。言語設定とゲーム統計は端末のlocalStorageに保存され、ブラウザー設定から削除できます。",
-    "이 사이트는 계정이 필요하지 않으며, 이름이나 이메일, 결과를 서버에 수집하지 않습니다. 언어 설정과 게임 통계는 기기의 localStorage에 저장되며, 브라우저 설정에서 삭제할 수 있습니다.",
-    "本网站无需注册账号，也不会在服务器上收集你的姓名、电子邮件地址或游戏成绩。语言偏好和游戏统计数据存储在你设备上的 localStorage 中，你可以通过浏览器设置将其删除。"
+    "El sitio no requiere una cuenta ni recopila tu nombre, correo o resultados en un servidor. Las preferencias de idioma y estadísticas se guardan en localStorage en tu dispositivo y puedes eliminarlas desde la configuración del navegador."
   ],
   "ملفات تعريف الارتباط والإعلانات": [
     "Cookies and advertising",
-    "Cookies y publicidad",
-    "Cookies et publicité",
-    "Cookies und Werbung",
-    "Cookies e publicidade",
-    "Çerezler ve reklamlar",
-    "कुकीज़ और विज्ञापन",
-    "Cookie dan iklan",
-    "Cookieと広告",
-    "쿠키 및 광고",
-    "Cookie 和广告"
+    "Cookies y publicidad"
   ],
   "قد نستخدم ملفات تعريف الارتباط الأساسية لحفظ تفضيلاتك. إذا عُرضت إعلانات من Google أو شركاء آخرين، فقد يستخدم مزودو الإعلانات ملفات تعريف ارتباط مثل Google DoubleClick DART لتقديم إعلانات ذات صلة وقياس الأداء وفق سياساتهم. يمكنك إدارة الإعلانات المخصصة عبر إعدادات إعلانات Google أو تعطيل ملفات الارتباط من متصفحك.": [
     "We may use essential cookies to save your preferences. If ads from Google or other partners are displayed, advertising providers may use cookies such as Google DoubleClick DART to show relevant ads and measure performance under their policies. You can manage personalized ads through Google Ads Settings or disable cookies in your browser.",
-    "Podemos usar cookies esenciales para guardar tus preferencias. Si se muestran anuncios de Google u otros socios, los proveedores pueden usar cookies como Google DoubleClick DART para mostrar anuncios relevantes y medir el rendimiento según sus políticas. Puedes gestionar la publicidad personalizada en la configuración de anuncios de Google o desactivar las cookies en tu navegador.",
-    "Nous pouvons utiliser des cookies essentiels pour enregistrer vos préférences. Si des annonces de Google ou d’autres partenaires sont affichées, les fournisseurs peuvent utiliser des cookies tels que Google DoubleClick DART pour proposer des annonces pertinentes et mesurer les performances selon leurs règles. Vous pouvez gérer la publicité personnalisée dans les paramètres Google ou désactiver les cookies de votre navigateur.",
-    "Wir können notwendige Cookies verwenden, um deine Einstellungen zu speichern. Wenn Anzeigen von Google oder anderen Partnern erscheinen, können Anbieter Cookies wie Google DoubleClick DART nutzen, um relevante Anzeigen zu zeigen und die Leistung gemäß ihren Richtlinien zu messen. Personalisierte Werbung lässt sich in den Google-Anzeigeneinstellungen verwalten; Cookies können im Browser deaktiviert werden.",
-    "Podemos usar cookies essenciais para salvar suas preferências. Se anúncios do Google ou de outros parceiros forem exibidos, os provedores poderão usar cookies como o Google DoubleClick DART para mostrar anúncios relevantes e medir o desempenho conforme suas políticas. Você pode gerenciar anúncios personalizados nas configurações do Google ou desativar cookies no navegador.",
-    "Tercihlerinizi kaydetmek için gerekli çerezleri kullanabiliriz. Google veya diğer ortakların reklamları gösterilirse reklam sağlayıcıları, politikalarına göre ilgili reklamlar sunmak ve performansı ölçmek için Google DoubleClick DART gibi çerezler kullanabilir. Kişiselleştirilmiş reklamları Google reklam ayarlarından yönetebilir veya tarayıcınızda çerezleri devre dışı bırakabilirsiniz.",
-    "हम आपकी प्राथमिकताएँ सहेजने के लिए आवश्यक कुकीज़ का उपयोग कर सकते हैं। Google या अन्य भागीदारों के विज्ञापन दिखने पर प्रदाता अपनी नीतियों के अनुसार प्रासंगिक विज्ञापन दिखाने और प्रदर्शन मापने के लिए Google DoubleClick DART जैसी कुकीज़ का उपयोग कर सकते हैं। आप Google विज्ञापन सेटिंग में वैयक्तिकृत विज्ञापन प्रबंधित कर सकते हैं या ब्राउज़र में कुकीज़ बंद कर सकते हैं।",
-    "Kami dapat menggunakan cookie penting untuk menyimpan preferensi Anda. Jika iklan dari Google atau mitra lain ditampilkan, penyedia iklan dapat menggunakan cookie seperti Google DoubleClick DART untuk menampilkan iklan relevan dan mengukur kinerja sesuai kebijakan mereka. Anda dapat mengelola iklan yang dipersonalisasi melalui setelan Google Ads atau menonaktifkan cookie di browser.",
-    "設定を保存するために必須Cookieを使用する場合があります。Googleなどの広告が表示される場合、広告提供者は各社のポリシーに従い、関連広告の表示や効果測定のためGoogle DoubleClick DARTなどのCookieを使用することがあります。Google広告設定でパーソナライズ広告を管理するか、ブラウザーでCookieを無効にできます。",
-    "환경설정을 저장하기 위해 필수 쿠키를 사용할 수 있습니다. Google 또는 다른 파트너의 광고가 표시되는 경우, 광고 제공업체는 정책에 따라 관련성 높은 광고를 표시하고 성과를 측정하기 위해 Google DoubleClick DART와 같은 쿠키를 사용할 수 있습니다. Google Ads 설정에서 맞춤 광고를 관리하거나 브라우저에서 쿠키를 비활성화할 수 있습니다.",
-    "我们可能会使用必要的 Cookie 来保存你的偏好设置。如果展示来自 Google 或其他合作伙伴的广告，广告服务提供商可能会根据各自的政策使用 Google DoubleClick DART 等 Cookie 来展示相关广告并衡量广告效果。你可以通过 Google Ads 设置管理个性化广告，也可以在浏览器中停用 Cookie。"
+    "Podemos usar cookies esenciales para guardar tus preferencias. Si se muestran anuncios de Google u otros socios, los proveedores pueden usar cookies como Google DoubleClick DART para mostrar anuncios relevantes y medir el rendimiento según sus políticas. Puedes gestionar la publicidad personalizada en la configuración de anuncios de Google o desactivar las cookies en tu navegador."
   ],
   "حقوقك": [
     "Your rights",
-    "Tus derechos",
-    "Vos droits",
-    "Deine Rechte",
-    "Seus direitos",
-    "Haklarınız",
-    "आपके अधिकार",
-    "Hak Anda",
-    "お客様の権利",
-    "이용자의 권리",
-    "你的权利"
+    "Tus derechos"
   ],
   "يمكنك رفض ملفات الارتباط غير الأساسية، حذف بيانات localStorage، وطلب توضيح حول البيانات عبر صفحة اتصل بنا. لا نبيع بيانات شخصية ولا نشاركها لأغراض تسويقية مباشرة.": [
     "You can reject non-essential cookies, delete localStorage data and ask questions about data through the Contact page. We do not sell personal data or share it for direct marketing.",
-    "Puedes rechazar cookies no esenciales, eliminar los datos de localStorage y consultar dudas sobre datos mediante la página de contacto. No vendemos datos personales ni los compartimos para marketing directo.",
-    "Vous pouvez refuser les cookies non essentiels, supprimer les données localStorage et poser des questions sur les données via la page Contact. Nous ne vendons pas de données personnelles et ne les partageons pas à des fins de marketing direct.",
-    "Du kannst nicht notwendige Cookies ablehnen, localStorage-Daten löschen und über die Kontaktseite Fragen zu Daten stellen. Wir verkaufen keine personenbezogenen Daten und geben sie nicht für Direktmarketing weiter.",
-    "Você pode recusar cookies não essenciais, excluir dados do localStorage e solicitar esclarecimentos pela página de contato. Não vendemos dados pessoais nem os compartilhamos para marketing direto.",
-    "Gerekli olmayan çerezleri reddedebilir, localStorage verilerini silebilir ve iletişim sayfasından veri hakkında bilgi isteyebilirsiniz. Kişisel verileri satmaz veya doğrudan pazarlama amacıyla paylaşmayız.",
-    "आप गैर-ज़रूरी कुकीज़ अस्वीकार कर सकते हैं, localStorage डेटा हटा सकते हैं और संपर्क पृष्ठ से डेटा संबंधी प्रश्न पूछ सकते हैं। हम व्यक्तिगत डेटा नहीं बेचते या सीधे विपणन के लिए साझा नहीं करते।",
-    "Anda dapat menolak cookie non-esensial, menghapus data localStorage, dan mengajukan pertanyaan melalui halaman Kontak. Kami tidak menjual data pribadi atau membagikannya untuk pemasaran langsung.",
-    "必須でないCookieの拒否、localStorageデータの削除、問い合わせページからのデータに関する質問が可能です。個人データを販売したり、ダイレクトマーケティング目的で共有したりしません。",
-    "필수가 아닌 쿠키를 거부하고, localStorage 데이터를 삭제할 수 있으며, 문의 페이지에서 데이터 관련 질문을 할 수 있습니다. 당사는 개인정보를 판매하거나 직접 마케팅을 위해 공유하지 않습니다.",
-    "你可以拒绝非必要的 Cookie、删除 localStorage 数据，也可以通过“联系”页面咨询数据相关问题。我们不会出售个人数据，也不会将其用于直接营销或与他人共享以开展直接营销。"
+    "Puedes rechazar cookies no esenciales, eliminar los datos de localStorage y consultar dudas sobre datos mediante la página de contacto. No vendemos datos personales ni los compartimos para marketing directo."
   ],
   "روابط خارجية": [
     "External links",
-    "Enlaces externos",
-    "Liens externes",
-    "Externe Links",
-    "Links externos",
-    "Harici bağlantılar",
-    "बाहरी लिंक",
-    "Tautan eksternal",
-    "外部リンク",
-    "외부 링크",
-    "外部链接"
+    "Enlaces externos"
   ],
   "قد يحتوي الموقع على روابط خارجية. نحن غير مسؤولين عن ممارسات الخصوصية في المواقع الأخرى.": [
     "The site may contain external links. We are not responsible for the privacy practices of other websites.",
-    "El sitio puede contener enlaces externos. No somos responsables de las prácticas de privacidad de otros sitios.",
-    "Le site peut contenir des liens externes. Nous ne sommes pas responsables des pratiques de confidentialité des autres sites.",
-    "Die Website kann externe Links enthalten. Für die Datenschutzpraktiken anderer Websites sind wir nicht verantwortlich.",
-    "O site pode conter links externos. Não somos responsáveis pelas práticas de privacidade de outros sites.",
-    "Sitede harici bağlantılar bulunabilir. Diğer sitelerin gizlilik uygulamalarından sorumlu değiliz.",
-    "साइट में बाहरी लिंक हो सकते हैं। अन्य वेबसाइटों की गोपनीयता प्रथाओं के लिए हम ज़िम्मेदार नहीं हैं।",
-    "Situs dapat berisi tautan eksternal. Kami tidak bertanggung jawab atas praktik privasi situs lain.",
-    "外部リンクが含まれる場合があります。他サイトのプライバシー慣行について当サイトは責任を負いません。",
-    "사이트에 외부 링크가 포함되어 있을 수 있습니다. 다른 웹사이트의 개인정보 보호 관행에 대해서는 책임지지 않습니다.",
-    "本网站可能包含外部链接。我们不对其他网站的隐私做法负责。"
+    "El sitio puede contener enlaces externos. No somos responsables de las prácticas de privacidad de otros sitios."
   ],
   "باستخدام MathVoro، توافق على استخدام اللعبة لأغراض شخصية وتعليمية وترفيهية مشروعة. اللعبة مجانية وقد تتغير الألغاز أو الميزات لتحسين التجربة.": [
     "By using MathVoro, you agree to use the game for lawful personal, educational and entertainment purposes. The game is free, and puzzles or features may change to improve the experience.",
-    "Al usar MathVoro, aceptas utilizar el juego con fines personales, educativos y recreativos legítimos. El juego es gratuito y los retos o funciones pueden cambiar para mejorar la experiencia.",
-    "En utilisant MathVoro, vous acceptez d’utiliser le jeu à des fins personnelles, éducatives et de divertissement légitimes. Le jeu est gratuit et les énigmes ou fonctionnalités peuvent évoluer pour améliorer l’expérience.",
-    "Mit der Nutzung von MathVoro erklärst du dich einverstanden, das Spiel für rechtmäßige persönliche, Bildungs- und Unterhaltungszwecke zu verwenden. Das Spiel ist kostenlos; Rätsel und Funktionen können zur Verbesserung angepasst werden.",
-    "Ao usar o MathVoro, você concorda em utilizar o jogo para fins pessoais, educacionais e de entretenimento legítimos. O jogo é gratuito e os desafios ou recursos podem mudar para melhorar a experiência.",
-    "MathVoro'yu kullanarak oyunu yasal kişisel, eğitim ve eğlence amaçlarıyla kullanmayı kabul edersiniz. Oyun ücretsizdir; deneyimi geliştirmek için bulmacalar veya özellikler değişebilir.",
-    "MathVoro का उपयोग करके आप खेल को वैध व्यक्तिगत, शैक्षिक और मनोरंजन उद्देश्यों के लिए उपयोग करने पर सहमत होते हैं। खेल मुफ़्त है और अनुभव बेहतर बनाने के लिए पहेलियाँ या सुविधाएँ बदल सकती हैं।",
-    "Dengan menggunakan MathVoro, Anda setuju memakai permainan untuk tujuan pribadi, pendidikan, dan hiburan yang sah. Game ini gratis; teka-teki atau fitur dapat berubah untuk meningkatkan pengalaman.",
-    "MathVoroを利用することで、合法的な個人・教育・娯楽目的でゲームを使用することに同意したものとします。ゲームは無料で、体験向上のためパズルや機能が変更される場合があります。",
-    "MathVoro를 이용하면 게임을 합법적인 개인·교육·오락 목적으로 사용하는 데 동의하는 것입니다. 게임은 무료이며, 더 나은 이용 경험을 위해 퍼즐이나 기능이 변경될 수 있습니다.",
-    "使用 MathVoro 即表示您同意将游戏用于合法的个人、教育和娱乐目的。游戏免费提供，谜题或功能可能会有所调整，以改善体验。"
+    "Al usar MathVoro, aceptas utilizar el juego con fines personales, educativos y recreativos legítimos. El juego es gratuito y los retos o funciones pueden cambiar para mejorar la experiencia."
   ],
   "الاستخدام المقبول": [
     "Acceptable use",
-    "Uso aceptable",
-    "Utilisation acceptable",
-    "Zulässige Nutzung",
-    "Uso aceitável",
-    "Kabul edilebilir kullanım",
-    "स्वीकार्य उपयोग",
-    "Penggunaan yang dapat diterima",
-    "許可される利用",
-    "허용되는 이용",
-    "可接受的使用方式"
+    "Uso aceptable"
   ],
   "لا يجوز تعطيل الموقع أو محاولة الوصول غير المصرح به إلى أنظمته أو استخدامه لنشر محتوى ضار. جميع عناصر العلامة والمحتوى مملوكة للمنصة أو مستخدمة بإذن.": [
     "You may not disrupt the site, attempt unauthorized access to its systems or use it to distribute harmful content. Brand and content elements belong to the platform or are used with permission.",
-    "No puedes interrumpir el sitio, intentar acceder sin autorización a sus sistemas ni utilizarlo para difundir contenido dañino. Los elementos de marca y contenido pertenecen a la plataforma o se utilizan con permiso.",
-    "Vous ne pouvez pas perturber le site, tenter d’accéder sans autorisation à ses systèmes ni l’utiliser pour diffuser du contenu nuisible. Les éléments de marque et de contenu appartiennent à la plateforme ou sont utilisés avec autorisation.",
-    "Du darfst die Website nicht stören, unbefugten Zugriff auf Systeme versuchen oder schädliche Inhalte verbreiten. Marken- und Inhaltselemente gehören der Plattform oder werden mit Genehmigung verwendet.",
-    "Você não pode interromper o site, tentar acesso não autorizado aos sistemas ou usá-lo para divulgar conteúdo nocivo. Os elementos da marca e do conteúdo pertencem à plataforma ou são usados com permissão.",
-    "Siteyi aksatamaz, sistemlerine yetkisiz erişim girişiminde bulunamaz veya zararlı içerik yaymak için kullanamazsınız. Marka ve içerik öğeleri platforma aittir veya izinle kullanılmaktadır.",
-    "आप साइट को बाधित नहीं कर सकते, सिस्टम तक अनधिकृत पहुँच का प्रयास नहीं कर सकते या हानिकारक सामग्री फैलाने के लिए इसका उपयोग नहीं कर सकते। ब्रांड और सामग्री प्लेटफ़ॉर्म की हैं या अनुमति से उपयोग की जाती हैं।",
-    "Anda tidak boleh mengganggu situs, mencoba mengakses sistem tanpa izin, atau menggunakannya untuk menyebarkan konten berbahaya. Elemen merek dan konten adalah milik platform atau digunakan dengan izin.",
-    "サイトの妨害、システムへの不正アクセス、または有害コンテンツの配布は禁止されています。ブランドおよびコンテンツ要素はプラットフォーム所有、または許可を得て使用しています。",
-    "사이트 운영을 방해하거나 시스템에 무단으로 접근하려고 시도하거나 유해한 콘텐츠를 배포하는 데 사이트를 이용해서는 안 됩니다. 브랜드 및 콘텐츠 요소는 플랫폼에 소유권이 있거나 허가를 받아 사용됩니다.",
-    "您不得干扰本网站、试图未经授权访问其系统，或利用本网站传播有害内容。品牌和内容元素归平台所有，或经授权使用。"
+    "No puedes interrumpir el sitio, intentar acceder sin autorización a sus sistemas ni utilizarlo para difundir contenido dañino. Los elementos de marca y contenido pertenecen a la plataforma o se utilizan con permiso."
   ],
   "إخلاء المسؤولية": [
     "Disclaimer",
-    "Exención de responsabilidad",
-    "Avertissement",
-    "Haftungsausschluss",
-    "Isenção de responsabilidade",
-    "Sorumluluk reddi",
-    "अस्वीकरण",
-    "Penafian",
-    "免責事項",
-    "면책 조항",
-    "免责声明"
+    "Exención de responsabilidad"
   ],
   "تُقدّم اللعبة كما هي دون ضمان توفر دائم أو خلو كامل من الأخطاء. الألغاز للترفيه والتدريب الذهني وليست بديلًا عن التعليم المتخصص.": [
     "The game is provided as is, without a guarantee of continuous availability or complete freedom from errors. Puzzles are for entertainment and mental practice, not a substitute for specialized education.",
-    "El juego se ofrece tal cual, sin garantía de disponibilidad continua ni ausencia total de errores. Los retos son para entretenimiento y práctica mental, no sustituyen la educación especializada.",
-    "Le jeu est fourni en l’état, sans garantie de disponibilité permanente ni d’absence totale d’erreurs. Les énigmes servent au divertissement et à l’entraînement mental, et ne remplacent pas une formation spécialisée.",
-    "Das Spiel wird ohne Garantie auf ständige Verfügbarkeit oder Fehlerfreiheit bereitgestellt. Rätsel dienen der Unterhaltung und dem mentalen Training und ersetzen keine fachliche Ausbildung.",
-    "O jogo é fornecido como está, sem garantia de disponibilidade contínua ou ausência total de erros. Os desafios são para entretenimento e prática mental, não substituem educação especializada.",
-    "Oyun olduğu gibi sunulur; sürekli erişilebilirlik veya tamamen hatasız çalışma garantisi verilmez. Bulmacalar eğlence ve zihinsel pratik içindir, uzman eğitiminin yerini tutmaz.",
-    "खेल जैसा है वैसा ही दिया जाता है; निरंतर उपलब्धता या पूरी तरह त्रुटि-मुक्त होने की गारंटी नहीं है। पहेलियाँ मनोरंजन और मानसिक अभ्यास के लिए हैं, विशेष शिक्षा का विकल्प नहीं।",
-    "Permainan disediakan apa adanya tanpa jaminan ketersediaan terus-menerus atau bebas dari kesalahan. Teka-teki untuk hiburan dan latihan mental, bukan pengganti pendidikan khusus.",
-    "本ゲームは現状有姿で提供され、常時利用可能または完全にエラーがないことを保証しません。パズルは娯楽と頭の体操を目的とし、専門教育の代わりにはなりません。",
-    "게임은 지속적인 이용 가능성이나 오류가 전혀 없음을 보장하지 않는 ‘있는 그대로’ 제공됩니다. 퍼즐은 오락과 두뇌 훈련을 위한 것이며, 전문 교육을 대체하지 않습니다.",
-    "本游戏按“现状”提供，不保证持续可用或完全没有错误。谜题仅供娱乐和思维训练，不能替代专业教育。"
+    "El juego se ofrece tal cual, sin garantía de disponibilidad continua ni ausencia total de errores. Los retos son para entretenimiento y práctica mental, no sustituyen la educación especializada."
   ],
   "التعديلات": [
     "Changes",
-    "Modificaciones",
-    "Modifications",
-    "Änderungen",
-    "Alterações",
-    "Değişiklikler",
-    "बदलाव",
-    "Perubahan",
-    "変更",
-    "변경 사항",
-    "变更"
+    "Modificaciones"
   ],
   "قد نحدّث هذه الشروط عند الحاجة، ويُعد استمرارك في استخدام الموقع قبولًا للنسخة المحدثة.": [
     "We may update these terms when necessary. Continued use of the site means you accept the updated version.",
-    "Podemos actualizar estos términos cuando sea necesario. Si sigues usando el sitio, aceptas la versión actualizada.",
-    "Nous pouvons mettre à jour ces conditions si nécessaire. En continuant à utiliser le site, vous acceptez la version mise à jour.",
-    "Wir können diese Bedingungen bei Bedarf aktualisieren. Wenn du die Website weiterhin nutzt, akzeptierst du die aktualisierte Fassung.",
-    "Podemos atualizar estes termos quando necessário. Continuar usando o site significa aceitar a versão atualizada.",
-    "Bu koşulları gerektiğinde güncelleyebiliriz. Siteyi kullanmaya devam etmeniz güncellenmiş sürümü kabul ettiğiniz anlamına gelir.",
-    "हम आवश्यकता पड़ने पर इन शर्तों को अपडेट कर सकते हैं। साइट का उपयोग जारी रखने का अर्थ है कि आप अपडेट किए गए संस्करण को स्वीकार करते हैं।",
-    "Kami dapat memperbarui ketentuan ini bila diperlukan. Dengan terus menggunakan situs, Anda menerima versi yang diperbarui.",
-    "必要に応じて本規約を更新する場合があります。サイトの利用を続けることで、更新版に同意したものとみなされます。",
-    "필요한 경우 본 약관을 업데이트할 수 있습니다. 사이트를 계속 이용하면 업데이트된 약관에 동의하는 것으로 간주됩니다.",
-    "我们可能会在必要时更新这些条款。继续使用本网站即表示您接受更新后的版本。"
+    "Podemos actualizar estos términos cuando sea necesario. Si sigues usando el sitio, aceptas la versión actualizada."
   ],
   "للاقتراحات أو الإبلاغ عن مشكلة، أرسل ملاحظتك عبر صفحة Issues في مستودع MathVoro على GitHub.": [
     "For suggestions or to report a problem, send your feedback through the Issues page in the MathVoro GitHub repository.",
-    "Para sugerencias o informar de un problema, envía tus comentarios mediante la página Issues del repositorio de MathVoro en GitHub.",
-    "Pour faire une suggestion ou signaler un problème, envoyez vos commentaires via la page Issues du dépôt GitHub de MathVoro.",
-    "Für Vorschläge oder Fehlermeldungen sende dein Feedback über die Issues-Seite im MathVoro-GitHub-Repository.",
-    "Para sugestões ou relatar um problema, envie seu comentário pela página Issues do repositório MathVoro no GitHub.",
-    "Öneri veya sorun bildirimi için geri bildiriminizi MathVoro GitHub deposundaki Issues sayfasından gönderin.",
-    "सुझाव देने या समस्या बताने के लिए MathVoro GitHub रिपॉज़िटरी के Issues पृष्ठ पर प्रतिक्रिया भेजें।",
-    "Untuk saran atau melaporkan masalah, kirim masukan melalui halaman Issues di repositori GitHub MathVoro.",
-    "提案や問題の報告は、MathVoroのGitHubリポジトリのIssuesページからお送りください。",
-    "제안 사항을 보내거나 문제를 신고하려면 MathVoro GitHub 저장소의 Issues 페이지를 통해 의견을 보내 주세요.",
-    "如有建议或要报告问题，请通过 MathVoro GitHub 仓库中的 Issues 页面发送反馈。"
+    "Para sugerencias o informar de un problema, envía tus comentarios mediante la página Issues del repositorio de MathVoro en GitHub."
   ],
   "إرسال ملاحظة أو الإبلاغ عن مشكلة": [
     "Send feedback or report a problem",
-    "Enviar comentario o informar de un problema",
-    "Envoyer un commentaire ou signaler un problème",
-    "Feedback senden oder Problem melden",
-    "Enviar comentário ou relatar um problema",
-    "Geri bildirim gönder veya sorun bildir",
-    "प्रतिक्रिया भेजें या समस्या रिपोर्ट करें",
-    "Kirim masukan atau laporkan masalah",
-    "フィードバック送信・問題報告",
-    "의견 보내기 또는 문제 신고",
-    "发送反馈或报告问题"
+    "Enviar comentario o informar de un problema"
   ],
   "الخصوصية": [
     "Privacy",
-    "Privacidad",
-    "Confidentialité",
-    "Datenschutz",
-    "Privacidade",
-    "Gizlilik",
-    "गोपनीयता",
-    "Privasi",
-    "プライバシー",
-    "개인정보 보호",
-    "隐私"
+    "Privacidad"
   ],
   "الشروط": [
     "Terms",
-    "Términos",
-    "Conditions",
-    "Bedingungen",
-    "Termos",
-    "Koşullar",
-    "शर्तें",
-    "Ketentuan",
-    "利用規約",
-    "약관",
-    "条款"
+    "Términos"
   ],
   "فكرة صغيرة. تمرين يومي.": [
     "A small idea. A daily workout.",
-    "Una pequeña idea. Un ejercicio diario.",
-    "Une petite idée. Un exercice quotidien.",
-    "Eine kleine Idee. Tägliches Training.",
-    "Uma pequena ideia. Um exercício diário.",
-    "Küçük bir fikir. Günlük egzersiz.",
-    "एक छोटा विचार। दैनिक अभ्यास।",
-    "Ide kecil. Latihan harian.",
-    "小さなアイデア。毎日のトレーニング。",
-    "작은 아이디어. 매일 하는 두뇌 운동.",
-    "一个小小的创意，一次每日锻炼。"
-  ],
-  "تصنيف المتصدرين": [
-    "Leaderboard rankings",
-    "Clasificación de la tabla",
-    "Classement des joueurs",
-    "Bestenlisten-Rangliste",
-    "Classificação do placar",
-    "Liderlik sıralaması",
-    "लीडरबोर्ड रैंकिंग",
-    "Peringkat papan skor",
-    "ランキング順位",
-    "순위표",
-    "排行榜排名"
+    "Una pequeña idea. Un ejercicio diario."
   ],
   "لعبة MathVoro": [
     "MathVoro game",
-    "Juego MathVoro",
-    "Jeu MathVoro",
-    "MathVoro-Spiel",
-    "Jogo MathVoro",
-    "MathVoro oyunu",
-    "MathVoro खेल",
-    "Permainan MathVoro",
-    "MathVoroゲーム",
-    "MathVoro 게임",
-    "MathVoro 游戏"
+    "Juego MathVoro"
   ],
   "تم نسخ النتيجة بالمربعات الملونة. الصقها في رسالتك أو منشورك.": [
     "The colored result grid was copied. Paste it into your message or post.",
-    "Se copió la cuadrícula de colores. Pégala en tu mensaje o publicación.",
-    "La grille colorée a été copiée. Collez-la dans votre message ou publication.",
-    "Das farbige Ergebnisraster wurde kopiert. Füge es in deine Nachricht oder deinen Beitrag ein.",
-    "O quadro colorido foi copiado. Cole-o em sua mensagem ou publicação.",
-    "Renkli sonuç tablosu kopyalandı. Mesajınıza veya gönderinize yapıştırın.",
-    "रंगीन परिणाम ग्रिड कॉपी किया गया। इसे अपने संदेश या पोस्ट में पेस्ट करें।",
-    "Kisi hasil berwarna telah disalin. Tempelkan ke pesan atau postingan Anda.",
-    "色付きの結果グリッドをコピーしました。メッセージや投稿に貼り付けてください。",
-    "색상 결과 그리드를 복사했습니다. 메시지나 게시물에 붙여넣으세요.",
-    "彩色结果网格已复制。将它粘贴到您的消息或帖子中。"
+    "Se copió la cuadrícula de colores. Pégala en tu mensaje o publicación."
   ],
   "تم نسخ النتيجة بالمربعات الملونة.": [
     "The colored result grid was copied.",
-    "Se copió la cuadrícula de colores.",
-    "La grille colorée a été copiée.",
-    "Das farbige Ergebnisraster wurde kopiert.",
-    "O quadro colorido foi copiado.",
-    "Renkli sonuç tablosu kopyalandı.",
-    "रंगीन परिणाम ग्रिड कॉपी किया गया।",
-    "Kisi hasil berwarna telah disalin.",
-    "色付きの結果グリッドをコピーしました。",
-    "색상 결과 그리드를 복사했습니다.",
-    "彩色结果网格已复制。"
+    "Se copió la cuadrícula de colores."
   ],
   "تعذرت المشاركة أو عملية النسخ. حاول مرة أخرى.": [
     "Sharing or copying failed. Please try again.",
-    "No se pudo compartir o copiar. Inténtalo de nuevo.",
-    "Le partage ou la copie a échoué. Réessayez.",
-    "Teilen oder Kopieren fehlgeschlagen. Bitte erneut versuchen.",
-    "Não foi possível compartilhar ou copiar. Tente novamente.",
-    "Paylaşma veya kopyalama başarısız. Tekrar deneyin.",
-    "साझा या कॉपी नहीं हो सका। फिर से प्रयास करें।",
-    "Gagal membagikan atau menyalin. Coba lagi.",
-    "共有またはコピーに失敗しました。もう一度お試しください。",
-    "공유하거나 복사하지 못했습니다. 다시 시도해 주세요.",
-    "分享或复制失败。请重试。"
+    "No se pudo compartir o copiar. Inténtalo de nuevo."
   ],
   "تحدي MathVoro": [
     "MathVoro challenge",
-    "Reto MathVoro",
-    "Défi MathVoro",
-    "MathVoro-Herausforderung",
-    "Desafio MathVoro",
-    "MathVoro mücadelesi",
-    "MathVoro चुनौती",
-    "Tantangan MathVoro",
-    "MathVoroチャレンジ",
-    "MathVoro 챌린지",
-    "MathVoro 挑战"
+    "Reto MathVoro"
   ],
   "تعذر حفظ النسخة الاحتياطية": [
     "Could not save the backup",
-    "No se pudo guardar la copia de seguridad",
-    "Impossible d’enregistrer la sauvegarde",
-    "Sicherung konnte nicht gespeichert werden",
-    "Não foi possível salvar o backup",
-    "Yedek kaydedilemedi",
-    "बैकअप सहेजा नहीं जा सका",
-    "Tidak dapat menyimpan cadangan",
-    "バックアップを保存できませんでした",
-    "백업을 저장하지 못했습니다",
-    "无法保存备份"
+    "No se pudo guardar la copia de seguridad"
   ],
   "تعذر فتح التخزين الاحتياطي": [
     "Could not open backup storage",
-    "No se pudo abrir el almacenamiento de respaldo",
-    "Impossible d’ouvrir le stockage de sauvegarde",
-    "Sicherungsspeicher konnte nicht geöffnet werden",
-    "Não foi possível abrir o armazenamento de backup",
-    "Yedek depolama açılamadı",
-    "बैकअप संग्रहण नहीं खुल सका",
-    "Tidak dapat membuka penyimpanan cadangan",
-    "バックアップストレージを開けませんでした",
-    "백업 저장소를 열지 못했습니다",
-    "无法打开备份存储空间"
-  ],
-  "تعذر تحميل منافسة التحديات. اضغط تحديث.": [
-    "Could not load the challenge leaderboard. Press refresh.",
-    "No se pudo cargar la clasificación de desafíos. Pulsa actualizar.",
-    "Impossible de charger le classement des défis. Appuyez sur Actualiser.",
-    "Herausforderungsrangliste konnte nicht geladen werden. Aktualisieren drücken.",
-    "Não foi possível carregar o placar de desafios. Toque em atualizar.",
-    "Mücadele sıralaması yüklenemedi. Yenile'ye basın.",
-    "चुनौती लीडरबोर्ड लोड नहीं हुआ। रीफ़्रेश दबाएँ।",
-    "Gagal memuat papan tantangan. Tekan segarkan.",
-    "チャレンジランキングを読み込めません。更新を押してください。",
-    "챌린지 순위표를 불러오지 못했습니다. 새로고침을 눌러 주세요.",
-    "无法加载挑战排行榜。请按刷新按钮。"
+    "No se pudo abrir el almacenamiento de respaldo"
   ],
   "تعذر تسجيل الفوز:": [
     "Could not record the win:",
-    "No se pudo registrar la victoria:",
-    "Impossible d’enregistrer la victoire :",
-    "Sieg konnte nicht gespeichert werden:",
-    "Não foi possível registrar a vitória:",
-    "Galibiyet kaydedilemedi:",
-    "जीत दर्ज नहीं की जा सकी:",
-    "Gagal mencatat kemenangan:",
-    "勝利を記録できませんでした：",
-    "승리를 기록하지 못했습니다:",
-    "无法记录胜利："
-  ],
-  "تم إرسال فوزك إلى المتصدرين. جارٍ تحديث القائمة...": [
-    "Your win was sent to the leaderboard. Updating the list...",
-    "Tu victoria se envió a la clasificación. Actualizando la lista...",
-    "Votre victoire a été envoyée au classement. Mise à jour...",
-    "Dein Sieg wurde an die Bestenliste gesendet. Liste wird aktualisiert...",
-    "Sua vitória foi enviada ao placar. Atualizando a lista...",
-    "Galibiyetiniz liderlik tablosuna gönderildi. Liste güncelleniyor...",
-    "आपकी जीत लीडरबोर्ड पर भेज दी गई। सूची अपडेट हो रही है...",
-    "Kemenangan Anda dikirim ke papan peringkat. Memperbarui daftar...",
-    "勝利をランキングに送信しました。リストを更新中...",
-    "승리 기록을 순위표에 전송했습니다. 목록을 업데이트하는 중...",
-    "您的胜利记录已发送至排行榜。正在更新列表……"
+    "No se pudo registrar la victoria:"
   ],
   "لم نعثر على فوز يومي محفوظ لهذا اليوم على هذا المتصفح.": [
     "No saved daily win for today was found in this browser.",
-    "No se encontró una victoria diaria guardada hoy en este navegador.",
-    "Aucune victoire quotidienne enregistrée aujourd’hui dans ce navigateur.",
-    "In diesem Browser wurde kein gespeicherter Tagessieg für heute gefunden.",
-    "Nenhuma vitória diária salva hoje foi encontrada neste navegador.",
-    "Bu tarayıcıda bugün için kaydedilmiş günlük galibiyet bulunamadı.",
-    "इस ब्राउज़र में आज की कोई सहेजी गई दैनिक जीत नहीं मिली।",
-    "Tidak ditemukan kemenangan harian hari ini di browser ini.",
-    "このブラウザーには今日のデイリー勝利記録がありません。",
-    "이 브라우저에서 오늘의 저장된 일일 승리 기록을 찾지 못했습니다.",
-    "在此浏览器中未找到今天已保存的每日胜利记录。"
-  ],
-  "جارٍ مزامنة فوزك اليومي مع المتصدرين...": [
-    "Syncing your daily win with the leaderboard...",
-    "Sincronizando tu victoria diaria con la clasificación...",
-    "Synchronisation de votre victoire quotidienne avec le classement...",
-    "Dein Tagessieg wird mit der Bestenliste synchronisiert...",
-    "Sincronizando sua vitória diária com o placar...",
-    "Günlük galibiyetiniz liderlik tablosuyla eşitleniyor...",
-    "आपकी दैनिक जीत लीडरबोर्ड के साथ सिंक हो रही है...",
-    "Menyinkronkan kemenangan harian Anda dengan papan peringkat...",
-    "デイリー勝利をランキングと同期中...",
-    "일일 승리 기록을 순위표와 동기화하는 중...",
-    "正在将您的每日胜利记录与排行榜同步……"
-  ],
-  "جارٍ تحديث قائمة المتصدرين...": [
-    "Updating leaderboard...",
-    "Actualizando la clasificación...",
-    "Mise à jour du classement...",
-    "Bestenliste wird aktualisiert...",
-    "Atualizando o placar...",
-    "Liderlik tablosu güncelleniyor...",
-    "लीडरबोर्ड अपडेट हो रहा है...",
-    "Memperbarui papan peringkat...",
-    "ランキングを更新中...",
-    "순위표를 업데이트하는 중...",
-    "正在更新排行榜……"
-  ],
-  "جارٍ تجهيز خدمة المتصدرين...": [
-    "Preparing leaderboard service...",
-    "Preparando el servicio de clasificación...",
-    "Préparation du service de classement...",
-    "Bestenlistendienst wird vorbereitet...",
-    "Preparando o serviço de classificação...",
-    "Liderlik tablosu hizmeti hazırlanıyor...",
-    "लीडरबोर्ड सेवा तैयार हो रही है...",
-    "Menyiapkan layanan papan peringkat...",
-    "ランキングサービスを準備中...",
-    "순위표 서비스를 준비하는 중...",
-    "正在准备排行榜服务……"
+    "No se encontró una victoria diaria guardada hoy en este navegador."
   ],
   "تعذر تحميل مكتبة الاتصال. حدّث الصفحة أو جرّب بعد قليل.": [
     "Could not load the connection library. Refresh or try again later.",
-    "No se pudo cargar la biblioteca de conexión. Actualiza o inténtalo más tarde.",
-    "Impossible de charger la bibliothèque de connexion. Actualisez ou réessayez plus tard.",
-    "Verbindungsbibliothek konnte nicht geladen werden. Aktualisiere die Seite oder versuche es später erneut.",
-    "Não foi possível carregar a biblioteca de conexão. Atualize ou tente novamente mais tarde.",
-    "Bağlantı kitaplığı yüklenemedi. Sayfayı yenileyin veya sonra tekrar deneyin.",
-    "कनेक्शन लाइब्रेरी लोड नहीं हो सकी। पृष्ठ रीफ़्रेश करें या बाद में प्रयास करें।",
-    "Tidak dapat memuat pustaka koneksi. Segarkan halaman atau coba lagi nanti.",
-    "接続ライブラリを読み込めません。ページを更新するか、後でもう一度お試しください。",
-    "연결 라이브러리를 불러오지 못했습니다. 새로고침하거나 나중에 다시 시도해 주세요.",
-    "无法加载连接库。请刷新或稍后再试。"
+    "No se pudo cargar la biblioteca de conexión. Actualiza o inténtalo más tarde."
   ],
   "تعذر تحميل دالة الاتصال": [
     "Could not load the connection function",
-    "No se pudo cargar la función de conexión",
-    "Impossible de charger la fonction de connexion",
-    "Verbindungsfunktion konnte nicht geladen werden",
-    "Não foi possível carregar a função de conexão",
-    "Bağlantı işlevi yüklenemedi",
-    "कनेक्शन फ़ंक्शन लोड नहीं हो सका",
-    "Tidak dapat memuat fungsi koneksi",
-    "接続機能を読み込めませんでした",
-    "연결 기능을 불러오지 못했습니다.",
-    "无法加载连接函数"
+    "No se pudo cargar la función de conexión"
   ],
   "تحقق من اتصال قاعدة البيانات": [
     "Check the database connection",
-    "Comprueba la conexión a la base de datos",
-    "Vérifiez la connexion à la base de données",
-    "Überprüfe die Datenbankverbindung",
-    "Verifique a conexão com o banco de dados",
-    "Veritabanı bağlantısını kontrol edin",
-    "डेटाबेस कनेक्शन जाँचें",
-    "Periksa koneksi database",
-    "データベース接続を確認してください",
-    "데이터베이스 연결을 확인해 주세요.",
-    "检查数据库连接"
+    "Comprueba la conexión a la base de datos"
   ],
   "خطأ غير معروف": [
     "Unknown error",
-    "Error desconocido",
-    "Erreur inconnue",
-    "Unbekannter Fehler",
-    "Erro desconhecido",
-    "Bilinmeyen hata",
-    "अज्ञात त्रुटि",
-    "Kesalahan tidak diketahui",
-    "不明なエラー",
-    "알 수 없는 오류",
-    "未知错误"
+    "Error desconocido"
   ],
   "⚡ السريع": [
     "⚡ Quick",
-    "⚡ Rápido",
-    "⚡ Rapide",
-    "⚡ Schnell",
-    "⚡ Rápido",
-    "⚡ Hızlı",
-    "⚡ तेज़",
-    "⚡ Cepat",
-    "⚡ スピード",
-    "⚡ 빠른 모드",
-    "⚡ 快速模式"
+    "⚡ Rápido"
   ],
   "الرمادي": [
     "Gray",
-    "Gris",
-    "Gris",
-    "Grau",
-    "Cinza",
-    "Gri",
-    "धूसर",
-    "Abu-abu",
-    "灰色",
-    "회색",
-    "灰色"
+    "Gris"
   ],
   "01 / الدليل": [
     "01 / GUIDE",
-    "01 / GUÍA",
-    "01 / GUIDE",
-    "01 / ANLEITUNG",
-    "01 / GUIA",
-    "01 / REHBER",
-    "01 / मार्गदर्शिका",
-    "01 / PANDUAN",
-    "01 / ガイド",
-    "01 / 안내",
-    "01 / 指南"
+    "01 / GUÍA"
   ],
   "02 / الاستراتيجية": [
     "02 / STRATEGY",
-    "02 / ESTRATEGIA",
-    "02 / STRATÉGIE",
-    "02 / STRATEGIE",
-    "02 / ESTRATÉGIA",
-    "02 / STRATEJİ",
-    "02 / रणनीति",
-    "02 / STRATEGI",
-    "02 / 戦略",
-    "02 / 전략",
-    "02 / 策略"
+    "02 / ESTRATEGIA"
   ],
   "03 / الفائدة": [
     "03 / BENEFITS",
-    "03 / BENEFICIOS",
-    "03 / AVANTAGES",
-    "03 / VORTEILE",
-    "03 / BENEFÍCIOS",
-    "03 / FAYDALAR",
-    "03 / लाभ",
-    "03 / MANFAAT",
-    "03 / メリット",
-    "03 / 장점",
-    "03 / 益处"
+    "03 / BENEFICIOS"
   ],
   "كيف ألعب؟": [
     "How do I play?",
-    "¿Cómo juego?",
-    "Comment jouer ?",
-    "Wie spiele ich?",
-    "Como jogar?",
-    "Nasıl oynanır?",
-    "मैं कैसे खेलूँ?",
-    "Bagaimana cara bermain?",
-    "遊び方は？",
-    "어떻게 플레이하나요?",
-    "怎么玩？"
+    "¿Cómo juego?"
   ],
   "خمّن معادلة صحيحة في ست محاولات.": [
     "Guess a valid equation in six attempts.",
-    "Adivina una ecuación válida en seis intentos.",
-    "Devinez une équation correcte en six essais.",
-    "Errate eine gültige Gleichung in sechs Versuchen.",
-    "Adivinhe uma equação válida em seis tentativas.",
-    "Altı denemede geçerli bir denklem tahmin edin.",
-    "छह प्रयासों में सही समीकरण का अनुमान लगाएँ।",
-    "Tebak persamaan yang benar dalam enam percobaan.",
-    "6回以内に正しい数式を当てましょう。",
-    "6번의 시도 안에 올바른 수식을 맞혀 보세요.",
-    "在六次尝试内猜出正确的等式。"
+    "Adivina una ecuación válida en seis intentos."
   ],
   "نعم، اللعبة مجانية بالكامل.": [
     "Yes, the game is completely free.",
-    "Sí, el juego es completamente gratuito.",
-    "Oui, le jeu est entièrement gratuit.",
-    "Ja, das Spiel ist vollständig kostenlos.",
-    "Sim, o jogo é totalmente gratuito.",
-    "Evet, oyun tamamen ücretsizdir.",
-    "हाँ, यह खेल पूरी तरह मुफ़्त है।",
-    "Ya, game ini sepenuhnya gratis.",
-    "はい、ゲームは完全無料です。",
-    "네, 게임은 완전히 무료입니다.",
-    "是的，这款游戏完全免费。"
+    "Sí, el juego es completamente gratuito."
   ],
   "MathVoro منصة تعليمية وترفيهية مستقلة تحوّل الحساب الذهني إلى عادة يومية ممتعة. نؤمن أن التعلّم لا يحتاج إلى شاشة مزدحمة؛ أحيانًا يكفي لغز صغير، وفضول كبير، ودقائق من التركيز.": [
     "MathVoro is an independent educational and entertainment platform that turns mental arithmetic into an enjoyable daily habit. Learning does not need a crowded screen; sometimes a small puzzle, curiosity and a few focused minutes are enough.",
-    "MathVoro es una plataforma educativa y recreativa independiente que convierte el cálculo mental en un hábito diario divertido. Aprender no requiere una pantalla saturada; a veces bastan un pequeño reto, curiosidad y unos minutos de concentración.",
-    "MathVoro est une plateforme éducative et ludique indépendante qui transforme le calcul mental en une habitude quotidienne agréable. Apprendre ne nécessite pas un écran encombré : une petite énigme, de la curiosité et quelques minutes de concentration peuvent suffire.",
-    "MathVoro ist eine unabhängige Lern- und Unterhaltungsplattform, die Kopfrechnen zu einer angenehmen täglichen Gewohnheit macht. Lernen braucht keinen überladenen Bildschirm; manchmal genügen ein kleines Rätsel, Neugier und ein paar konzentrierte Minuten.",
-    "MathVoro é uma plataforma independente de educação e entretenimento que transforma o cálculo mental em um hábito diário agradável. Aprender não exige uma tela cheia; às vezes, um pequeno desafio, curiosidade e alguns minutos de concentração são suficientes.",
-    "MathVoro, zihinden işlem yapmayı keyifli bir günlük alışkanlığa dönüştüren bağımsız bir eğitim ve eğlence platformudur. Öğrenmek için karmaşık bir ekrana gerek yoktur; bazen küçük bir bulmaca, merak ve birkaç dakikalık odaklanma yeterlidir.",
-    "MathVoro एक स्वतंत्र शैक्षिक और मनोरंजन मंच है जो मानसिक गणना को मज़ेदार दैनिक आदत बनाता है। सीखने के लिए भरी हुई स्क्रीन ज़रूरी नहीं; कभी-कभी एक छोटी पहेली, जिज्ञासा और कुछ मिनटों का ध्यान ही काफ़ी है।",
-    "MathVoro adalah platform pendidikan dan hiburan independen yang menjadikan berhitung mental sebagai kebiasaan harian yang menyenangkan. Belajar tidak memerlukan layar yang penuh; terkadang teka-teki kecil, rasa ingin tahu, dan beberapa menit fokus sudah cukup.",
-    "MathVoroは暗算を楽しい毎日の習慣に変える、独立した教育・エンターテインメントプラットフォームです。学習に画面いっぱいの情報は必要ありません。小さなパズル、好奇心、そして数分の集中で十分なこともあります。",
-    "MathVoro는 암산을 즐거운 일상의 습관으로 만들어 주는 독립적인 교육·엔터테인먼트 플랫폼입니다. 배움에 복잡한 화면이 필요한 것은 아닙니다. 때로는 작은 퍼즐과 호기심, 그리고 몇 분간의 집중만으로도 충분합니다.",
-    "MathVoro 是一个独立的教育与娱乐平台，旨在让心算成为令人愉悦的日常习惯。学习不需要拥挤的屏幕；有时，一个小谜题、一份好奇心和几分钟专注的时间就足够了。"
+    "MathVoro es una plataforma educativa y recreativa independiente que convierte el cálculo mental en un hábito diario divertido. Aprender no requiere una pantalla saturada; a veces bastan un pequeño reto, curiosidad y unos minutos de concentración."
   ],
   "تعذر استعادة جلسة اللاعب الحالية. لم ننشئ حسابًا جديدًا حتى لا يتغير رمزك.": [
     "Could not restore the current player session. No new account was created, so your ID stays unchanged.",
-    "No se pudo restaurar la sesión actual. No creamos una cuenta nueva para mantener tu ID.",
-    "Impossible de restaurer la session actuelle. Aucun nouveau compte n’a été créé afin de préserver votre identifiant.",
-    "Die aktuelle Spielersitzung konnte nicht wiederhergestellt werden. Es wurde kein neues Konto erstellt, damit deine ID gleich bleibt.",
-    "Não foi possível restaurar a sessão atual. Nenhuma nova conta foi criada para manter seu ID.",
-    "Geçerli oyuncu oturumu geri yüklenemedi. Kimliğiniz değişmesin diye yeni hesap oluşturulmadı.",
-    "वर्तमान खिलाड़ी सत्र बहाल नहीं हो सका। आपकी आईडी न बदले इसलिए नया खाता नहीं बनाया गया।",
-    "Tidak dapat memulihkan sesi pemain saat ini. Akun baru tidak dibuat agar ID Anda tetap sama.",
-    "現在のプレイヤーセッションを復元できませんでした。IDを維持するため新しいアカウントは作成していません。",
-    "현재 플레이어 세션을 복원하지 못했습니다. 새 계정은 생성되지 않았으므로 ID는 변경되지 않습니다.",
-    "无法恢复当前玩家会话。未创建新账号，因此你的 ID 保持不变。"
+    "No se pudo restaurar la sesión actual. No creamos una cuenta nueva para mantener tu ID."
   ],
   "بيانات جلسة اللاعب غير مكتملة. لم ننشئ حسابًا جديدًا حتى لا يتغير رمزك.": [
     "Player session data is incomplete. No new account was created, so your ID stays unchanged.",
-    "Los datos de sesión están incompletos. No creamos una cuenta nueva para mantener tu ID.",
-    "Les données de session sont incomplètes. Aucun nouveau compte n’a été créé afin de préserver votre identifiant.",
-    "Die Sitzungsdaten sind unvollständig. Es wurde kein neues Konto erstellt, damit deine ID gleich bleibt.",
-    "Os dados da sessão estão incompletos. Nenhuma nova conta foi criada para manter seu ID.",
-    "Oyuncu oturum verileri eksik. Kimliğiniz değişmesin diye yeni hesap oluşturulmadı.",
-    "खिलाड़ी सत्र डेटा अधूरा है। आपकी आईडी न बदले इसलिए नया खाता नहीं बनाया गया।",
-    "Data sesi pemain tidak lengkap. Akun baru tidak dibuat agar ID Anda tetap sama.",
-    "プレイヤーセッションのデータが不完全です。IDを維持するため新しいアカウントは作成していません。",
-    "플레이어 세션 데이터가 완전하지 않습니다. 새 계정은 생성되지 않았으므로 ID는 변경되지 않습니다.",
-    "玩家会话数据不完整。未创建新账号，因此你的 ID 保持不变。"
-  ],
-  "تعذر إنشاء دخول مجهول في Supabase": [
-    "Could not create an anonymous Supabase session",
-    "No se pudo crear una sesión anónima en Supabase",
-    "Impossible de créer une session anonyme Supabase",
-    "Anonyme Supabase-Sitzung konnte nicht erstellt werden",
-    "Não foi possível criar uma sessão anônima no Supabase",
-    "Supabase anonim oturumu oluşturulamadı",
-    "Supabase में अनाम सत्र नहीं बनाया जा सका",
-    "Tidak dapat membuat sesi anonim Supabase",
-    "Supabaseの匿名セッションを作成できませんでした",
-    "익명 Supabase 세션을 생성하지 못했습니다.",
-    "无法创建匿名 Supabase 会话"
+    "Los datos de sesión están incompletos. No creamos una cuenta nueva para mantener tu ID."
   ],
   "تعذر استعادة جلسة اللاعب من النسخة الاحتياطية.": [
     "Could not restore the player session from backup.",
-    "No se pudo restaurar la sesión del jugador desde la copia de seguridad.",
-    "Impossible de restaurer la session du joueur depuis la sauvegarde.",
-    "Spielersitzung konnte nicht aus der Sicherung wiederhergestellt werden.",
-    "Não foi possível restaurar a sessão do jogador pelo backup.",
-    "Oyuncu oturumu yedekten geri yüklenemedi.",
-    "बैकअप से खिलाड़ी सत्र बहाल नहीं हो सका।",
-    "Tidak dapat memulihkan sesi pemain dari cadangan.",
-    "バックアップからプレイヤーセッションを復元できませんでした。",
-    "백업에서 플레이어 세션을 복원하지 못했습니다.",
-    "无法从备份恢复玩家会话。"
+    "No se pudo restaurar la sesión del jugador desde la copia de seguridad."
   ],
   "تم تحديث اسم اللاعب بنجاح.": [
     "Player name updated successfully.",
-    "El nombre del jugador se actualizó correctamente.",
-    "Le nom du joueur a été mis à jour.",
-    "Spielername erfolgreich aktualisiert.",
-    "Nome do jogador atualizado com sucesso.",
-    "Oyuncu adı başarıyla güncellendi.",
-    "खिलाड़ी का नाम सफलतापूर्वक अपडेट किया गया।",
-    "Nama pemain berhasil diperbarui.",
-    "プレイヤー名を更新しました。",
-    "플레이어 이름이 업데이트되었습니다.",
-    "玩家名称更新成功。"
+    "El nombre del jugador se actualizó correctamente."
   ],
   "تعذر تحديث الاسم: ": [
     "Could not update name: ",
-    "No se pudo actualizar el nombre: ",
-    "Impossible de mettre à jour le nom : ",
-    "Name konnte nicht aktualisiert werden: ",
-    "Não foi possível atualizar o nome: ",
-    "İsim güncellenemedi: ",
-    "नाम अपडेट नहीं हो सका: ",
-    "Tidak dapat memperbarui nama: ",
-    "名前を更新できませんでした：",
-    "이름을 업데이트하지 못했습니다: ",
-    "无法更新名称："
+    "No se pudo actualizar el nombre: "
   ],
   "تعذر استرجاع ملف اللاعب: ": [
     "Could not retrieve player profile: ",
-    "No se pudo recuperar el perfil del jugador: ",
-    "Impossible de récupérer le profil du joueur : ",
-    "Spielerprofil konnte nicht abgerufen werden: ",
-    "Não foi possível recuperar o perfil do jogador: ",
-    "Oyuncu profili alınamadı: ",
-    "खिलाड़ी प्रोफ़ाइल प्राप्त नहीं हो सकी: ",
-    "Tidak dapat mengambil profil pemain: ",
-    "プレイヤープロフィールを取得できませんでした：",
-    "플레이어 프로필을 가져오지 못했습니다: ",
-    "无法获取玩家资料："
+    "No se pudo recuperar el perfil del jugador: "
   ],
   "تعذر قراءة ملف اللاعب من قاعدة البيانات (HTTP ": [
     "Could not read player profile from database (HTTP ",
-    "No se pudo leer el perfil del jugador de la base de datos (HTTP ",
-    "Impossible de lire le profil du joueur depuis la base de données (HTTP ",
-    "Spielerprofil konnte nicht aus der Datenbank gelesen werden (HTTP ",
-    "Não foi possível ler o perfil do jogador no banco de dados (HTTP ",
-    "Oyuncu profili veritabanından okunamadı (HTTP ",
-    "डेटाबेस से खिलाड़ी प्रोफ़ाइल नहीं पढ़ी जा सकी (HTTP ",
-    "Tidak dapat membaca profil pemain dari database (HTTP ",
-    "データベースからプレイヤープロフィールを読み取れませんでした（HTTP ",
-    "데이터베이스에서 플레이어 프로필을 읽지 못했습니다(HTTP ",
-    "无法从数据库读取玩家资料（HTTP "
-  ],
-  "تعذر تحميل المتصدرين: ": [
-    "Could not load leaderboard: ",
-    "No se pudo cargar la clasificación: ",
-    "Impossible de charger le classement : ",
-    "Bestenliste konnte nicht geladen werden: ",
-    "Não foi possível carregar o placar: ",
-    "Liderlik tablosu yüklenemedi: ",
-    "लीडरबोर्ड लोड नहीं हो सका: ",
-    "Gagal memuat papan peringkat: ",
-    "ランキングを読み込めませんでした：",
-    "리더보드를 불러오지 못했습니다: ",
-    "无法加载排行榜："
+    "No se pudo leer el perfil del jugador de la base de datos (HTTP "
   ],
   "تعذر تسجيل الفوز: ": [
     "Could not record win: ",
-    "No se pudo registrar la victoria: ",
-    "Impossible d’enregistrer la victoire : ",
-    "Sieg konnte nicht gespeichert werden: ",
-    "Não foi possível registrar a vitória: ",
-    "Galibiyet kaydedilemedi: ",
-    "जीत दर्ज नहीं हो सकी: ",
-    "Gagal mencatat kemenangan: ",
-    "勝利を記録できませんでした：",
-    "승리를 기록하지 못했습니다: ",
-    "无法记录胜利："
+    "No se pudo registrar la victoria: "
   ],
   "نتائج اليوم": [
     "Today's results",
-    "Resultados de hoy",
-    "Résultats du jour",
-    "Heutige Ergebnisse",
-    "Resultados de hoje",
-    "Bugünün sonuçları",
-    "आज के परिणाम",
-    "Hasil hari ini",
-    "今日の結果",
-    "오늘의 결과",
-    "今日结果"
+    "Resultados de hoy"
   ],
   "النتائج الأسبوعية": [
     "Weekly results",
-    "Resultados semanales",
-    "Résultats hebdomadaires",
-    "Wöchentliche Ergebnisse",
-    "Resultados semanais",
-    "Haftalık sonuçlar",
-    "साप्ताहिक परिणाम",
-    "Hasil mingguan",
-    "週間結果",
-    "주간 결과",
-    "每周结果"
+    "Resultados semanales"
   ],
   "النتائج الإجمالية": [
     "All-time results",
-    "Resultados totales",
-    "Résultats globaux",
-    "Gesamtergebnisse",
-    "Resultados gerais",
-    "Tüm zamanların sonuçları",
-    "कुल परिणाम",
-    "Hasil sepanjang waktu",
-    "累計結果",
-    "역대 결과",
-    "历史结果"
+    "Resultados totales"
   ],
   "نقاط": [
     "points",
-    "puntos",
-    "points",
-    "Punkte",
-    "pontos",
-    "puan",
-    "अंक",
-    "poin",
-    "ポイント",
-    "점",
-    "分"
+    "puntos"
   ],
   "أكمل المعادلة: ": [
     "Complete the equation: ",
-    "Completa la ecuación: ",
-    "Complétez l’équation : ",
-    "Vervollständige die Gleichung: ",
-    "Complete a equação: ",
-    "Denklemi tamamla: ",
-    "समीकरण पूरा करें: ",
-    "Lengkapi persamaan: ",
-    "式を完成させてください：",
-    "수식을 완성하세요: ",
-    "完成等式："
+    "Completa la ecuación: "
   ],
   "جارٍ تحميل ": [
     "Loading ",
-    "Cargando ",
-    "Chargement de ",
-    "Lade ",
-    "Carregando ",
-    "Yükleniyor: ",
-    "लोड हो रहा है: ",
-    "Memuat ",
-    "読み込み中：",
-    "불러오는 중 ",
-    "正在加载 "
+    "Cargando "
   ],
   "حفظ الاسم: ": [
     "Saving name: ",
-    "Guardando nombre: ",
-    "Enregistrement du nom : ",
-    "Name wird gespeichert: ",
-    "Salvando nome: ",
-    "İsim kaydediliyor: ",
-    "नाम सहेजा जा रहा है: ",
-    "Menyimpan nama: ",
-    "名前を保存中：",
-    "이름 저장 중: ",
-    "正在保存名称："
+    "Guardando nombre: "
   ],
   "حفظ الفوز: ": [
     "Saving win: ",
-    "Guardando victoria: ",
-    "Enregistrement de la victoire : ",
-    "Sieg wird gespeichert: ",
-    "Salvando vitória: ",
-    "Galibiyet kaydediliyor: ",
-    "जीत सहेजी जा रही है: ",
-    "Menyimpan kemenangan: ",
-    "勝利を保存中：",
-    "승리 기록 중: ",
-    "正在保存胜利记录："
+    "Guardando victoria: "
   ],
   "مهلة": [
     "Timeout",
-    "Tiempo agotado",
-    "Délai dépassé",
-    "Zeitüberschreitung",
-    "Tempo esgotado",
-    "Zaman aşımı",
-    "समय समाप्त",
-    "Waktu habis",
-    "タイムアウト",
-    "시간 초과",
-    "超时"
+    "Tiempo agotado"
   ],
   "د": [
     "min",
-    "min",
-    "min",
-    "Min.",
-    "min",
-    "dk",
-    "मि.",
-    "mnt",
-    "分",
-    "분",
-    "分钟"
+    "min"
   ],
   "ث": [
     "sec",
-    "s",
-    "s",
-    "Sek.",
-    "s",
-    "sn",
-    "सेकंड",
-    "dtk",
-    "秒",
-    "초",
-    "秒"
+    "s"
+  ],
+  "تقدمك ومهامك اليومية وسجل آخر جولاتك": [
+    "Your progress, daily tasks, and recent rounds",
+    "Tu progreso, tareas diarias y partidas recientes"
+  ],
+  "100 XP للمستوى التالي": [
+    "100 XP to the next level",
+    "100 XP para el siguiente nivel"
+  ],
+  "أنجز المهام لتحصل على نجوم مجانية": [
+    "Complete tasks to earn free stars",
+    "Completa tareas para ganar estrellas gratis"
+  ],
+  "سجل نتائجك الأخيرة على هذا الجهاز": [
+    "Your latest results on this device",
+    "Tus últimos resultados en este dispositivo"
+  ],
+  "مثال": [
+    "Example",
+    "Ejemplo"
+  ],
+  "المستوى التالي": [
+    "Next level",
+    "Siguiente nivel"
+  ],
+  "نقاط الخبرة": [
+    "Experience points",
+    "Puntos de experiencia"
+  ],
+  "رحلتك في MathVoro": [
+    "Your MathVoro journey",
+    "Tu recorrido en MathVoro"
+  ],
+  "أوجد الخطأ": [
+    "Spot the Flaw",
+    "Encuentra el error"
+  ],
+  "افحص المعادلة وحدد موضع الخطأ.": [
+    "Inspect the equation and find the flawed part.",
+    "Revisa la ecuación y encuentra el error."
+  ],
+  "المحاولات المتبقية": [
+    "Attempts left",
+    "Intentos restantes"
+  ],
+  "أفضل سلسلة": [
+    "Best streak",
+    "Mejor racha"
+  ],
+  "اختر الرمز أو العدد المشتبه فيه.": [
+    "Select the digit or operator you suspect.",
+    "Selecciona el número o signo sospechoso."
+  ],
+  "اختر التصحيح.": [
+    "Choose the correction.",
+    "Elige la corrección."
+  ],
+  "المعادلة صحيحة": [
+    "Equation is correct",
+    "La ecuación es correcta"
+  ],
+  "تحقق من الإجابة": [
+    "Check answer",
+    "Comprobar respuesta"
+  ],
+  "اختر خانة في المعادلة.": [
+    "Select a tile in the equation.",
+    "Selecciona una casilla de la ecuación."
+  ],
+  "اختر بديلًا للخانة المحددة.": [
+    "Choose a replacement for the selected tile.",
+    "Elige un reemplazo para la casilla seleccionada."
+  ],
+  "الإجابة غير مكتملة.": [
+    "Your answer is incomplete.",
+    "La respuesta está incompleta."
+  ],
+  "هذا الموضع ليس الخطأ. ابحث عن موضع آخر.": [
+    "That is not the flawed spot. Check another part.",
+    "Ese no es el lugar del error. Revisa otra parte."
+  ],
+  "هذا البديل لا يصحح المعادلة. حاول مرة أخرى.": [
+    "That replacement does not fix the equation. Try again.",
+    "Ese reemplazo no corrige la ecuación. Inténtalo de nuevo."
+  ],
+  "هناك خطأ في المعادلة؛ افحص الرموز والأعداد.": [
+    "There is a flaw in the equation; check its symbols and numbers.",
+    "Hay un error en la ecuación; revisa los signos y números."
+  ],
+  "أحسنت! اكتشفت الخطأ.": [
+    "Great job! You found the flaw.",
+    "¡Muy bien! Encontraste el error."
+  ],
+  "لا يوجد خطأ، إجابتك صحيحة.": [
+    "There is no flaw. Correct!",
+    "No hay ningún error. ¡Correcto!"
+  ],
+  "انتهت المحاولات.": [
+    "No attempts left.",
+    "No quedan intentos."
+  ],
+  "الحل الصحيح:": [
+    "Correct equation:",
+    "Ecuación correcta:"
+  ],
+  "الشرح:": [
+    "Explanation:",
+    "Explicación:"
+  ],
+  "يجب تنفيذ الضرب والقسمة قبل الجمع والطرح.": [
+    "Multiply and divide before adding or subtracting.",
+    "Multiplica y divide antes de sumar o restar."
+  ],
+  "رمز العملية المحدد هو سبب عدم تساوي الطرفين.": [
+    "The selected operator is why the two sides do not match.",
+    "El signo seleccionado hace que los dos lados no coincidan."
+  ],
+  "هذا العدد أو الناتج لا يحقق المساواة.": [
+    "This number or result does not make the equation true.",
+    "Este número o resultado no hace verdadera la igualdad."
+  ],
+  "الطرفان متساويان بعد تطبيق ترتيب العمليات.": [
+    "Both sides are equal when evaluated using the correct order of operations.",
+    "Ambos lados son iguales al aplicar el orden correcto de las operaciones."
+  ],
+  "وصلت إلى المستوى": [
+    "You reached level",
+    "Has alcanzado el nivel"
+  ],
+  "معادلة رياضية": [
+    "Math equation",
+    "Ecuación matemática"
+  ],
+  "العربية": [
+    "Arabic",
+    "Árabe"
+  ],
+  "أتحداك تحل نفس لغز MathVoro!": [
+    "I challenge you to solve the same MathVoro puzzle!",
+    "¡Te reto a resolver el mismo acertijo de MathVoro!"
+  ],
+  "افتح الرابط وابدأ اللعب:": [
+    "Open the link and start playing:",
+    "Abre el enlace y empieza a jugar:"
+  ],
+  "نجاح": [
+    "Success",
+    "¡Logrado!"
+  ],
+  "اكتملت الجولة": [
+    "Round complete",
+    "Ronda completada"
+  ],
+  "Copied!": [
+    "Copied!",
+    "¡Copiado!"
+  ],
+  "Share Result": [
+    "Share Result",
+    "Compartir resultado"
+  ],
+  "Copy failed. Please try again.": [
+    "Copy failed. Please try again.",
+    "No se pudo copiar. Inténtalo de nuevo."
+  ],
+  "Result copied to clipboard!": [
+    "Result copied to clipboard!",
+    "¡Resultado copiado al portapapeles!"
   ]
 };
-const extraDict={"اللاعب":["Player","Jugador","Joueur","Spieler","Jogador","Oyuncu","खिलाड़ी","Pemain","プレイヤー"],"نسبة الفوز":["Win rate","Tasa de victorias","Taux de victoire","Gewinnquote","Taxa de vitórias","Kazanma oranı","जीत दर","Tingkat kemenangan","勝率"],"العباقرة":["Genius","Genios","Génie","Genie","Gênio","Dâhiler","जीनियस","Jenius","上級"],"8 خانات":["8 tiles","8 casillas","8 cases","8 Felder","8 casas","8 kutu","8 खाने","8 kotak","8マス"],"⚡ السريع":["⚡ Quick","⚡ Rápido","⚡ Rapide","⚡ Schnell","⚡ Rápido","⚡ Hızlı","⚡ तेज़","⚡ Cepat","⚡ スピード"],"60 ثانية":["60 seconds","60 segundos","60 secondes","60 Sekunden","60 segundos","60 saniye","60 सेकंड","60 detik","60秒"],"لعب حر":["Free play","Juego libre","Jeu libre","Freies Spiel","Jogo livre","Serbest oyun","मुक्त खेल","Permainan bebas","フリープレイ"],"جولة جديدة":["New round","Nueva ronda","Nouvelle manche","Neue Runde","Nova rodada","Yeni tur","नया दौर","Babak baru","新しいラウンド"],"اليوم":["Today","Hoy","Aujourd’hui","Heute","Hoje","Bugün","आज","Hari ini","今日"],"الأسبوع":["Week","Semana","Semaine","Woche","Semana","Hafta","सप्ताह","Minggu","週"],"الإجمالي":["Total","Total","Total","Gesamt","Total","Toplam","कुल","Total","合計"],"مكافأة اليوم":["Today's reward","Recompensa de hoy","Récompense du jour","Heutige Belohnung","Recompensa de hoje","Bugünün ödülü","आज का इनाम","Hadiah hari ini","今日の報酬"],"احصل على مكافأتك اليومية":["Claim your daily reward","Reclama tu recompensa diaria","Récupérez votre récompense quotidienne","Hole deine tägliche Belohnung ab","Resgate sua recompensa diária","Günlük ödülünü al","अपना दैनिक इनाम प्राप्त करें","Klaim hadiah harian Anda","デイリー報酬を受け取る"],"نجومك":["Your stars","Tus estrellas","Vos étoiles","Deine Sterne","Suas estrelas","Yıldızların","आपके सितारे","Bintang Anda","あなたのスター"],"احصل على 10 نجوم":["Earn 10 stars","Consigue 10 estrellas","Gagnez 10 étoiles","Verdiene 10 Sterne","Ganhe 10 estrelas","10 yıldız kazan","10 सितारे अर्जित करें","Dapatkan 10 bintang","星を10個獲得"],"إنجازاتك":["Your achievements","Tus logros","Vos succès","Deine Erfolge","Suas conquistas","Başarıların","आपकी उपलब्धियाँ","Pencapaian Anda","あなたの実績"],"رحلتك في MathVoro":["Your MathVoro journey","Tu recorrido en MathVoro","Votre parcours MathVoro","Deine MathVoro-Reise","Sua jornada no MathVoro","MathVoro yolculuğun","MathVoro में आपकी यात्रा","Perjalanan MathVoro Anda","MathVoroでの歩み"],"المستوى":["Level","Nivel","Niveau","Level","Nível","Seviye","स्तर","Level","レベル"],"مهام اليوم":["Today's tasks","Tareas de hoy","Missions du jour","Heutige Aufgaben","Tarefas de hoje","Bugünün görevleri","आज के कार्य","Tugas hari ini","今日のタスク"],"آخر الجولات":["Recent rounds","Partidas recientes","Parties récentes","Letzte Runden","Rodadas recentes","Son turlar","हाल के दौर","Babak terbaru","最近のラウンド"],"مركز التعلّم الرياضي":["Math Learning Center","Centro de aprendizaje matemático","Centre d’apprentissage des maths","Mathe-Lernzentrum","Centro de aprendizagem matemática","Matematik Öğrenme Merkezi","गणित सीखने का केंद्र","Pusat Belajar Matematika","数学学習センター"],"تعلّم أسرار المعادلات خطوة بخطوة":["Learn the secrets of equations step by step","Aprende los secretos de las ecuaciones paso a paso","Découvrez les secrets des équations étape par étape","Lerne Schritt für Schritt die Geheimnisse von Gleichungen","Aprenda os segredos das equações passo a passo","Denklemlerin sırlarını adım adım öğren","समीकरणों के रहस्य चरण-दर-चरण सीखें","Pelajari rahasia persamaan langkah demi langkah","方程式のコツを段階的に学ぼう"],
-'أحسنت! اكتشفت الخطأ.':['Well done! You found the flaw.','¡Bien hecho! Has encontrado el error.','Bien joué ! Vous avez trouvé l\'erreur.','Gut gemacht! Du hast den Fehler entdeckt.','Muito bem! Você encontrou o erro.','Tebrikler! Hatayı buldun.','शाबाश! आपने गलती ढूंढ ली।','Bagus! Kamu menemukan kesalahan.','よくできました！間違いを見つけました。'],
-'أفضل سلسلة':['Best streak','Mejor racha','Meilleure série','Beste Serie','Melhor sequência','En iyi seri','सर्वश्रेष्ठ श्रृंखला','Rangkaian terbaik','最高連勝'],
-'أوجد الخطأ':['Find the error','Encuentra el error','Repérez l\'erreur','Finde den Fehler','Encontre o erro','Hatayı bul','गलती ढूँढें','Temukan kesalahan','間違いを見つける'],
-'اختر التصحيح.':['Choose the correction.','Selecciona la corrección.','Choisissez la correction.','Wähle die Korrektur.','Escolha a correção.','Düzeltmeyi seçin.','सुधार चुनें।','Pilih koreksi.','修正を選択してください。'],
-'اختر الرمز أو العدد المشتبه فيه.':['Select the suspected symbol or number.','Selecciona el símbolo o el número sospechoso.','Sélectionnez le symbole ou le nombre suspect.','Wähle das verdächtige Symbol oder die Zahl aus.','Selecione o símbolo ou número suspeito.','Şüpheli sembolü veya sayıyı seçin.','संशयित प्रतीक या संख्या चुनें।','Pilih simbol atau angka yang dicurigai.','疑わしい記号または数字を選んでください。'],
-'اختر بديلًا للخانة المحددة.':['Choose an alternative for the selected slot.','Elige un sustituto para la casilla seleccionada.','Choisissez un remplaçant pour la case sélectionnée.','Wähle einen Ersatz für das markierte Feld.','Escolha um substituto para a posição selecionada.','Seçili kutu için bir alternatif seç.','चयनित खांचे के लिए विकल्प चुनें।','Pilih pengganti untuk kotak yang dipilih.','選択した欄の代わりを選んでください。'],
-'اختر خانة في المعادلة.':['Select a slot in the equation.','Selecciona una casilla en la ecuación.','Choisissez une case dans l\'équation.','Wähle ein Feld in der Gleichung.','Escolha uma posição na equação.','Denklemde bir kutu seç.','समीकरण में एक स्थान चुनें।','Pilih kotak di persamaan.','式の欄を選んでください。'],
-'افحص المعادلة وحدد موضع الخطأ.':['Inspect the equation and identify where the error is.','Revisa la ecuación y señala dónde está el error.','Examinez l\'équation et indiquez où se trouve l\'erreur.','Untersuche die Gleichung und bestimme, wo der Fehler liegt.','Examine a equação e indique onde está o erro.','Denklemi inceleyin ve hatanın yerini belirleyin.','समीकरण की जाँच करें और गलती का स्थान पहचानें।','Periksa persamaan dan tentukan letak kesalahan.','式を調べて、間違っている箇所を指定してください。'],
-'الإجابة غير مكتملة.':['Answer incomplete.','La respuesta está incompleta.','Réponse incomplète.','Antwort unvollständig.','Resposta incompleta.','Cevap eksik.','उत्तर अधूरा है।','Jawaban belum lengkap.','回答が未完成です。'],
-'الحل الصحيح:':['Correct solution:','Solución correcta:','Solution correcte :','Richtige Lösung:','Solução correta:','Doğru çözüm:','सही हल:','Solusi yang benar:','正しい解答：'],
-'الشرح:':['Explanation:','Explicación:','Explication :','Erklärung:','Explicação:','Açıklama:','व्याख्या:','Penjelasan:','説明：'],
-'الطرفان متساويان بعد تطبيق ترتيب العمليات.':['Both sides are equal after applying the order of operations.','Ambos lados son iguales tras aplicar el orden de operaciones.','Les deux côtés sont égaux après application de l\'ordre des opérations.','Beide Seiten sind nach Anwendung der Punkt-vor-Strich-Regel gleich.','Os dois lados são iguais após aplicar a ordem das operações.','İşlem önceliği uygulandıktan sonra iki taraf eşittir.','ऑपरेशन्स के नियम लागू करने पर दोनों पक्ष बराबर हैं।','Kedua sisi setara setelah menerapkan aturan urutan operasi.','演算の順序を適用すると両辺は等しくなります。'],
-'المحاولة 1 من 6':['Attempt 1 of 6','Intento 1 de 6','Essai 1 sur 6','Versuch 1 von 6','Tentativa 1 de 6','Deneme 1/6','प्रयास 1 में से 6','Percobaan 1 dari 6','試行 1/6'],
-'المعادلة صحيحة':['The equation is correct','La ecuación es correcta','Équation correcte','Die Gleichung ist korrekt','A equação está correta','Denklem doğru','समीकरण सही है','Persamaan benar','式は正しい'],
-'انتهت المحاولات.':['No attempts left.','Se agotaron los intentos.','Les tentatives sont terminées.','Versuche beendet.','Tentativas esgotadas.','Denemeler bitti.','प्रयास समाप्त।','Kesempatan habis.','試行回数が尽きました。'],
-'تحقق من الإجابة':['Check answer','Comprueba la respuesta','Vérifier la réponse','Antwort überprüfen','Verificar resposta','Cevabı kontrol et','उत्तर जाँचें','Periksa jawaban','答えを確認する'],
-'رمز العملية المحدد هو سبب عدم تساوي الطرفين.':['The selected operator causes the sides to be unequal.','El operador seleccionado causa que los lados no sean iguales.','Le symbole choisi cause la non-égalité des deux côtés.','Das ausgewählte Operationszeichen ist der Grund für die Ungleichheit der Seiten.','O símbolo da operação selecionado é a causa da desigualdade entre os lados.','Seçili işlem sembolü iki tarafın eşit olmamasına sebep.','चयनित ऑपरेशन चिह्न असमानता का कारण है।','Operator yang dipilih menyebabkan ketidaksamaan kedua sisi.','選択した演算記号が両辺が等しくない原因です。'],
-'لا يوجد خطأ، إجابتك صحيحة.':['No error — your answer is correct.','No hay error, tu respuesta es correcta.','Il n\'y a pas d\'erreur, votre réponse est correcte.','Kein Fehler, deine Antwort ist richtig.','Não há erro, sua resposta está correta.','Hata yok, cevabın doğru.','कोई गलती नहीं, आपका उत्तर सही है।','Tidak ada kesalahan, jawabanmu benar.','間違いはありません。あなたの答えは正しいです。'],
-'هذا البديل لا يصحح المعادلة. حاول مرة أخرى.':['This alternative doesn\'t fix the equation. Try again.','Esta opción no corrige la ecuación. Inténtalo de nuevo.','Ce remplacement ne corrige pas l\'équation. Essayez encore.','Diese Alternative korrigiert die Gleichung nicht. Versuche es noch einmal.','Esta opção não corrige a equação. Tente novamente.','Bu seçenek denklemi düzeltmiyor. Tekrar dene.','यह विकल्प समीकरण सही नहीं करता। फिर से कोशिश करें।','Alternatif ini tidak memperbaiki persamaan. Coba lagi.','その代替案では式は正しくなりません。もう一度試してください。'],
-'هذا العدد أو الناتج لا يحقق المساواة.':['This number or result does not satisfy the equality.','Ese número o resultado no satisface la igualdad.','Ce nombre ou résultat n\'équilibre pas l\'égalité.','Diese Zahl oder dieses Ergebnis stellt die Gleichheit nicht her.','Este número ou resultado não satisfaz a igualdade.','Bu sayı veya sonuç eşitliği sağlamıyor.','यह संख्या या परिणाम समानता पूरी नहीं करते।','Angka atau hasil ini tidak membuat persamaan setara.','その数または結果は等式を満たしません。'],
-'هذا الموضع ليس الخطأ. ابحث عن موضع آخر.':['This spot is not the error. Look elsewhere.','Esa posición no es el error. Busca en otro lugar.','Cet emplacement n\'est pas l\'erreur. Cherchez ailleurs.','Diese Stelle ist nicht der Fehler. Suche eine andere Stelle.','Essa posição não é o erro. Procure outro lugar.','Burası hata değil. Başka bir yer ara.','यह स्थान गलती नहीं है। दूसरे स्थान की जाँच करें।','Posisi ini bukan kesalahan. Cari posisi lain.','その箇所は間違いではありません。別の場所を探してください。'],
-'هناك خطأ في المعادلة؛ افحص الرموز والأعداد.':['There is an error in the equation; check the symbols and numbers.','Hay un error en la ecuación; revisa símbolos y números.','Il y a une erreur dans l\'équation ; vérifiez les symboles et les nombres.','In der Gleichung ist ein Fehler; überprüfe Zeichen und Zahlen.','Há um erro na equação; verifique símbolos e números.','Denklemde bir hata var; sembolleri ve sayıları kontrol et.','समीकरण में गलती है; चिह्न और संख्याएँ जाँचें।','Ada kesalahan pada persamaan; periksa simbol dan angka.','式に誤りがあります。記号と数を確認してください。'],
-'يجب تنفيذ الضرب والقسمة قبل الجمع والطرح.':['Multiplication and division must be performed before addition and subtraction.','La multiplicación y la división deben realizarse antes que la suma y la resta.','La multiplication et la division doivent être effectuées avant l\'addition et la soustraction.','Multiplikation und Division müssen vor Addition und Subtraktion ausgeführt werden.','Multiplicação e divisão devem ser feitas antes de adição e subtração.','Çarpma ve bölme, toplama ve çıkarmadan önce yapılmalıdır.','गुणा और भाग को जोड़ और घटा से पहले करना चाहिए।','Perkalian dan pembagian harus dilakukan sebelum penjumlahan dan pengurangan.','乗除は加減より先に実行する必要があります。'],'انتهت هذه الجولة.':['This round has ended.','Esta ronda ha terminado.','Cette manche est terminée.','Diese Runde ist beendet.','Esta rodada terminou.','Bu tur sona erdi.','यह राउंड समाप्त हो गया है।','Ronde ini telah berakhir.','このラウンドは終了しました。',],
-};
-Object.assign(extraDict,{
-"إلى جانب اللعب، تعرّف على قواعد الحساب والمنطق التي تساعدك على فهم الألغاز الرياضية وحلها بثقة.":["Beyond playing, learn the arithmetic and logic rules that help you understand and solve math puzzles with confidence.","Además de jugar, aprende las reglas de cálculo y lógica para resolver retos matemáticos con confianza.","En plus du jeu, découvrez les règles de calcul et de logique pour résoudre les énigmes avec confiance.","Lerne neben dem Spielen Rechen- und Logikregeln, um Mathe-Rätsel sicher zu lösen.","Além de jogar, aprenda regras de cálculo e lógica para resolver desafios com confiança.","Oyunun yanında, matematik bulmacalarını güvenle çözmek için işlem ve mantık kurallarını öğren.","खेल के साथ, गणितीय पहेलियों को आत्मविश्वास से हल करने के लिए गणना और तर्क के नियम सीखें।","Selain bermain, pelajari aturan hitung dan logika untuk memecahkan teka-teki matematika dengan percaya diri.","ゲームだけでなく、計算と論理のルールを学び、自信を持って数学パズルを解きましょう。"],
-"1. افهم ترتيب العمليات":["1. Understand the order of operations","1. Comprende el orden de las operaciones","1. Comprenez l’ordre des opérations","1. Verstehe die Reihenfolge der Rechenoperationen","1. Entenda a ordem das operações","1. İşlem önceliğini anla","1. संक्रियाओं का क्रम समझें","1. Pahami urutan operasi","1. 演算の優先順位を理解する"],
-"عند وجود أكثر من عملية في المعادلة، لا نحسب بالضرورة من اليسار إلى اليمين. نبدأ بالأقواس، ثم الضرب والقسمة، ثم الجمع والطرح. تذكّر أن الضرب والقسمة لهما الأولوية نفسها، وكذلك الجمع والطرح؛ وعند تساوي الأولوية نحسب من اليسار إلى اليمين.":["When an equation has several operations, do not automatically calculate from left to right. Start with parentheses, then multiplication and division, then addition and subtraction. Multiplication and division share the same priority, as do addition and subtraction; when priorities are equal, work from left to right.","Si una ecuación contiene varias operaciones, no calcules siempre de izquierda a derecha. Empieza por los paréntesis, después la multiplicación y la división, y finalmente la suma y la resta. Las operaciones del mismo nivel se resuelven de izquierda a derecha.","Lorsqu’une équation comporte plusieurs opérations, ne calculez pas automatiquement de gauche à droite. Commencez par les parenthèses, puis les multiplications et divisions, et enfin les additions et soustractions. À priorité égale, procédez de gauche à droite.","Bei mehreren Rechenoperationen rechnest du nicht automatisch von links nach rechts. Beginne mit Klammern, dann Multiplikation und Division, danach Addition und Subtraktion. Bei gleicher Priorität rechnest du von links nach rechts.","Quando uma equação tiver várias operações, não calcule automaticamente da esquerda para a direita. Comece pelos parênteses, depois multiplicação e divisão e, por fim, adição e subtração. Operações com a mesma prioridade são resolvidas da esquerda para a direita.","Bir denklemde birden fazla işlem varsa doğrudan soldan sağa hesaplama. Önce parantezleri, sonra çarpma ve bölmeyi, ardından toplama ve çıkarmayı yap. Öncelikleri eşit işlemleri soldan sağa çöz.","जब समीकरण में कई संक्रियाएँ हों, तो हमेशा बाएँ से दाएँ गणना न करें। पहले कोष्ठक, फिर गुणा और भाग, और अंत में जोड़ और घटाव करें। समान प्राथमिकता वाली संक्रियाएँ बाएँ से दाएँ हल करें।","Jika persamaan memiliki beberapa operasi, jangan langsung menghitung dari kiri ke kanan. Kerjakan tanda kurung terlebih dahulu, lalu perkalian dan pembagian, kemudian penjumlahan dan pengurangan. Operasi dengan prioritas sama dikerjakan dari kiri ke kanan.","式に複数の演算がある場合、必ずしも左から右へ計算するわけではありません。まず括弧、次に掛け算と割り算、最後に足し算と引き算を行います。同じ優先順位なら左から右へ計算します。"],
-"مثال محلول":["Worked example","Ejemplo resuelto","Exemple résolu","Gelöstes Beispiel","Exemplo resolvido","Çözümlü örnek","हल किया गया उदाहरण","Contoh penyelesaian","解説付きの例"],
-"في المعادلة 8 + 2 × 3، نحسب الضرب أولًا: 2 × 3 = 6، ثم نجمع 8 + 6، فتكون النتيجة 14. أما (8 + 2) × 3 فتساوي 30 لأن الأقواس تغيّر ترتيب الحساب.":["In 8 + 2 × 3, multiply first: 2 × 3 = 6, then add 8 + 6 to get 14. But (8 + 2) × 3 equals 30 because parentheses change the order.","En 8 + 2 × 3, primero multiplica: 2 × 3 = 6; después suma 8 + 6 y obtendrás 14. En cambio, (8 + 2) × 3 es 30 porque los paréntesis cambian el orden.","Dans 8 + 2 × 3, effectuez d’abord la multiplication : 2 × 3 = 6, puis additionnez 8 + 6 pour obtenir 14. En revanche, (8 + 2) × 3 vaut 30, car les parenthèses changent l’ordre.","Bei 8 + 2 × 3 rechnest du zuerst 2 × 3 = 6 und addierst dann 8 + 6. Das Ergebnis ist 14. Dagegen ergibt (8 + 2) × 3 den Wert 30, weil Klammern die Reihenfolge ändern.","Em 8 + 2 × 3, faça primeiro a multiplicação: 2 × 3 = 6; depois some 8 + 6, obtendo 14. Já (8 + 2) × 3 é igual a 30, pois os parênteses alteram a ordem.","8 + 2 × 3 işleminde önce çarpma yapılır: 2 × 3 = 6. Ardından 8 + 6 toplanır ve sonuç 14 olur. Parantezler işlem sırasını değiştirdiği için (8 + 2) × 3 sonucu 30'dur.","8 + 2 × 3 işleminde önce çarpma yapılır: 2 × 3 = 6. Ardından 8 + 6 toplanır ve sonuç 14 olur. Parantezler işlem sırasını değiştirdiği için (8 + 2) × 3 sonucu 30'dur.","Pada 8 + 2 × 3, kalikan dahulu: 2 × 3 = 6, lalu tambahkan 8 + 6 sehingga hasilnya 14. Namun, (8 + 2) × 3 bernilai 30 karena tanda kurung mengubah urutan.","8 + 2 × 3 では、まず 2 × 3 = 6 を計算し、次に 8 + 6 を足すので答えは 14 です。一方、(8 + 2) × 3 は括弧によって順序が変わるため 30 になります。"],
-"2. تحقّق من طرفي المعادلة":["2. Check both sides of the equation","2. Comprueba ambos lados de la ecuación","2. Vérifiez les deux côtés de l’équation","2. Überprüfe beide Seiten der Gleichung","2. Verifique os dois lados da equação","2. Denklemin iki tarafını kontrol et","2. समीकरण के दोनों पक्ष जाँचें","2. Periksa kedua sisi persamaan","2. 方程式の両辺を確認する"],
-"علامة المساواة تعني أن قيمة الطرف الأيسر تساوي قيمة الطرف الأيمن. احسب كل طرف وفق ترتيب العمليات، ثم قارن النتيجتين. لا يكفي أن تبدو الأرقام مرتبة؛ يجب أن تكون المعادلة صحيحة حسابيًا.":["The equals sign means the left side has the same value as the right side. Calculate each side using the correct order of operations, then compare the results. A neat-looking sequence is not enough; the equation must be mathematically correct.","El signo igual indica que ambos lados tienen el mismo valor. Calcula cada lado respetando el orden de las operaciones y compara los resultados. La ecuación debe ser matemáticamente correcta.","Le signe égal signifie que les deux membres ont la même valeur. Calculez chaque côté en respectant les priorités, puis comparez les résultats. L’équation doit être mathématiquement correcte.","Das Gleichheitszeichen bedeutet, dass linke und rechte Seite denselben Wert haben. Berechne beide Seiten nach den Rechenregeln und vergleiche die Ergebnisse. Die Gleichung muss mathematisch stimmen.","O sinal de igualdade indica que os dois lados têm o mesmo valor. Calcule cada lado respeitando a ordem das operações e compare os resultados. A equação precisa estar matematicamente correta.","Eşittir işareti, sol ve sağ tarafın aynı değere sahip olduğunu gösterir. Her iki tarafı işlem önceliğine göre hesapla ve sonuçları karşılaştır. Denklem matematiksel olarak doğru olmalıdır.","बराबर का चिह्न बताता है कि बाएँ और दाएँ पक्ष का मान समान है। संक्रियाओं के सही क्रम से दोनों पक्षों की गणना करें और परिणामों की तुलना करें। समीकरण गणितीय रूप से सही होना चाहिए।","Tanda sama dengan berarti nilai sisi kiri dan kanan sama. Hitung kedua sisi sesuai urutan operasi, lalu bandingkan hasilnya. Persamaan harus benar secara matematis.","等号は左辺と右辺の値が等しいことを意味します。演算の優先順位に従って両辺を計算し、結果を比べましょう。式は数学的に正しくなければなりません。"],
-"3. استخدم ألوان التلميحات بذكاء":["3. Use the hint colors wisely","3. Usa los colores de las pistas con inteligencia","3. Utilisez intelligemment les couleurs des indices","3. Nutze die Hinweisfarben clever","3. Use as cores das dicas com inteligência","3. İpucu renklerini akıllıca kullan","3. संकेत के रंगों का समझदारी से उपयोग करें","3. Gunakan warna petunjuk dengan cermat","3. ヒントの色を賢く使う"],
-"بعد كل محاولة، اعتبر الألوان معلومات تساعدك على تضييق الاحتمالات: ثبّت الرمز الأخضر في مكانه، جرّب نقل الرمز الكهرماني إلى موضع آخر، واستبعد الرمز الرمادي من محاولاتك التالية. لا تغيّر كل شيء عشوائيًا؛ غيّر عنصرًا أو اثنين حتى تعرف أثر كل تلميح.":["After each attempt, use the colors to narrow the possibilities: keep green symbols in place, try amber symbols in another position, and leave gray symbols out of future guesses. Do not change everything randomly; adjust one or two things so you can learn from each clue.","Después de cada intento, usa los colores para reducir las posibilidades: conserva los símbolos verdes en su sitio, cambia de posición los ámbar y descarta los grises. No cambies todo al azar; modifica uno o dos elementos para entender cada pista.","Après chaque essai, utilisez les couleurs pour réduire les possibilités : gardez les symboles verts à leur place, déplacez les symboles ambrés et écartez les gris. Ne changez pas tout au hasard ; modifiez un ou deux éléments pour comprendre chaque indice.","Nutze nach jedem Versuch die Farben, um Möglichkeiten einzugrenzen: Lasse grüne Zeichen an ihrer Stelle, verschiebe bernsteinfarbene Zeichen und schließe graue aus. Ändere nicht alles auf einmal, sondern nur ein oder zwei Elemente.","Após cada tentativa, use as cores para reduzir as possibilidades: mantenha os símbolos verdes no lugar, mude os amarelos de posição e descarte os cinzentos. Não altere tudo ao acaso; mude um ou dois elementos para entender cada dica.","Her denemeden sonra olasılıkları azaltmak için renkleri kullan: yeşil sembolleri yerinde tut, sarı sembolleri başka konuma taşı ve gri sembolleri ele. Her şeyi rastgele değiştirme; her ipucunu anlamak için bir veya iki öğeyi değiştir.","हर प्रयास के बाद संभावनाएँ कम करने के लिए रंगों का उपयोग करें: हरे चिह्न को उसी स्थान पर रखें, पीले चिह्न को दूसरी जगह आज़माएँ और धूसर चिह्न को हटा दें। सब कुछ एक साथ न बदलें; एक या दो चीज़ें बदलें।","Setelah setiap percobaan, gunakan warna untuk mempersempit kemungkinan: pertahankan simbol hijau, pindahkan simbol kuning, dan singkirkan simbol abu-abu dari tebakan berikutnya. Jangan mengubah semuanya sekaligus; ubah satu atau dua hal.","各回の後、色を使って候補を絞り込みましょう。緑の記号はその位置に固定し、黄色の記号は別の位置で試し、灰色の記号は次の予想から外します。一度にすべてを変えず、1つか2つだけ調整しましょう。"],
-"4. خطة تدريب قصيرة":["4. A short practice plan","4. Un breve plan de práctica","4. Un court programme d’entraînement","4. Ein kurzer Übungsplan","4. Um breve plano de prática","4. Kısa bir çalışma planı","4. एक छोटी अभ्यास योजना","4. Rencana latihan singkat","4. 短い練習プラン"],
-"ابدأ بتجربة أرقام ورموز متنوعة، ثم استخدم نتيجة كل محاولة لاختيار التالية. دوّن ذهنيًا ما تأكدت منه وما استبعدته، وراجع ترتيب العمليات قبل الإرسال. إذا أخطأت، اعتبر المحاولة فرصة لفهم قاعدة جديدة بدل تكرار التخمين نفسه.":["Start by testing different numbers and symbols, then use each result to choose your next guess. Remember what you have confirmed and ruled out, and review the order of operations before submitting. Treat mistakes as a chance to learn rather than repeating the same guess.","Empieza probando distintos números y símbolos y usa cada resultado para elegir el siguiente intento. Recuerda lo que has confirmado y descartado, y revisa el orden de las operaciones antes de enviar. Cada error es una oportunidad para aprender.","Commencez par tester différents nombres et symboles, puis utilisez chaque résultat pour choisir votre prochain essai. Retenez ce qui est confirmé ou éliminé et vérifiez les priorités avant d’envoyer. Une erreur est une occasion d’apprendre.","Teste zunächst verschiedene Zahlen und Zeichen und nutze jedes Ergebnis für deinen nächsten Versuch. Merke dir, was bestätigt oder ausgeschlossen ist, und prüfe vor dem Absenden die Rechenregeln. Sieh Fehler als Lernchance.","Comece testando números e símbolos diferentes e use cada resultado para escolher a próxima tentativa. Lembre-se do que foi confirmado ou descartado e revise a ordem das operações antes de enviar. Use os erros como oportunidades de aprendizado.","Farklı sayı ve sembolleri deneyerek başla; her sonuca göre sonraki tahminini seç. Kesinleşen ve elenenleri aklında tut, göndermeden önce işlem önceliğini kontrol et. Hataları yeni bir kural öğrenme fırsatı olarak gör.","अलग-अलग संख्याएँ और चिह्न आज़माएँ, फिर हर परिणाम से अगला अनुमान चुनें। जो बातें पक्की हुईं और जो हटाई गईं उन्हें याद रखें। भेजने से पहले संक्रियाओं का क्रम जाँचें। गलती को सीखने का अवसर मानें।","Mulailah dengan mencoba angka dan simbol yang berbeda, lalu gunakan hasil setiap percobaan untuk memilih tebakan berikutnya. Ingat hal yang sudah dipastikan dan disingkirkan, lalu periksa urutan operasi sebelum mengirim.","異なる数字や記号を試し、各回の結果を次の予想に活用しましょう。確定したことと除外したことを覚え、送信前に演算の順序を確認します。間違いを新しいルールを学ぶ機会にしましょう。"],
-"ملاحظة تعليمية: هذه الأمثلة للتدريب على الحساب والمنطق، ويمكنك استخدام ورقة أو آلة حاسبة للتحقق من الحلول أثناء التعلّم.":["Learning note: These examples are for practicing arithmetic and logic. You may use paper or a calculator to check your answers while learning.","Nota educativa: estos ejemplos sirven para practicar cálculo y lógica. Puedes usar papel o una calculadora para comprobar tus respuestas.","Note pédagogique : ces exemples permettent de s’entraîner au calcul et à la logique. Vous pouvez utiliser une feuille ou une calculatrice pour vérifier vos réponses.","Lernhinweis: Diese Beispiele trainieren Rechnen und logisches Denken. Du kannst deine Lösungen mit Papier oder einem Taschenrechner überprüfen.","Nota educativa: estes exemplos praticam cálculo e lógica. Você pode usar papel ou uma calculadora para conferir as respostas.","Eğitim notu: Bu örnekler hesaplama ve mantık pratiği içindir. Öğrenirken çözümlerini kâğıt veya hesap makinesiyle kontrol edebilirsin.","शैक्षिक टिप्पणी: ये उदाहरण गणना और तर्क का अभ्यास करने के लिए हैं। सीखते समय उत्तर जाँचने के लिए कागज़ या कैलकुलेटर का उपयोग कर सकते हैं।","Catatan belajar: Contoh ini untuk melatih berhitung dan logika. Gunakan kertas atau kalkulator untuk memeriksa jawaban saat belajar.","学習メモ：これらの例は計算力と論理力の練習用です。学習中は紙や電卓を使って答えを確認できます。"],
-"المحاولة 1 من 6":["Attempt 1 of 6","Intento 1 de 6","Essai 1 sur 6","Versuch 1 von 6","Tentativa 1 de 6","6 denemeden 1.","6 में से प्रयास 1","Percobaan 1 dari 6","全6回中1回目"],
-"تلميح مرة واحدة":["One hint per round","Una pista por ronda","Un indice par manche","Ein Tipp pro Runde","Uma dica por rodada","Tur başına bir ipucu","हर राउंड में एक संकेत","Satu petunjuk per ronde","1ラウンドにつき1つのヒント"],
-"الوقت: ":["Time: ","Tiempo: ","Temps : ","Zeit: ","Tempo: ","Süre: ","समय: ","Waktu: ","時間："],
-"انتهى الوقت":["Time is up","Se acabó el tiempo","Temps écoulé","Die Zeit ist abgelaufen","O tempo acabou","Süre doldu","समय समाप्त","Waktu habis","時間切れ"],
-"انتهى التحدي السريع!":["Quick challenge finished!","¡Terminó el reto rápido!","Défi rapide terminé !","Schnelle Herausforderung beendet!","Desafio rápido concluído!","Hızlı mücadele bitti!","त्वरित चुनौती समाप्त!","Tantangan cepat selesai!","クイックチャレンジ終了！"],
-"ألغاز محلولة":["Puzzles solved","Acertijos resueltos","Énigmes résolues","Gelöste Rätsel","Desafios resolvidos","Çözülen bulmaca","हल की गई पहेलियाँ","Teka-teki terselesaikan","解けたパズル"],
-"ألغاز لم تُحل":["Unsolved puzzles","Acertijos sin resolver","Énigmes non résolues","Ungelöste Rätsel","Desafios não resolvidos","Çözülemeyen bulmacalar","अनसुलझी पहेलियाँ","Teka-teki belum terpecahkan","未解決のパズル"]
-});
 
-Object.assign(extraDict,{
-"تقدمك ومهامك اليومية وسجل آخر جولاتك":["Your progress, daily tasks, and recent rounds","Tu progreso, tareas diarias y partidas recientes","Votre progression, vos tâches quotidiennes et vos dernières parties","Dein Fortschritt, tägliche Aufgaben und letzte Runden","Seu progresso, tarefas diárias e partidas recentes","İlerlemen, günlük görevlerin ve son turların","आपकी प्रगति, दैनिक कार्य और हाल के दौर","Progres Anda, tugas harian, dan babak terbaru","進行状況、毎日のタスク、最近のラウンド"],
-"100 XP للمستوى التالي":["100 XP to the next level","100 XP para el siguiente nivel","100 XP pour le niveau suivant","100 XP bis zum nächsten Level","100 XP para o próximo nível","Sonraki seviye için 100 XP","अगले स्तर के लिए 100 XP","100 XP ke level berikutnya","次のレベルまで100 XP"],
-"أنجز المهام لتحصل على نجوم مجانية":["Complete tasks to earn free stars","Completa tareas para ganar estrellas gratis","Accomplissez des tâches pour gagner des étoiles gratuites","Erledige Aufgaben und verdiene kostenlose Sterne","Conclua tarefas para ganhar estrelas grátis","Görevleri tamamlayarak ücretsiz yıldız kazan","कार्य पूरे करके मुफ़्त सितारे पाएँ","Selesaikan tugas untuk mendapatkan bintang gratis","タスクを達成して無料の星を獲得"],
-"سجل نتائجك الأخيرة على هذا الجهاز":["Your latest results on this device","Tus últimos resultados en este dispositivo","Vos derniers résultats sur cet appareil","Deine letzten Ergebnisse auf diesem Gerät","Seus resultados recentes neste dispositivo","Bu cihazdaki son sonuçların","इस डिवाइस पर आपके नवीनतम परिणाम","Hasil terbaru Anda di perangkat ini","この端末での最近の結果"],
-"مثال":["Example","Ejemplo","Exemple","Beispiel","Exemplo","Örnek","उदाहरण","Contoh","例"],
-"المستوى التالي":["Next level","Siguiente nivel","Niveau suivant","Nächstes Level","Próximo nível","Sonraki seviye","अगला स्तर","Level berikutnya","次のレベル"],
-"نقاط الخبرة":["Experience points","Puntos de experiencia","Points d’expérience","Erfahrungspunkte","Pontos de experiência","Deneyim puanı","अनुभव अंक","Poin pengalaman","経験値"],
-"رحلتك في MathVoro":["Your MathVoro journey","Tu recorrido en MathVoro","Votre parcours MathVoro","Deine MathVoro-Reise","Sua jornada MathVoro","MathVoro yolculuğun","MathVoro में आपकी यात्रा","Perjalanan MathVoro Anda","MathVoroでの歩み"],
-"أوجد الخطأ":["Spot the Flaw","Encuentra el error","Trouve l’erreur","Finde den Fehler","Encontre o erro","Hatayı bul","गलती खोजें","Temukan kesalahan","間違いを見つけよう"],
-"افحص المعادلة وحدد موضع الخطأ.":["Inspect the equation and find the flawed part.","Revisa la ecuación y encuentra el error.","Examinez l’équation et repérez l’erreur.","Prüfe die Gleichung und finde den Fehler.","Examine a equação e encontre o erro.","Denklemi incele ve hatalı bölümü bul.","समीकरण जाँचें और गलती वाला भाग खोजें।","Periksa persamaan dan temukan bagian yang salah.","式を確認して、間違いの箇所を見つけましょう。"],
-"المحاولات المتبقية":["Attempts left","Intentos restantes","Essais restants","Verbleibende Versuche","Tentativas restantes","Kalan deneme","शेष प्रयास","Sisa percobaan","残り挑戦回数"],
-"أفضل سلسلة":["Best streak","Mejor racha","Meilleure série","Beste Serie","Melhor sequência","En iyi seri","सर्वश्रेष्ठ लगातार जीत","Rentetan terbaik","最長連勝"],
-"اختر الرمز أو العدد المشتبه فيه.":["Select the digit or operator you suspect.","Selecciona el número o signo sospechoso.","Sélectionnez le chiffre ou l’opérateur suspect.","Wähle die verdächtige Zahl oder Rechenart.","Selecione o número ou operador suspeito.","Şüphelendiğin sayıyı veya işlemi seç.","संदिग्ध अंक या संक्रिया चुनें।","Pilih angka atau operator yang dicurigai.","疑わしい数字または演算子を選んでください。"],
-"اختر التصحيح.":["Choose the correction.","Elige la corrección.","Choisissez la correction.","Wähle die Korrektur.","Escolha a correção.","Düzeltmeyi seç.","सुधार चुनें।","Pilih perbaikannya.","正しい修正を選んでください。"],
-"المعادلة صحيحة":["Equation is correct","La ecuación es correcta","L’équation est correcte","Die Gleichung ist richtig","A equação está correta","Denklem doğru","समीकरण सही है","Persamaan benar","式は正しい"],
-"تحقق من الإجابة":["Check answer","Comprobar respuesta","Vérifier la réponse","Antwort prüfen","Conferir resposta","Yanıtı kontrol et","उत्तर जाँचें","Periksa jawaban","答えを確認"],
-"اختر خانة في المعادلة.":["Select a tile in the equation.","Selecciona una casilla de la ecuación.","Sélectionnez une case de l’équation.","Wähle ein Feld in der Gleichung.","Selecione uma casa na equação.","Denklemde bir kutu seç.","समीकरण में एक खाने का चयन करें।","Pilih kotak pada persamaan.","式のマスを選んでください。"],
-"اختر بديلًا للخانة المحددة.":["Choose a replacement for the selected tile.","Elige un reemplazo para la casilla seleccionada.","Choisissez un remplacement pour la case sélectionnée.","Wähle einen Ersatz für das ausgewählte Feld.","Escolha uma substituição para a casa selecionada.","Seçili kutu için bir düzeltme seç.","चुने गए खाने के लिए विकल्प चुनें।","Pilih pengganti untuk kotak yang dipilih.","選択したマスの修正候補を選んでください。"],
-"الإجابة غير مكتملة.":["Your answer is incomplete.","La respuesta está incompleta.","Votre réponse est incomplète.","Deine Antwort ist unvollständig.","Sua resposta está incompleta.","Yanıtın eksik.","आपका उत्तर अधूरा है।","Jawaban belum lengkap.","回答が完了していません。"],
-"هذا الموضع ليس الخطأ. ابحث عن موضع آخر.":["That is not the flawed spot. Check another part.","Ese no es el lugar del error. Revisa otra parte.","Ce n’est pas l’emplacement de l’erreur. Vérifiez ailleurs.","Das ist nicht die Fehlerstelle. Prüfe einen anderen Teil.","Esse não é o local do erro. Verifique outra parte.","Hata burada değil. Başka bir bölümü incele.","यह गलती का स्थान नहीं है। किसी और हिस्से को देखें।","Bukan di bagian itu. Periksa bagian lainnya.","そこは間違いの箇所ではありません。別の部分を確認しましょう。"],
-"هذا البديل لا يصحح المعادلة. حاول مرة أخرى.":["That replacement does not fix the equation. Try again.","Ese reemplazo no corrige la ecuación. Inténtalo de nuevo.","Ce remplacement ne corrige pas l’équation. Réessayez.","Dieser Ersatz korrigiert die Gleichung nicht. Versuche es erneut.","Essa substituição não corrige a equação. Tente novamente.","Bu seçim denklemi düzeltmiyor. Tekrar dene.","यह विकल्प समीकरण को ठीक नहीं करता। फिर से प्रयास करें।","Pengganti itu belum memperbaiki persamaan. Coba lagi.","その修正では式が正しくなりません。もう一度試してください。"],
-"هناك خطأ في المعادلة؛ افحص الرموز والأعداد.":["There is a flaw in the equation; check its symbols and numbers.","Hay un error en la ecuación; revisa los signos y números.","L’équation contient une erreur ; vérifiez les signes et les nombres.","Die Gleichung enthält einen Fehler. Prüfe Zeichen und Zahlen.","Há um erro na equação; confira os símbolos e números.","Denklemde hata var; sembolleri ve sayıları incele.","समीकरण में गलती है; चिह्नों और संख्याओं की जाँच करें।","Ada kesalahan pada persamaan; periksa simbol dan angkanya.","式に誤りがあります。記号と数字を確認してください。"],
-"أحسنت! اكتشفت الخطأ.":["Great job! You found the flaw.","¡Muy bien! Encontraste el error.","Bravo ! Vous avez trouvé l’erreur.","Gut gemacht! Du hast den Fehler gefunden.","Muito bem! Você encontrou o erro.","Harika! Hatayı buldun.","बहुत खूब! आपने गलती ढूँढ़ ली।","Bagus! Kamu menemukan kesalahannya.","正解！間違いを見つけました。"],
-"لا يوجد خطأ، إجابتك صحيحة.":["There is no flaw. Correct!","No hay ningún error. ¡Correcto!","Il n’y a pas d’erreur. Bonne réponse !","Es gibt keinen Fehler. Richtig!","Não há erro. Resposta correta!","Hata yok. Doğru cevap!","कोई गलती नहीं है। सही उत्तर!","Tidak ada kesalahan. Jawaban benar!","間違いはありません。正解です！"],
-"انتهت المحاولات.":["No attempts left.","No quedan intentos.","Vous n’avez plus d’essais.","Keine Versuche mehr.","As tentativas acabaram.","Deneme hakkın bitti.","कोई प्रयास शेष नहीं है।","Percobaan habis.","挑戦回数がなくなりました。"],
-"الحل الصحيح:":["Correct equation:","Ecuación correcta:","Équation correcte :","Richtige Gleichung:","Equação correta:","Doğru denklem:","सही समीकरण:","Persamaan yang benar:","正しい式："],
-"الشرح:":["Explanation:","Explicación:","Explication :","Erklärung:","Explicação:","Açıklama:","व्याख्या:","Penjelasan:","解説："],
-"يجب تنفيذ الضرب والقسمة قبل الجمع والطرح.":["Multiply and divide before adding or subtracting.","Multiplica y divide antes de sumar o restar.","La multiplication et la division précèdent l’addition et la soustraction.","Multiplikation und Division kommen vor Addition und Subtraktion.","Multiplicação e divisão vêm antes de adição e subtração.","Çarpma ve bölme, toplama ve çıkarmadan önce yapılır.","जोड़-घटाव से पहले गुणा-भाग करें।","Perkalian dan pembagian dilakukan sebelum penjumlahan dan pengurangan.","足し算・引き算より先に、掛け算・割り算を行います。"],
-"رمز العملية المحدد هو سبب عدم تساوي الطرفين.":["The selected operator is why the two sides do not match.","El signo seleccionado hace que los dos lados no coincidan.","L’opérateur choisi empêche les deux côtés d’être égaux.","Das gewählte Rechenzeichen sorgt dafür, dass beide Seiten nicht gleich sind.","O operador escolhido impede que os dois lados sejam iguais.","Seçilen işlem işareti iki tarafın eşit olmasını engelliyor.","चुनी गई संक्रिया के कारण दोनों पक्ष बराबर नहीं हैं।","Operator yang dipilih membuat kedua sisi tidak sama.","選んだ演算子のため、左右の値が一致していません。"],
-"هذا العدد أو الناتج لا يحقق المساواة.":["This number or result does not make the equation true.","Este número o resultado no hace verdadera la igualdad.","Ce nombre ou résultat ne rend pas l’égalité vraie.","Diese Zahl oder dieses Ergebnis macht die Gleichung nicht richtig.","Esse número ou resultado não torna a igualdade verdadeira.","Bu sayı veya sonuç eşitliği sağlamıyor.","यह संख्या या परिणाम समीकरण को सही नहीं बनाता।","Angka atau hasil ini membuat persamaan tidak benar.","この数値または答えでは式が成り立ちません。"],
-"الطرفان متساويان بعد تطبيق ترتيب العمليات.":["Both sides are equal when evaluated using the correct order of operations.","Ambos lados son iguales al aplicar el orden correcto de las operaciones.","Les deux côtés sont égaux en respectant l’ordre des opérations.","Bei korrekter Reihenfolge der Rechenoperationen sind beide Seiten gleich.","Os dois lados são iguais ao aplicar a ordem correta das operações.","İşlem önceliği doğru uygulandığında iki taraf eşittir.","संचालन के सही क्रम के बाद दोनों पक्ष बराबर हैं।","Kedua sisi sama setelah urutan operasi diterapkan dengan benar.","演算の優先順位に従うと、両辺は等しくなります。"],
-"وصلت إلى المستوى":["You reached level","Has alcanzado el nivel","Vous avez atteint le niveau","Neues Level:","Você chegou ao nível","Yeni seviye:","स्तर बढ़ा! नया स्तर","Kamu mencapai level","レベルアップ！レベル"],
-"معادلة رياضية":["Math equation","Ecuación matemática","Équation mathématique","Mathematische Gleichung","Equação matemática","Matematik denklemi","गणितीय समीकरण","Persamaan matematika","数式"],
-"العربية":["Arabic","Árabe","Arabe","Arabisch","Árabe","Arapça","अरबी","Arab","アラビア語"]
-});
+  function tr(s, l) {
+    const lang = l === 'es' ? 'es' : 'en';
+    const ix = lang === 'es' ? 1 : 0;
+    const dynamic = [
+      [/^حللت (\d+) ألغاز خلال 60 ثانية\.$/, {
+        en: n => You solved  puzzles in 60 seconds.,
+        es: n => Resolviste  acertijos en 60 segundos.
+      }],
+      [/^المحاولة (\d+) من 6$/, {
+        en: n => Attempt  of 6,
+        es: n => Intento  de 6
+      }],
+      [/^الوقت: (\d+) ث$/, {
+        en: n => Time: s,
+        es: n => Tiempo:  s
+      }],
+      [/^أكمل المعادلة: (\d+) خانات\.$/, {
+        en: n => Complete the equation:  tiles.,
+        es: n => Completa la ecuación:  casillas.
+      }]
+    ];
+    for (const [re, translations] of dynamic) {
+      const m = String(s).match(re);
+      if (m && translations[lang]) return translations[lang](m[1]);
+    }
+    for (const [k, v] of Object.entries(dict)) {
+      if (k.endsWith(' ') && String(s).startsWith(k)) return (v[ix] || k) + String(s).slice(k.length);
+    }
+    const entry = dict[s];
+    return entry ? (entry[ix] || entry[0] || s) : s;
+  }
 
-Object.assign(extraDict,{
-"أتحداك تحل نفس لغز MathVoro!":["I challenge you to solve the same MathVoro puzzle!","¡Te reto a resolver el mismo acertijo de MathVoro!","Je te défie de résoudre la même énigme MathVoro !","Ich fordere dich heraus, dasselbe MathVoro-Rätsel zu lösen!","Desafio você a resolver o mesmo quebra-cabeça do MathVoro!","Seni aynı MathVoro bulmacasını çözmeye davet ediyorum!","मैं आपको वही MathVoro पहेली हल करने की चुनौती देता हूँ!","Saya menantangmu menyelesaikan teka-teki MathVoro yang sama!","同じMathVoroパズルを解いてみてください！"],
-"افتح الرابط وابدأ اللعب:":["Open the link and start playing:","Abre el enlace y empieza a jugar:","Ouvre le lien et commence à jouer :","Öffne den Link und spiel los:","Abra o link e comece a jogar:","Bağlantıyı aç ve oynamaya başla:","लिंक खोलें और खेलना शुरू करें:","Buka tautan dan mulai bermain:","リンクを開いてプレイを始めましょう："]
-});
-Object.assign(extraDict,{
-"نجاح":["Success","¡Logrado!","Réussi !","Geschafft!","Concluído!","Başarılı!","सफल!","Berhasil!","成功"],
-"اكتملت الجولة":["Round complete","Ronda completada","Manche terminée","Runde beendet","Rodada concluída","Tur tamamlandı","राउंड पूरा","Ronde selesai","ラウンド終了"],
-"شارك النتيجة":["Share result","Compartir resultado","Partager le résultat","Ergebnis teilen","Compartilhar resultado","Sonucu paylaş","परिणाम साझा करें","Bagikan hasil","結果を共有"],
-"تحدي صديق":["Challenge a friend","Retar a un amigo","Défier un ami","Freund herausfordern","Desafiar um amigo","Arkadaşına meydan oku","दोस्त को चुनौती दें","Tantang teman","友達にチャレンジ"]
-});
-const localeSupplement={"ko":{"اللاعب":"플레이어","نسبة الفوز":"승률","العباقرة":"천재 모드","8 خانات":"8칸","⚡ السريع":"⚡ 빠른 모드","60 ثانية":"60초","لعب حر":"자유 플레이","جولة جديدة":"새 라운드","اليوم":"오늘","الأسبوع":"이번 주","الإجمالي":"전체 기간","مكافأة اليوم":"오늘의 보상","احصل على مكافأتك اليومية":"일일 보상 받기","نجومك":"보유 별","احصل على 10 نجوم":"별 10개 받기","إنجازاتك":"내 업적","رحلتك في MathVoro":"나의 MathVoro 여정","المستوى":"레벨","مهام اليوم":"오늘의 과제","آخر الجولات":"최근 라운드","مركز التعلّم الرياضي":"수학 학습 센터","تعلّم أسرار المعادلات خطوة بخطوة":"방정식의 비밀을 단계별로 알아보세요","أحسنت! اكتشفت الخطأ.":"잘했어요! 오류를 찾았습니다.","أفضل سلسلة":"최고 연속 기록","أوجد الخطأ":"오류 찾기","اختر التصحيح.":"수정할 내용을 선택하세요.","اختر الرمز أو العدد المشتبه فيه.":"오류가 의심되는 기호나 숫자를 선택하세요.","اختر بديلًا للخانة المحددة.":"선택한 칸의 대체 항목을 선택하세요.","اختر خانة في المعادلة.":"방정식에서 칸을 선택하세요.","افحص المعادلة وحدد موضع الخطأ.":"방정식을 살펴보고 오류가 있는 곳을 찾으세요.","الإجابة غير مكتملة.":"답이 아직 완성되지 않았어요.","الحل الصحيح:":"정답:","الشرح:":"설명:","الطرفان متساويان بعد تطبيق ترتيب العمليات.":"연산 순서를 적용하면 양변의 값이 같습니다.","المحاولة 1 من 6":"6번 중 1번째 시도","المعادلة صحيحة":"방정식이 맞습니다","انتهت المحاولات.":"시도 횟수를 모두 사용했어요.","تحقق من الإجابة":"정답 확인","رمز العملية المحدد هو سبب عدم تساوي الطرفين.":"선택한 연산 기호 때문에 양변의 값이 달라요.","لا يوجد خطأ، إجابتك صحيحة.":"오류가 없어요. 정답입니다.","هذا البديل لا يصحح المعادلة. حاول مرة أخرى.":"이 대체 항목으로는 방정식이 올바르지 않아요. 다시 시도하세요.","هذا العدد أو الناتج لا يحقق المساواة.":"이 숫자 또는 결과로는 등식이 성립하지 않아요.","هذا الموضع ليس الخطأ. ابحث عن موضع آخر.":"이 위치는 오류가 아니에요. 다른 곳을 찾아보세요.","هناك خطأ في المعادلة؛ افحص الرموز والأعداد.":"방정식에 오류가 있어요. 기호와 숫자를 확인하세요.","يجب تنفيذ الضرب والقسمة قبل الجمع والطرح.":"곱셈과 나눗셈을 덧셈과 뺄셈보다 먼저 계산해야 해요.","انتهت هذه الجولة.":"이번 라운드가 끝났어요.","إلى جانب اللعب، تعرّف على قواعد الحساب والمنطق التي تساعدك على فهم الألغاز الرياضية وحلها بثقة.":"게임을 즐기는 동시에 수학 퍼즐을 이해하고 자신 있게 풀 수 있도록 도와주는 산술 및 논리 규칙을 배워 보세요.","1. افهم ترتيب العمليات":"1. 연산 순서를 이해하세요","عند وجود أكثر من عملية في المعادلة، لا نحسب بالضرورة من اليسار إلى اليمين. نبدأ بالأقواس، ثم الضرب والقسمة، ثم الجمع والطرح. تذكّر أن الضرب والقسمة لهما الأولوية نفسها، وكذلك الجمع والطرح؛ وعند تساوي الأولوية نحسب من اليسار إلى اليمين.":"식에 연산이 두 개 이상 포함되어 있다고 해서 반드시 왼쪽에서 오른쪽으로 계산하는 것은 아닙니다. 먼저 괄호를 계산한 다음 곱셈과 나눗셈, 마지막으로 덧셈과 뺄셈을 합니다. 곱셈과 나눗셈은 우선순위가 같고, 덧셈과 뺄셈도 마찬가지라는 점을 기억하세요. 연산자의 우선순위가 같으면 왼쪽에서 오른쪽으로 계산합니다.","مثال محلول":"풀이 예시","في المعادلة 8 + 2 × 3، نحسب الضرب أولًا: 2 × 3 = 6، ثم نجمع 8 + 6، فتكون النتيجة 14. أما (8 + 2) × 3 فتساوي 30 لأن الأقواس تغيّر ترتيب الحساب.":"식 8 + 2 × 3에서는 먼저 곱셈을 합니다. 2 × 3 = 6이므로, 이어서 8 + 6 = 14입니다. 하지만 (8 + 2) × 3은 괄호로 인해 연산 순서가 바뀌므로 30이 됩니다.","2. تحقّق من طرفي المعادلة":"2. 식의 양변을 확인하세요","علامة المساواة تعني أن قيمة الطرف الأيسر تساوي قيمة الطرف الأيمن. احسب كل طرف وفق ترتيب العمليات، ثم قارن النتيجتين. لا يكفي أن تبدو الأرقام مرتبة؛ يجب أن تكون المعادلة صحيحة حسابيًا.":"등호는 좌변과 우변의 값이 같다는 뜻입니다. 연산 순서에 따라 양변을 각각 계산한 다음 두 결과를 비교하세요. 숫자가 그럴듯해 보이는 것만으로는 충분하지 않습니다. 식은 수학적으로 정확해야 합니다.","3. استخدم ألوان التلميحات بذكاء":"3. 힌트 색상을 현명하게 활용하세요","بعد كل محاولة، اعتبر الألوان معلومات تساعدك على تضييق الاحتمالات: ثبّت الرمز الأخضر في مكانه، جرّب نقل الرمز الكهرماني إلى موضع آخر، واستبعد الرمز الرمادي من محاولاتك التالية. لا تغيّر كل شيء عشوائيًا؛ غيّر عنصرًا أو اثنين حتى تعرف أثر كل تلميح.":"시도할 때마다 색상 정보를 활용해 가능성을 좁혀 보세요. 초록색 기호는 해당 위치에 고정하고, 금색 기호는 다른 위치로 옮겨 보며, 회색 기호는 다음 시도에서 제외하세요. 무작정 모든 것을 바꾸지 말고, 한 번에 한두 가지 요소만 바꿔 각 힌트가 무엇을 알려 주는지 확인하세요.","4. خطة تدريب قصيرة":"4. 짧은 연습 계획","ابدأ بتجربة أرقام ورموز متنوعة، ثم استخدم نتيجة كل محاولة لاختيار التالية. دوّن ذهنيًا ما تأكدت منه وما استبعدته، وراجع ترتيب العمليات قبل الإرسال. إذا أخطأت، اعتبر المحاولة فرصة لفهم قاعدة جديدة بدل تكرار التخمين نفسه.":"먼저 여러 숫자와 기호를 시도해 보고, 각 시도의 결과를 바탕으로 다음 시도를 선택하세요. 확인한 것과 가능성이 낮아진 것을 기억해 두고, 제출하기 전에 연산 순서를 다시 살펴보세요. 실수하더라도 같은 추측을 반복하기보다 새로운 규칙을 배우는 기회로 삼으세요.","ملاحظة تعليمية: هذه الأمثلة للتدريب على الحساب والمنطق، ويمكنك استخدام ورقة أو آلة حاسبة للتحقق من الحلول أثناء التعلّم.":"교육 안내: 아래 예시는 산술과 논리를 연습하기 위한 것입니다. 학습하면서 풀이를 확인할 때 종이나 계산기를 사용해도 됩니다.","تلميح مرة واحدة":"일회성 힌트","الوقت: ":"남은 시간: ","انتهى الوقت":"시간이 끝났어요","انتهى التحدي السريع!":"빠른 도전이 끝났어요!","ألغاز محلولة":"해결한 퍼즐","ألغاز لم تُحل":"풀지 못한 퍼즐","تقدمك ومهامك اليومية وسجل آخر جولاتك":"진행 상황, 일일 과제, 최근 라운드 기록","100 XP للمستوى التالي":"다음 레벨까지 100 XP","أنجز المهام لتحصل على نجوم مجانية":"과제를 완료하고 무료 별을 받으세요","سجل نتائجك الأخيرة على هذا الجهاز":"이 기기에서 최근 결과 보기","مثال":"예시","المستوى التالي":"다음 레벨","نقاط الخبرة":"경험치","المحاولات المتبقية":"남은 시도","وصلت إلى المستوى":"레벨 달성: ","معادلة رياضية":"수학 방정식","العربية":"아랍어","أتحداك تحل نفس لغز MathVoro!":"같은 MathVoro 퍼즐을 풀어 보세요!","افتح الرابط وابدأ اللعب:":"링크를 열고 게임을 시작하세요:","نجاح":"성공","اكتملت الجولة":"라운드 완료","شارك النتيجة":"결과 공유","تحدي صديق":"친구에게 도전하기"},"zh-CN":{"اللاعب":"玩家","نسبة الفوز":"获胜率","العباقرة":"天才模式","8 خانات":"8个格子","⚡ السريع":"⚡ 快速模式","60 ثانية":"60秒","لعب حر":"自由游戏","جولة جديدة":"新一轮","اليوم":"今天","الأسبوع":"本周","الإجمالي":"总计","مكافأة اليوم":"今日奖励","احصل على مكافأتك اليومية":"领取每日奖励","نجومك":"你的星星","احصل على 10 نجوم":"获得 10 颗星星","إنجازاتك":"你的成就","رحلتك في MathVoro":"你的 MathVoro 之旅","المستوى":"等级","مهام اليوم":"今日任务","آخر الجولات":"最近对局","مركز التعلّم الرياضي":"数学学习中心","تعلّم أسرار المعادلات خطوة بخطوة":"循序渐进，探索方程的奥秘","أحسنت! اكتشفت الخطأ.":"做得好！你找到了错误。","أفضل سلسلة":"最佳连续纪录","أوجد الخطأ":"找出错误","اختر التصحيح.":"选择正确答案。","اختر الرمز أو العدد المشتبه فيه.":"选择你认为有问题的符号或数字。","اختر بديلًا للخانة المحددة.":"为所选方格选择一个替换项。","اختر خانة في المعادلة.":"请选择方程中的一个方格。","افحص المعادلة وحدد موضع الخطأ.":"检查方程，找出错误所在。","الإجابة غير مكتملة.":"答案尚未填写完整。","الحل الصحيح:":"正确答案：","الشرح:":"说明：","الطرفان متساويان بعد تطبيق ترتيب العمليات.":"按照运算顺序计算后，等式两边相等。","المحاولة 1 من 6":"第1次尝试，共6次","المعادلة صحيحة":"方程正确","انتهت المحاولات.":"尝试次数已用完。","تحقق من الإجابة":"检查答案","رمز العملية المحدد هو سبب عدم تساوي الطرفين.":"所选运算符导致等式两边不相等。","لا يوجد خطأ، إجابتك صحيحة.":"没有错误，回答正确。","هذا البديل لا يصحح المعادلة. حاول مرة أخرى.":"这个替换项无法使方程成立，请重试。","هذا العدد أو الناتج لا يحقق المساواة.":"这个数字或结果不满足等式。","هذا الموضع ليس الخطأ. ابحث عن موضع آخر.":"这里不是错误所在，请检查其他位置。","هناك خطأ في المعادلة؛ افحص الرموز والأعداد.":"方程中存在错误，请检查符号和数字。","يجب تنفيذ الضرب والقسمة قبل الجمع والطرح.":"乘法和除法应先于加法和减法进行。","انتهت هذه الجولة.":"本轮已结束。","إلى جانب اللعب، تعرّف على قواعد الحساب والمنطق التي تساعدك على فهم الألغاز الرياضية وحلها بثقة.":"在游戏之余，学习有助于理解数学谜题并自信解题的算术和逻辑规则。","1. افهم ترتيب العمليات":"1. 理解运算顺序","عند وجود أكثر من عملية في المعادلة، لا نحسب بالضرورة من اليسار إلى اليمين. نبدأ بالأقواس، ثم الضرب والقسمة، ثم الجمع والطرح. تذكّر أن الضرب والقسمة لهما الأولوية نفسها، وكذلك الجمع والطرح؛ وعند تساوي الأولوية نحسب من اليسار إلى اليمين.":"一个等式中出现多种运算时，不一定要从左到右计算。先算括号内的，再算乘法和除法，最后算加法和减法。记住，乘法和除法的优先级相同，加法和减法也是如此；当运算符的优先级相同时，按从左到右的顺序计算。","مثال محلول":"例题讲解","في المعادلة 8 + 2 × 3، نحسب الضرب أولًا: 2 × 3 = 6، ثم نجمع 8 + 6، فتكون النتيجة 14. أما (8 + 2) × 3 فتساوي 30 لأن الأقواس تغيّر ترتيب الحساب.":"在等式 8 + 2 × 3 中，先算乘法：2 × 3 = 6，然后算 8 + 6 = 14。但 (8 + 2) × 3 等于 30，因为括号改变了运算顺序。","2. تحقّق من طرفي المعادلة":"2. 检查等式两边","علامة المساواة تعني أن قيمة الطرف الأيسر تساوي قيمة الطرف الأيمن. احسب كل طرف وفق ترتيب العمليات، ثم قارن النتيجتين. لا يكفي أن تبدو الأرقام مرتبة؛ يجب أن تكون المعادلة صحيحة حسابيًا.":"等号表示等式左边和右边的值相同。按照运算顺序分别计算两边，再比较结果。光看数字觉得合理还不够——等式必须在数学上正确。","3. استخدم ألوان التلميحات بذكاء":"3. 善用提示颜色","بعد كل محاولة، اعتبر الألوان معلومات تساعدك على تضييق الاحتمالات: ثبّت الرمز الأخضر في مكانه، جرّب نقل الرمز الكهرماني إلى موضع آخر، واستبعد الرمز الرمادي من محاولاتك التالية. لا تغيّر كل شيء عشوائيًا؛ غيّر عنصرًا أو اثنين حتى تعرف أثر كل تلميح.":"每次尝试后，都要把颜色提示当作缩小可能范围的信息：将绿色符号固定在原位，尝试把金色符号移到其他位置，并在后续尝试中排除灰色符号。不要随机改变所有内容；每次只改一两个元素，这样你就能看出每条提示告诉了你什么。","4. خطة تدريب قصيرة":"4. 简短练习计划","ابدأ بتجربة أرقام ورموز متنوعة، ثم استخدم نتيجة كل محاولة لاختيار التالية. دوّن ذهنيًا ما تأكدت منه وما استبعدته، وراجع ترتيب العمليات قبل الإرسال. إذا أخطأت، اعتبر المحاولة فرصة لفهم قاعدة جديدة بدل تكرار التخمين نفسه.":"先尝试不同的数字和符号，再根据每次尝试的结果决定下一步。记住哪些已经确认、哪些已经排除，并在提交前重新检查运算顺序。如果出错，就把这次尝试看作学习新规则的机会，而不是重复同样的猜测。","ملاحظة تعليمية: هذه الأمثلة للتدريب على الحساب والمنطق، ويمكنك استخدام ورقة أو آلة حاسبة للتحقق من الحلول أثناء التعلّم.":"学习提示：这些示例用于练习算术和逻辑。学习过程中，你可以用纸笔或计算器检查答案。","تلميح مرة واحدة":"单次提示","الوقت: ":"剩余时间：","انتهى الوقت":"时间到","انتهى التحدي السريع!":"快速挑战结束！","ألغاز محلولة":"已解谜题","ألغاز لم تُحل":"未解谜题","تقدمك ومهامك اليومية وسجل آخر جولاتك":"查看你的进度、每日任务和最近对局记录","100 XP للمستوى التالي":"距离下一级还需 100 XP","أنجز المهام لتحصل على نجوم مجانية":"完成任务即可获得免费星星","سجل نتائجك الأخيرة على هذا الجهاز":"查看这台设备上的近期成绩","مثال":"示例","المستوى التالي":"下一级","نقاط الخبرة":"经验值","المحاولات المتبقية":"剩余尝试次数","وصلت إلى المستوى":"已达到等级：","معادلة رياضية":"数学方程","العربية":"阿拉伯语","أتحداك تحل نفس لغز MathVoro!":"来挑战同一道 MathVoro 谜题吧！","افتح الرابط وابدأ اللعب:":"打开链接，开始游戏：","نجاح":"成功","اكتملت الجولة":"本轮完成","شارك النتيجة":"分享结果","تحدي صديق":"挑战好友"}};
-for(const [key,values] of Object.entries(extraDict)){if(Array.isArray(values)){while(values.length<langs.length)values.push("");values[9]=localeSupplement.ko[key]||dict[key]?.[9]||values[0];values[10]=localeSupplement['zh-CN'][key]||dict[key]?.[10]||values[0];}}
-function tr(s,l){
-  if(l==='ar')return s;
-  const ix=langs.indexOf(l);if(ix<0)return s;
-  let m;
-  const dynamic=[
-    [/^حللت (\d+) ألغاز خلال 60 ثانية\\.$/,{
-      en:n=>`You solved ${n} puzzles in 60 seconds.`,es:n=>`Resolviste ${n} acertijos en 60 segundos.`,fr:n=>`Vous avez résolu ${n} énigmes en 60 secondes.`,de:n=>`Du hast ${n} Rätsel in 60 Sekunden gelöst.`,'pt-BR':n=>`Você resolveu ${n} enigmas em 60 segundos.`,tr:n=>`60 saniyede ${n} bulmaca çözdün.`,hi:n=>`आपने 60 सेकंड में ${n} पहेलियाँ हल कीं।`,id:n=>`Anda menyelesaikan ${n} teka-teki dalam 60 detik.`,ja:n=>`60秒で${n}問のパズルを解きました。`,ko:n=>`60초 동안 퍼즐 ${n}개를 풀었어요.`, 'zh-CN':n=>`你在60秒内解出了${n}道谜题。`
-    }],
-    [/^أحسنت! حصلت على (\d+) نقاط في هذا التحدي\\.$/,{
-      en:n=>`Well done! You earned ${n} points in this challenge.`,es:n=>`¡Bien hecho! Has ganado ${n} puntos en este reto.`,fr:n=>`Bravo ! Vous avez gagné ${n} points dans ce défi.`,de:n=>`Gut gemacht! Du hast ${n} Punkte in dieser Herausforderung verdient.`,'pt-BR':n=>`Muito bem! Você ganhou ${n} pontos neste desafio.`,tr:n=>`Aferin! Bu mücadelede ${n} puan kazandın.`,hi:n=>`शाबाश! आपने इस चुनौती में ${n} अंक अर्जित किए।`,id:n=>`Bagus! Anda mendapat ${n} poin dalam tantangan ini.`,ja:n=>`おめでとう！このチャレンジで${n}ポイント獲得しました。`,ko:n=>`잘했어요! 이번 도전에서 ${n}점을 얻었어요.`, 'zh-CN':n=>`做得好！你在本次挑战中获得了${n}分。`
-    }],
-    [/^المحاولة (\d+) من 6$/,{en:n=>`Attempt ${n} of 6`,es:n=>`Intento ${n} de 6`,fr:n=>`Essai ${n} sur 6`,de:n=>`Versuch ${n} von 6`,'pt-BR':n=>`Tentativa ${n} de 6`,tr:n=>`6 denemeden ${n}.`,hi:n=>`6 में से प्रयास ${n}`,id:n=>`Percobaan ${n} dari 6`,ja:n=>`全6回中${n}回目`,ko:n=>`6회 중 ${n}번째 시도`, 'zh-CN':n=>`第${n}次尝试，共6次`}],
-    [/^الوقت: (\d+) ث$/,{en:n=>`Time: ${n}s`,es:n=>`Tiempo: ${n} s`,fr:n=>`Temps : ${n} s`,de:n=>`Zeit: ${n} s`,'pt-BR':n=>`Tempo: ${n} s`,tr:n=>`Süre: ${n} sn`,hi:n=>`समय: ${n} सेकंड`,id:n=>`Waktu: ${n} dtk`,ja:n=>`時間：${n}秒`,ko:n=>`시간: ${n}초`, 'zh-CN':n=>`时间：${n}秒`}],
-    [/^أكمل المعادلة: (\d+) خانات\\.$/,{en:n=>`Complete the equation: ${n} tiles.`,es:n=>`Completa la ecuación: ${n} casillas.`,fr:n=>`Complétez l’équation : ${n} cases.`,de:n=>`Vervollständige die Gleichung: ${n} Felder.`,'pt-BR':n=>`Complete a equação: ${n} casas.`,tr:n=>`Denklemi tamamla: ${n} kutu.`,hi:n=>`समीकरण पूरा करें: ${n} खाने।`,id:n=>`Lengkapi persamaan: ${n} kotak.`,ja:n=>`式を完成させてください：${n}マス。`,ko:n=>`방정식을 완성하세요: ${n}칸.`, 'zh-CN':n=>`请补全方程：${n}格。`}]
-  ];
-  for(const [re,translations] of dynamic){m=s.match(re);if(m&&translations[l])return translations[l](m[1]);}
-  for(const [k,v] of Object.entries(dict))if(k.endsWith(' ')&&s.startsWith(k))return (v[ix]||k)+s.slice(k.length);
-  const a=extraDict[s]||dict[s];return a?(a[ix]||localeSupplement[l]?.[s]||s):s;
-}
-const titles={ar:'MathVoro – ألغاز ومعادلات رياضية يومية',en:'MathVoro – Daily Math Puzzle & Equation Game',es:'MathVoro – Juego diario de ecuaciones matemáticas',fr:'MathVoro – Jeu quotidien de calcul et d’équations',de:'MathVoro – Tägliches Mathe- und Gleichungsrätsel','pt-BR':'MathVoro – Desafio diário de equações matemáticas',tr:'MathVoro – Günlük Matematik Bulmacası',hi:'MathVoro – दैनिक गणित पहेली खेल',id:'MathVoro – Permainan Teka-teki Matematika Harian',ja:'MathVoro – 毎日の数学パズルゲーム',ko:'MathVoro – 매일 즐기는 수학 퍼즐','zh-CN':'MathVoro – 每日数学谜题游戏'};
-const desc={ar:'العب MathVoro مجانًا: ألغاز ومعادلات رياضية يومية وتحديات ذهنية.',en:'Play MathVoro free: a daily math puzzle and equation game.',es:'Juega gratis a MathVoro: acertijos y ecuaciones diarios.',fr:'Jouez gratuitement à MathVoro : énigmes et équations quotidiennes.',de:'Spiele MathVoro kostenlos: tägliche Mathe-Rätsel.','pt-BR':'Jogue MathVoro grátis: desafios diários de matemática.',tr:'MathVoro’yu ücretsiz oyna: günlük matematik bulmacaları.',hi:'MathVoro मुफ्त खेलें: दैनिक गणित पहेलियाँ।',id:'Mainkan MathVoro gratis: teka-teki matematika harian.',ja:'MathVoroを無料でプレイ。毎日の数学パズル。',ko:'MathVoro를 무료로 플레이하세요. 매일 새로운 수학 퍼즐.', 'zh-CN':'免费畅玩 MathVoro，每日挑战全新数学谜题。'};
-function translateNestedText(root,l){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||p.children.length===0||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName))continue;if(n.__mvBase===undefined)n.__mvBase=n.nodeValue;const raw=n.__mvBase,trim=raw.trim();if(trim){const translated=tr(trim,l);n.nodeValue=raw.replace(trim,translated)}}}
-const pageTitles={
-about:{ar:'من نحن — MathVoro',en:'About Us — MathVoro',es:'Acerca de — MathVoro',fr:'À propos — MathVoro',de:'Über uns — MathVoro','pt-BR':'Sobre — MathVoro',tr:'Hakkımızda — MathVoro',hi:'हमारे बारे में — MathVoro',id:'Tentang — MathVoro',ja:'概要 — MathVoro'},
-privacy:{ar:'سياسة الخصوصية — MathVoro',en:'Privacy Policy — MathVoro',es:'Política de privacidad — MathVoro',fr:'Politique de confidentialité — MathVoro',de:'Datenschutzerklärung — MathVoro','pt-BR':'Política de privacidade — MathVoro',tr:'Gizlilik Politikası — MathVoro',hi:'गोपनीयता नीति — MathVoro',id:'Kebijakan Privasi — MathVoro',ja:'プライバシーポリシー — MathVoro'},
-terms:{ar:'شروط الاستخدام — MathVoro',en:'Terms of Use — MathVoro',es:'Términos de uso — MathVoro',fr:'Conditions d’utilisation — MathVoro',de:'Nutzungsbedingungen — MathVoro','pt-BR':'Termos de uso — MathVoro',tr:'Kullanım Koşulları — MathVoro',hi:'उपयोग की शर्तें — MathVoro',id:'Ketentuan Penggunaan — MathVoro',ja:'利用規約 — MathVoro'},
-contact:{ar:'اتصل بنا — MathVoro',en:'Contact — MathVoro',es:'Contacto — MathVoro',fr:'Contact — MathVoro',de:'Kontakt — MathVoro','pt-BR':'Contato — MathVoro',tr:'İletişim — MathVoro',hi:'संपर्क — MathVoro',id:'Kontak — MathVoro',ja:'お問い合わせ — MathVoro'}
-};
-const pageDescs={
-about:{ar:'تعرّف على MathVoro ومهمتنا في تقديم ألغاز رياضية مجانية لتنمية التفكير المنطقي.',en:'Learn about MathVoro and our mission to offer free math puzzles that encourage logical thinking.',es:'Conoce MathVoro y nuestra misión de ofrecer retos matemáticos gratuitos para fomentar el pensamiento lógico.',fr:'Découvrez MathVoro et notre mission : proposer des énigmes mathématiques gratuites qui stimulent la logique.',de:'Erfahre mehr über MathVoro und unsere Mission mit kostenlosen Mathe-Rätseln für logisches Denken.','pt-BR':'Conheça o MathVoro e nossa missão de oferecer desafios matemáticos gratuitos que estimulam o raciocínio lógico.',tr:'MathVoro ve mantıksal düşünmeyi geliştiren ücretsiz matematik bulmacaları sunma misyonumuz hakkında bilgi edinin.',hi:'MathVoro और तार्किक सोच को प्रोत्साहित करने वाले मुफ़्त गणितीय पहेलियाँ देने के हमारे मिशन के बारे में जानें।',id:'Kenali MathVoro dan misi kami menyediakan teka-teki matematika gratis untuk melatih pemikiran logis.',ja:'MathVoroと、論理的思考を促す無料の数学パズルを提供する私たちの使命をご紹介します。'},
-privacy:{ar:'اقرأ سياسة خصوصية MathVoro لمعرفة كيفية حفظ تفضيلات اللغة وإحصاءات اللعب وملفات تعريف الارتباط.',en:'Read the MathVoro privacy policy to learn how language preferences, game statistics and cookies are handled.',es:'Consulta la política de privacidad de MathVoro para saber cómo se gestionan las preferencias de idioma, estadísticas y cookies.',fr:'Consultez la politique de confidentialité de MathVoro concernant les préférences linguistiques, statistiques et cookies.',de:'Lies die MathVoro-Datenschutzerklärung zur Speicherung von Spracheinstellungen, Spielstatistiken und Cookies.','pt-BR':'Leia a política de privacidade do MathVoro sobre preferências de idioma, estatísticas do jogo e cookies.',tr:'Dil tercihleri, oyun istatistikleri ve çerezlerin nasıl işlendiğini öğrenmek için MathVoro gizlilik politikasını okuyun.',hi:'भाषा प्राथमिकताओं, खेल आँकड़ों और कुकीज़ के प्रबंधन के बारे में जानने के लिए MathVoro की गोपनीयता नीति पढ़ें।',id:'Baca kebijakan privasi MathVoro untuk mengetahui pengelolaan preferensi bahasa, statistik permainan, dan cookie.',ja:'言語設定、ゲーム統計、Cookieの取り扱いについて、MathVoroのプライバシーポリシーをご確認ください。'},
-terms:{ar:'راجع شروط استخدام MathVoro لمعرفة قواعد الاستخدام المقبول وإخلاء المسؤولية.',en:'Review the MathVoro terms of use, including acceptable use rules and the disclaimer.',es:'Consulta los términos de uso de MathVoro, incluidas las reglas de uso aceptable y el aviso legal.',fr:'Consultez les conditions d’utilisation de MathVoro, notamment les règles d’utilisation et l’avertissement.',de:'Lies die MathVoro-Nutzungsbedingungen mit Regeln zur zulässigen Nutzung und Haftungsausschluss.','pt-BR':'Consulte os termos de uso do MathVoro, incluindo regras de uso aceitável e isenção de responsabilidade.',tr:'Kabul edilebilir kullanım kuralları ve sorumluluk reddi için MathVoro kullanım koşullarını inceleyin.',hi:'स्वीकार्य उपयोग के नियमों और अस्वीकरण सहित MathVoro की उपयोग शर्तें पढ़ें।',id:'Tinjau ketentuan penggunaan MathVoro, termasuk aturan penggunaan dan penafian.',ja:'許可される利用方法と免責事項を含むMathVoroの利用規約をご確認ください。'},
-contact:{ar:'تواصل مع MathVoro لإرسال اقتراح أو الإبلاغ عن مشكلة عبر مستودع GitHub.',en:'Contact MathVoro with a suggestion or problem report through our GitHub repository.',es:'Contacta con MathVoro para enviar sugerencias o informar de problemas mediante nuestro repositorio de GitHub.',fr:'Contactez MathVoro pour proposer une idée ou signaler un problème via notre dépôt GitHub.',de:'Kontaktiere MathVoro mit Vorschlägen oder Fehlermeldungen über unser GitHub-Repository.','pt-BR':'Entre em contato com o MathVoro para enviar sugestões ou relatar problemas pelo nosso repositório GitHub.',tr:'GitHub depomuz üzerinden öneri göndermek veya sorun bildirmek için MathVoro ile iletişime geçin.',hi:'सुझाव भेजने या समस्या बताने के लिए हमारे GitHub रिपॉज़िटरी के माध्यम से MathVoro से संपर्क करें।',id:'Hubungi MathVoro untuk mengirim saran atau melaporkan masalah melalui repositori GitHub kami.',ja:'GitHubリポジトリからMathVoroへの提案や問題報告をお送りください。'}
-};
-const leaderboardNotes={
- ar:'تُحتسب الانتصارات عند حل اللغز اليومي أو لغز العباقرة، مرة واحدة لكل وضع في اليوم.',
- en:'Wins count when you solve the Daily or Genius puzzle, once per mode each day.',
- es:'Las victorias cuentan al resolver el reto Diario o Genios, una vez por modo al día.',
- fr:'Les victoires sont comptées en résolvant le défi quotidien ou Génie, une fois par mode et par jour.',
- de:'Siege zählen beim Lösen des Tages- oder Genie-Rätsels, einmal pro Modus und Tag.',
- 'pt-BR':'As vitórias contam ao resolver o desafio Diário ou Gênio, uma vez por modo ao dia.',
- tr:'Galibiyetler Günlük veya Dâhi bulmacasını çözünce, her mod için günde bir kez sayılır.',
- hi:'दैनिक या जीनियस पहेली हल करने पर हर मोड में दिन में एक बार जीत गिनी जाती है।',
- id:'Kemenangan dihitung saat menyelesaikan teka-teki Harian atau Jenius, sekali per mode setiap hari.',
- ja:'勝利はデイリーまたは上級パズルを解くと、各モード1日1回カウントされます。',
- ko:'승리는 일일 또는 천재 퍼즐을 풀면 모드별로 하루 한 번 집계됩니다.',
- 'zh-CN':'完成每日或天才谜题后，每种模式每天计为一次胜利。'
-};
-function apply(l){if(l!=='ar'&&!langs.includes(l))l='en';const note=document.getElementById('leaderboardNote');if(note)note.textContent=leaderboardNotes[l]||leaderboardNotes.en;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0){if(!el.dataset.baseText)el.dataset.baseText=el.textContent;const raw=el.dataset.baseText,src=raw.trim();if(src)el.textContent=raw.replace(src,tr(src,l))}for(const a of ['placeholder','title','aria-label'])if(el.hasAttribute(a)){const k='data-mv-base-'+a;if(!el.hasAttribute(k))el.setAttribute(k,el.getAttribute(a));el.setAttribute(a,tr(el.getAttribute(k),l))}});translateNestedText(document.body,l);const dateEl=document.getElementById('modeDate');if(dateEl){dateEl.textContent=new Intl.DateTimeFormat(l,{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date())}const syncLanguageSelect=()=>{document.querySelectorAll('#languageSelect,select.language-select').forEach(select=>{select.value=l;Array.from(select.options).forEach(option=>{option.selected=option.value===l;if(option.value===l)option.setAttribute('selected','selected');else option.removeAttribute('selected')});if(select.value!==l){const option=Array.from(select.options).find(item=>item.value===l);if(option)select.selectedIndex=Array.from(select.options).indexOf(option)}})};window.mathvoroLanguage=l;syncLanguageSelect();requestAnimationFrame(syncLanguageSelect);setTimeout(syncLanguageSelect,0);try{localStorage.setItem('mathvoro_language',l)}catch{}if(window.mathvoroRefreshLocalizedUI)window.mathvoroRefreshLocalizedUI()}
-const mo=new MutationObserver(rs=>{const l=window.mathvoroLanguage||'ar';for(const r of rs){for(const n of r.addedNodes){if(n.nodeType===Node.TEXT_NODE){const raw=n.nodeValue,src=raw.trim(),parent=n.parentElement;if(src&&parent&&parent.children.length>0){if(n.__mvBase===undefined)n.__mvBase=raw;const base=n.__mvBase,trim=base.trim(),translated=tr(trim,l);if(trim&&translated!==trim)n.nodeValue=base.replace(trim,translated)}else if(src&&parent){const old=parent.dataset.baseText;if(!old||src!==tr(old,l))parent.dataset.baseText=src;const base=parent.dataset.baseText,translated=tr(base,l);if(translated!==src)n.nodeValue=raw.replace(src,translated)}}else if(n.nodeType===Node.ELEMENT_NODE){for(const e of [n,...(n.querySelectorAll?n.querySelectorAll('*'):[])])if(e.children.length===0){const src=e.textContent.trim();if(src){if(!e.dataset.baseText)e.dataset.baseText=src;const translated=tr(e.dataset.baseText,l);if(translated!==src)e.textContent=translated}}translateNestedText(n,l)}}}});mo.observe(document.body,{childList:true,subtree:true});
-const languageFolder={'pt-BR':'pt'};
-const folderLanguage=Object.fromEntries(Object.entries(languageFolder).map(([code,folder])=>[folder,code]));
-const toFolder=code=>languageFolder[code]||code;
-const fromFolder=folder=>folderLanguage[folder]||(langs.includes(folder)?folder:null);
-const getPageParts=()=>{const parts=location.pathname.split('/').filter(Boolean),repoIndex=parts.indexOf('mathvoro');return {base:repoIndex>=0?parts.slice(0,repoIndex+1):[],page:repoIndex>=0?parts.slice(repoIndex+1):parts.slice()};};
-const currentPathLang=()=>{const {page}=getPageParts();return fromFolder(page[0]||'');};
-const localizedUrl=locale=>{const {base,page}=getPageParts();const existing=page[0]||'';if(fromFolder(existing))page.shift();const directory=location.pathname.endsWith('/')||page.length===0;const url=new URL(location.href),folder=locale==='ar'?'':toFolder(locale);url.pathname='/'+[...base,...(folder?[folder]:[]),...page].join('/')+(directory?'/':'');return url;};
-const sel=document.getElementById('languageSelect');
-let stored=null;try{const value=localStorage.getItem('mathvoro_language');if(value==='ar'||langs.includes(value))stored=value}catch{}
-const saved=currentPathLang()||(document.documentElement.lang==='ar'||langs.includes(document.documentElement.lang)?document.documentElement.lang:(stored||'ar'));
-window.mathvoroSetLanguage=apply;window.mathvoroTranslate=tr;apply(saved);
-if(sel)sel.addEventListener('change',()=>{const next=sel.value;if(next!=='ar'&&!langs.includes(next))return;const destination=localizedUrl(next);if(destination.pathname!==location.pathname){try{localStorage.setItem('mathvoro_language',next)}catch{}location.assign(destination.href)}else apply(next)});
-const pageLocale=()=>currentPathLang()||(window.mathvoroLanguage==='ar'||langs.includes(window.mathvoroLanguage)?window.mathvoroLanguage:(stored||'ar'));
-const forceLanguageSelect=()=>{const current=pageLocale();window.mathvoroLanguage=current;document.documentElement.lang=current;document.documentElement.dir=current==='ar'?'rtl':'ltr';document.querySelectorAll('#languageSelect,select.language-select').forEach(select=>{const index=Array.from(select.options).findIndex(option=>option.value===current);if(index>=0){select.value=current;select.selectedIndex=index;Array.from(select.options).forEach((option,i)=>{option.selected=i===index;if(i===index)option.setAttribute('selected','selected');else option.removeAttribute('selected')})}})};
-window.addEventListener('pageshow',()=>{const current=pageLocale();apply(current);forceLanguageSelect();requestAnimationFrame(()=>{apply(current);forceLanguageSelect()});setTimeout(()=>{apply(current);forceLanguageSelect()},120)});
-window.addEventListener('focus',forceLanguageSelect);document.addEventListener('visibilitychange',()=>{if(!document.hidden)forceLanguageSelect()});
+  function translateNestedText(root, l) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.children.length === 0 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
+      if (n.__mvBase === undefined) n.__mvBase = n.nodeValue;
+      const raw = n.__mvBase, trim = raw.trim();
+      if (trim) {
+        const translated = tr(trim, l);
+        if (translated !== trim) n.nodeValue = raw.replace(trim, translated);
+      }
+    }
+  }
+
+  function apply(l) {
+    const lang = l === 'es' ? 'es' : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = 'ltr';
+    document.querySelectorAll('body *').forEach(el => {
+      if (el.children.length === 0) {
+        if (!el.dataset.baseText) el.dataset.baseText = el.textContent;
+        const raw = el.dataset.baseText, src = raw.trim();
+        if (src) {
+          const translated = tr(src, lang);
+          if (translated !== src) el.textContent = raw.replace(src, translated);
+        }
+      }
+      for (const a of ['placeholder', 'title', 'aria-label']) {
+        if (el.hasAttribute(a)) {
+          const k = 'data-mv-base-' + a;
+          if (!el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(a));
+          const translated = tr(el.getAttribute(k), lang);
+          if (translated !== el.getAttribute(k)) el.setAttribute(a, translated);
+        }
+      }
+    });
+    translateNestedText(document.body, lang);
+    const dateEl = document.getElementById('modeDate');
+    if (dateEl) {
+      dateEl.textContent = new Intl.DateTimeFormat(lang, {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      }).format(new Date());
+    }
+    const syncLanguageSelect = () => {
+      document.querySelectorAll('#languageSelect,select.language-select').forEach(select => {
+        select.value = lang;
+        Array.from(select.options).forEach(option => {
+          option.selected = option.value === lang;
+          if (option.value === lang) option.setAttribute('selected', 'selected');
+          else option.removeAttribute('selected');
+        });
+      });
+    };
+    window.mathvoroLanguage = lang;
+    syncLanguageSelect();
+    requestAnimationFrame(syncLanguageSelect);
+    setTimeout(syncLanguageSelect, 0);
+    try { localStorage.setItem('mathvoro_language', lang); } catch {}
+    if (window.mathvoroRefreshLocalizedUI) window.mathvoroRefreshLocalizedUI();
+  }
+
+  const mo = new MutationObserver(rs => {
+    const l = window.mathvoroLanguage || 'en';
+    for (const r of rs) {
+      for (const n of r.addedNodes) {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const raw = n.nodeValue, src = raw.trim(), parent = n.parentElement;
+          if (src && parent && parent.children.length > 0) {
+            if (n.__mvBase === undefined) n.__mvBase = raw;
+            const base = n.__mvBase, trim = base.trim(), translated = tr(trim, l);
+            if (trim && translated !== trim) n.nodeValue = base.replace(trim, translated);
+          } else if (src && parent) {
+            const old = parent.dataset.baseText;
+            if (!old || src !== tr(old, l)) parent.dataset.baseText = src;
+            const base = parent.dataset.baseText, translated = tr(base, l);
+            if (translated !== src) n.nodeValue = raw.replace(src, translated);
+          }
+        } else if (n.nodeType === Node.ELEMENT_NODE) {
+          for (const e of [n, ...(n.querySelectorAll ? n.querySelectorAll('*') : [])]) {
+            if (e.children.length === 0) {
+              const src = e.textContent.trim();
+              if (src) {
+                if (!e.dataset.baseText) e.dataset.baseText = src;
+                const translated = tr(e.dataset.baseText, l);
+                if (translated !== src) e.textContent = translated;
+              }
+            }
+          }
+          translateNestedText(n, l);
+        }
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  const getPageParts = () => {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const repoIndex = parts.indexOf('mathvoro');
+    return {
+      base: repoIndex >= 0 ? parts.slice(0, repoIndex + 1) : [],
+      page: repoIndex >= 0 ? parts.slice(repoIndex + 1) : parts.slice()
+    };
+  };
+  const currentPathLang = () => {
+    const { page } = getPageParts();
+    return page[0] === 'es' ? 'es' : 'en';
+  };
+  const localizedUrl = locale => {
+    const { base, page } = getPageParts();
+    if (page[0] === 'es' || page[0] === 'en') page.shift();
+    const directory = location.pathname.endsWith('/') || page.length === 0;
+    const url = new URL(location.href);
+    const folder = locale === 'es' ? 'es' : '';
+    const joined = [...base, ...(folder ? [folder] : []), ...page].join('/');
+    url.pathname = '/' + joined + (directory && joined ? '/' : '');
+    return url;
+  };
+
+  const sel = document.getElementById('languageSelect');
+  const saved = currentPathLang();
+  window.mathvoroSetLanguage = apply;
+  window.mathvoroTranslate = tr;
+  apply(saved);
+
+  if (sel) {
+    sel.addEventListener('change', () => {
+      const next = sel.value;
+      if (!langs.includes(next)) return;
+      const destination = localizedUrl(next);
+      if (destination.pathname !== location.pathname) {
+        try { localStorage.setItem('mathvoro_language', next); } catch {}
+        location.assign(destination.href);
+      } else {
+        apply(next);
+      }
+    });
+  }
+
+  const forceLanguageSelect = () => {
+    const current = currentPathLang();
+    window.mathvoroLanguage = current;
+    document.documentElement.lang = current;
+    document.documentElement.dir = 'ltr';
+    document.querySelectorAll('#languageSelect,select.language-select').forEach(select => {
+      select.value = current;
+    });
+  };
+  window.addEventListener('pageshow', () => {
+    const current = currentPathLang();
+    apply(current);
+    forceLanguageSelect();
+  });
+  window.addEventListener('focus', forceLanguageSelect);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) forceLanguageSelect(); });
 })();

@@ -62,7 +62,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   z-index: 100;
   pointer-events: none;
 }
-html[dir="rtl"] .mag-read-progress { transform-origin: 100% 50%; }
 
 /* ---------- Masthead Header ---------- */
 .topbar {

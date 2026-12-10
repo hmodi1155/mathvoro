@@ -34,17 +34,15 @@
     });
   }
 
-  // Game discovery: instant search + category filtering
+  // Unified All Games Grid: instant search + category tabs (all, math, logic-strategy, arcade-adventure)
   const headerSearch = document.getElementById('mvHeaderSearch');
   const discoverSearch = document.getElementById('mvDiscoverSearch');
   const clearBtns = Array.from(document.querySelectorAll('[data-mv-clear-search]'));
   const filterBtns = Array.from(document.querySelectorAll('[data-mv-filter]'));
-  const viewAllBtn = document.getElementById('mvViewAllBtn');
   const resetEmptyBtn = document.getElementById('mvResetSearch');
   const emptyState = document.getElementById('mvEmptyResults');
   const countEl = document.getElementById('mvResultsCount');
-  const categorySections = Array.from(document.querySelectorAll('.mv-category-block[data-category]'));
-  const gameItems = Array.from(document.querySelectorAll('.mv-category-block .mv-game-item[data-game-slug]'));
+  const gameItems = Array.from(document.querySelectorAll('#allGamesGrid .mv-game-item[data-game-slug]'));
 
   if (!gameItems.length) return;
 
@@ -63,26 +61,14 @@
     const q = normalize(query);
     let visibleTotal = 0;
 
-    categorySections.forEach((section) => {
-      const sectionCat = section.dataset.category;
-      const items = Array.from(section.querySelectorAll('.mv-game-item[data-game-slug]'));
-      let visibleInSection = 0;
-
-      items.forEach((item) => {
-        const catMatch = activeCategory === 'all' || sectionCat === activeCategory;
-        const haystack = normalize(item.dataset.searchText || item.textContent);
-        const textMatch = !q || haystack.includes(q);
-        const show = catMatch && textMatch;
-        item.hidden = !show;
-        if (show) {
-          visibleInSection += 1;
-          visibleTotal += 1;
-        }
-      });
-
-      const sectionCount = section.querySelector('[data-mv-cat-count]');
-      if (sectionCount) sectionCount.textContent = String(visibleInSection);
-      section.hidden = visibleInSection === 0;
+    gameItems.forEach((item) => {
+      const itemCat = item.dataset.category || 'math';
+      const catMatch = activeCategory === 'all' || itemCat === activeCategory;
+      const haystack = normalize(item.dataset.searchText || item.textContent);
+      const textMatch = !q || haystack.includes(q);
+      const show = catMatch && textMatch;
+      item.hidden = !show;
+      if (show) visibleTotal += 1;
     });
 
     if (emptyState) emptyState.hidden = visibleTotal > 0;
@@ -119,7 +105,7 @@
         syncInputs('', null);
       } else if (e.key === 'Enter' && scrollOnEnter) {
         e.preventDefault();
-        const target = document.getElementById('discover') || document.getElementById('games');
+        const target = document.getElementById('games');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
@@ -145,27 +131,12 @@
     });
   });
 
-  const resetAll = () => {
-    activeCategory = 'all';
-    syncInputs('', null);
-  };
-
-  if (viewAllBtn) viewAllBtn.addEventListener('click', resetAll);
-  if (resetEmptyBtn) resetEmptyBtn.addEventListener('click', resetAll);
-
-  // Support category anchor links (#math-games, #other-games) when filtered
-  document.querySelectorAll('a[href="#math-games"], a[href="#other-games"], a[href="#games"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const href = link.getAttribute('href');
-      if (href === '#math-games' && activeCategory === 'other') {
-        activeCategory = 'all';
-        applyFilters();
-      } else if (href === '#other-games' && activeCategory === 'math') {
-        activeCategory = 'all';
-        applyFilters();
-      }
+  if (resetEmptyBtn) {
+    resetEmptyBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      syncInputs('', null);
     });
-  });
+  }
 
   applyFilters();
 })();

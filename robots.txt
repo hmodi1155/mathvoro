@@ -1,6 +1,8 @@
+User-agent: Mediapartners-Google
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /scripts/
-Allow: /scripts/templates/
 
 Sitemap: https://mathvoro.com/sitemap.xml

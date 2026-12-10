@@ -19,16 +19,15 @@
     gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1';
     document.head.appendChild(gaScript);
   }
-  const codes = ['ar','en','es','fr','pt-BR','de','hi','ja','tr','id','ko','zh-CN'];
-  const pathFor = {'ar':'','pt-BR':'pt'};
-  const codeFor = Object.fromEntries(Object.entries(pathFor).map(([code,path])=>[path,code]));
-  const pathCode = code => pathFor[code] ?? code;
+
+  const codes = ['en', 'es'];
+  const pathFor = { en: '', es: 'es' };
   const select = document.getElementById('languageSelect');
   if (!select) return;
   const segments = location.pathname.split('/').filter(Boolean);
   const first = segments[0] || '';
-  const currentCode = codeFor[first] || first;
-  if (codes.includes(currentCode)) select.value = currentCode;
+  const currentCode = first === 'es' ? 'es' : 'en';
+  select.value = currentCode;
   select.addEventListener('change', () => {
     const next = select.value;
     if (!codes.includes(next)) return;
@@ -36,12 +35,12 @@
     const repoIndex = parts.indexOf('mathvoro');
     const base = repoIndex >= 0 ? parts.slice(0, repoIndex + 1) : [];
     let page = repoIndex >= 0 ? parts.slice(repoIndex + 1) : parts.slice();
-    const existing = page[0] || '';
-    if (codes.includes(codeFor[existing] || existing)) page.shift();
+    if (page[0] === 'es' || page[0] === 'en') page.shift();
     const isDirectory = location.pathname.endsWith('/') || page.length === 0;
     const url = new URL(location.href);
-    const folder = pathCode(next);
-    url.pathname = '/' + [...base, ...(folder ? [folder] : []), ...page].join('/') + (isDirectory ? '/' : '');
+    const folder = pathFor[next] || '';
+    const joined = [...base, ...(folder ? [folder] : []), ...page].join('/');
+    url.pathname = '/' + joined + (isDirectory && joined ? '/' : '');
     location.assign(url.href);
   });
 })();

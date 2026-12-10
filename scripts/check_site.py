@@ -26,7 +26,7 @@ def expected_hreflangs_for_path(path):
     parts = norm.split("/") if norm else []
     if norm == "en/games/index.html":
         return ENGLISH_ONLY_HREFLANGS
-    if len(parts) == 3 and parts[0] == "games" and parts[2] == "index.html":
+    if len(parts) in (2, 3) and parts[0] == "games" and not parts[1].endswith(".html") and (len(parts) == 2 or parts[2] == "index.html"):
         return ENGLISH_ONLY_HREFLANGS
     if "gaming" in parts and "article" in parts:
         article_index = parts.index("article")
@@ -153,11 +153,15 @@ for rel in pages:
         err(rel, "legacy or preview origin in HTML")
 
     # Validate generated same-origin links while leaving true external links alone.
-    page_url = urljoin(BASE + "/", rel)
+    page_url = urljoin(BASE + "/", rel.replace("\\", "/"))
     for tag in soup.find_all(["a", "link", "script", "img"]):
         href = str(tag.get("href") or tag.get("src") or "").strip()
         if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
             continue
+        if "//" in href and not re.match(r"^https?://", href):
+            err(rel, f"double slash in link/resource {href!r}")
+        if re.match(r"^https?://[^/]+//", href):
+            err(rel, f"double slash in absolute URL {href!r}")
         resolved = urljoin(page_url, href)
         parsed = urlparse(resolved)
         if parsed.netloc and parsed.netloc != urlparse(BASE).netloc:
@@ -165,6 +169,10 @@ for rel in pages:
         target = file_for_url(resolved)
         if target and not os.path.isfile(target):
             err(rel, f"broken local link/resource {href!r}")
+    if soup.html and soup.html.get("dir") != "ltr":
+        err(rel, f"expected dir='ltr', got {soup.html.get('dir')!r}")
+    if "supabase" in raw.lower():
+        err(rel, "stray supabase reference in HTML")
     for tag in soup.find_all(["script", "style", "noscript"]):
         tag.decompose()
     # Check visible SEO-facing copy, not hidden translation source blocks.
@@ -183,8 +191,8 @@ else:
         err("robots.txt", "sitemap directive does not use the primary domain")
     if "hmodi1155.github.io" in robots or "mvpreview" in robots:
         err("robots.txt", "legacy or preview origin in robots.txt")
-    if "Allow: /scripts/templates/" not in robots or "Disallow: /scripts/" not in robots:
-        err("robots.txt", "source template crawl policy is missing")
+    if "Mediapartners-Google" not in robots or "Disallow: /scripts/" not in robots:
+        err("robots.txt", "AdSense Mediapartners-Google or /scripts/ disallow missing")
 
 # Source templates can be fetched only to honor their explicit noindex directive.
 source_templates = os.path.join(ROOT, "scripts", "templates")

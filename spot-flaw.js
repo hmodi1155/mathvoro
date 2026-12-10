@@ -6,7 +6,7 @@
   const MAX_ATTEMPTS = 3;
   const operators = ['+', '-', '*', '/'];
   const displayedOperator = (token) => ({ '*': '×', '/': '÷' }[token] || token);
-  const locale = () => window.mathvoroLanguage || document.documentElement.lang || 'ar';
+  const locale = () => window.mathvoroLanguage || document.documentElement.lang || 'en';
   const t = (source) => window.mathvoroTranslate ? window.mathvoroTranslate(source, locale()) : source;
   const state = { active: false, puzzle: null, selectedIndex: null, selectedReplacement: null, attempts: 0, done: false, won: false, feedbackKey: '', xp: 0, levelUp: 0 };
 

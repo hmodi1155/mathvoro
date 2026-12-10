@@ -51,11 +51,11 @@ def frag(s):
     return BeautifulSoup(s, "html.parser")
 
 
-LANG_PATHS = {"pt-BR": "pt"}
+LANG_PATHS = {}
 
 
 def lang_prefix(lang):
-    if lang == "ar":
+    if lang == "en":
         return ""
     return LANG_PATHS.get(lang, lang) + "/"
 
@@ -164,7 +164,7 @@ def header_html(lang, out_file):
     home = href(out_file, page_file("home", lang))
     guides = href(out_file, page_file("guides", lang))
     gaming = href(out_file, page_file("gaming", lang))
-    gaming_labels = {"ar":"مجلة الألعاب","en":"Gaming Magazine","es":"Revista de videojuegos","fr":"Magazine jeux vidéo","de":"Gaming-Magazin","pt-BR":"Revista de games","tr":"Oyun Dergisi","hi":"गेमिंग पत्रिका","id":"Majalah Gaming","ja":"ゲームマガジン","ko":"게임 매거진","zh-CN":"游戏杂志"}
+    gaming_labels = {"en": "Gaming Magazine", "es": "Revista Gaming"}
     about = href(out_file, page_file("about", lang))
     privacy = href(out_file, page_file("privacy", lang))
     options = []
@@ -193,7 +193,7 @@ def footer_html(lang, out_file):
     links = [
         ("home", nav["play"]),
         ("guides", nav["guides"]),
-        ("gaming", {"ar":"مجلة الألعاب","en":"Gaming Magazine","es":"Revista de videojuegos","fr":"Magazine jeux vidéo","de":"Gaming-Magazin","pt-BR":"Revista de games","tr":"Oyun Dergisi","hi":"गेमिंग पत्रिका","id":"Majalah Gaming","ja":"ゲームマガジン","ko":"게임 매거진","zh-CN":"游戏杂志"}[lang]),
+        ("gaming", {"en": "Gaming Magazine", "es": "Revista Gaming"}[lang]),
         ("about", nav["about"]),
         ("privacy", nav["privacy"]),
         ("terms", nav["terms"]),
@@ -281,12 +281,14 @@ def jsonld_home(lang, url, title, desc, faq=None):
     }
 
 
-def guide_cards(lang, out_file, exclude=None):
+def guide_cards(lang, out_file, exclude=None, limit=None):
     g = GUIDES[lang]
     cards = []
     for slug in GUIDE_SLUGS:
         if slug == exclude:
             continue
+        if limit is not None and len(cards) >= limit:
+            break
         page = g["pages"][slug]
         link = href(out_file, page_file("guide", lang, slug))
         cards.append(
@@ -334,29 +336,27 @@ def build_home(lang):
     soup.find("header").replace_with(frag(header_html(lang, out_file)))
     soup.find("footer").replace_with(frag(footer_html(lang, out_file)))
 
-    # guide section: use the existing language block, translated statically
+    # guide section: keep concise rules/FAQ on homepage; full Learning Center & 10 guides live on /guides/
     guide_sec = soup.find("section", id="guide")
-    math_sec = soup.find("section", id="math-learning")
-    src_block = "ar" if lang != "en" else "en"
+    src_block = "en" if lang == "en" else "ar"
     guide_block = guide_sec.find("div", class_=f"lang-{src_block}")
-    learning_block = math_sec.find("div", class_=f"lang-{src_block}")
-    if lang not in ("ar", "en"):
+    if lang != "en":
         apply_strings(guide_block, table)
-        apply_strings(learning_block, table)
     guide_inner = "".join(str(c) for c in guide_block.children)
-    learning_inner = "".join(str(c) for c in learning_block.children)
     hub = GUIDES[lang]["hub"]
+    view_all_guides = "View All Guides" if lang == "en" else "Ver todas las guías"
+    guides_hub_href = href(out_file, page_file("guides", lang))
     promo = (
         '<section class="content-wrap guides-promo" id="guides-promo">'
         f'<div class="guides-promo-head"><p class="eyebrow">{esc(SITE["guideUi"][lang]["guidesEyebrow"])}</p><h2>{esc(hub["h1"])}</h2>'
         f'<p>{esc(hub["desc"])}</p></div>'
-        f'<div class="guide-card-grid">{guide_cards(lang, out_file)}</div>'
+        f'<div class="guide-card-grid">{guide_cards(lang, out_file, limit=3)}</div>'
+        f'<div class="guides-promo-actions"><a class="mv-btn-v2 primary" href="{guides_hub_href}">{esc(view_all_guides)} <span aria-hidden="true">→</span></a></div>'
         "</section>"
     )
     new_guide = (
         '<section class="content-wrap" id="guide">'
         f'<div class="guide-block">{guide_inner}</div>'
-        f'<div class="guide-block" id="math-learning">{learning_inner}</div>'
         "</section>" + promo
     )
     guide_sec.replace_with(frag(new_guide))
@@ -580,7 +580,8 @@ def build_hub(lang):
 
 def build_legal(lang, kind):
     out_file = page_file(kind, lang)
-    template = os.path.join(TEMPLATES, out_file)
+    name = "privacy-policy.html" if kind == "privacy" else kind + ".html"
+    template = os.path.join(TEMPLATES, lang, name)
     if not os.path.exists(template):
         raise FileNotFoundError(template)
     soup = BeautifulSoup(open(template, encoding="utf-8").read(), "html.parser")
@@ -651,7 +652,7 @@ def build_404():
 <p class="eyebrow">404</p>
 <h1>{esc(nf['h1'])}</h1>
 <p>{esc(nf['p'])}</p>
-<div class="guide-cta"><a class="primary" href="/">{esc(nf['play'])}</a> <a class="secondary" href="/en/guides/">{esc(nf['guides'])}</a></div>
+<div class="guide-cta"><a class="primary" href="/">{esc(nf['play'])}</a> <a class="secondary" href="/guides/">{esc(nf['guides'])}</a></div>
 </article>
 </main>
 </body>
@@ -683,25 +684,33 @@ def build_sitemap():
             for code, alt in alternate_links(kind, lang, slug):
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{esc(alt)}" />')
             lines.append("  </url>")
-    # Standalone English-only game page (not generated by build_games.py).
-    standalone_url = BASE + "/games/2048-adventure/"
-    lines.extend([
-        "  <url>",
-        f"    <loc>{esc(standalone_url)}</loc>",
-        f"    <lastmod>{SITE['lastmod']}</lastmod>",
-        "    <changefreq>weekly</changefreq>",
-        "    <priority>0.8</priority>",
-        f'    <xhtml:link rel="alternate" hreflang="en" href="{esc(standalone_url)}" />',
-        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{esc(standalone_url)}" />',
-        "  </url>",
-    ])
+    # Standalone English-only game pages (not generated by build_games.py).
+    for standalone_slug in (
+        "2048-adventure",
+        "factor-surge",
+        "prism-circuit",
+        "hex-dominion",
+        "orbital-pulse",
+        "chrono-relics",
+    ):
+        standalone_url = f"{BASE}/games/{standalone_slug}/"
+        lines.extend([
+            "  <url>",
+            f"    <loc>{esc(standalone_url)}</loc>",
+            f"    <lastmod>{SITE['lastmod']}</lastmod>",
+            "    <changefreq>weekly</changefreq>",
+            "    <priority>0.8</priority>",
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{esc(standalone_url)}" />',
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{esc(standalone_url)}" />',
+            "  </url>",
+        ])
     lines.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
 def build_robots():
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\nDisallow: /scripts/\nAllow: /scripts/templates/\n\nSitemap: " + BASE + "/sitemap.xml\n"
+        "User-agent: Mediapartners-Google\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /scripts/\n\nSitemap: " + BASE + "/sitemap.xml\n"
     )
 
 
