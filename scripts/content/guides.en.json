@@ -23,7 +23,7 @@
     "h2": "How MathVoro works",
     "p": [
      "Every round hides a valid equation. Your guess must match the length of the mode you chose and contain exactly one equals sign. After you submit, each tile turns green, amber or slate. Green means the symbol is correct and in the right position. Amber means the symbol belongs in the equation but sits in a different position. Slate means the symbol is not in the solution at all.",
-     "The game includes a five-tile Daily mode, an eight-tile Genius mode, a 60-second Quick Challenge, a Spot the Flaw mode and Free Practice for extra rounds. Wins, streaks, achievements and leaderboards are stored locally or through an anonymous player profile. No email address or password is required to play."
+     "The game includes a five-tile Daily mode, an eight-tile Genius mode, a 60-second Quick Challenge, a Spot the Flaw mode and Free Practice for extra rounds. Wins, streaks and achievements are saved locally in your browser. No account, email address or password is required to play."
     ],
     "list": [
      "Daily mode: a shared five-tile equation, six attempts.",
