@@ -9,7 +9,8 @@
  *      * /en/games/ -> https://mathvoro.com/#games
  *      * /pt/*      -> https://mathvoro.com/es/* (closest linguistic equivalent)
  *      * /(en|fr|de|tr|hi|id|ja|ko|zh-CN|ar)/* -> https://mathvoro.com/*
- *  - Pass-through (fetch) for all live English (/) and Spanish (/es/) URLs.
+ *  - noindex, follow for retained /gaming/ magazine pages
+ *  - Pass-through (fetch) for live English (/) and Spanish (/es/) URLs.
  */
 
 const ORIGIN = 'https://mathvoro.com';
@@ -24,10 +25,10 @@ const GONE_EMPTY_GAMING_RE = /^\/(?:en|fr|de|pt|tr|hi|id|ja|ko|zh-CN|ar)\/gaming
 const EN_GAMES_HUB_RE = /^\/en\/games(?:\/index\.html|\/)?$/i;
 
 // 4. Portuguese -> closest equivalent in Spanish (/es/*)
-const PT_PREFIX_RE = /^\/pt(\/.*)?$/;
+
 
 // 5. All other removed language prefixes (+ legacy /en/*) -> exact English root equivalent (/*)
-const REMOVED_TO_EN_RE = /^\/(?:en|fr|de|tr|hi|id|ja|ko|zh-CN|ar)(\/.*)?$/;
+const REMOVED_TO_EN_RE = /^\/(?:en|fr|de|pt|tr|hi|id|ja|ko|zh-CN|ar|it)(\/.*)?$/;
 
 function cleanPath(path) {
   let p = (path || '/').replace(/\/{2,}/g, '/');
@@ -89,15 +90,7 @@ export function resolveRedirect(urlInput) {
     return { status: 301, location: `${ORIGIN}/#games` };
   }
 
-  // Step 3: /pt/* -> /es/* (closest linguistic equivalent, preserving subpath)
-  const ptMatch = pathname.match(PT_PREFIX_RE);
-  if (ptMatch) {
-    const sub = ptMatch[1] || '/';
-    const targetPath = cleanPath('/es' + (sub.startsWith('/') ? sub : '/' + sub));
-    return { status: 301, location: `${ORIGIN}${targetPath}${search}` };
-  }
-
-  // Step 4: /(en|fr|de|tr|hi|id|ja|ko|zh-CN|ar)/* -> /* (exact English equivalent, preserving subpath)
+  // Step 3: legacy language prefixes (including /en/) -> English root equivalent, preserving subpath
   const enMatch = pathname.match(REMOVED_TO_EN_RE);
   if (enMatch) {
     const sub = enMatch[1] || '/';
@@ -105,7 +98,7 @@ export function resolveRedirect(urlInput) {
     return { status: 301, location: `${ORIGIN}${targetPath}${search}` };
   }
 
-  // Step 5: Live English (/) or Spanish (/es/) URL -> pass through to GitHub Pages origin
+  // Step 4: Live English (/) or Spanish (/es/) URL -> pass through to GitHub Pages origin
   return { status: 200, location: null };
 }
 
@@ -118,6 +111,12 @@ export default {
     if (result.status === 301 && result.location) {
       return redirect301(result.location);
     }
-    return fetch(request);
+    const response = await fetch(request);
+    if (/^\/(?:es\/)?gaming(?:\/|$)/i.test(new URL(request.url).pathname)) {
+      const headers = new Headers(response.headers);
+      headers.set('X-Robots-Tag', 'noindex, follow');
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
+    return response;
   },
 };
