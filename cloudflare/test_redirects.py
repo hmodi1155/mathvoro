@@ -12,7 +12,7 @@ ORIGIN = "https://mathvoro.com"
 js_src = open(WORKER_JS, encoding="utf-8").read()
 
 def extract_re(const_name):
-    match = re.search(rf"const {const_name}\\s*=\\s*/(.+?)/([a-z]*);", js_src)
+    match = re.search(rf"const {const_name}\s*=\s*/(.+?)/([a-z]*);", js_src)
     if not match:
         raise RuntimeError(f"Could not find {const_name} in redirect-worker.js")
     flags = re.IGNORECASE if "i" in match.group(2) else 0
