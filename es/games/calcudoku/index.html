@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jugar Calcudoku (Mathdoku) Online Gratis – Reto Diario de Lógica | MathVoro</title>
+  <meta name="description" content="Juega Calcudoku (Mathdoku) online gratis sin descargar. Reto diario 5×5 y 120 tableros de lógica matemática 4×4, 5×5 y 6×6 para entrenar tu mente." />
+  <link rel="canonical" href="https://mathvoro.com/es/games/calcudoku/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/calcudoku/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/calcudoku/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/calcudoku/" />
+  <meta property="og:title" content="Jugar Calcudoku (Mathdoku) Online Gratis | MathVoro" />
+  <meta property="og:description" content="Sudoku con operaciones matemáticas. Reto diario + 120 niveles verificados de lógica y cálculo mental gratis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/es/games/calcudoku/" />
+  <link rel="stylesheet" href="../../../games/calcudoku/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Calcudoku (Mathdoku)",
+    "url": "https://mathvoro.com/es/games/calcudoku/",
+    "genre": ["Rompecabezas", "Juego de lógica", "Matemáticas"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["es", "en"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo se juega al Calcudoku (Mathdoku)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rellena la cuadrícula N×N con números del 1 al N sin repetir ninguno en la misma fila o columna, logrando que los números de cada caja con borde grueso den el resultado indicado con su operación (+, −, ×, ÷)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Se puede repetir un número dentro de la misma caja?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, si la caja tiene forma de L, el mismo dígito puede aparecer en esquinas opuestas siempre que no coincida en la misma fila ni en la misma columna."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/es/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Calcudoku</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="../index.html" aria-label="Switch to English">🌐 EN</a>
+        <button class="icon-btn" id="btn-sound" title="Sonido" aria-label="Sonido">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Tema" aria-label="Tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Jugar Calcudoku Online Gratis – Reto Diario e Ilimitado</h1>
+      <p>La combinación perfecta entre Sudoku y cálculo mental. Sin repetir números por fila ni columna y cumpliendo cada caja matemática.</p>
+    </section>
+
+    <section class="controls-bar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Diario</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Ilimitado</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">4×4 Fácil</button>
+        <button class="seg-btn active" data-diff="medium">5×5 Medio</button>
+        <button class="seg-btn" data-diff="hard">6×6 Difícil</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Calcudoku Diario</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-card">
+        <div class="cage-helper" id="cage-helper">Selecciona una casilla para ver la pista de su caja.</div>
+        <div class="cd-grid" id="cd-grid" role="grid" aria-label="Tablero de Calcudoku"></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="keypad" id="keypad"></div>
+
+        <div class="tools-grid">
+          <button class="tool-btn" id="btn-notes">✏️ Notas</button>
+          <button class="tool-btn" id="btn-erase">⌫ Borrar</button>
+          <button class="tool-btn" id="btn-undo">↩️ Deshacer</button>
+          <button class="tool-btn" id="btn-hint">💡 Pista</button>
+        </div>
+
+        <button class="primary-btn" id="btn-check">✓ Comprobar tablero</button>
+        <button class="secondary-btn" id="btn-next" style="display:none;">Siguiente nivel →</button>
+        <button class="secondary-btn" id="btn-reset">↺ Reiniciar tablero</button>
+        <div class="status-toast" id="status-toast" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>Cómo se juega al Calcudoku (Mathdoku)</h2>
+        <p>El <strong>Calcudoku</strong> es uno de los mejores juegos de lógica matemática para adultos y estudiantes, uniendo las reglas del Sudoku con operaciones aritméticas.</p>
+        <ol>
+          <li><strong>Sin repetir en filas ni columnas:</strong> Usa los números del <code>1 al 4</code> en tableros 4×4, del <code>1 al 5</code> en 5×5 y del <code>1 al 6</code> en 6×6 sin repetir ninguno en la misma fila o columna.</li>
+          <li><strong>Resuelve cada caja matemática:</strong> Cada bloque con borde grueso muestra un número objetivo y un signo (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) en su esquina superior izquierda.</li>
+          <li><strong>Empieza por las cajas de una casilla:</strong> Si una caja solo tiene un cuadro sin signo, ese número ya está regalado.</li>
+        </ol>
+      </article>
+
+      <article class="seo-card">
+        <h2>Preguntas frecuentes</h2>
+        <details class="faq-item" open>
+          <summary>¿Cómo funciona la resta y la división en Calcudoku?</summary>
+          <p>El orden no importa: una caja <code>2−</code> puede contener <code>5</code> y <code>3</code> en cualquier posición, y una caja <code>2÷</code> puede ser <code>6</code> y <code>3</code> o <code>4</code> y <code>2</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Todos los tableros tienen una solución única?</summary>
+          <p>Sí, los 120 tableros de MathVoro están verificados para resolverse 100% con lógica y tienen una única solución.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 ¡Rompecabezas resuelto!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Tiempo</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Pistas</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Racha</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Compartir resultado</button>
+        <button class="secondary-btn" id="modal-next-btn">Siguiente nivel →</button>
+        <button class="secondary-btn" id="modal-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/es/">MathVoro</a> — Juegos diarios de matemáticas y lógica gratis.</p>
+  </footer>
+
+  <script src="../../../games/calcudoku/assets/puzzles.js"></script>
+  <script src="../../../games/calcudoku/assets/game.js"></script>
+</body>
+</html>
