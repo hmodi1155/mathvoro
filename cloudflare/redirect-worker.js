@@ -116,11 +116,15 @@ export default {
 
     // Remove the old Gaming Magazine link from every site's navigation and footer.
     // Keep /gaming/ pages reachable for existing visitors, but mark them noindex.
+    if (!(headers.get('content-type') || '').includes('text/html')) return response;
     const rewriter = new HTMLRewriter()
       .on('nav a[href*="gaming/"], footer a[href*="gaming/"]', {
         element(element) { element.remove(); }
       });
     if (isGaming) {
+      rewriter.on('head meta[name="robots"]', {
+        element(element) { element.remove(); }
+      });
       rewriter.on('head', {
         element(element) {
           element.append('<meta name="robots" content="noindex, follow">', { html: true });
