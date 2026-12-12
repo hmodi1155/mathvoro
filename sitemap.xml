@@ -931,6 +931,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/zip-unlimited/" />
   </url>
   <url>
+    <loc>https://mathvoro.com/games/kakuro/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/kakuro/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/games/kakuro/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/kakuro/" />
+  </url>
+  <url>
     <loc>https://mathvoro.com/gaming/minecraft/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -1037,23 +1055,5 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/gaming/article/minecraft-26-4-repeat-trade-key/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/gaming/article/minecraft-26-4-repeat-trade-key/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/games/kakuro/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/kakuro/" />
-  </url>
-  <url>
-    <loc>https://mathvoro.com/es/games/kakuro/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/kakuro/" />
   </url>
 </urlset>
