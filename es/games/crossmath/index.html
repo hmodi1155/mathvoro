@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crossmath: Crucigrama Matemático Online Gratis – Reto Diario | MathVoro</title>
+  <meta name="description" content="Juega gratis a Crossmath, el crucigrama matemático de ecuaciones online. Entrena el cálculo mental con retos diarios y 120 desafíos matemáticos de suma, resta, multiplicación y división." />
+  <link rel="canonical" href="https://mathvoro.com/es/games/crossmath/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/crossmath/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/crossmath/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/crossmath/" />
+  <meta property="og:title" content="Crossmath: Crucigrama Matemático Online Gratis | MathVoro" />
+  <meta property="og:description" content="Reto diario de ecuaciones + 120 tableros verificados Fácil, Medio y Difícil para entrenar tu cálculo mental gratis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/es/games/crossmath/" />
+  <link rel="stylesheet" href="../../../games/crossmath/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Crossmath – Crucigrama Matemático",
+    "url": "https://mathvoro.com/es/games/crossmath/",
+    "genre": ["Rompecabezas", "Matemáticas", "Juego de lógica"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["es", "en"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo se juega al crucigrama matemático Crossmath?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coloca los números del banco inferior en las casillas vacías del tablero para que todas las ecuaciones horizontales y verticales sean correctas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Sirve Crossmath para practicar cálculo mental?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, combina ejercicios de cálculo mental (suma, resta, multiplicación y división) con lógica deductiva en partidas rápidas y sin registro."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/es/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Crossmath</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="https://mathvoro.com/games/crossmath/" aria-label="Switch to English">🌐 EN</a>
+        <button class="icon-btn" id="btn-sound" title="Sonido" aria-label="Sonido">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Tema" aria-label="Tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Crossmath: Crucigrama Matemático Online Gratis</h1>
+      <p>Coloca los números que faltan para que todas las ecuaciones horizontales y verticales sean correctas. Reto diario + 120 niveles.</p>
+    </section>
+
+    <section class="controls-bar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Diario</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Ilimitado</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">Fácil</button>
+        <button class="seg-btn active" data-diff="medium">Medio</button>
+        <button class="seg-btn" data-diff="hard">Difícil</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Crossmath Diario</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="board-card">
+      <div class="eq-progress">
+        <span id="eq-progress-text">Ecuaciones resueltas: <strong>0 / 6</strong></span>
+        <span>Toca una casilla → elige un número</span>
+      </div>
+
+      <div class="cm-grid" id="cm-grid" role="grid" aria-label="Tablero de Crossmath"></div>
+
+      <div class="bank-section">
+        <div class="bank-label">Banco de números</div>
+        <div class="tile-bank" id="tile-bank"></div>
+      </div>
+
+      <div class="action-bar">
+        <button class="tool-btn" id="btn-undo">↩️ Deshacer</button>
+        <button class="tool-btn" id="btn-hint">💡 Pista</button>
+        <button class="tool-btn" id="btn-check">✓ Comprobar</button>
+        <button class="tool-btn" id="btn-reset">↺ Reiniciar</button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="primary-btn" id="btn-next" style="display:none;">Siguiente nivel →</button>
+      </div>
+      <div class="status-toast" id="status-toast" aria-live="polite"></div>
+    </section>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>Cómo resolver desafíos matemáticos en Crossmath</h2>
+        <p><strong>Crossmath</strong> es un crucigrama de ecuaciones ideal para practicar cálculo mental y lógica todos los días. Cada fila y columna forma una operación de <code>+</code>, <code>−</code>, <code>×</code> o <code>÷</code>.</p>
+        <ol>
+          <li><strong>Empieza por ecuaciones con un solo hueco:</strong> Busca una fila o columna a la que solo le falte un número para resolverla al instante.</li>
+          <li><strong>Usa las pistas de multiplicación y división:</strong> En los niveles Medio y Difícil, las operaciones de <code>×</code> y <code>÷</code> reducen rápidamente las opciones del banco.</li>
+          <li><strong>Revisa el signo igual:</strong> Cada <code>=</code> se ilumina en <strong style="color:var(--success)">verde</strong> cuando la ecuación es correcta y en <strong style="color:var(--danger)">rojo</strong> si hay un error.</li>
+        </ol>
+      </article>
+
+      <article class="seo-card">
+        <h2>Preguntas frecuentes</h2>
+        <details class="faq-item" open>
+          <summary>¿Cómo se juega a Crossmath online gratis?</summary>
+          <p>Toca una casilla vacía y selecciona un número del banco inferior. Si quieres cambiarlo, vuelve a tocar el número colocado para devolverlo al banco.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Todos los enigmas matemáticos tienen solución única?</summary>
+          <p>Sí, los 120 tableros de MathVoro están verificados matemáticamente para tener una única solución lógica.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 ¡Rompecabezas resuelto!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Tiempo</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Pistas</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Racha</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Compartir resultado</button>
+        <button class="secondary-btn" id="modal-next-btn">Siguiente nivel →</button>
+        <button class="secondary-btn" id="modal-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/es/">MathVoro</a> — Juegos diarios de matemáticas y lógica gratis.</p>
+  </footer>
+
+  <script src="../../../games/crossmath/assets/puzzles.js"></script>
+  <script src="../../../games/crossmath/assets/game.js"></script>
+</body>
+</html>

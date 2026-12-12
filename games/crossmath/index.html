@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crossmath Equation Puzzles Online Free – Daily Math Crossword | MathVoro</title>
+  <meta name="description" content="Play free Crossmath equation puzzles online with no download. Solve Daily &amp; Unlimited math crossword boards (+, -, ×, ÷) to sharpen mental math and logic skills." />
+  <link rel="canonical" href="https://mathvoro.com/games/crossmath/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/crossmath/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/crossmath/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/crossmath/" />
+  <meta property="og:title" content="Crossmath Equation Puzzles Online Free – Daily Math Crossword | MathVoro" />
+  <meta property="og:description" content="Daily Crossmath challenge + 120 verified Easy, Medium &amp; Hard equation puzzles. Free instant browser play." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/games/crossmath/" />
+  <link rel="stylesheet" href="./assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Crossmath – Equation Puzzles",
+    "url": "https://mathvoro.com/games/crossmath/",
+    "genre": ["Puzzle", "Math Game", "Logic Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["en", "es"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you play Crossmath equation puzzles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Place every number tile from the bottom bank into the empty grid boxes so that all horizontal and vertical math equations are true."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are Crossmath puzzles good for mental math practice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Crossmath trains addition, subtraction, multiplication, division, and deductive logic simultaneously without time pressure."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Crossmath</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="https://mathvoro.com/es/games/crossmath/" aria-label="Cambiar a Español">🌐 ES</a>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Crossmath Equation Puzzles – Free Online</h1>
+      <p>Place the missing numbers so every horizontal and vertical equation is correct. Daily challenge + 120 verified boards.</p>
+    </section>
+
+    <section class="controls-bar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Daily</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Unlimited</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">Easy</button>
+        <button class="seg-btn active" data-diff="medium">Medium</button>
+        <button class="seg-btn" data-diff="hard">Hard</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Daily Crossmath</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="board-card">
+      <div class="eq-progress">
+        <span id="eq-progress-text">Equations solved: <strong>0 / 6</strong></span>
+        <span>Tap a box → pick a number</span>
+      </div>
+
+      <div class="cm-grid" id="cm-grid" role="grid" aria-label="Crossmath equation board"></div>
+
+      <div class="bank-section">
+        <div class="bank-label">Number Tile Bank</div>
+        <div class="tile-bank" id="tile-bank"></div>
+      </div>
+
+      <div class="action-bar">
+        <button class="tool-btn" id="btn-undo">↩️ Undo</button>
+        <button class="tool-btn" id="btn-hint">💡 Hint</button>
+        <button class="tool-btn" id="btn-check">✓ Check</button>
+        <button class="tool-btn" id="btn-reset">↺ Clear</button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="primary-btn" id="btn-next" style="display:none;">Next Puzzle →</button>
+      </div>
+      <div class="status-toast" id="status-toast" aria-live="polite"></div>
+    </section>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>How to Solve Crossmath Equation Puzzles</h2>
+        <p><strong>Crossmath</strong> is a fun interlocking math crossword puzzle designed for daily brain training and mental math practice. Every row and column forms a clean arithmetic equation using <code>+</code>, <code>−</code>, <code>×</code>, and <code>÷</code>.</p>
+        <ol>
+          <li><strong>Start with 1-Blank Equations:</strong> Scan the grid for any row or column that only has one empty square—you can solve it immediately by simple arithmetic.</li>
+          <li><strong>Spot Multiplication &amp; Division Clues:</strong> On Medium and Hard boards, <code>×</code> and <code>÷</code> equations strongly restrict which tiles from the Number Bank can fit.</li>
+          <li><strong>Watch the Equals Signs:</strong> Every <code>=</code> turns <strong style="color:var(--success)">green</strong> when its equation is valid and <strong style="color:var(--danger)">red</strong> if it needs a fix.</li>
+        </ol>
+
+        <h3>Difficulty Levels Included</h3>
+        <ul>
+          <li><strong>Easy (45 Boards):</strong> 5×5 interlocking grid with addition and subtraction—perfect for quick warmups.</li>
+          <li><strong>Medium (45 Boards):</strong> 5×5 grid introducing multiplication and division for sharper mental math practice.</li>
+          <li><strong>Hard (30 Boards):</strong> 7×7 extended crossword with 8 interlocking equations for adult logic puzzle fans.</li>
+        </ul>
+      </article>
+
+      <article class="seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>How do you play Crossmath equation puzzles?</summary>
+          <p>Tap an empty dashed box on the board and select a number from the Number Tile Bank below. Tap any placed number to return it to the bank. Win when every equation equals its target.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does every Crossmath puzzle have a unique solution?</summary>
+          <p>Yes! All 120 puzzles on MathVoro are mathematically verified to have one unique solution using the provided number tiles.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 Puzzle Solved!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Time</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Hints</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Streak</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Share Result</button>
+        <button class="secondary-btn" id="modal-next-btn">Next Puzzle →</button>
+        <button class="secondary-btn" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/">MathVoro</a> — Free Daily Math &amp; Logic Browser Games.</p>
+  </footer>
+
+  <script src="./assets/puzzles.js"></script>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
