@@ -1202,3 +1202,14 @@ html body.gp-home .mv-footer-v2 .mv-footer-col a:hover {
     transform: none;
   }
 }
+
+
+/* Featured daily challenge inside the games catalog */
+.gp-daily-feature{display:flex;align-items:center;gap:14px;margin:12px 16px 4px;padding:15px 18px;border:1px solid #ddd6fe;border-radius:16px;background:linear-gradient(105deg,#f5f3ff 0%,#eef2ff 58%,#ecfeff 100%);color:#1e1b4b;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.gp-daily-feature:hover{transform:translateY(-2px);border-color:#a78bfa;box-shadow:0 8px 22px rgba(79,70,229,.12)}
+.gp-daily-feature-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#6d28d9;font-size:24px}
+.gp-daily-feature-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.gp-daily-feature-copy strong{color:#312e81;font-size:16px;font-weight:900}
+.gp-daily-feature-copy small{color:#475569;font-size:13px;line-height:1.45}
+.gp-daily-feature-action{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:#6d28d9;color:#fff;font-size:13px;font-weight:850}
+@media(max-width:600px){.gp-daily-feature{gap:10px;margin:10px 10px 2px;padding:12px}.gp-daily-feature-icon{flex-basis:40px;width:40px;height:40px;font-size:21px}.gp-daily-feature-copy small{font-size:12px}.gp-daily-feature-action{padding:8px 10px;font-size:12px}}
