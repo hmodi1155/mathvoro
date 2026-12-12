@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Kakuro Online Free – Daily &amp; Unlimited Number Puzzles | MathVoro</title>
+  <meta name="description" content="Play free Kakuro puzzles online with no download or signup. Enjoy a new Daily Kakuro challenge, 120+ Easy, Medium &amp; Hard boards, pencil notes, smart hints, and full Kakuro rules &amp; solving strategies." />
+  <link rel="canonical" href="https://mathvoro.com/games/kakuro/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/kakuro/" />
+  <meta property="og:title" content="Play Kakuro Online Free – Daily &amp; Unlimited Puzzles | MathVoro" />
+  <meta property="og:description" content="Daily Kakuro brain teaser + 120 verified Easy, Medium &amp; Hard puzzles. Learn Kakuro rules and solving strategies while you play." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/games/kakuro/" />
+  <link rel="stylesheet" href="./assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Kakuro Daily & Unlimited",
+    "url": "https://mathvoro.com/games/kakuro/",
+    "genre": ["Puzzle", "Logic Game", "Math Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["en", "es"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the basic rules of Kakuro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fill every white cell with a digit from 1 to 9 so that each horizontal or vertical run adds up to its clue number, without repeating any digit within the same run."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a number repeat in the same row or column in Kakuro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A digit cannot repeat inside the same contiguous white run, but it can appear again in a separate run on the same row or column if divided by a black clue cell."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you read the diagonal clue cells in Kakuro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each clue cell is split by a diagonal line. The number in the top-right triangle gives the sum for the horizontal run to its right; the number in the bottom-left triangle gives the sum for the vertical run directly below it."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Kakuro</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="https://mathvoro.com/es/games/kakuro/" aria-label="Cambiar a Español">🌐 ES</a>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Play Kakuro Online Free – Daily &amp; Unlimited</h1>
+      <p>The classic mathematical crossword puzzle. Every board is 100% logic-solvable with a single unique solution.</p>
+    </section>
+
+    <section class="controls-bar" aria-label="Game controls">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Daily</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Unlimited</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">Easy</button>
+        <button class="seg-btn active" data-diff="medium">Medium</button>
+        <button class="seg-btn" data-diff="hard">Hard</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Daily Kakuro</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-card">
+        <div class="run-helper" id="run-helper">Tap any white cell to see its Across &amp; Down sum clues.</div>
+        <div class="kakuro-grid" id="kakuro-grid" role="grid" aria-label="Kakuro puzzle board"></div>
+      </div>
+
+      <aside class="side-panel" aria-label="Number pad and tools">
+        <div class="keypad">
+          <button class="num-btn" data-num="1">1</button>
+          <button class="num-btn" data-num="2">2</button>
+          <button class="num-btn" data-num="3">3</button>
+          <button class="num-btn" data-num="4">4</button>
+          <button class="num-btn" data-num="5">5</button>
+          <button class="num-btn" data-num="6">6</button>
+          <button class="num-btn" data-num="7">7</button>
+          <button class="num-btn" data-num="8">8</button>
+          <button class="num-btn" data-num="9">9</button>
+        </div>
+
+        <div class="tools-grid">
+          <button class="tool-btn" id="btn-notes">✏️ Notes</button>
+          <button class="tool-btn" id="btn-erase">⌫ Erase</button>
+          <button class="tool-btn" id="btn-undo">↩️ Undo</button>
+          <button class="tool-btn" id="btn-hint">💡 Hint</button>
+        </div>
+
+        <button class="primary-btn" id="btn-check">✓ Check Board</button>
+        <button class="secondary-btn" id="btn-next" style="display:none;">Next Puzzle →</button>
+        <button class="secondary-btn" id="btn-reset">↺ Clear Board</button>
+        <div class="status-toast" id="status-toast" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <!-- SEO Guide: Kakuro Rules, How to Play & Solving Strategies -->
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>Kakuro Rules: How to Play in 60 Seconds</h2>
+        <p><strong>Kakuro</strong> (also known as Cross Sums) combines the logic of Sudoku with the layout of a crossword puzzle. Instead of words, you fill the white squares with digits from <strong>1 to 9</strong>.</p>
+        <ol>
+          <li><strong>Match the Clue Sums:</strong> Each diagonal clue cell shows a target sum. The <strong>top-right number</strong> is the sum for the white cells directly to its right (Across), and the <strong>bottom-left number</strong> is the sum for the white cells directly below it (Down).</li>
+          <li><strong>No Repeated Digits:</strong> You cannot use the same digit twice inside a single continuous run (for example, a 2-cell sum of 4 must be <code>1 + 3</code>, never <code>2 + 2</code>).</li>
+          <li><strong>Pure Logic, Zero Guessing:</strong> Every MathVoro Kakuro puzzle is verified to have exactly one unique solution.</li>
+        </ol>
+
+        <h3>Essential Kakuro Solving Strategies (Magic Combinations)</h3>
+        <p>Fast Kakuro solvers start with <strong>unique sum combinations</strong>—clues that only have one possible set of digits:</p>
+        <table class="combo-table">
+          <thead>
+            <tr><th>Run Length</th><th>Clue Sum</th><th>Only Possible Digits</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2 cells</td><td>3 / 4</td><td>1+2 &nbsp;|&nbsp; 1+3</td></tr>
+            <tr><td>2 cells</td><td>16 / 17</td><td>7+9 &nbsp;|&nbsp; 8+9</td></tr>
+            <tr><td>3 cells</td><td>6 / 7</td><td>1+2+3 &nbsp;|&nbsp; 1+2+4</td></tr>
+            <tr><td>3 cells</td><td>23 / 24</td><td>6+8+9 &nbsp;|&nbsp; 7+8+9</td></tr>
+            <tr><td>4 cells</td><td>10 / 30</td><td>1+2+3+4 &nbsp;|&nbsp; 6+7+8+9</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;"><strong>Pro Tip:</strong> Look for where two unique sums intersect. If a 2-cell Across clue of <code>3</code> (digits 1, 2) crosses a 2-cell Down clue of <code>4</code> (digits 1, 3), the overlapping square <em>must</em> be <strong>1</strong>!</p>
+      </article>
+
+      <article class="seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>What are the basic rules of Kakuro?</summary>
+          <p>Place digits 1–9 into every white cell so each horizontal and vertical run equals its diagonal clue sum, with no duplicate digits within the same run.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can a number repeat in the same row or column?</summary>
+          <p>Yes, as long as the two occurrences are in <em>different</em> runs separated by a black or clue cell. Within a single continuous run, every digit must be unique.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is Kakuro harder than Sudoku?</summary>
+          <p>Kakuro adds simple mental addition to Sudoku-style elimination. Starting on <strong>Easy (5×5 / 6×6)</strong> boards and memorizing the 2-cell magic sums makes it very approachable.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <!-- Victory Modal -->
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 Puzzle Solved!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Time</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Hints</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Streak</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Share Result</button>
+        <button class="secondary-btn" id="modal-next-btn">Next Puzzle →</button>
+        <button class="secondary-btn" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/">MathVoro</a> — Free Daily Math &amp; Logic Browser Games.</p>
+  </footer>
+
+  <script src="./assets/puzzles.js"></script>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
