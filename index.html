@@ -345,24 +345,25 @@ html.dark #moodFilterChips .mood-btn.active {
         <nav id="sidebarNav" class="flex flex-col gap-1">
           <button data-cat="all" class="nav-cat-btn active flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
             <span class="flex items-center gap-2.5"><span>🏠</span> <span data-i18n="allGames">All Games</span></span>
-            <span class="text-xs font-mono opacity-80">27</span>
+            <span class="text-xs font-mono opacity-80" data-count-for="all">27</span>
           </button>
           <button data-cat="popular" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span>🔥</span> <span data-i18n="popular">Popular</span></span>
-            <span class="text-xs font-mono text-slate-500">6</span>
+            <span class="text-xs font-mono text-slate-500" data-count-for="popular">6</span>
           </button>
           <button data-cat="logic" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span>🧩</span> <span data-i18n="logic">Logic & Grids</span></span>
-            <span class="text-xs font-mono text-slate-500">12</span>
+            <span class="text-xs font-mono text-slate-500" data-count-for="logic">12</span>
           </button>
           <button data-cat="math" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span>🔢</span> <span data-i18n="mathSpeed">Math & Speed</span></span>
-            <span class="text-xs font-mono text-slate-500">8</span>
+            <span class="text-xs font-mono text-slate-500" data-count-for="math">8</span>
           </button>
           <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span>🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
-            <span class="text-xs font-mono text-slate-500">7</span>
+            <span class="text-xs font-mono text-slate-500" data-count-for="arcade">7</span>
           </button>
+          <button data-cat="new" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition"><span class="flex items-center gap-2.5"><span>✨</span> <span>New Games</span></span><span class="text-xs font-mono text-slate-500" data-count-for="new">5</span></button>
           <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span>❤️</span> <span data-i18n="favorites">Saved Favorites</span></span>
             <span id="favCountBadge" class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-white/10">0</span>
@@ -979,6 +980,9 @@ html.dark #moodFilterChips .mood-btn.active {
   }
 ];
 
+    const NEW_GAME_IDS = new Set(["number-puzzle","number-merge","logic-master","queens-unlimited","zip-unlimited"]);
+    const DAILY_CHALLENGE_IDS = ['kakuro', 'crossmath', 'calcudoku', 'make-24', 'queens-unlimited', 'zip-unlimited'];
+
     // =========================================================================
     // 2. STATE & LOCAL STORAGE
     // =========================================================================
@@ -1065,6 +1069,11 @@ html.dark #moodFilterChips .mood-btn.active {
       });
 
       document.getElementById('visibleGamesCount').textContent = filtered.length;
+      document.querySelectorAll('[data-count-for]').forEach(el => {
+        const key = el.dataset.countFor;
+        const count = key === 'all' ? GAMES.length : key === 'popular' ? GAMES.filter(g => g.popular).length : key === 'new' ? NEW_GAME_IDS.size : GAMES.filter(g => g.category === key).length;
+        el.textContent = String(count);
+      });
 
       if (!filtered.length) {
         grid.innerHTML = '';
@@ -1087,9 +1096,7 @@ html.dark #moodFilterChips .mood-btn.active {
           <article data-game-id="${game.id}" class="game-card group glass-panel rounded-2xl overflow-hidden flex flex-col cursor-pointer relative" onclick="openGameModal('${game.id}')">
             <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10">
               ${getThumbMarkup(game)}
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">
-                ${game.badge}
-              </span>
+              ${(() => { const label = NEW_GAME_IDS.has(game.id) ? 'NEW' : (game.popular ? 'POPULAR' : ''); return label ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">${label}</span>` : ''; })()}
               <button onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-white/15 flex items-center justify-center text-xs transition">
                 ${isFav ? '❤️' : '🤍'}
               </button>
@@ -1115,10 +1122,10 @@ html.dark #moodFilterChips .mood-btn.active {
       state.xp += amount;
       if (gameId) {
         state.recent = [gameId, ...state.recent.filter(id => id !== gameId)].slice(0, 5);
-        const questIds = ['neon-sum-grid', 'equation-alchemy', 'factor-surge'];
-        if (questIds.includes(gameId) && !state.questCompleted.includes(gameId)) {
+        if (DAILY_CHALLENGE_IDS.includes(gameId) && !state.questCompleted.includes(gameId)) {
           state.questCompleted.push(gameId);
-          if (state.questCompleted.length === 3) state.xp += 150;
+          const completedDaily = DAILY_CHALLENGE_IDS.filter(id => state.questCompleted.includes(id)).length;
+          if (completedDaily === DAILY_CHALLENGE_IDS.length) state.xp += 150;
         }
       }
       saveState();
@@ -1158,9 +1165,10 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('xpNextLabel').textContent = `${Math.max(0, currentRank.next - state.xp)} XP to next`;
       document.getElementById('favCountBadge').textContent = state.favorites.length;
 
-      // Daily 3-Game Quest
-      const questGames = ['neon-sum-grid', 'equation-alchemy', 'factor-surge'].map(id => GAMES.find(g => g.id === id));
-      document.getElementById('questCounter').textContent = `${state.questCompleted.length} / 3`;
+      // Daily Challenges
+      const questGames = DAILY_CHALLENGE_IDS.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+      const completedDaily = DAILY_CHALLENGE_IDS.filter(id => state.questCompleted.includes(id)).length;
+      document.getElementById('questCounter').textContent = `${completedDaily} / ${DAILY_CHALLENGE_IDS.length}`;
       document.getElementById('questStepsList').innerHTML = questGames.map(g => {
         const done = state.questCompleted.includes(g.id);
         return `
@@ -1227,7 +1235,9 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('newMiniPuzzleBtn').onclick = () => launchMiniEngine(game.engine);
 
       // Similar games
-      const related = GAMES.filter(g => g.id !== game.id && (g.category === game.category || g.mood === game.mood)).slice(0, 3);
+      const sameCategory = GAMES.filter(g => g.id !== game.id && g.category === game.category);
+      const sameMood = GAMES.filter(g => g.id !== game.id && g.mood === game.mood && !sameCategory.some(c => c.id === g.id));
+      const related = [...sameCategory, ...sameMood, ...GAMES.filter(g => g.id !== game.id && !sameCategory.some(c => c.id === g.id) && !sameMood.some(m => m.id === g.id))].slice(0, 3);
       document.getElementById('modalRelatedGrid').innerHTML = related.map(r => `
         <button onclick="openGameModal('${r.id}')" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
           <div>
@@ -1516,8 +1526,8 @@ html.dark #moodFilterChips .mood-btn.active {
         heroDesc: 'Eliminate the right tiles so every row and column hits its exact target sum. Fast logic, zero sign-ups, instant brain flow.',
         playInstant: 'Play Instant Warm-Up',
         fullGamePage: 'Full Game Page →',
-        dailyQuest: "Today's 3-Game Quest",
-        questSub: 'Complete 3 different puzzles in one session to earn +150 Bonus XP.',
+        dailyQuest: "Today's Daily Challenges",
+        questSub: 'Play all six daily challenges to earn +150 Bonus XP.',
         sessionTime: 'Active Session',
         moodLabel: 'Mood:'
       },
@@ -1538,8 +1548,8 @@ html.dark #moodFilterChips .mood-btn.active {
         heroDesc: 'Elimina las fichas correctas para que cada fila y columna alcance su suma exacta. Lógica rápida y sin registro.',
         playInstant: 'Jugar Calentamiento',
         fullGamePage: 'Ir al Juego Completo →',
-        dailyQuest: 'Misión Diaria de 3 Juegos',
-        questSub: 'Juega 3 rompecabezas distintos en una sesión para ganar +150 XP.',
+        dailyQuest: 'Desafíos diarios de hoy',
+        questSub: 'Completa los seis desafíos diarios para ganar +150 XP.',
         sessionTime: 'Sesión Activa',
         moodLabel: 'Modo:'
       }
@@ -1568,7 +1578,7 @@ html.dark #moodFilterChips .mood-btn.active {
         { icon: '🧭', name: 'Explorer', desc: 'Try 3 different games', unlocked: state.recent.length >= 3 },
         { icon: '❤️', name: 'Curator', desc: 'Save 2 favorite games', unlocked: state.favorites.length >= 2 },
         { icon: '⚡', name: 'Quest Starter', desc: 'Complete 1 daily quest step', unlocked: state.questCompleted.length >= 1 },
-        { icon: '🏆', name: 'Triple Threat', desc: 'Finish all 3 daily quest games', unlocked: state.questCompleted.length >= 3 },
+        { icon: '🏆', name: 'Daily Champion', desc: 'Finish all 6 daily challenges', unlocked: DAILY_CHALLENGE_IDS.every(id => state.questCompleted.includes(id)) },
         { icon: '👑', name: 'Neon Mind', desc: 'Reach 200 Brain XP', unlocked: state.xp >= 200 }
       ];
       document.getElementById('badgesGrid').innerHTML = allBadges.map(b => `
