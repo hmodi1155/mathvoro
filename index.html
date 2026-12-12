@@ -82,6 +82,40 @@
       50% { opacity: 1; }
     }
     .glow-pulse { animation: pulseGlow 3s infinite ease-in-out; }
+
+    /* Accessible light-theme contrast for navigation and filter menus */
+    html:not(.dark) .nav-cat-btn:not(.active),
+    html:not(.dark) .mobile-tab:not(.text-cyan-400) {
+      color: #334155 !important;
+    }
+    html:not(.dark) .nav-cat-btn:not(.active):hover,
+    html:not(.dark) .mobile-tab:not(.text-cyan-400):hover {
+      color: #0f172a !important;
+      background-color: rgba(15, 23, 42, 0.07) !important;
+    }
+    html:not(.dark) .mood-btn:not(.active) {
+      color: #334155 !important;
+      background-color: rgba(15, 23, 42, 0.045) !important;
+      border-color: rgba(51, 65, 85, 0.22) !important;
+    }
+    html:not(.dark) .mood-btn:not(.active):hover {
+      color: #0f172a !important;
+      background-color: rgba(15, 23, 42, 0.09) !important;
+    }
+    html:not(.dark) #sidebarRecentList,
+    html:not(.dark) #sidebarRecentList span,
+    html:not(.dark) #badgesModal p,
+    html:not(.dark) #badgesModal .text-slate-400 {
+      color: #475569 !important;
+    }
+    html:not(.dark) #badgesModal .glass-panel {
+      color: #0f172a;
+    }
+    html:not(.dark) #badgesModal .glass-panel button {
+      color: #334155;
+      background-color: #eef2f7;
+      border: 1px solid #d7deea;
+    }
   </style>
 
   <link rel="canonical" href="https://mathvoro.com/" />
