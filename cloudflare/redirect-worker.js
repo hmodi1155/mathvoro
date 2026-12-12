@@ -94,7 +94,12 @@ export function resolveRedirect(urlInput) {
     return { status: 301, location: `${ORIGIN}${targetPath}${search}` };
   }
 
-  // Step 4: Live English (/) or Spanish (/es/) URL -> pass through to GitHub Pages origin
+  // Step 4: Canonicalize www to the main domain.
+  if (url.hostname.toLowerCase() === 'www.mathvoro.com') {
+    return { status: 301, location: `${ORIGIN}${pathname}${search}` };
+  }
+
+  // Step 5: Live English (/) or Spanish (/es/) URL -> pass through to GitHub Pages origin
   return { status: 200, location: null };
 }
 
