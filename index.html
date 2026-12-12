@@ -437,7 +437,7 @@ html.dark #moodFilterChips .mood-btn.active {
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                 <span>🏆</span> <span data-i18n="dailyQuest">Today's 3-Game Quest</span>
               </span>
-              <span id="questCounter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">0 / 3</span>
+              <span id="questCounter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">0 / 6</span>
             </div>
             <p class="text-xs text-slate-400 mb-4" data-i18n="questSub">Complete 3 different puzzles in one session to earn +150 Bonus XP.</p>
 
@@ -493,6 +493,7 @@ html.dark #moodFilterChips .mood-btn.active {
     <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
       <span class="text-base">🔢</span><span>Math</span>
     </button>
+    <button data-cat="new" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400"><span class="text-base">✨</span><span>New</span><small data-count-for="new">5</small></button>
     <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
       <span class="text-base">❤️</span><span>Saved</span>
     </button>
@@ -1209,7 +1210,7 @@ html.dark #moodFilterChips .mood-btn.active {
         state.recent.length >= 3,
         state.favorites.length >= 2,
         state.questCompleted.length >= 1,
-        state.questCompleted.length >= 3,
+        DAILY_CHALLENGE_IDS.every(id => state.questCompleted.includes(id)),
         state.xp >= 200
       ].filter(Boolean).length;
       document.getElementById('badgeCountLabel').textContent = `${unlocked}/6`;
