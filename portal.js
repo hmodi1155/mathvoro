@@ -91,11 +91,18 @@
 
   const CATEGORY_KEYS = ['all', 'puzzle', 'racing', 'action', 'sports', 'arcade', 'strategy', 'new'];
 
+  const newestItems = gameItems
+    .filter((item) => (item.dataset.categories || '').split(/\s+/).includes('new'))
+    .sort((a, b) => (Number(a.dataset.newRank) || 999) - (Number(b.dataset.newRank) || 999))
+    .slice(0, 5);
+  const newestSet = new Set(newestItems);
+  gameItems.forEach((item) => { if (!newestSet.has(item)) item.querySelector('.gp-badge-new')?.remove(); });
+
   const getCats = (item) =>
     (item.dataset.categories || '')
       .split(/\s+/)
       .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
+      .filter((key) => key !== 'new' || newestSet.has(item));
 
   // Count games per category and auto-hide empty categories (e.g. Racing, Sports)
   const counts = { all: gameItems.length };
@@ -139,10 +146,7 @@
 
   // Populate New Games (top 5 by data-new-rank within 'new')
   if (newSection && newGrid) {
-    const newItems = gameItems
-      .filter((item) => getCats(item).includes('new'))
-      .sort((a, b) => (Number(a.dataset.newRank) || 999) - (Number(b.dataset.newRank) || 999))
-      .slice(0, 5);
+    const newItems = newestItems;
 
     if (newItems.length) {
       newGrid.innerHTML = '';
@@ -194,7 +198,11 @@
       if (show) visibleTotal += 1;
     });
 
-    if (emptyState) emptyState.hidden = visibleTotal > 0;
+    if (emptyState) {
+      emptyState.hidden = visibleTotal > 0;
+      const message = emptyState.querySelector('p');
+      if (message) message.textContent = `Prueba otra búsqueda o cambia de categoría para ver los ${totalCount} juegos disponibles.`;
+    }
     if (countEl) {
       const tpl = countEl.dataset.template || '{shown} / {total}';
       countEl.textContent = tpl
