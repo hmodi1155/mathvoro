@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Make 24 (The 24 Game) Online Free – Daily Mental Math Challenge | MathVoro</title>
+  <meta name="description" content="Play the classic 24 Game (Make 24) online free with no download. Combine 4 numbers using +, −, ×, ÷ to equal 24. Includes Daily challenge, 120 verified Easy, Medium &amp; Hard puzzles, and step-by-step hints." />
+  <link rel="canonical" href="https://mathvoro.com/games/make-24/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/make-24/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/make-24/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/make-24/" />
+  <meta property="og:title" content="Play Make 24 (The 24 Game) Online Free | MathVoro" />
+  <meta property="og:description" content="Daily 24 Game + 120 mental math puzzles. Use all 4 cards once with +, −, ×, ÷ to reach 24!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/games/make-24/" />
+  <link rel="stylesheet" href="./assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Make 24 (The 24 Game)",
+    "url": "https://mathvoro.com/games/make-24/",
+    "genre": ["Puzzle", "Math Game", "Mental Math"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["en", "es"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the rules of the 24 Game?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You are given 4 numbers and must use each number exactly once with addition (+), subtraction (−), multiplication (×), and division (÷) to make 24."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are fractions allowed in Make 24?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Easy and Medium puzzles can always be solved with whole numbers, while Hard mode includes classic brain teasers (like 3, 3, 8, 8) that use intermediate fractions to reach 24."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Make 24</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="../../../es/games/make-24/" aria-label="Cambiar a Español">🌐 ES</a>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Make 24 (The 24 Game) – Free Online</h1>
+      <p>Use all 4 numbers exactly once with <strong>+ − × ÷</strong> to make <strong>24</strong>. Fast daily mental math practice.</p>
+    </section>
+
+    <section class="controls-bar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Daily</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Unlimited</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">Easy</button>
+        <button class="seg-btn active" data-diff="medium">Medium</button>
+        <button class="seg-btn" data-diff="hard">Hard</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Daily 24</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="arena-card">
+      <div class="target-banner">
+        <span>Target Number:</span>
+        <span class="target-num">24</span>
+      </div>
+
+      <div class="cards-grid" id="cards-grid" aria-label="Four number cards"></div>
+
+      <div class="ops-row" aria-label="Math operators">
+        <button class="op-btn" data-op="+">+</button>
+        <button class="op-btn" data-op="−">−</button>
+        <button class="op-btn" data-op="×">×</button>
+        <button class="op-btn" data-op="÷">÷</button>
+      </div>
+
+      <div class="steps-log" id="steps-log"></div>
+
+      <div class="action-row">
+        <button class="tool-btn" id="btn-undo">↩️ Undo</button>
+        <button class="tool-btn" id="btn-hint">💡 Hint</button>
+        <button class="tool-btn" id="btn-reset">↺ Reset</button>
+      </div>
+
+      <button class="primary-btn" id="btn-next" style="display:none;">Next Puzzle →</button>
+      <div class="hint-box" id="hint-box" aria-live="polite"></div>
+    </section>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>How to Play the 24 Game &amp; Mental Math Strategies</h2>
+        <p><strong>Make 24</strong> (the classic 24 Card Game) is one of the fastest ways to sharpen mental arithmetic, factor pairs, and flexible problem-solving.</p>
+        <ol>
+          <li><strong>Combine Any Two Cards:</strong> Tap a number card, pick an operator (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>), then tap a second card to merge them into a new number.</li>
+          <li><strong>Reach Exactly 24:</strong> Repeat until only one card remains—and its value equals <strong>24</strong>!</li>
+        </ol>
+
+        <h3>Top 4 Pro Mental Math Tricks for Make 24</h3>
+        <ul>
+          <li><strong>Think in Factor Pairs of 24:</strong> Look for ways to build <code>3 × 8</code>, <code>4 × 6</code>, <code>2 × 12</code>, or <code>24 × 1</code>.</li>
+          <li><strong>Use Addition/Subtraction Targets:</strong> If multiplication fails, try aiming for <code>20 + 4</code>, <code>25 − 1</code>, <code>30 − 6</code>, or <code>36 − 12</code>.</li>
+          <li><strong>Spot the "Free 1":</strong> Two identical cards (like <code>5</code> and <code>5</code>) can always divide to make <code>1</code> or subtract to make <code>0</code>.</li>
+          <li><strong>Hard Mode Fraction Trick:</strong> On tricky puzzles like <code>1, 3, 4, 6</code>, dividing by a fraction unlocks 24: <code>6 ÷ (1 − 3/4) = 24</code>!</li>
+        </ul>
+      </article>
+
+      <article class="seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>What are the rules of Make 24?</summary>
+          <p>Use all 4 given numbers exactly once with +, −, ×, and ÷ to produce 24. Every puzzle on MathVoro is guaranteed to have at least one valid solution.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is the 24 Game great for daily mental math practice?</summary>
+          <p>Each round takes 15–60 seconds and forces your brain to test multiplication, division, and reverse-engineering patterns rapidly.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 You Made 24!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Time</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Hints</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Streak</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Share Result</button>
+        <button class="secondary-btn" id="modal-next-btn">Next Puzzle →</button>
+        <button class="secondary-btn" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/">MathVoro</a> — Free Daily Math &amp; Logic Browser Games.</p>
+  </footer>
+
+  <script src="./assets/puzzles.js"></script>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
