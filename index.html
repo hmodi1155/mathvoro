@@ -1,353 +1,1442 @@
 <!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathVoro — Free Math & Logic Browser Games</title>
+  <meta name="description" content="Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            panel: '#0E1525',
+            card: '#131C31',
+            neonCyan: '#00F5D4',
+            neonViolet: '#8B5CF6',
+            neonAmber: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    html:not(.dark) body {
+      background-color: #F4F7FB;
+      color: #0F172A;
+    }
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(0, 245, 212, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.10), transparent 40%);
+    }
+    html:not(.dark) .ambient-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.08), transparent 34%);
+    }
+    .glass-panel {
+      background: rgba(14, 21, 37, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .game-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 18px 38px -12px rgba(0, 245, 212, 0.18), 0 0 0 1px rgba(139, 92, 246, 0.25);
+    }
+    .roulette-highlight {
+      transform: translateY(-6px) scale(1.03) !important;
+      border-color: #00F5D4 !important;
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.55) !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .glow-pulse { animation: pulseGlow 3s infinite ease-in-out; }
+  </style>
 
-<html dir="ltr" lang="en">
-<head><meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Free Daily Math & Logic Games Online – No Download | MathVoro</title>
-<meta content="Play free daily math and logic browser games with no signup. Enjoy Kakuro, Crossmath, Calcudoku, Make 24, Math Rush, and daily brain teasers." name="description"/>
-<link href="https://mathvoro.com/" rel="canonical"/>
-<link href="https://mathvoro.com/" hreflang="en" rel="alternate"/>
-<link href="https://mathvoro.com/es/" hreflang="es" rel="alternate"/>
-<link href="https://mathvoro.com/" hreflang="x-default" rel="alternate"/>
-<meta content="index,follow,max-image-preview:large" name="robots"/>
-<meta content="website" property="og:type"/>
-<meta content="MathVoro" property="og:site_name"/>
-<meta content="Free Daily Math & Logic Games Online – No Download | MathVoro" property="og:title"/>
-<meta content="Play free daily math and logic browser games with no signup. Enjoy Kakuro, Crossmath, Calcudoku, Make 24, Math Rush, and daily brain teasers." property="og:description"/>
-<meta content="https://mathvoro.com/" property="og:url"/>
-<meta content="https://mathvoro.com/assets/og-mathvoro.png" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="Free Daily Math & Logic Games Online – No Download | MathVoro" property="og:image:alt"/>
-<meta content="en_US" property="og:locale"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Free Daily Math & Logic Games Online – No Download | MathVoro" name="twitter:title"/>
-<meta content="Play free daily math and logic browser games with no signup. Enjoy Kakuro, Crossmath, Calcudoku, Make 24, Math Rush, and daily brain teasers." name="twitter:description"/>
-<meta content="https://mathvoro.com/assets/og-mathvoro.png" name="twitter:image"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="assets/favicon-192.png" rel="apple-touch-icon"/>
-<link href="style.css?v=46" rel="stylesheet"/>
-<link href="home-portal.css?v=1" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mathvoro.com/#website","url":"https://mathvoro.com/","name":"MathVoro","inLanguage":"en","description":"Play free daily math and logic browser games with no signup. Enjoy Kakuro, Crossmath, Calcudoku, Make 24, Math Rush, and daily brain teasers."},{"@type":"VideoGame","@id":"https://mathvoro.com/#game","name":"MathVoro","url":"https://mathvoro.com/","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":"Puzzle","gamePlatform":"Web","inLanguage":"en","description":"Explore 27 free browser games on MathVoro, including puzzles, arcade, action, strategy and a daily math challenge. Play instantly in your browser on desktop or mobile.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}}]}</script><script data-portal-schema="catalog" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"ItemList","@id":"https://mathvoro.com/#catalog","name":"All 28 Browser Games","numberOfItems":28,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sky Hopper","url":"https://mathvoro.com/games/sky-hopper/"},{"@type":"ListItem","position":2,"name":"Pixel Nonogram","url":"https://mathvoro.com/games/pixel-nonogram/"},{"@type":"ListItem","position":3,"name":"Stack Surge","url":"https://mathvoro.com/games/stack-surge/"},{"@type":"ListItem","position":4,"name":"Cyber Sudoku","url":"https://mathvoro.com/games/cyber-sudoku/"},{"@type":"ListItem","position":5,"name":"Neon Mines","url":"https://mathvoro.com/games/neon-mines/"},{"@type":"ListItem","position":6,"name":"Flow Nexus","url":"https://mathvoro.com/games/flow-nexus/"},{"@type":"ListItem","position":7,"name":"Equation Alchemy","url":"https://mathvoro.com/games/equation-alchemy/"},{"@type":"ListItem","position":8,"name":"Meteor Ricochet","url":"https://mathvoro.com/games/meteor-ricochet/"},{"@type":"ListItem","position":9,"name":"Block Cascade","url":"https://mathvoro.com/games/block-cascade/"},{"@type":"ListItem","position":10,"name":"Neon Sum Grid","url":"https://mathvoro.com/games/neon-sum-grid/"},{"@type":"ListItem","position":11,"name":"Factor Surge","url":"https://mathvoro.com/games/factor-surge/"},{"@type":"ListItem","position":12,"name":"Prism Circuit","url":"https://mathvoro.com/games/prism-circuit/"},{"@type":"ListItem","position":13,"name":"Hex Dominion","url":"https://mathvoro.com/games/hex-dominion/"},{"@type":"ListItem","position":14,"name":"Orbital Pulse","url":"https://mathvoro.com/games/orbital-pulse/"},{"@type":"ListItem","position":15,"name":"Chrono Relics","url":"https://mathvoro.com/games/chrono-relics/"},{"@type":"ListItem","position":16,"name":"2048 Adventure","url":"https://mathvoro.com/games/2048-adventure/"},{"@type":"ListItem","position":17,"name":"Math Rush","url":"https://mathvoro.com/games/math-rush.html"},{"@type":"ListItem","position":18,"name":"Math Memory","url":"https://mathvoro.com/games/math-memory.html"},{"@type":"ListItem","position":19,"name":"Number Puzzle","url":"https://mathvoro.com/games/number-puzzle.html"},{"@type":"ListItem","position":20,"name":"Number Merge","url":"https://mathvoro.com/games/number-merge.html"},{"@type":"ListItem","position":21,"name":"Logic Master","url":"https://mathvoro.com/games/logic-master.html"},{"@type":"ListItem","position":22,"name":"Queens Unlimited","url":"https://mathvoro.com/games/queens-unlimited/"},{"@type":"ListItem","position":23,"name":"Zip Unlimited","url":"https://mathvoro.com/games/zip-unlimited/"},{"@type":"ListItem","position":24,"name":"Kakuro","url":"https://mathvoro.com/games/kakuro/"},{"@type":"ListItem","position":25,"name":"Crossmath","url":"https://mathvoro.com/games/crossmath/"},{"@type":"ListItem","position":26,"name":"Calcudoku","url":"https://mathvoro.com/games/calcudoku/"},{"@type":"ListItem","position":27,"name":"Make 24","url":"https://mathvoro.com/games/make-24/"}]}]}</script><style>.daily-first{width:min(1100px,calc(100% - 32px));margin:18px auto 10px}.daily-first .mv-legacy-intro{margin-bottom:12px}#mvPortal .gp-hero,#mvPortal .gp-cats,#mvPortal .gp-layout>aside{display:none!important}#mvPortal .gp-layout{display:block!important}#mvPortal .gp-catalog{width:100%}</style></head>
-<body class="gp-home" data-page="home">
-<header class="site-header">
-  <div class="gp-header-inner">
-    <a class="brand" href="./">
-      <img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38">
-      <span><b>MathVoro</b><small>FREE BROWSER GAMES</small></span>
-    </a>
-    <nav class="gp-nav" aria-label="Primary navigation">
-      <a class="gp-nav-link is-active" href="./">🏠 Home</a>
-      <div class="gp-dd">
-        <button type="button" class="gp-dd-btn" aria-expanded="false" aria-haspopup="true">Games <span class="gp-dd-caret" aria-hidden="true">▾</span></button>
-        <div class="gp-dd-menu">
-          <a href="#games" data-mv-filter-link="all">All Games</a>
-          <a href="?category=new#games" data-mv-filter-link="new">New Games</a>
-          <a href="#popular">Most Popular Games</a>
-          <a href="games/daily-challenge/">Daily Puzzle</a>
+  <link rel="canonical" href="https://mathvoro.com/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MathVoro" />
+  <meta property="og:title" content="MathVoro — Free Math & Logic Browser Games" />
+  <meta property="og:description" content="Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required." />
+  <meta property="og:url" content="https://mathvoro.com/" />
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MathVoro — Free Math & Logic Browser Games" />
+  <meta name="twitter:description" content="Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required." />
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mathvoro.com/#website","url":"https://mathvoro.com/","name":"MathVoro","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required."},{"@type":"VideoGame","@id":"https://mathvoro.com/#game","name":"MathVoro","url":"https://mathvoro.com/","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":["Puzzle","Arcade","Strategy"],"gamePlatform":"Web","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"ItemList","@id":"https://mathvoro.com/#catalog","name":"MathVoro Browser Games","numberOfItems":27,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kakuro","url":"https://mathvoro.com/games/kakuro/"},{"@type":"ListItem","position":2,"name":"Crossmath","url":"https://mathvoro.com/games/crossmath/"},{"@type":"ListItem","position":3,"name":"Calcudoku","url":"https://mathvoro.com/games/calcudoku/"},{"@type":"ListItem","position":4,"name":"Make 24","url":"https://mathvoro.com/games/make-24/"},{"@type":"ListItem","position":5,"name":"Sky Hopper","url":"https://mathvoro.com/games/sky-hopper/"},{"@type":"ListItem","position":6,"name":"Pixel Nonogram","url":"https://mathvoro.com/games/pixel-nonogram/"},{"@type":"ListItem","position":7,"name":"Stack Surge","url":"https://mathvoro.com/games/stack-surge/"},{"@type":"ListItem","position":8,"name":"Cyber Sudoku","url":"https://mathvoro.com/games/cyber-sudoku/"},{"@type":"ListItem","position":9,"name":"Neon Mines","url":"https://mathvoro.com/games/neon-mines/"},{"@type":"ListItem","position":10,"name":"Flow Nexus","url":"https://mathvoro.com/games/flow-nexus/"},{"@type":"ListItem","position":11,"name":"Equation Alchemy","url":"https://mathvoro.com/games/equation-alchemy/"},{"@type":"ListItem","position":12,"name":"Meteor Ricochet","url":"https://mathvoro.com/games/meteor-ricochet/"},{"@type":"ListItem","position":13,"name":"Block Cascade","url":"https://mathvoro.com/games/block-cascade/"},{"@type":"ListItem","position":14,"name":"Neon Sum Grid","url":"https://mathvoro.com/games/neon-sum-grid/"},{"@type":"ListItem","position":15,"name":"Factor Surge","url":"https://mathvoro.com/games/factor-surge/"},{"@type":"ListItem","position":16,"name":"Prism Circuit","url":"https://mathvoro.com/games/prism-circuit/"},{"@type":"ListItem","position":17,"name":"Hex Dominion","url":"https://mathvoro.com/games/hex-dominion/"},{"@type":"ListItem","position":18,"name":"Orbital Pulse","url":"https://mathvoro.com/games/orbital-pulse/"},{"@type":"ListItem","position":19,"name":"Chrono Relics","url":"https://mathvoro.com/games/chrono-relics/"},{"@type":"ListItem","position":20,"name":"2048 Adventure","url":"https://mathvoro.com/games/2048-adventure/"},{"@type":"ListItem","position":21,"name":"Math Rush","url":"https://mathvoro.com/games/math-rush.html"},{"@type":"ListItem","position":22,"name":"Math Memory","url":"https://mathvoro.com/games/math-memory.html"},{"@type":"ListItem","position":23,"name":"Number Puzzle","url":"https://mathvoro.com/games/number-puzzle.html"},{"@type":"ListItem","position":24,"name":"Number Merge","url":"https://mathvoro.com/games/number-merge.html"},{"@type":"ListItem","position":25,"name":"Logic Master","url":"https://mathvoro.com/games/logic-master.html"},{"@type":"ListItem","position":26,"name":"Queens Unlimited","url":"https://mathvoro.com/games/queens-unlimited/"},{"@type":"ListItem","position":27,"name":"Zip Unlimited","url":"https://mathvoro.com/games/zip-unlimited/"}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body class="ambient-bg min-h-screen font-sans antialiased selection:bg-violet-500/30 selection:text-cyan-200">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Sidebar Toggle + Logo -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggleBtn" aria-label="Toggle Sidebar" class="hidden lg:flex w-9 h-9 rounded-xl items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-400 p-[1.5px] shadow-lg shadow-violet-600/25">
+            <div class="w-full h-full rounded-[10px] bg-[#090E1A] flex items-center justify-center font-black text-lg text-transparent bg-clip-text bg-gradient-to-tr from-cyan-300 to-violet-400">
+              M
+            </div>
+          </div>
+          <span class="font-extrabold text-xl tracking-tight">Math<span class="text-cyan-400">Voro</span></span>
+        </a>
+      </div>
+
+      <!-- Center: Search -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Search math, logic & arcade puzzles..." class="w-full h-10 pl-10 pr-9 rounded-full bg-slate-900/80 dark:bg-slate-900/90 text-slate-100 placeholder-slate-400 text-sm border border-white/10 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 transition" />
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold">✕</button>
         </div>
       </div>
-      <div class="gp-dd">
-        <button type="button" class="gp-dd-btn" aria-expanded="false" aria-haspopup="true">Categories <span class="gp-dd-caret" aria-hidden="true">▾</span></button>
-        <div class="gp-dd-menu">
-          <a href="?category=puzzle#games" data-mv-filter-link="puzzle">Puzzle</a>
-          <a href="?category=action#games" data-mv-filter-link="action">Action &amp; Adventure</a>
-          <a href="?category=arcade#games" data-mv-filter-link="arcade">Arcade</a>
-          <a href="?category=strategy#games" data-mv-filter-link="strategy">Strategy</a>
-          <a href="?category=racing#games" data-mv-filter-link="racing" hidden>Racing</a>
-          <a href="?category=sports#games" data-mv-filter-link="sports" hidden>Sports</a>
-        </div>
+
+      <!-- Right: Surprise Me + Sound + Lang + Theme -->
+      <div class="flex items-center gap-2">
+        <button id="surpriseBtn" class="flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition active:scale-95">
+          <span>🎲</span>
+          <span data-i18n="surprise">Surprise Me</span>
+        </button>
+
+        <button id="soundToggleBtn" title="Toggle Sound Effects" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-sm transition">
+          🔊
+        </button>
+
+        <button id="langToggleBtn" class="h-9 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold tracking-wide transition">
+          EN
+        </button>
+
+        <button id="themeToggleBtn" title="Toggle Theme" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-sm transition">
+          🌙
+        </button>
       </div>
-      <div class="gp-dd">
-        <button type="button" class="gp-dd-btn" aria-expanded="false" aria-haspopup="true">Guides <span class="gp-dd-caret" aria-hidden="true">▾</span></button>
-        <div class="gp-dd-menu">
-          <a href="guides/#game-guides">Strategy Guides</a>
-          <a href="guides/">All Guides</a>
-        </div>
-      </div>
-      <a class="gp-nav-link" href="about.html">About</a>
-    </nav>
-    <div class="gp-header-tools">
-      <div class="gp-lang-pill">
-        <span class="gp-lang-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
-        <select class="lang-btn language-select" id="languageSelect" aria-label="Choose language"><option value="en" selected>English</option><option value="es">Español</option></select>
-      </div>
-      <div class="gp-search-box gp-header-search">
-        <svg class="gp-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="mvHeaderSearch" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
-        <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="Clear search">×</button>
-      </div>
-      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileNav" aria-label="Open navigation menu">☰</button>
     </div>
-  </div>
-  <nav class="mv-mobile-nav" id="mvMobileNav" hidden aria-label="Mobile navigation">
-    <a href="#games" data-mv-filter-link="all">All Games</a>
-    <a href="?category=puzzle#games" data-mv-filter-link="puzzle">Puzzle</a>
-    <a href="?category=arcade#games" data-mv-filter-link="arcade">Arcade</a>
-    <a href="?category=action#games" data-mv-filter-link="action">Action &amp; Adventure</a>
-    <a href="?category=strategy#games" data-mv-filter-link="strategy">Strategy</a>
-    <a href="?category=new#games" data-mv-filter-link="new">New Games</a>
-    <a href="?category=racing#games" data-mv-filter-link="racing" hidden>Racing</a>
-    <a href="?category=sports#games" data-mv-filter-link="sports" hidden>Sports</a>
-    <a href="#popular">Most Popular Games</a>
-    <a href="games/daily-challenge/">Daily Puzzle</a>
-    <a href="guides/">Guides</a>
-    <a href="about.html">About</a>
-  </nav>
-</header>
-<main>
-<section class="gp-portal" id="mvPortal">
-  <section class="gp-hero" aria-labelledby="mvHeroTitle">
-    <div class="gp-hero-copy">
-      <h1 class="gp-hero-title" id="mvHeroTitle"><span>Play.</span> <span class="c2">Explore.</span> <span class="c3">Enjoy.</span></h1>
-      <p class="gp-hero-sub">Discover 28 free browser games for everyone — puzzles, arcade, action, strategy and more. No download, instant play.</p>
-      <div class="gp-hero-actions">
-        <a class="gp-btn gp-btn-primary" href="#games"><span aria-hidden="true">▶</span> Start Playing Now <span aria-hidden="true">→</span></a>
-        <a class="gp-btn gp-btn-ghost" href="games/daily-challenge/">Daily Puzzle</a>
-      </div>
-    </div>
-    <div class="gp-hero-art">
-      <svg viewBox="0 0 640 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="gh-sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="gh-hill1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4ade80"/>
-      <stop offset="100%" stop-color="#16a34a"/>
-    </linearGradient>
-    <linearGradient id="gh-hill2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#86efac"/>
-      <stop offset="100%" stop-color="#22c55e"/>
-    </linearGradient>
-    <linearGradient id="gh-pad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="gh-rocket" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="100%" stop-color="#fb923c"/>
-    </linearGradient>
-  </defs>
-  <rect width="640" height="280" fill="url(#gh-sky)"/>
-  <!-- Sun & clouds -->
-  <circle cx="545" cy="56" r="34" fill="#fde047" opacity="0.9"/>
-  <circle cx="545" cy="56" r="46" fill="#fef08a" opacity="0.35"/>
-  <g fill="#ffffff" opacity="0.92">
-    <path d="M90 74c0-10 8-18 18-18 3-11 13-18 25-18 14 0 25 10 26 24 8 2 13 9 13 17 0 9-8 17-18 17H106c-9 0-16-9-16-22z"/>
-    <path d="M360 58c0-8 7-15 16-15 2-9 11-15 21-15 12 0 21 8 22 20 6 2 11 7 11 14 0 8-7 14-15 14h-41c-8 0-14-7-14-18z"/>
-  </g>
-  <!-- Stylized pastel castle on distant hill -->
-  <g opacity="0.95">
-    <rect x="438" y="112" width="18" height="72" rx="4" fill="#a78bfa"/>
-    <polygon points="435,114 447,92 459,114" fill="#7c3aed"/>
-    <rect x="466" y="96" width="28" height="88" rx="4" fill="#c4b5fd"/>
-    <polygon points="462,98 480,70 498,98" fill="#ec4899"/>
-    <rect x="502" y="118" width="18" height="66" rx="4" fill="#a78bfa"/>
-    <polygon points="499,120 511,98 523,120" fill="#7c3aed"/>
-    <rect x="475" y="136" width="10" height="18" rx="5" fill="#4c1d95"/>
-  </g>
-  <!-- Rolling hills -->
-  <path d="M120 280 C210 175 380 185 640 165 L640 280 Z" fill="url(#gh-hill2)"/>
-  <path d="M0 280 C140 205 310 198 490 238 C565 254 610 235 640 220 L640 280 Z" fill="url(#gh-hill1)"/>
-  <!-- Track curve accent -->
-  <path d="M365 268 Q480 215 628 242" stroke="#334155" stroke-width="18" stroke-linecap="round" opacity="0.72"/>
-  <path d="M365 268 Q480 215 628 242" stroke="#fde047" stroke-width="2.5" stroke-dasharray="10 10" stroke-linecap="round"/>
-  <!-- Arcade rocket streaking -->
-  <g transform="translate(278 52) rotate(-18)">
-    <path d="M-26 24 L-58 34 L-34 12 Z" fill="#38bdf8" opacity="0.75"/>
-    <ellipse cx="14" cy="14" rx="28" ry="13" fill="url(#gh-rocket)"/>
-    <polygon points="36,4 54,14 36,24" fill="#fbbf24"/>
-    <circle cx="16" cy="14" r="6" fill="#e0f2fe" stroke="#ffffff" stroke-width="2"/>
-  </g>
-  <!-- Floating game blocks & gold coin -->
-  <g transform="translate(152 108) rotate(-8)">
-    <rect width="58" height="58" rx="14" fill="#f59e0b" stroke="#fef3c7" stroke-width="3"/>
-    <text x="29" y="38" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="22" font-weight="900">?</text>
-  </g>
-  <g transform="translate(226 128) rotate(7)">
-    <rect width="60" height="60" rx="14" fill="#8b5cf6" stroke="#ede9fe" stroke-width="3"/>
-    <text x="30" y="38" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18" font-weight="900">2048</text>
-  </g>
-  <g transform="translate(324 148)">
-    <circle cx="20" cy="20" r="20" fill="#fbbf24" stroke="#fef08a" stroke-width="3"/>
-    <text x="20" y="27" text-anchor="middle" fill="#92400e" font-family="system-ui,sans-serif" font-size="20" font-weight="900">★</text>
-  </g>
-  <!-- Foreground neon gamepad -->
-  <g transform="translate(68 172) rotate(-7)">
-    <rect x="0" y="14" width="136" height="72" rx="34" fill="url(#gh-pad)" stroke="#6366f1" stroke-width="3"/>
-    <rect x="26" y="42" width="26" height="10" rx="4" fill="#cbd5e1"/>
-    <rect x="34" y="34" width="10" height="26" rx="4" fill="#cbd5e1"/>
-    <circle cx="96" cy="40" r="6" fill="#22d3ee"/>
-    <circle cx="110" cy="50" r="6" fill="#f43f5e"/>
-    <circle cx="96" cy="60" r="6" fill="#4ade80"/>
-    <circle cx="82" cy="50" r="6" fill="#fbbf24"/>
-  </g>
-</svg>
-    </div>
-  </section>
+  </header>
 
-  <nav class="gp-cats" aria-label="Game categories">
-    <button type="button" class="gp-cat" data-mv-filter="all" style="--cat:#f59e0b"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></span><strong>All Games</strong><small><span data-cat-count="all">27</span> Games</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="puzzle" style="--cat:#8b5cf6"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 2c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></span><strong>Puzzle</strong><small><span data-cat-count="puzzle">17</span> Games</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="racing" style="--cat:#84cc16" hidden><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7L5 12v5Z"/><circle cx="7.5" cy="17" r="2.2"/><circle cx="16.5" cy="17" r="2.2"/></svg></span><strong>Racing</strong><small>Speed &amp; Cars</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="action" style="--cat:#ef4444"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg></span><strong>Action &amp; Adventure</strong><small><span data-cat-count="action">3</span> Games</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="sports" style="--cat:#2563eb" hidden><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg></span><strong>Sports</strong><small>Play Sports</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="arcade" style="--cat:#06b6d4"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v6M5 20h14l-1.5-4h-11Z"/></svg></span><strong>Arcade</strong><small><span data-cat-count="arcade">6</span> Games</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="strategy" style="--cat:#f97316"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 4v5c0 4.5-2.7 7.6-6 9-3.3-1.4-6-4.5-6-9V7l6-4Z"/><path d="M9 12l2 2 4-4"/></svg></span><strong>Strategy</strong><small><span data-cat-count="strategy">6</span> Games</small></button>
-    <button type="button" class="gp-cat" data-mv-filter="new" style="--cat:#ec4899"><span class="gp-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg></span><strong>New Games</strong><small><span data-cat-count="new">12</span> Games</small></button>
-  </nav>
+  <!-- MAIN SHELL -->
+  <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4rem)] pb-20 lg:pb-8">
 
-  <div class="gp-layout">
-    <div class="gp-main">
-      <section class="gp-panel gp-panel-popular" id="popular" hidden aria-labelledby="popularTitle">
-        <div class="gp-panel-head">
-          <h2 class="gp-panel-title" id="popularTitle"><span aria-hidden="true">🔥</span> Most Popular Games</h2>
-          <a class="gp-head-btn" href="#games">View All Games <span aria-hidden="true">→</span></a>
+    <!-- DESKTOP SIDEBAR -->
+    <aside id="desktopSidebar" class="hidden lg:flex flex-col w-64 shrink-0 border-r border-white/10 p-4 gap-5 transition-all duration-300">
+      <!-- Local Brain Rank Card (No Login Required) -->
+      <div class="glass-panel rounded-2xl p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400" data-i18n="brainRank">Brain Rank</span>
+          <button id="openBadgesBtn" class="text-[11px] font-semibold text-violet-300 hover:text-white underline underline-offset-2">
+            <span id="badgeCountLabel">0/6</span> <span data-i18n="badges">Badges</span>
+          </button>
         </div>
-        <ol class="gp-grid gp-grid-popular" id="gpPopularGrid"></ol>
-      </section>
-
-      <section class="gp-panel gp-panel-new" id="newGames" hidden aria-labelledby="newGamesTitle">
-        <div class="gp-panel-head">
-          <h2 class="gp-panel-title" id="newGamesTitle"><span aria-hidden="true">✨</span> New Games</h2>
-          <button type="button" class="gp-head-btn" data-mv-filter="new">View all new <span aria-hidden="true">→</span></button>
+        <div class="flex items-center gap-3 mb-3">
+          <div id="rankIcon" class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/25 border border-cyan-400/30 flex items-center justify-center text-xl">⚡</div>
+          <div>
+            <div id="rankTitle" class="font-extrabold text-sm">Logic Spark</div>
+            <div class="text-xs text-slate-400 font-mono"><span id="xpValue">0</span> XP • 🔥 <span id="streakValue">1</span>d</div>
+          </div>
         </div>
-        <ol class="gp-grid" id="gpNewGrid"></ol>
-      </section>
-
-      <section class="gp-panel gp-panel-guides" id="strategyGuides" aria-labelledby="strategyGuidesTitle">
-        <div class="gp-panel-head">
-          <h2 class="gp-panel-title" id="strategyGuidesTitle"><span aria-hidden="true">⭐</span> Strategy Guides</h2>
-          <a class="gp-head-btn" href="guides/#game-guides">View All Guides <span aria-hidden="true">→</span></a>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="xpProgressBar" class="h-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-500" style="width: 15%"></div>
         </div>
-        <ol class="gp-grid">
-          <li class="gp-item"><a class="gp-card" href="guides/neon-sum-grid-guide.html"><span class="gp-card-art"><img src="games/neon-sum-grid/cover.svg" alt="Neon Sum Grid Strategy Guide" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Neon Sum Grid Strategy Guide</h3><span class="gp-card-tag">Row &amp; Column Logic</span></span></a></li>
-          <li class="gp-item"><a class="gp-card" href="guides/block-cascade-guide.html"><span class="gp-card-art"><img src="games/block-cascade/cover.svg" alt="Block Cascade Guide" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Block Cascade Guide</h3><span class="gp-card-tag">8×8 Combo Tactics</span></span></a></li>
-          <li class="gp-item"><a class="gp-card" href="guides/meteor-ricochet-guide.html"><span class="gp-card-art"><img src="games/meteor-ricochet/cover.svg" alt="Meteor Ricochet Guide" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Meteor Ricochet Guide</h3><span class="gp-card-tag">Bank Angles &amp; Waves</span></span></a></li>
-          <li class="gp-item"><a class="gp-card" href="guides/equation-alchemy-guide.html"><span class="gp-card-art"><img src="games/equation-alchemy/cover.svg" alt="Equation Alchemy Guide" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Equation Alchemy Guide</h3><span class="gp-card-tag">Target Number Fusion</span></span></a></li>
-          <li class="gp-item"><a class="gp-card" href="guides/flow-nexus-guide.html"><span class="gp-card-art"><img src="games/flow-nexus/cover.svg" alt="Flow Nexus Guide" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Flow Nexus Guide</h3><span class="gp-card-tag">100% Grid Routing</span></span></a></li>
-        </ol>
-      </section>
-    </div>
-
-    <aside class="gp-side" aria-label="Portal highlights">
-      <div class="gp-side-card gp-side-anywhere">
-        <h3 class="gp-side-head"><span aria-hidden="true">🚀</span> Play Anywhere</h3>
-        <ul class="gp-check-list">
-          <li><span class="gp-check-badge" aria-hidden="true">✓</span> No Download</li>
-          <li><span class="gp-check-badge" aria-hidden="true">✓</span> Play Instantly</li>
-          <li><span class="gp-check-badge" aria-hidden="true">✓</span> Works on All Devices</li>
-          <li><span class="gp-check-badge" aria-hidden="true">✓</span> Free Forever</li>
-        </ul>
-        <div class="gp-side-pad-art"><svg width="112" height="66" viewBox="0 0 112 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="6" y="10" width="100" height="48" rx="24" fill="#1e293b" stroke="#6366f1" stroke-width="2.5"/>
-  <rect x="22" y="30" width="20" height="8" rx="3" fill="#e2e8f0"/>
-  <rect x="28" y="24" width="8" height="20" rx="3" fill="#e2e8f0"/>
-  <circle cx="76" cy="27" r="4.5" fill="#22d3ee"/>
-  <circle cx="87" cy="35" r="4.5" fill="#f43f5e"/>
-  <circle cx="76" cy="43" r="4.5" fill="#4ade80"/>
-  <circle cx="65" cy="35" r="4.5" fill="#fbbf24"/>
-</svg></div>
+        <div class="flex justify-between text-[10px] text-slate-400 mt-1.5 font-mono">
+          <span id="xpNextLabel">100 XP to Adept</span>
+          <span>Local Save</span>
+        </div>
       </div>
 
-      <div class="gp-side-card gp-side-join">
-        <div>
-          <h3>Join the Fun!</h3>
-          <p>Explore our world of browser games and find your favorite!</p>
-          <a class="gp-btn gp-btn-primary" href="#games">Start Playing <span aria-hidden="true">→</span></a>
-        </div>
-        <div><svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M22 14h28v18c0 9-6 15-14 15s-14-6-14-15V14Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
-  <path d="M22 18h-7c0 10 4 14 7 14M50 18h7c0 10-4 14-7 14" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
-  <rect x="32" y="47" width="8" height="10" fill="#d97706"/>
-  <rect x="22" y="57" width="28" height="7" rx="3" fill="#b45309"/>
-  <path d="M36 22l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fef08a"/>
-</svg></div>
+      <!-- Categories -->
+      <div>
+        <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="categories">Categories</div>
+        <nav id="sidebarNav" class="flex flex-col gap-1">
+          <button data-cat="all" class="nav-cat-btn active flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
+            <span class="flex items-center gap-2.5"><span>🏠</span> <span data-i18n="allGames">All Games</span></span>
+            <span class="text-xs font-mono opacity-80">27</span>
+          </button>
+          <button data-cat="popular" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span>🔥</span> <span data-i18n="popular">Popular</span></span>
+            <span class="text-xs font-mono text-slate-500">6</span>
+          </button>
+          <button data-cat="logic" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span>🧩</span> <span data-i18n="logic">Logic & Grids</span></span>
+            <span class="text-xs font-mono text-slate-500">12</span>
+          </button>
+          <button data-cat="math" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span>🔢</span> <span data-i18n="mathSpeed">Math & Speed</span></span>
+            <span class="text-xs font-mono text-slate-500">8</span>
+          </button>
+          <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span>🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
+            <span class="text-xs font-mono text-slate-500">7</span>
+          </button>
+          <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span>❤️</span> <span data-i18n="favorites">Saved Favorites</span></span>
+            <span id="favCountBadge" class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-white/10">0</span>
+          </button>
+        </nav>
       </div>
 
-      <div class="gp-side-card gp-side-more">
-        <h3>More Categories</h3>
-        <div class="gp-more-grid">
-          <a class="gp-more-btn" href="#popular"><span class="gp-more-ico" aria-hidden="true">👑</span>Top Games</a>
-          <button type="button" class="gp-more-btn" data-mv-filter="new"><span class="gp-more-ico" aria-hidden="true">⚡</span>New</button>
-          <a class="gp-more-btn" href="games/daily-challenge/"><span class="gp-more-ico" aria-hidden="true">🎯</span>Daily</a>
+      <!-- Recent History -->
+      <div class="mt-auto">
+        <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="recentlyPlayed">Recently Played</div>
+        <div id="sidebarRecentList" class="flex flex-col gap-1.5 text-xs text-slate-400 px-2">
+          <span class="italic opacity-75">Pick any game to start tracking...</span>
         </div>
       </div>
     </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0 p-4 lg:p-6 space-y-6">
+
+      <!-- CONTINUE PLAYING BAR (Auto-shows when history exists) -->
+      <section id="continuePlayingSection" class="hidden glass-panel rounded-2xl p-3.5 border border-cyan-400/25">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300" data-i18n="continuePlaying">Continue Playing</span>
+          </div>
+          <div id="continueChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- HERO BENTO + DAILY 3-GAME BRAIN QUEST -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <!-- Spotlight Hero Card (8 cols) -->
+        <div class="xl:col-span-8 relative rounded-3xl overflow-hidden border border-violet-500/30 bg-gradient-to-br from-[#121A2F] via-[#0D1324] to-[#171230] p-6 sm:p-8 flex flex-col justify-between min-h-[290px] shadow-2xl">
+          <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute right-6 bottom-6 hidden sm:grid grid-cols-3 gap-2.5 opacity-90 pointer-events-none select-none">
+            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">7</div>
+            <div class="w-14 h-14 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center font-mono font-bold text-rose-300 text-lg">✕</div>
+            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">5</div>
+            <div class="w-14 h-14 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center font-mono font-bold text-rose-300 text-lg">✕</div>
+            <div class="w-14 h-14 rounded-xl bg-violet-500/25 border border-violet-400/50 flex items-center justify-center font-mono font-extrabold text-violet-200 text-xl">6</div>
+            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">3</div>
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">12</div>
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">9</div>
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">10</div>
+          </div>
+
+          <div class="relative z-10 max-w-lg">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 border border-violet-400/35 text-violet-200 text-xs font-bold mb-4">
+              <span>★</span> <span data-i18n="dailySpotlight">DAILY FEATURED CHALLENGE</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-2.5">Neon Sum Grid</h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="heroDesc">
+              Eliminate the right tiles so every row and column hits its exact target sum. Fast logic, zero sign-ups, instant brain flow.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="openGameModal('neon-sum-grid')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 hover:from-cyan-300 hover:to-violet-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/25 transition active:scale-95 flex items-center gap-2">
+                <span>▶</span> <span data-i18n="playInstant">Play Instant Warm-Up</span>
+              </button>
+              <a href="/games/neon-sum-grid/" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition">
+                <span data-i18n="fullGamePage">Full Game Page →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily 3-Game Brain Quest (4 cols) -->
+        <div class="xl:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between border border-cyan-400/20">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <span>🏆</span> <span data-i18n="dailyQuest">Today's 3-Game Quest</span>
+              </span>
+              <span id="questCounter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">0 / 3</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4" data-i18n="questSub">Complete 3 different puzzles in one session to earn +150 Bonus XP.</p>
+
+            <div id="questStepsList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-slate-400" data-i18n="sessionTime">Active Session</span>
+            <span id="sessionTimerDisplay" class="font-mono font-bold text-cyan-300">00:00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOOD & TIME FILTER CHIPS -->
+      <section class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1" data-i18n="moodLabel">Mood:</span>
+          <button data-mood="all" class="mood-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 transition">All</button>
+          <button data-mood="quick" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">⚡ 2-Min Fix</button>
+          <button data-mood="deep" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🧠 Deep Logic</button>
+          <button data-mood="speed" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🔥 High Adrenaline</button>
+          <button data-mood="chill" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🌊 Chill & Flow</button>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          Showing <span id="visibleGamesCount" class="text-white font-bold">27</span> games
+        </div>
+      </section>
+
+      <!-- GAMES GRID -->
+      <section>
+        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"></div>
+        <div id="emptyState" class="hidden glass-panel rounded-3xl p-12 text-center my-4">
+          <div class="text-4xl mb-3">🔍</div>
+          <h3 class="font-bold text-lg mb-1">No matching puzzles found</h3>
+          <p class="text-sm text-slate-400 mb-4">Try clearing your search or switching back to All Games.</p>
+          <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm">Reset Filters</button>
+        </div>
+      </section>
+
+    </main>
   </div>
 
-  <section class="gp-panel gp-catalog" id="games" aria-labelledby="allGamesTitle">
-    <div class="gp-panel-head">
-      <h2 class="gp-panel-title" id="allGamesTitle"><span aria-hidden="true">🎮</span> All Games (<span data-cat-count="all">27</span>)</h2>
-    </div>
-    <div class="gp-catalog-controls">
-      <div class="gp-tabs" role="group" aria-label="Game categories">
-        <button type="button" class="gp-tab is-active" data-mv-filter="all" aria-pressed="true">All Games (<span data-cat-count="all">27</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="puzzle" aria-pressed="false">Puzzle (<span data-cat-count="puzzle">17</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="racing" aria-pressed="false" hidden>Racing (<span data-cat-count="racing">0</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="action" aria-pressed="false">Action &amp; Adventure (<span data-cat-count="action">3</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="sports" aria-pressed="false" hidden>Sports (<span data-cat-count="sports">0</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="arcade" aria-pressed="false">Arcade (<span data-cat-count="arcade">6</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="strategy" aria-pressed="false">Strategy (<span data-cat-count="strategy">6</span>)</button>
-          <button type="button" class="gp-tab" data-mv-filter="new" aria-pressed="false">New Games (<span data-cat-count="new">12</span>)</button>
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-white/10 px-2 py-2 flex items-center justify-around">
+    <button data-cat="all" class="mobile-tab active flex flex-col items-center gap-0.5 text-[11px] font-bold text-cyan-400">
+      <span class="text-base">🏠</span><span>Home</span>
+    </button>
+    <button data-cat="logic" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
+      <span class="text-base">🧩</span><span>Logic</span>
+    </button>
+    <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
+      <span class="text-base">🔢</span><span>Math</span>
+    </button>
+    <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
+      <span class="text-base">❤️</span><span>Saved</span>
+    </button>
+    <button id="mobileBadgesBtn" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
+      <span class="text-base">⚡</span><span>Rank</span>
+    </button>
+  </nav>
+
+  <!-- INTERACTIVE GAME THEATER MODAL -->
+  <div id="gameModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel w-full max-w-4xl rounded-3xl border border-white/15 overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-400/20 text-cyan-300 border border-cyan-400/30">LOGIC</span>
+          <h2 id="modalTitle" class="font-black text-lg sm:text-xl">Neon Sum Grid</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalFavBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-base transition" title="Save to Favorites">🤍</button>
+          <button onclick="closeGameModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 flex items-center justify-center font-bold transition">✕</button>
+        </div>
       </div>
-      <div class="gp-search-box gp-catalog-search">
-        <svg class="gp-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="mvDiscoverSearch" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
-        <button type="button" class="mv-search-clear" data-mv-clear-search hidden aria-label="Clear search">×</button>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Playable Mini Engine Area -->
+        <div class="rounded-2xl bg-[#070B14] border border-white/10 p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Interactive Quick-Play Warmup</span>
+              <p id="modalPromptText" class="text-xs text-slate-400">Solve this quick puzzle right here, or launch the full-screen game below.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="miniScoreBadge" class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/30 font-mono text-xs font-bold text-violet-200">XP +25 on win</span>
+              <button id="newMiniPuzzleBtn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold transition">↻ New Puzzle</button>
+            </div>
+          </div>
+
+          <div id="miniGameCanvas" class="min-h-[220px] flex flex-col items-center justify-center"></div>
+        </div>
+
+        <!-- Launch Full Game + Rules -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/5 rounded-2xl p-4 border border-white/10">
+          <div>
+            <div class="text-sm font-bold mb-0.5" id="modalSubTitle">Sum Logic • 2 Min Session</div>
+            <p class="text-xs text-slate-400" id="modalRulesText">Tap cells to toggle them on or off so every row and column matches the green target numbers.</p>
+          </div>
+          <a id="modalLaunchLink" href="/games/neon-sum-grid/" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/20 hover:opacity-95 transition shrink-0">
+            Launch Full Game ↗
+          </a>
+        </div>
+
+        <!-- Up Next Recommendations (Retention Loop) -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Play Next — Similar Brain Flow</div>
+          <div id="modalRelatedGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
       </div>
-    </div>
-    <div class="gp-results-meta">
-      <p id="mvResultsCount" data-template="Showing {shown} of {total} games" aria-live="polite"></p>
-    </div>
-    <ol class="gp-grid gp-grid-catalog" id="allGamesGrid"><li class="gp-item gp-daily-game" data-game-slug="daily-challenge" data-categories="puzzle math" data-search-text="Daily Challenge daily math puzzle equation brain teaser streak"><a class="gp-card" href="games/daily-challenge/" aria-label="Play the Daily Challenge"><span class="gp-card-art"><img src="assets/covers/daily-challenge.svg" alt="Daily Challenge math puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">DAILY</span><span class="gp-card-body"><h3 class="gp-card-title">Daily Challenge</h3><span class="gp-card-tag">A New Puzzle Every Day</span><span class="gp-card-desc">Solve today’s equation puzzle, build your streak, and come back tomorrow for a fresh challenge.</span></span></a></li><li class="gp-item" data-game-slug="kakuro" data-categories="puzzle strategy new" data-new-rank="0.4" data-search-text="Kakuro Cross Sums Number Logic Daily Kakuro puzzles with 120 handcrafted Easy Medium and Hard boards, pencil notes, smart hints and unlimited play. kakuro puzzle logic strategy"><a class="gp-card" href="games/kakuro/"><span class="gp-card-art"><img src="games/kakuro/cover.svg" alt="Kakuro cross sums number logic puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Kakuro</h3><span class="gp-card-tag">Cross Sums Logic</span><span class="gp-card-desc">Solve daily Kakuro challenges and 120 handcrafted puzzles with smart hints, pencil notes, and Easy, Medium, and Hard levels.</span></span></a></li>
-<li class="gp-item" data-game-slug="crossmath" data-categories="puzzle math new" data-new-rank="0.3" data-search-text="Crossmath Equation Puzzles Math Crossword Daily math puzzle 120 verified equation boards addition subtraction multiplication division. crossmath math logic puzzle"><a class="gp-card" href="games/crossmath/"><span class="gp-card-art"><img src="games/crossmath/cover.svg" alt="Crossmath equation puzzle game cover" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Crossmath</h3><span class="gp-card-tag">Equation Crossword</span><span class="gp-card-desc">Solve daily equation challenges and 120 verified math puzzles with addition, subtraction, multiplication, and division.</span></span></a></li>
-<li class="gp-item" data-game-slug="calcudoku" data-categories="puzzle math new" data-new-rank="0.2" data-search-text="Calcudoku Mathdoku KenKen arithmetic cage logic puzzle daily challenge 120 verified boards. calcudoku math sudoku"><a class="gp-card" href="games/calcudoku/"><span class="gp-card-art"><img src="games/calcudoku/cover.svg" alt="Calcudoku math logic puzzle game cover" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Calcudoku</h3><span class="gp-card-tag">Math Logic Grid</span><span class="gp-card-desc">Solve daily Calcudoku challenges and 120 verified cage puzzles across Easy, Medium, and Hard levels.</span></span></a></li>
-<li class="gp-item" data-game-slug="make-24" data-categories="puzzle math new" data-new-rank="0.1" data-search-text="Make 24 The 24 Game mental math daily challenge 120 verified arithmetic puzzles addition subtraction multiplication division. make 24 24 game"><a class="gp-card" href="games/make-24/"><span class="gp-card-art"><img src="games/make-24/cover.svg" alt="Make 24 mental math puzzle game cover" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Make 24</h3><span class="gp-card-tag">Daily Mental Math Challenge</span><span class="gp-card-desc">Combine four numbers to make 24. Play the daily challenge or solve 120 puzzles with step-by-step hints.</span></span></a></li><li class="gp-item" data-game-slug="sky-hopper" data-categories="arcade new" data-new-rank="1" data-search-text="Sky Hopper Vertical Jumper Endless 60fps neon vertical platform jumper with spring coils, plasma jetpacks, and 4 permanent Hangar upgrades saved in localStorage. sky-hopper Arcade &amp; Adventure Arcade New Games"><a class="gp-card" href="games/sky-hopper/"><span class="gp-card-art"><img src="games/sky-hopper/cover.svg" alt="Sky Hopper endless vertical platform jumper cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Sky Hopper</h3><span class="gp-card-tag">Vertical Jumper</span><span class="gp-card-desc">Bounce up endless neon platforms, ride plasma jetpacks, collect Star Shards, and unlock 4 permanent Hangar upgrades.</span></span></a></li><li class="gp-item" data-game-slug="pixel-nonogram" data-categories="puzzle new" data-new-rank="2" data-search-text="Pixel Nonogram Picross Logic Decode row and column number clues across 5x5, 7x7, and 10x10 grids to reveal 18 handcrafted pixel-art icons. pixel-nonogram Logic &amp; Strategy Puzzle New Games"><a class="gp-card" href="games/pixel-nonogram/"><span class="gp-card-art"><img src="games/pixel-nonogram/cover.svg" alt="Pixel Nonogram Picross picture logic puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Pixel Nonogram</h3><span class="gp-card-tag">Picross Logic</span><span class="gp-card-desc">Decode row and column clues to paint 18 hidden pixel-art icons across 5×5, 7×7, and 10×10 Picross grids.</span></span></a></li><li class="gp-item" data-game-slug="stack-surge" data-categories="arcade new" data-new-rank="3" data-search-text="Stack Surge Reflex Stacker 60fps one-tap neon tower stacker with physics slicing, 3+ Perfect Drop slab expansion, and 4 unlockable neon themes. stack-surge Arcade &amp; Adventure Arcade New Games"><a class="gp-card" href="games/stack-surge/"><span class="gp-card-art"><img src="games/stack-surge/cover.svg" alt="Stack Surge one-tap neon precision tower stacker cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Stack Surge</h3><span class="gp-card-tag">Reflex Stacker</span><span class="gp-card-desc">Drop gliding neon slabs with pinpoint timing, expand width via 3+ Perfect combos, and unlock 4 glowing themes.</span></span></a></li><li class="gp-item" data-game-slug="cyber-sudoku" data-categories="puzzle new" data-new-rank="4" data-search-text="Cyber Sudoku Number Logic Dark-mode 6x6 Quick and 9x9 Classic Sudoku with auto-clearing Pencil Notes, digit highlighting, and localStorage auto-save. cyber-sudoku Math Puzzle New Games"><a class="gp-card" href="games/cyber-sudoku/"><span class="gp-card-art"><img src="games/cyber-sudoku/cover.svg" alt="Cyber Sudoku 6x6 and 9x9 dark mode puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Cyber Sudoku</h3><span class="gp-card-tag">Sudoku Logic</span><span class="gp-card-desc">Play fast 6×6 Quick and classic 9×9 Sudoku in dark mode with auto-cleaning Pencil Notes and live digit glow.</span></span></a></li><li class="gp-item" data-game-slug="neon-mines" data-categories="puzzle strategy new" data-new-rank="5" data-search-text="Neon Mines Deduction Logic Modern dark-mode Minesweeper with guaranteed safe first click, chord-reveal, Sonar scanner hints, and 3 board sizes. neon-mines Logic &amp; Strategy Puzzle Strategy New Games"><a class="gp-card" href="games/neon-mines/"><span class="gp-card-art"><img src="games/neon-mines/cover.svg" alt="Neon Mines safe first click Minesweeper puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Neon Mines</h3><span class="gp-card-tag">Deduction Logic</span><span class="gp-card-desc">Modern dark-mode Minesweeper with guaranteed safe 3×3 first click, instant chord-reveal, and Sonar safety scans.</span></span></a></li><li class="gp-item" data-game-slug="flow-nexus" data-categories="puzzle new" data-popular="5" data-new-rank="6" data-search-text="Flow Nexus Circuit Logic Connect matching colored energy nodes without crossing pipes and fill 100% of the grid across 24 levels and Endless mode. flow-nexus Logic &amp; Strategy Puzzle New Games"><a class="gp-card" href="games/flow-nexus/"><span class="gp-card-art"><img src="games/flow-nexus/cover.svg" alt="Flow Nexus color pipe flow logic puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Flow Nexus</h3><span class="gp-card-tag">Circuit Logic</span><span class="gp-card-desc">Connect matching colored energy nodes without crossing pipes and fill 100% of the grid across 24 circuit levels.</span></span></a></li><li class="gp-item" data-game-slug="equation-alchemy" data-categories="puzzle new" data-popular="4" data-new-rank="7" data-search-text="Equation Alchemy Number Fusion Combine glowing number runes with +, -, x, and / to forge the exact target elixir across 30 verified chapters and Endless Brew. equation-alchemy Math Puzzle New Games"><a class="gp-card" href="games/equation-alchemy/"><span class="gp-card-art"><img src="games/equation-alchemy/cover.svg" alt="Equation Alchemy number fusion 24-style math puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Equation Alchemy</h3><span class="gp-card-tag">Number Fusion</span><span class="gp-card-desc">Fuse glowing number runes with +, −, ×, and ÷ to forge exact target numbers across 30 verified alchemy chapters.</span></span></a></li><li class="gp-item" data-game-slug="meteor-ricochet" data-categories="arcade action new" data-popular="3" data-new-rank="8" data-search-text="Meteor Ricochet Physics Arcade Aim glowing bounce trajectories, fire growing chains of plasma balls at numbered blocks, and trigger laser beams at 60fps. meteor-ricochet Arcade &amp; Adventure Arcade Action &amp; Adventure New Games"><a class="gp-card" href="games/meteor-ricochet/"><span class="gp-card-art"><img src="games/meteor-ricochet/cover.svg" alt="Meteor Ricochet aim and bounce physics brick breaker cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Meteor Ricochet</h3><span class="gp-card-tag">Physics Arcade</span><span class="gp-card-desc">Aim glowing wall-bank angles, fire massive plasma ball chains at numbered monoliths, and trigger sweeping laser beams.</span></span></a></li><li class="gp-item" data-game-slug="block-cascade" data-categories="puzzle new" data-popular="2" data-new-rank="9" data-search-text="Block Cascade Spatial Strategy Drag glowing polyomino gem blocks onto an 8x8 board, clear full rows and columns for combo blasts, and conquer 15 missions. block-cascade Logic &amp; Strategy Puzzle New Games"><a class="gp-card" href="games/block-cascade/"><span class="gp-card-art"><img src="games/block-cascade/cover.svg" alt="Block Cascade 8x8 block placement strategy puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Block Cascade</h3><span class="gp-card-tag">Spatial Strategy</span><span class="gp-card-desc">Drag glowing gem polyomino shapes onto an 8×8 board, trigger multi-line combo blasts, and master 15 tactical missions.</span></span></a></li><li class="gp-item" data-game-slug="neon-sum-grid" data-categories="puzzle new" data-popular="1" data-new-rank="10" data-search-text="Neon Sum Grid Sum Logic Cross out numbers on glowing 4x4 to 6x6 grids until every row and column matches its exact target sum. neon-sum-grid Math Puzzle New Games"><a class="gp-card" href="games/neon-sum-grid/"><span class="gp-card-art"><img src="games/neon-sum-grid/cover.svg" alt="Neon Sum Grid row and column sum puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Neon Sum Grid</h3><span class="gp-card-tag">Sum Logic</span><span class="gp-card-desc">Cross out extra numbers on glowing 4×4 to 6×6 grids until every row and column matches its exact target sum.</span></span></a></li><li class="gp-item" data-game-slug="factor-surge" data-categories="arcade puzzle" data-popular="6" data-search-text="Factor Surge Number Speed Stabilize an overloading plasma reactor through rapid target pairs, missing operators, prime filters, quick compares, and chain overdrive. factor-surge Math Arcade Puzzle"><a class="gp-card" href="games/factor-surge/"><span class="gp-card-art"><img src="games/factor-surge/cover.svg" alt="Factor Surge mental math speed challenge cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Factor Surge</h3><span class="gp-card-tag">Number Speed</span><span class="gp-card-desc">Stabilize an overloading plasma reactor through rapid target pairs, missing operators, prime filters, quick compares, and chain overdrive.</span></span></a></li><li class="gp-item" data-game-slug="prism-circuit" data-categories="puzzle" data-popular="7" data-search-text="Prism Circuit Optical Logic Route and blend cyan, magenta, and amber light beams with mirrors, splitters, and filters to charge every prism crystal. prism-circuit Logic &amp; Strategy Puzzle"><a class="gp-card" href="games/prism-circuit/"><span class="gp-card-art"><img src="games/prism-circuit/cover.svg" alt="Prism Circuit optical logic puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Prism Circuit</h3><span class="gp-card-tag">Optical Logic</span><span class="gp-card-desc">Route and blend cyan, magenta, and amber light beams with mirrors, splitters, and filters to charge every prism crystal.</span></span></a></li><li class="gp-item" data-game-slug="hex-dominion" data-categories="strategy" data-popular="8" data-search-text="Hex Dominion Hex Strategy Command the Azure Vanguard across tactical hex islands. Capture energy spires, fortify chokepoints, and outmaneuver the Crimson AI. hex-dominion Logic &amp; Strategy Strategy"><a class="gp-card" href="games/hex-dominion/"><span class="gp-card-art"><img src="games/hex-dominion/cover.svg" alt="Hex Dominion tactical hex strategy game cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Hex Dominion</h3><span class="gp-card-tag">Hex Strategy</span><span class="gp-card-desc">Command the Azure Vanguard across tactical hex islands. Capture energy spires, fortify chokepoints, and outmaneuver the Crimson AI.</span></span></a></li><li class="gp-item" data-game-slug="orbital-pulse" data-categories="arcade action" data-popular="9" data-search-text="Orbital Pulse Reflex Arcade Shift across concentric orbital rings, flip phase polarity at the exact millisecond, and thread glowing harmonic barriers at 60fps. orbital-pulse Arcade &amp; Adventure Arcade Action &amp; Adventure"><a class="gp-card" href="games/orbital-pulse/"><span class="gp-card-art"><img src="games/orbital-pulse/cover.svg" alt="Orbital Pulse reflex arcade game cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Orbital Pulse</h3><span class="gp-card-tag">Reflex Arcade</span><span class="gp-card-desc">Shift across concentric orbital rings, flip phase polarity at the exact millisecond, and thread glowing harmonic barriers at 60fps.</span></span></a></li><li class="gp-item" data-game-slug="chrono-relics" data-categories="action puzzle" data-popular="10" data-search-text="Chrono Relics Adventure RPG Explore five ancient realms, unlock four Chrono abilities, outsmart temple traps and sentinels, and defeat the Chrono Guardian. chrono-relics Arcade &amp; Adventure Action &amp; Adventure Puzzle"><a class="gp-card" href="games/chrono-relics/"><span class="gp-card-art"><img src="games/chrono-relics/cover.svg" alt="Chrono Relics adventure RPG game cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Chrono Relics</h3><span class="gp-card-tag">Adventure RPG</span><span class="gp-card-desc">Explore five ancient realms, unlock four Chrono abilities, outsmart temple traps and sentinels, and defeat the Chrono Guardian.</span></span></a></li><li class="gp-item" data-game-slug="2048-adventure" data-categories="puzzle" data-search-text="2048 Adventure Tile Merging Merge matching number tiles on a 4×4 board, reach 2048, and push forward toward the 4096 milestone. 2048-adventure Math Puzzle"><a class="gp-card" href="games/2048-adventure/"><span class="gp-card-art"><img src="assets/covers/2048-adventure.svg" alt="2048 Adventure cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">2048 Adventure</h3><span class="gp-card-tag">Tile Merging</span><span class="gp-card-desc">Merge matching number tiles on a 4×4 board, reach 2048, and push forward toward the 4096 milestone.</span></span></a></li><li class="gp-item" data-game-slug="math-rush" data-categories="arcade" data-search-text="Math Rush Quick arithmetic A high-speed mental arithmetic sprint where every correct answer extends your clock and builds your score streak. math-rush Math Arcade"><a class="gp-card" href="games/math-rush.html"><span class="gp-card-art"><img src="assets/covers/math-rush.svg" alt="Math Rush cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Math Rush</h3><span class="gp-card-tag">Quick arithmetic</span><span class="gp-card-desc">A high-speed mental arithmetic sprint where every correct answer extends your clock and builds your score streak.</span></span></a></li><li class="gp-item" data-game-slug="math-memory" data-categories="puzzle" data-search-text="Math Memory Memory &amp; matching Flip cards to match arithmetic expressions with their exact results, strengthening mental math and spatial recall together. math-memory Math Puzzle"><a class="gp-card" href="games/math-memory.html"><span class="gp-card-art"><img src="assets/covers/math-memory.svg" alt="Math Memory cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Math Memory</h3><span class="gp-card-tag">Memory &amp; matching</span><span class="gp-card-desc">Flip cards to match arithmetic expressions with their exact results, strengthening mental math and spatial recall together.</span></span></a></li><li class="gp-item" data-game-slug="number-puzzle" data-categories="puzzle" data-search-text="Number Puzzle Sliding numbers Arrange the sliding number tiles into sequential order across 100 handcrafted stages using as few moves as possible. number-puzzle Math Puzzle"><a class="gp-card" href="games/number-puzzle.html"><span class="gp-card-art"><img src="assets/covers/number-puzzle.svg" alt="Number Puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Number Puzzle</h3><span class="gp-card-tag">Sliding numbers</span><span class="gp-card-desc">Arrange the sliding number tiles into sequential order across 100 handcrafted stages using as few moves as possible.</span></span></a></li><li class="gp-item" data-game-slug="number-merge" data-categories="puzzle strategy" data-search-text="Number Merge Merging &amp; strategy Combine matching numbered tiles on a compact grid to build higher values and reach each stage target before the board locks. number-merge Math Puzzle Strategy"><a class="gp-card" href="games/number-merge.html"><span class="gp-card-art"><img src="assets/covers/number-merge.svg" alt="Number Merge cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Number Merge</h3><span class="gp-card-tag">Merging &amp; strategy</span><span class="gp-card-desc">Combine matching numbered tiles on a compact grid to build higher values and reach each stage target before the board locks.</span></span></a></li><li class="gp-item" data-game-slug="logic-master" data-categories="puzzle strategy" data-search-text="Logic Master Patterns &amp; logic Decode numerical sequences, growth patterns, and logical progressions across 100 progressively tougher brain challenges. logic-master Logic &amp; Strategy Puzzle Strategy"><a class="gp-card" href="games/logic-master.html"><span class="gp-card-art"><img src="assets/covers/logic-master.svg" alt="Logic Master cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-card-body"><h3 class="gp-card-title">Logic Master</h3><span class="gp-card-tag">Patterns &amp; logic</span><span class="gp-card-desc">Decode numerical sequences, growth patterns, and logical progressions across 100 progressively tougher brain challenges.</span></span></a></li><li class="gp-item" data-game-slug="queens-unlimited" data-categories="puzzle strategy new" data-new-rank="22" data-search-text="Queens Unlimited Queens Logic Daily crown logic puzzle with 6x6 to 9x9 boards, logical hints, and smart Auto-X marking. queens-unlimited Puzzle Strategy"><a class="gp-card" href="games/queens-unlimited/"><span class="gp-card-art"><img src="games/queens-unlimited/cover.svg" alt="Queens Unlimited logic puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Queens Unlimited</h3><span class="gp-card-tag">Crown Logic Puzzle</span><span class="gp-card-desc">Solve daily challenges and unlimited 6×6 to 9×9 boards with logical hints and smart Auto-X marking.</span></span></a></li><li class="gp-item" data-game-slug="zip-unlimited" data-categories="puzzle strategy new" data-new-rank="0.5" data-search-text="Zip Unlimited Number Path Puzzle Connect every number in order and fill every cell in one continuous stroke across Daily and unlimited 5x5 to 8x8 boards. zip-unlimited Logic Puzzle Strategy New Games"><a class="gp-card" href="games/zip-unlimited/"><span class="gp-card-art"><img src="games/zip-unlimited/cover.svg" alt="Zip Unlimited number path puzzle cover art" width="320" height="180" loading="lazy" decoding="async"></span><span class="gp-badge-new">NEW</span><span class="gp-card-body"><h3 class="gp-card-title">Zip Unlimited</h3><span class="gp-card-tag">Number Path Puzzle</span><span class="gp-card-desc">Connect every number in order and fill every cell in one continuous stroke across Daily and unlimited 5×5 to 8×8 boards.</span></span></a></li></ol>
-    <div class="gp-empty-results" id="mvEmptyResults" hidden>
-      <h3>No matching games found</h3>
-      <p>Try another search term or switch categories to view all 25 browser games.</p>
-      <button type="button" class="gp-btn gp-btn-primary" id="mvResetSearch">Show All Games</button>
-    </div>
-    <p class="gp-catalog-foot">100% browser-based · Progress saved locally via localStorage · Touch &amp; keyboard supported</p>
-  </section>
-</section>
-<section class="content-wrap guides-promo" id="guides-promo"><div class="guides-promo-head"><p class="eyebrow">MATHVORO GUIDES</p><h2>Math Puzzle Games That Train Your Brain Every Day</h2><p>Play free math puzzle games online. Solve a new daily equation puzzle in six tries, train mental math and explore guides on strategies and brain training.</p></div><div class="guide-card-grid"><a class="guide-card" href="guides/how-to-solve-number-puzzles.html"><h3>How to Solve Number Logic Puzzles: A Step-by-Step Method</h3><p>Learn how to solve number logic puzzles with a clear, repeatable method: read the rules, list constraints, use feedback and verify your answer before guessing.</p><span>Read guide →</span></a><a class="guide-card" href="guides/math-puzzle-strategies.html"><h3>10 Math Puzzle Strategies That Actually Work</h3><p>Ten practical math puzzle strategies: balanced openers, colour clues, elimination, order of operations and review habits that help you solve faster.</p><span>Read guide →</span></a><a class="guide-card" href="guides/mental-math-practice.html"><h3>Mental Math Practice: How to Improve Mental Math Skills</h3><p>Improve mental math with seven practical techniques and a 10-minute daily practice routine for addition, subtraction, multiplication and estimation.</p><span>Read guide →</span></a></div><div class="guides-promo-actions"><a class="mv-btn-v2 primary" href="guides/">View All Guides <span aria-hidden="true">→</span></a></div></section>
-</main>
-<footer class="mv-footer-v2">
-  <div class="mv-footer-grid">
-    <div class="mv-footer-brand">
-      <a class="brand" href="./"><img class="brand-mark" src="assets/mv-mark.svg" alt="" width="38" height="38"><span><b>MathVoro</b><small>FREE BROWSER GAMES</small></span></a>
-      <p>MathVoro is a free static browser games platform combining math challenges, logic &amp; strategy puzzles, arcade adventures, and original guides in English and Spanish.</p>
-    </div>
-    <div class="mv-footer-col">
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="#games">All Games</a></li>
-        <li><a href="games/daily-challenge/">Daily Puzzle</a></li>
-        <li><a href="guides/">Guides</a></li>
-      </ul>
-    </div>
-    <div class="mv-footer-col">
-      <h3>Legal &amp; Trust</h3>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms of Service</a></li>
-      </ul>
-    </div>
-    <div class="mv-footer-col">
-      <h3>Languages</h3>
-      <ul>
-        <li><a href="./" hreflang="en">English</a></li>
-        <li><a href="es/" hreflang="es">Español</a></li>
-      </ul>
     </div>
   </div>
-  <div class="mv-footer-bottom"><small>© 2026 MathVoro. All rights reserved.</small></div>
-</footer>
-<div class="modal hidden" id="modal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalBody"></div></div></div><div class="cookie" id="cookie"><span>We use local storage to save your progress and improve your experience. <a href="privacy-policy.html">Learn more</a></span><button id="acceptCookie">Accept</button></div>
-<script src="i18n.js?v=38"></script><script src="app.js?v=72"></script><script src="spot-flaw.js?v=1"></script><script defer="" src="portal.js?v=3"></script></body></html>
+
+  <!-- ACHIEVEMENTS / BADGES MODAL -->
+  <div id="badgesModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-lg rounded-3xl border border-white/15 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-black text-lg">Your Local Brain Badges</h3>
+          <p class="text-xs text-slate-400">Saved automatically on your device — no account needed.</p>
+        </div>
+        <button onclick="document.getElementById('badgesModal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="badgesGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GAMES CATALOG (Replace `url` and `img` with your live MathVoro paths)
+    // =========================================================================
+    const GAMES = [
+  {
+    "id": "kakuro",
+    "title": "Kakuro",
+    "subtitle": "Cross Sums Logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/kakuro/",
+    "img": "/games/kakuro/cover.svg",
+    "rules": "Solve daily Kakuro challenges and 120 handcrafted puzzles with smart hints, pencil notes, and Easy, Medium, and Hard levels.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "crossmath",
+    "title": "Crossmath",
+    "subtitle": "Equation Crossword",
+    "category": "logic",
+    "mood": "deep",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/crossmath/",
+    "img": "/games/crossmath/cover.svg",
+    "rules": "Solve daily equation challenges and 120 verified math puzzles with addition, subtraction, multiplication, and division.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "calcudoku",
+    "title": "Calcudoku",
+    "subtitle": "Math Logic Grid",
+    "category": "logic",
+    "mood": "deep",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/calcudoku/",
+    "img": "/games/calcudoku/cover.svg",
+    "rules": "Solve daily Calcudoku challenges and 120 verified cage puzzles across Easy, Medium, and Hard levels.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "make-24",
+    "title": "Make 24",
+    "subtitle": "Daily Mental Math Challenge",
+    "category": "math",
+    "mood": "quick",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/make-24/",
+    "img": "/games/make-24/cover.svg",
+    "rules": "Combine four numbers to make 24. Play the daily challenge or solve 120 puzzles with step-by-step hints.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "sky-hopper",
+    "title": "Sky Hopper",
+    "subtitle": "Vertical Jumper",
+    "category": "arcade",
+    "mood": "speed",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/sky-hopper/",
+    "img": "/games/sky-hopper/cover.svg",
+    "rules": "Bounce up endless neon platforms, ride plasma jetpacks, collect Star Shards, and unlock 4 permanent Hangar upgrades.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "pixel-nonogram",
+    "title": "Pixel Nonogram",
+    "subtitle": "Picross Logic",
+    "category": "logic",
+    "mood": "chill",
+    "popular": true,
+    "badge": "POPULAR",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/pixel-nonogram/",
+    "img": "/games/pixel-nonogram/cover.svg",
+    "rules": "Decode row and column clues to paint 18 hidden pixel-art icons across 5×5, 7×7, and 10×10 Picross grids.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "stack-surge",
+    "title": "Stack Surge",
+    "subtitle": "Reflex Stacker",
+    "category": "arcade",
+    "mood": "speed",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/stack-surge/",
+    "img": "/games/stack-surge/cover.svg",
+    "rules": "Drop gliding neon slabs with pinpoint timing, expand width via 3+ Perfect combos, and unlock 4 glowing themes.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "cyber-sudoku",
+    "title": "Cyber Sudoku",
+    "subtitle": "Sudoku Logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/cyber-sudoku/",
+    "img": "/games/cyber-sudoku/cover.svg",
+    "rules": "Play fast 6×6 Quick and classic 9×9 Sudoku in dark mode with auto-cleaning Pencil Notes and live digit glow.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "neon-mines",
+    "title": "Neon Mines",
+    "subtitle": "Deduction Logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/neon-mines/",
+    "img": "/games/neon-mines/cover.svg",
+    "rules": "Modern dark-mode Minesweeper with guaranteed safe 3×3 first click, instant chord-reveal, and Sonar safety scans.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "flow-nexus",
+    "title": "Flow Nexus",
+    "subtitle": "Circuit Logic",
+    "category": "logic",
+    "mood": "chill",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/flow-nexus/",
+    "img": "/games/flow-nexus/cover.svg",
+    "rules": "Connect matching colored energy nodes without crossing pipes and fill 100% of the grid across 24 circuit levels.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "equation-alchemy",
+    "title": "Equation Alchemy",
+    "subtitle": "Number Fusion",
+    "category": "math",
+    "mood": "quick",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/equation-alchemy/",
+    "img": "/games/equation-alchemy/cover.svg",
+    "rules": "Fuse glowing number runes with +, −, ×, and ÷ to forge exact target numbers across 30 verified alchemy chapters.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "meteor-ricochet",
+    "title": "Meteor Ricochet",
+    "subtitle": "Physics Arcade",
+    "category": "arcade",
+    "mood": "speed",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/meteor-ricochet/",
+    "img": "/games/meteor-ricochet/cover.svg",
+    "rules": "Aim glowing wall-bank angles, fire massive plasma ball chains at numbered monoliths, and trigger sweeping laser beams.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "block-cascade",
+    "title": "Block Cascade",
+    "subtitle": "Spatial Strategy",
+    "category": "arcade",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/block-cascade/",
+    "img": "/games/block-cascade/cover.svg",
+    "rules": "Drag glowing gem polyomino shapes onto an 8×8 board, trigger multi-line combo blasts, and master 15 tactical missions.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "neon-sum-grid",
+    "title": "Neon Sum Grid",
+    "subtitle": "Sum Logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/neon-sum-grid/",
+    "img": "/games/neon-sum-grid/cover.svg",
+    "rules": "Cross out extra numbers on glowing 4×4 to 6×6 grids until every row and column matches its exact target sum.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "factor-surge",
+    "title": "Factor Surge",
+    "subtitle": "Number Speed",
+    "category": "math",
+    "mood": "speed",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/factor-surge/",
+    "img": "/games/factor-surge/cover.svg",
+    "rules": "Stabilize an overloading plasma reactor through rapid target pairs, missing operators, prime filters, quick compares, and chain overdrive.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "prism-circuit",
+    "title": "Prism Circuit",
+    "subtitle": "Optical Logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/prism-circuit/",
+    "img": "/games/prism-circuit/cover.svg",
+    "rules": "Route and blend cyan, magenta, and amber light beams with mirrors, splitters, and filters to charge every prism crystal.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "hex-dominion",
+    "title": "Hex Dominion",
+    "subtitle": "Hex Strategy",
+    "category": "arcade",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/hex-dominion/",
+    "img": "/games/hex-dominion/cover.svg",
+    "rules": "Command the Azure Vanguard across tactical hex islands. Capture energy spires, fortify chokepoints, and outmaneuver the Crimson AI.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "orbital-pulse",
+    "title": "Orbital Pulse",
+    "subtitle": "Reflex Arcade",
+    "category": "arcade",
+    "mood": "speed",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/orbital-pulse/",
+    "img": "/games/orbital-pulse/cover.svg",
+    "rules": "Shift across concentric orbital rings, flip phase polarity at the exact millisecond, and thread glowing harmonic barriers at 60fps.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "chrono-relics",
+    "title": "Chrono Relics",
+    "subtitle": "Adventure RPG",
+    "category": "arcade",
+    "mood": "chill",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "violet",
+    "engine": "make24",
+    "url": "/games/chrono-relics/",
+    "img": "/games/chrono-relics/cover.svg",
+    "rules": "Explore five ancient realms, unlock four Chrono abilities, outsmart temple traps and sentinels, and defeat the Chrono Guardian.",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "2048-adventure",
+    "title": "2048 Adventure",
+    "subtitle": "Tile Merging",
+    "category": "math",
+    "mood": "quick",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/2048-adventure/",
+    "img": "/assets/covers/2048-adventure.svg",
+    "rules": "Merge matching number tiles on a 4×4 board, reach 2048, and push forward toward the 4096 milestone.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "math-rush",
+    "title": "Math Rush",
+    "subtitle": "Quick arithmetic",
+    "category": "math",
+    "mood": "speed",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/math-rush.html",
+    "img": "/assets/covers/math-rush.svg",
+    "rules": "A high-speed mental arithmetic sprint where every correct answer extends your clock and builds your score streak.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "math-memory",
+    "title": "Math Memory",
+    "subtitle": "Memory & matching",
+    "category": "math",
+    "mood": "chill",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/math-memory.html",
+    "img": "/assets/covers/math-memory.svg",
+    "rules": "Flip cards to match arithmetic expressions with their exact results, strengthening mental math and spatial recall together.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "number-puzzle",
+    "title": "Number Puzzle",
+    "subtitle": "Sliding numbers",
+    "category": "math",
+    "mood": "chill",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/number-puzzle.html",
+    "img": "/assets/covers/number-puzzle.svg",
+    "rules": "Arrange the sliding number tiles into sequential order across 100 handcrafted stages using as few moves as possible.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "number-merge",
+    "title": "Number Merge",
+    "subtitle": "Merging & strategy",
+    "category": "math",
+    "mood": "quick",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "amber",
+    "engine": "factorsurge",
+    "url": "/games/number-merge.html",
+    "img": "/assets/covers/number-merge.svg",
+    "rules": "Combine matching numbered tiles on a compact grid to build higher values and reach each stage target before the board locks.",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "logic-master",
+    "title": "Logic Master",
+    "subtitle": "Patterns & logic",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/logic-master.html",
+    "img": "/assets/covers/logic-master.svg",
+    "rules": "Decode numerical sequences, growth patterns, and logical progressions across 100 progressively tougher brain challenges.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "queens-unlimited",
+    "title": "Queens Unlimited",
+    "subtitle": "Crown Logic Puzzle",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/queens-unlimited/",
+    "img": "/games/queens-unlimited/cover.svg",
+    "rules": "Solve daily challenges and unlimited 6×6 to 9×9 boards with logical hints and smart Auto-X marking.",
+    "accent": "#00F5D4"
+  },
+  {
+    "id": "zip-unlimited",
+    "title": "Zip Unlimited",
+    "subtitle": "Number Path Puzzle",
+    "category": "logic",
+    "mood": "deep",
+    "popular": false,
+    "badge": "NEW",
+    "badgeColor": "cyan",
+    "engine": "sumgrid",
+    "url": "/games/zip-unlimited/",
+    "img": "/games/zip-unlimited/cover.svg",
+    "rules": "Connect every number in order and fill every cell in one continuous stroke across Daily and unlimited 5×5 to 8×8 boards.",
+    "accent": "#00F5D4"
+  }
+];
+
+    // =========================================================================
+    // 2. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'mathvoro_portal_v3';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      xp: 40,
+      streak: 1,
+      favorites: ['neon-sum-grid'],
+      recent: [],
+      questCompleted: [],
+      sound: true,
+      lang: 'en',
+      theme: 'dark'
+    };
+
+    let activeCategory = 'all';
+    let activeMood = 'all';
+    let searchQuery = '';
+    let currentModalGame = null;
+    let sessionSeconds = 0;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateRetentionUI();
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO SYNTH (Subtle Tactile Clicks)
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.06, type = 'sine') {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. SVG THUMBNAIL FALLBACK (Used until you paste your real `img` URLs)
+    // =========================================================================
+    function getThumbMarkup(game) {
+      if (game.img) {
+        return `<img src="${game.img}" alt="${game.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`;
+      }
+      return `
+        <div class="w-full h-full relative flex items-center justify-center bg-[#090F1D] overflow-hidden">
+          <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(${game.accent} 1px, transparent 1px); background-size: 16px 16px;"></div>
+          <div class="absolute w-28 h-28 rounded-full blur-2xl opacity-30" style="background:${game.accent}"></div>
+          <div class="relative z-10 flex items-center gap-2 font-mono font-black text-lg px-4 py-2 rounded-2xl border bg-slate-950/80 shadow-lg" style="border-color:${game.accent}66; color:${game.accent}">
+            <span>${game.title.split(' ').map(w => w[0]).join('')}</span>
+            <span class="text-xs opacity-75">• PLAY</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDER GAMES GRID
+    // =========================================================================
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = GAMES.filter(g => {
+        const matchesCat =
+          activeCategory === 'all' ||
+          (activeCategory === 'popular' && g.popular) ||
+          (activeCategory === 'favorites' && state.favorites.includes(g.id)) ||
+          g.category === activeCategory;
+        const matchesMood = activeMood === 'all' || g.mood === activeMood;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || g.title.toLowerCase().includes(q) || g.subtitle.toLowerCase().includes(q);
+        return matchesCat && matchesMood && matchesSearch;
+      });
+
+      document.getElementById('visibleGamesCount').textContent = filtered.length;
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const badgeStyles = {
+        amber: 'bg-amber-400/20 text-amber-300 border-amber-400/40',
+        violet: 'bg-violet-500/25 text-violet-200 border-violet-400/40',
+        cyan: 'bg-cyan-400/20 text-cyan-300 border-cyan-400/40',
+        emerald: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40',
+        rose: 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+      };
+
+      grid.innerHTML = filtered.map(game => {
+        const isFav = state.favorites.includes(game.id);
+        return `
+          <article data-game-id="${game.id}" class="game-card group glass-panel rounded-2xl overflow-hidden flex flex-col cursor-pointer relative" onclick="openGameModal('${game.id}')">
+            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10">
+              ${getThumbMarkup(game)}
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">
+                ${game.badge}
+              </span>
+              <button onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-white/15 flex items-center justify-center text-xs transition">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm sm:text-base truncate group-hover:text-cyan-300 transition">${game.title}</h3>
+                <p class="text-xs text-slate-400 truncate">${game.subtitle}</p>
+              </div>
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-white/5 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-xs font-black transition">
+                ▶
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. RETENTION ENGINE (XP, Ranks, Quest, Recent, Badges)
+    // =========================================================================
+    function awardXP(amount, gameId) {
+      state.xp += amount;
+      if (gameId) {
+        state.recent = [gameId, ...state.recent.filter(id => id !== gameId)].slice(0, 5);
+        const questIds = ['neon-sum-grid', 'equation-alchemy', 'factor-surge'];
+        if (questIds.includes(gameId) && !state.questCompleted.includes(gameId)) {
+          state.questCompleted.push(gameId);
+          if (state.questCompleted.length === 3) state.xp += 150;
+        }
+      }
+      saveState();
+    }
+
+    function toggleFavorite(gameId) {
+      playTone(660, 0.05);
+      if (state.favorites.includes(gameId)) {
+        state.favorites = state.favorites.filter(id => id !== gameId);
+      } else {
+        state.favorites.push(gameId);
+      }
+      saveState();
+      renderGames();
+      if (currentModalGame && currentModalGame.id === gameId) {
+        document.getElementById('modalFavBtn').textContent = state.favorites.includes(gameId) ? '❤️' : '🤍';
+      }
+    }
+
+    function updateRetentionUI() {
+      // Rank calculation
+      const ranks = [
+        { min: 0, title: 'Logic Spark', icon: '⚡', next: 150 },
+        { min: 150, title: 'Grid Tactician', icon: '🧩', next: 400 },
+        { min: 400, title: 'Neon Strategist', icon: '🔮', next: 800 },
+        { min: 800, title: 'MathVoro Master', icon: '👑', next: 1500 }
+      ];
+      let currentRank = ranks[0];
+      for (const r of ranks) if (state.xp >= r.min) currentRank = r;
+      const pct = Math.min(100, Math.round(((state.xp - currentRank.min) / (currentRank.next - currentRank.min)) * 100));
+
+      document.getElementById('rankIcon').textContent = currentRank.icon;
+      document.getElementById('rankTitle').textContent = currentRank.title;
+      document.getElementById('xpValue').textContent = state.xp;
+      document.getElementById('streakValue').textContent = state.streak;
+      document.getElementById('xpProgressBar').style.width = `${Math.max(12, pct)}%`;
+      document.getElementById('xpNextLabel').textContent = `${Math.max(0, currentRank.next - state.xp)} XP to next`;
+      document.getElementById('favCountBadge').textContent = state.favorites.length;
+
+      // Daily 3-Game Quest
+      const questGames = ['neon-sum-grid', 'equation-alchemy', 'factor-surge'].map(id => GAMES.find(g => g.id === id));
+      document.getElementById('questCounter').textContent = `${state.questCompleted.length} / 3`;
+      document.getElementById('questStepsList').innerHTML = questGames.map(g => {
+        const done = state.questCompleted.includes(g.id);
+        return `
+          <button onclick="openGameModal('${g.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/10'}">
+            <span class="flex items-center gap-2.5 text-xs font-bold">
+              <span>${done ? '✅' : '⭕'}</span>
+              <span>${g.title}</span>
+            </span>
+            <span class="text-[11px] font-mono ${done ? 'text-emerald-300' : 'text-cyan-400'}">${done ? 'Done' : 'Play →'}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Continue Playing Bar & Sidebar Recent
+      const contSec = document.getElementById('continuePlayingSection');
+      const contChips = document.getElementById('continueChips');
+      const sideRecent = document.getElementById('sidebarRecentList');
+
+      if (state.recent.length > 0) {
+        contSec.classList.remove('hidden');
+        const recentObjs = state.recent.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+        contChips.innerHTML = recentObjs.map(g => `
+          <button onclick="openGameModal('${g.id}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-xs font-bold whitespace-nowrap transition">
+            ▶ ${g.title}
+          </button>
+        `).join('');
+        sideRecent.innerHTML = recentObjs.slice(0, 3).map(g => `
+          <button onclick="openGameModal('${g.id}')" class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-white/5 text-left text-slate-300 transition">
+            <span class="truncate">${g.title}</span>
+            <span class="text-cyan-400">↗</span>
+          </button>
+        `).join('');
+      }
+
+      // Badges count
+      const unlocked = [
+        state.recent.length >= 1,
+        state.recent.length >= 3,
+        state.favorites.length >= 2,
+        state.questCompleted.length >= 1,
+        state.questCompleted.length >= 3,
+        state.xp >= 200
+      ].filter(Boolean).length;
+      document.getElementById('badgeCountLabel').textContent = `${unlocked}/6`;
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE MINI-GAMES INSIDE MODAL (3 REAL PLAYABLE ENGINES)
+    // =========================================================================
+    function openGameModal(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      currentModalGame = game;
+      playTone(580, 0.07);
+      awardXP(10, game.id);
+
+      document.getElementById('modalBadge').textContent = game.badge;
+      document.getElementById('modalTitle').textContent = game.title;
+      document.getElementById('modalSubTitle').textContent = `${game.subtitle} • Instant Browser Play`;
+      document.getElementById('modalRulesText').textContent = game.rules;
+      document.getElementById('modalLaunchLink').href = game.url;
+      document.getElementById('modalFavBtn').textContent = state.favorites.includes(game.id) ? '❤️' : '🤍';
+      document.getElementById('modalFavBtn').onclick = () => toggleFavorite(game.id);
+      document.getElementById('newMiniPuzzleBtn').onclick = () => launchMiniEngine(game.engine);
+
+      // Similar games
+      const related = GAMES.filter(g => g.id !== game.id && (g.category === game.category || g.mood === game.mood)).slice(0, 3);
+      document.getElementById('modalRelatedGrid').innerHTML = related.map(r => `
+        <button onclick="openGameModal('${r.id}')" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
+          <div>
+            <div class="font-bold text-xs">${r.title}</div>
+            <div class="text-[11px] text-slate-400">${r.subtitle}</div>
+          </div>
+          <span class="text-cyan-400 font-bold text-xs">▶</span>
+        </button>
+      `).join('');
+
+      document.getElementById('gameModal').classList.remove('hidden');
+      launchMiniEngine(game.engine);
+    }
+
+    function closeGameModal() {
+      document.getElementById('gameModal').classList.add('hidden');
+      currentModalGame = null;
+    }
+
+    function launchMiniEngine(engine) {
+      const box = document.getElementById('miniGameCanvas');
+      if (engine === 'make24') {
+        renderMake24Mini(box);
+      } else if (engine === 'factorsurge') {
+        renderFactorSurgeMini(box);
+      } else {
+        renderSumGridMini(box);
+      }
+    }
+
+    // Engine A: Playable 3x3 Sum Grid
+    function renderSumGridMini(box) {
+      const nums = Array.from({ length: 9 }, () => Math.floor(Math.random() * 7) + 2);
+      const sol = Array.from({ length: 9 }, () => Math.random() > 0.42);
+      if (!sol.includes(true)) sol[0] = true;
+      const user = Array(9).fill(true);
+
+      const rowTargets = [0, 1, 2].map(r => [0, 1, 2].reduce((s, c) => s + (sol[r * 3 + c] ? nums[r * 3 + c] : 0), 0));
+      const colTargets = [0, 1, 2].map(c => [0, 1, 2].reduce((s, r) => s + (sol[r * 3 + c] ? nums[r * 3 + c] : 0), 0));
+
+      function draw() {
+        const rowSums = [0, 1, 2].map(r => [0, 1, 2].reduce((s, c) => s + (user[r * 3 + c] ? nums[r * 3 + c] : 0), 0));
+        const colSums = [0, 1, 2].map(c => [0, 1, 2].reduce((s, r) => s + (user[r * 3 + c] ? nums[r * 3 + c] : 0), 0));
+        const won = rowSums.every((v, i) => v === rowTargets[i]) && colSums.every((v, i) => v === colTargets[i]);
+
+        let html = `<div class="grid grid-cols-4 gap-2.5 font-mono">`;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const idx = r * 3 + c;
+            const active = user[idx];
+            html += `<button data-idx="${idx}" class="sg-cell w-14 h-14 rounded-xl font-extrabold text-lg border transition ${active ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-md shadow-cyan-500/15' : 'bg-slate-900/80 border-white/10 text-slate-500 line-through'}">${nums[idx]}</button>`;
+          }
+          const rOk = rowSums[r] === rowTargets[r];
+          html += `<div class="w-14 h-14 rounded-full flex items-center justify-center font-extrabold text-sm border ${rOk ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300' : 'bg-white/5 border-white/15 text-slate-300'}">${rowTargets[r]}</div>`;
+        }
+        for (let c = 0; c < 3; c++) {
+          const cOk = colSums[c] === colTargets[c];
+          html += `<div class="w-14 h-14 rounded-full flex items-center justify-center font-extrabold text-sm border ${cOk ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300' : 'bg-white/5 border-white/15 text-slate-300'}">${colTargets[c]}</div>`;
+        }
+        html += `<div class="w-14 h-14 flex items-center justify-center text-cyan-400 font-black">∑</div></div>`;
+
+        if (won) {
+          playTone(880, 0.15);
+          awardXP(25, currentModalGame?.id);
+          html += `<div class="mt-4 px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">🎉 Solved! +25 XP earned. Click "New Puzzle" or Launch Full Game!</div>`;
+        } else {
+          html += `<p class="mt-3 text-[11px] text-slate-400">Tap numbers to remove them until every row & column equals its green circle.</p>`;
+        }
+        box.innerHTML = html;
+        box.querySelectorAll('.sg-cell').forEach(btn => {
+          btn.onclick = () => {
+            playTone(460, 0.04);
+            const i = Number(btn.dataset.idx);
+            user[i] = !user[i];
+            draw();
+          };
+        });
+      }
+      draw();
+    }
+
+    // Engine B: Playable Quick Equation Target
+    function renderMake24Mini(box) {
+      const presets = [
+        { nums: [8, 3, 2], target: 26, hint: '(8 × 3) + 2 = 26' },
+        { nums: [6, 4, 3], target: 27, hint: '(6 × 4) + 3 = 27' },
+        { nums: [9, 5, 3], target: 42, hint: '(9 × 5) - 3 = 42' },
+        { nums: [7, 4, 2], target: 30, hint: '(7 × 4) + 2 = 30' }
+      ];
+      const p = presets[Math.floor(Math.random() * presets.length)];
+      let expr = '';
+
+      function draw() {
+        let val = null;
+        try {
+          if (expr && /^[0-9+\-*() ]+$/.test(expr)) val = Function(`"use strict"; return (${expr})`)();
+        } catch (e) {}
+        const won = val === p.target;
+
+        box.innerHTML = `
+          <div class="text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono font-extrabold text-sm">
+              TARGET: ${p.target}
+            </div>
+            <div class="h-11 px-4 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center font-mono text-lg font-bold text-cyan-300 min-w-[220px]">
+              ${expr || 'Tap numbers & operators...'}
+            </div>
+            <div class="flex items-center justify-center gap-2 font-mono">
+              ${p.nums.map(n => `<button onclick="window._eqAdd('${n}')" class="w-12 h-12 rounded-xl bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/40 font-black text-lg">${n}</button>`).join('')}
+              <button onclick="window._eqAdd('+')" class="w-11 h-12 rounded-xl bg-white/10 font-bold">+</button>
+              <button onclick="window._eqAdd('-')" class="w-11 h-12 rounded-xl bg-white/10 font-bold">−</button>
+              <button onclick="window._eqAdd('*')" class="w-11 h-12 rounded-xl bg-white/10 font-bold">×</button>
+              <button onclick="window._eqClear()" class="px-3 h-12 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold">CLR</button>
+            </div>
+            ${won ? `<div class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">🎉 Exact Hit (${p.target})! +25 XP Earned!</div>` : `<div class="text-[11px] text-slate-400">Build an expression equal to ${p.target}</div>`}
+          </div>
+        `;
+        if (won) {
+          playTone(880, 0.15);
+          awardXP(25, currentModalGame?.id);
+        }
+      }
+      window._eqAdd = (tok) => { playTone(520, 0.04); expr += tok; draw(); };
+      window._eqClear = () => { playTone(320, 0.04); expr = ''; draw(); };
+      draw();
+    }
+
+    // Engine C: Playable Rapid Factor / Speed Sprint
+    function renderFactorSurgeMini(box) {
+      let score = 0;
+      function nextQ() {
+        const a = Math.floor(Math.random() * 8) + 3;
+        const b = Math.floor(Math.random() * 8) + 4;
+        const ans = a * b;
+        const choices = [ans, ans + a, ans - b, ans + 4].sort(() => Math.random() - 0.5);
+
+        box.innerHTML = `
+          <div class="text-center space-y-4">
+            <div class="text-xs font-mono text-cyan-400 font-bold">STREAK SCORE: ${score}</div>
+            <div class="text-3xl font-mono font-black text-white">${a} × ${b} = ?</div>
+            <div class="grid grid-cols-2 gap-2.5 max-w-xs mx-auto font-mono">
+              ${choices.map(c => `<button class="fs-opt py-3 px-5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 border border-white/15 font-extrabold text-base transition" data-ok="${c === ans}">${c}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('.fs-opt').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.ok === 'true') {
+              score++;
+              playTone(740, 0.06);
+              if (score === 3) awardXP(25, currentModalGame?.id);
+              nextQ();
+            } else {
+              playTone(220, 0.12);
+              score = 0;
+              nextQ();
+            }
+          };
+        });
+      }
+      nextQ();
+    }
+
+    // =========================================================================
+    // 8. INTERACTIONS: FILTERS, SURPRISE ROULETTE, THEME, LANG, BADGES
+    // =========================================================================
+    document.querySelectorAll('.nav-cat-btn, .mobile-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTone(500, 0.04);
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.nav-cat-btn').forEach(b => {
+          const active = b.dataset.cat === activeCategory;
+          b.className = active
+            ? 'nav-cat-btn active flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition'
+            : 'nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition';
+        });
+        document.querySelectorAll('.mobile-tab').forEach(b => {
+          b.classList.toggle('text-cyan-400', b.dataset.cat === activeCategory);
+          b.classList.toggle('text-slate-400', b.dataset.cat !== activeCategory);
+        });
+        renderGames();
+      });
+    });
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTone(540, 0.04);
+        activeMood = btn.dataset.mood;
+        document.querySelectorAll('.mood-btn').forEach(b => {
+          const active = b.dataset.mood === activeMood;
+          b.className = active
+            ? 'mood-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 transition'
+            : 'mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition';
+        });
+        renderGames();
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderGames();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderGames();
+    });
+
+    function resetFilters() {
+      activeCategory = 'all';
+      activeMood = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      renderGames();
+    }
+
+    // Roulette Surprise Me
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const cards = Array.from(document.querySelectorAll('.game-card'));
+      if (!cards.length) return;
+      let steps = 0;
+      const totalSteps = 10;
+      const interval = setInterval(() => {
+        cards.forEach(c => c.classList.remove('roulette-highlight'));
+        const pick = cards[Math.floor(Math.random() * cards.length)];
+        pick.classList.add('roulette-highlight');
+        playTone(400 + steps * 45, 0.04);
+        steps++;
+        if (steps >= totalSteps) {
+          clearInterval(interval);
+          setTimeout(() => {
+            pick.classList.remove('roulette-highlight');
+            openGameModal(pick.dataset.gameId);
+          }, 220);
+        }
+      }, 85);
+    });
+
+    // Sidebar Collapse
+    document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+      document.getElementById('desktopSidebar').classList.toggle('lg:hidden');
+    });
+
+    // Sound Toggle
+    const soundBtn = document.getElementById('soundToggleBtn');
+    soundBtn.textContent = state.sound ? '🔊' : '🔇';
+    soundBtn.addEventListener('click', () => {
+      state.sound = !state.sound;
+      soundBtn.textContent = state.sound ? '🔊' : '🔇';
+      saveState();
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      themeBtn.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+    }
+    applyTheme();
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    // Language Toggle (EN / ES)
+    const I18N = {
+      en: {
+        surprise: 'Surprise Me',
+        brainRank: 'Brain Rank',
+        badges: 'Badges',
+        categories: 'Categories',
+        allGames: 'All Games',
+        popular: 'Popular',
+        logic: 'Logic & Grids',
+        mathSpeed: 'Math & Speed',
+        arcade: 'Strategy & Arcade',
+        favorites: 'Saved Favorites',
+        recentlyPlayed: 'Recently Played',
+        continuePlaying: 'Continue Playing',
+        dailySpotlight: 'DAILY FEATURED CHALLENGE',
+        heroDesc: 'Eliminate the right tiles so every row and column hits its exact target sum. Fast logic, zero sign-ups, instant brain flow.',
+        playInstant: 'Play Instant Warm-Up',
+        fullGamePage: 'Full Game Page →',
+        dailyQuest: "Today's 3-Game Quest",
+        questSub: 'Complete 3 different puzzles in one session to earn +150 Bonus XP.',
+        sessionTime: 'Active Session',
+        moodLabel: 'Mood:'
+      },
+      es: {
+        surprise: 'Sorpréndeme',
+        brainRank: 'Rango Mental',
+        badges: 'Logros',
+        categories: 'Categorías',
+        allGames: 'Todos los Juegos',
+        popular: 'Populares',
+        logic: 'Lógica y Cuadrículas',
+        mathSpeed: 'Matemáticas Rápidas',
+        arcade: 'Estrategia y Arcade',
+        favorites: 'Favoritos',
+        recentlyPlayed: 'Jugados Recientemente',
+        continuePlaying: 'Seguir Jugando',
+        dailySpotlight: 'DESAFÍO DESTACADO DE HOY',
+        heroDesc: 'Elimina las fichas correctas para que cada fila y columna alcance su suma exacta. Lógica rápida y sin registro.',
+        playInstant: 'Jugar Calentamiento',
+        fullGamePage: 'Ir al Juego Completo →',
+        dailyQuest: 'Misión Diaria de 3 Juegos',
+        questSub: 'Juega 3 rompecabezas distintos en una sesión para ganar +150 XP.',
+        sessionTime: 'Sesión Activa',
+        moodLabel: 'Modo:'
+      }
+    };
+
+    const langBtn = document.getElementById('langToggleBtn');
+    function applyLang() {
+      langBtn.textContent = state.lang.toUpperCase();
+      const dict = I18N[state.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+    applyLang();
+    langBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'es' : 'en';
+      applyLang();
+      saveState();
+    });
+
+    // Badges Modal
+    function openBadgesModal() {
+      const allBadges = [
+        { icon: '🚀', name: 'First Spark', desc: 'Open your first puzzle', unlocked: state.recent.length >= 1 },
+        { icon: '🧭', name: 'Explorer', desc: 'Try 3 different games', unlocked: state.recent.length >= 3 },
+        { icon: '❤️', name: 'Curator', desc: 'Save 2 favorite games', unlocked: state.favorites.length >= 2 },
+        { icon: '⚡', name: 'Quest Starter', desc: 'Complete 1 daily quest step', unlocked: state.questCompleted.length >= 1 },
+        { icon: '🏆', name: 'Triple Threat', desc: 'Finish all 3 daily quest games', unlocked: state.questCompleted.length >= 3 },
+        { icon: '👑', name: 'Neon Mind', desc: 'Reach 200 Brain XP', unlocked: state.xp >= 200 }
+      ];
+      document.getElementById('badgesGrid').innerHTML = allBadges.map(b => `
+        <div class="p-3.5 rounded-2xl border ${b.unlocked ? 'bg-cyan-400/10 border-cyan-400/35' : 'bg-white/5 border-white/10 opacity-50'}">
+          <div class="text-2xl mb-1">${b.icon}</div>
+          <div class="font-bold text-sm">${b.name}</div>
+          <div class="text-xs text-slate-400">${b.desc}</div>
+        </div>
+      `).join('');
+      document.getElementById('badgesModal').classList.remove('hidden');
+    }
+    document.getElementById('openBadgesBtn').onclick = openBadgesModal;
+    document.getElementById('mobileBadgesBtn').onclick = openBadgesModal;
+
+    // Session Timer
+    setInterval(() => {
+      sessionSeconds++;
+      const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+      const s = String(sessionSeconds % 60).padStart(2, '0');
+      document.getElementById('sessionTimerDisplay').textContent = `${m}:${s}`;
+    }, 1000);
+
+    // Init
+    updateRetentionUI();
+    renderGames();
+  </script>
+</body>
+</html>
