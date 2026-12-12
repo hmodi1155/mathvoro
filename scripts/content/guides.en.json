@@ -37,7 +37,7 @@
     "id": "who-it-is-for",
     "h2": "Who is it for?",
     "p": [
-     "MathVoro is designed for adults who enjoy a short brain teaser with their morning coffee, for students who want to practise arithmetic without a worksheet, and for teachers who need a warm-up activity that works on any phone, tablet or computer. The interface is available in twelve languages, including English, Spanish, French, German, Portuguese, Turkish, Hindi, Indonesian, Japanese and Arabic.",
+     "MathVoro is designed for adults who enjoy a short brain teaser with their morning coffee, for students who want to practise arithmetic without a worksheet, and for teachers who need a warm-up activity that works on any phone, tablet or computer. The interface is available in English and Spanish, so players can practise on any phone, tablet or computer.",
      "You do not need to be a math expert. The daily puzzle uses the four basic operations, and the colour clues do most of the teaching. If you can add, subtract, multiply and divide small numbers, you can play."
     ]
    },
@@ -56,7 +56,7 @@
    },
    {
     "q": "Do I need an account?",
-    "a": "No. You can play without signing up. An anonymous player profile is created only when you use leaderboard or challenge features."
+    "a": "No. You can play without signing up. Your progress and personal statistics are saved locally in your browser."
    },
    {
     "q": "How often is there a new puzzle?",
@@ -895,7 +895,7 @@
      "id": "red-flags",
      "h2": "Red flags to avoid",
      "p": [
-      "Be cautious with games that put a countdown on every answer, sell hints in the middle of a learning task, or reward streak pressure over understanding. A leaderboard can motivate an older child, but it can also turn a puzzle into a comparison with strangers.",
+      "Be cautious with games that put a countdown on every answer, sell hints in the middle of a learning task, or reward streak pressure over understanding. Choose games that encourage curiosity and personal progress rather than pressure to compete with others.",
       "Avoid games that give the answer before the child has had time to think, and avoid long autoplay videos disguised as math practice. A good puzzle leaves room for a wrong first idea, a hint and a second attempt."
      ]
     },
@@ -911,7 +911,7 @@
      "id": "free-options",
      "h2": "Free options worth trying",
      "p": [
-      "MathVoro is free, works in twelve languages and does not require an account. It offers a daily equation, a longer Genius mode, a 60-second challenge and a Spot the Flaw mode. For a family, the daily puzzle is the easiest routine to share.",
+      "MathVoro is free, available in English and Spanish, and does not require an account. It offers a daily equation, a longer Genius mode, a 60-second challenge and a Spot the Flaw mode. For a family, the daily puzzle is the easiest routine to share.",
       "Offline options are just as useful: a hundreds chart with missing numbers, dice games that target a total, number cards for 'make 10' or 'make 24', and simple logic puzzles from a library book. Rotate a small set instead of chasing every new app."
      ]
     }
