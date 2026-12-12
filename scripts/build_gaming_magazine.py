@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Build localized MathVoro Gaming Magazine (v5 editorial design) across 12 languages
-and 9 categories, and update sitemap.xml with published hubs and articles.
+"""Legacy Gaming Magazine generator, intentionally disabled.
+
+The magazine is no longer part of MathVoro navigation or the sitemap. The
+source is retained for historical reference only; do not regenerate its pages.
 """
 import html
 import json
@@ -704,4 +706,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    print("Gaming Magazine generation is disabled; sitemap and pages were not changed.")
