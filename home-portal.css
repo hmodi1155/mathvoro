@@ -1168,7 +1168,11 @@ html body.gp-home .mv-footer-v2 .mv-footer-col a:hover {
     padding: 10px;
   }
   .gp-grid-catalog .gp-card-desc {
-    display: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
   }
   .gp-catalog-search {
     width: 100%;
@@ -1213,3 +1217,14 @@ html body.gp-home .mv-footer-v2 .mv-footer-col a:hover {
 .gp-daily-feature-copy small{color:#475569;font-size:13px;line-height:1.45}
 .gp-daily-feature-action{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:#6d28d9;color:#fff;font-size:13px;font-weight:850}
 @media(max-width:600px){.gp-daily-feature{gap:10px;margin:10px 10px 2px;padding:12px}.gp-daily-feature-icon{flex-basis:40px;width:40px;height:40px;font-size:21px}.gp-daily-feature-copy small{font-size:12px}.gp-daily-feature-action{padding:8px 10px;font-size:12px}}
+
+/* Daily challenge strip and direct guide actions */
+.gp-daily-challenges{width:min(1240px,calc(100% - 36px));margin:18px auto 24px;padding:20px;border:1px solid #334155;border-radius:20px;background:linear-gradient(130deg,#101a30,#11172a);color:#f8fafc}
+.gp-daily-challenges-head h2{margin:2px 0 4px;font-size:clamp(20px,3vw,26px);font-weight:900}
+.gp-daily-challenges-head p:last-child{margin:0;color:#94a3b8;font-size:13px}
+.gp-daily-challenges-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.gp-daily-challenges-grid>a{display:flex;min-width:0;flex-direction:column;gap:4px;padding:13px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08;text-decoration:none;color:#f8fafc}
+.gp-daily-challenges-grid>a strong{font-size:14px}.gp-daily-challenges-grid>a span{color:#94a3b8;font-size:11px}.gp-daily-challenges-grid>a b{margin-top:5px;color:#67e8f9;font-size:11px}
+.gp-guide-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.gp-guide-actions a{display:inline-flex;padding:7px 9px;border-radius:8px;font-size:10px;font-weight:850;text-decoration:none}.gp-guide-read{background:#e2e8f0;color:#334155}.gp-guide-play{background:#0e7490;color:#fff}
+.gp-panel-guides .gp-card{display:block;height:100%;padding:10px}
+@media(max-width:700px){.gp-daily-challenges{width:calc(100% - 20px);padding:14px}.gp-daily-challenges-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gp-daily-challenges-grid>a{padding:10px}.gp-guide-actions a{font-size:9px;padding:7px 8px}}
