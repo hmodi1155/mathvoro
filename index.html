@@ -116,6 +116,75 @@
       background-color: #eef2f7;
       border: 1px solid #d7deea;
     }
+  
+/* ===== Mobile responsive repair ===== */
+html, body { width:100%; max-width:100%; }
+body { overflow-x:hidden; }
+img,svg,video,canvas { max-width:100%; }
+main, main > section, #gamesGrid, #gamesGrid > *, main section.grid > * { min-width:0; max-width:100%; }
+
+@media (max-width:767px) {
+  header { display:block; width:100%; max-width:100%; }
+  header > div {
+    width:100%; max-width:100%; height:auto!important; min-height:64px;
+    padding:10px 12px!important; display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand actions" "search search";
+    align-items:center; gap:10px 8px!important;
+  }
+  header > div > div:first-child { grid-area:brand; min-width:0; }
+  header > div > div:nth-child(2) { grid-area:search; width:100%; max-width:none; min-width:0; margin:0!important; }
+  header > div > div:nth-child(3) { grid-area:actions; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:6px!important; }
+  #surpriseBtn { min-width:36px; height:36px; padding:0 9px; white-space:nowrap; }
+  #soundToggleBtn,#themeToggleBtn { width:36px; height:36px; flex:0 0 36px; }
+  #langToggleBtn { height:36px; min-width:38px; padding:0 9px; flex:0 0 auto; }
+  #searchInput { min-width:0; width:100%; }
+  body > div.max-w-\\[1600px\\] { width:100%; max-width:100%; margin-inline:0; }
+  main.flex-1 { width:100%; max-width:100%; min-width:0; padding:12px!important; gap:16px!important; }
+  main section.grid { width:100%; min-width:0; grid-template-columns:minmax(0,1fr)!important; gap:14px!important; }
+  main section.grid > div { width:100%; min-width:0; max-width:100%; padding:18px!important; }
+  #continuePlayingSection { width:100%; padding:12px!important; }
+  #continuePlayingSection > div { min-width:0; }
+  #continueChips { max-width:100%; min-width:0; overscroll-behavior-x:contain; }
+  #gamesGrid { width:100%; grid-template-columns:minmax(0,1fr)!important; gap:12px!important; }
+  #gamesGrid > * { width:100%; min-width:0; }
+  main section.grid > div:first-child .flex.items-center.gap-3 > button,
+  main section.grid > div:first-child .flex.items-center.gap-3 > a {
+    display:flex; width:100%; min-height:46px; justify-content:center; align-items:center; text-align:center;
+  }
+  main section.grid > div:first-child .flex.items-center.gap-3 { width:100%; flex-direction:column; align-items:stretch; }
+  main > section.flex.items-center.justify-between {
+    width:100%; min-width:0; align-items:flex-start; flex-direction:column; flex-wrap:nowrap; gap:8px!important;
+  }
+  main > section.flex.items-center.justify-between > div:first-child {
+    width:100%; min-width:0; max-width:100%; overflow-x:auto; overflow-y:hidden;
+    flex-wrap:nowrap; white-space:nowrap; -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain; scrollbar-width:none; padding:5px 1px;
+  }
+  main > section.flex.items-center.justify-between > div:first-child::-webkit-scrollbar { display:none; }
+  .mood-btn { flex:0 0 auto; min-height:36px; }
+  main > section.flex.items-center.justify-between > div:last-child { align-self:flex-end; }
+  .flex,.grid,.game-card { min-width:0; }
+}
+@media (max-width:390px) {
+  #surpriseBtn [data-i18n="surprise"] { display:none; }
+  #surpriseBtn { width:36px; padding:0; justify-content:center; }
+  header > div { padding-inline:10px!important; }
+  main.flex-1 { padding-inline:10px!important; }
+  main section.grid > div { padding:15px!important; }
+}
+html:not(.dark) .mood-btn:not(.active) {
+  color:#263449!important; background:#eef2f8!important; border:1px solid #cbd5e1!important;
+}
+html:not(.dark) .mood-btn:not(.active):hover,
+html:not(.dark) .mood-btn:not(.active):focus-visible {
+  color:#172554!important; background:#e0e7ff!important; border-color:#818cf8!important;
+}
+html.dark .mood-btn:not(.active) {
+  color:#e2e8f0!important; background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(203,213,225,.24)!important;
+}
+
   </style>
 
   <link rel="canonical" href="https://mathvoro.com/" />
