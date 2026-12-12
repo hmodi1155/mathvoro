@@ -185,6 +185,58 @@ html.dark .mood-btn:not(.active) {
   border:1px solid rgba(203,213,225,.24)!important;
 }
 
+  
+/* ===== Clear, touch-friendly Mood filters ===== */
+#moodFilterBar {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; min-width:0; max-width:100%;
+}
+#moodFilterBar .mood-filter-main { display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; }
+#moodFilterBar .mood-filter-label {
+  flex:0 0 auto; color:#64748b; font-size:11px; font-weight:900;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+#moodFilterChips {
+  display:flex; align-items:center; gap:8px; min-width:0; max-width:100%;
+  overflow-x:auto; overflow-y:hidden; padding:5px 2px 8px;
+  white-space:nowrap; -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain; scrollbar-width:thin;
+  scrollbar-color:#94a3b8 transparent;
+}
+#moodFilterChips .mood-btn {
+  flex:0 0 auto; min-height:40px; padding:0 15px!important;
+  border-radius:999px!important; border:1px solid #cbd5e1!important;
+  background:#f1f5f9!important; color:#243247!important;
+  font-size:13px!important; font-weight:800!important; line-height:1.2;
+  opacity:1!important; white-space:nowrap; cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+#moodFilterChips .mood-btn:hover { background:#e2e8f0!important; color:#0f172a!important; border-color:#64748b!important; }
+#moodFilterChips .mood-btn.active {
+  background:#0e7490!important; color:#fff!important; border-color:#0e7490!important;
+  box-shadow:0 2px 8px rgba(14,116,144,.22);
+}
+html.dark #moodFilterChips .mood-btn {
+  background:#182338!important; color:#e2e8f0!important; border-color:#475569!important;
+}
+html.dark #moodFilterChips .mood-btn:hover { background:#263750!important; color:#fff!important; border-color:#94a3b8!important; }
+html.dark #moodFilterChips .mood-btn.active {
+  background:#06b6d4!important; color:#082f49!important; border-color:#22d3ee!important;
+}
+#moodFilterBar .mood-filter-count { flex:0 0 auto; white-space:nowrap; }
+@media(max-width:767px) {
+  #moodFilterBar { display:flex; flex-direction:column; align-items:stretch; gap:5px; }
+  #moodFilterBar .mood-filter-main { display:flex; flex-direction:column; align-items:stretch; gap:4px; width:100%; }
+  #moodFilterBar .mood-filter-label { display:block; padding-left:2px; font-size:11px; }
+  #moodFilterChips {
+    width:100%; max-width:100%; min-width:0; overflow-x:auto;
+    padding:7px 3px 11px; scroll-snap-type:x proximity;
+    scrollbar-width:thin; scrollbar-color:#94a3b8 rgba(148,163,184,.15);
+  }
+  #moodFilterChips .mood-btn { min-height:42px; padding:0 16px!important; scroll-snap-align:start; }
+  #moodFilterBar .mood-filter-count { align-self:flex-end; padding-right:2px; }
+}
+
   </style>
 
   <link rel="canonical" href="https://mathvoro.com/" />
@@ -399,16 +451,18 @@ html.dark .mood-btn:not(.active) {
       </section>
 
       <!-- MOOD & TIME FILTER CHIPS -->
-      <section class="flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1" data-i18n="moodLabel">Mood:</span>
-          <button data-mood="all" class="mood-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 transition">All</button>
-          <button data-mood="quick" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">⚡ 2-Min Fix</button>
-          <button data-mood="deep" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🧠 Deep Logic</button>
-          <button data-mood="speed" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🔥 High Adrenaline</button>
-          <button data-mood="chill" class="mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">🌊 Chill & Flow</button>
+      <section id="moodFilterBar" class="mood-filter-bar">
+        <div class="mood-filter-main">
+          <span class="mood-filter-label" data-i18n="moodLabel">Mood:</span>
+          <div id="moodFilterChips" class="mood-filter-chips" role="group" aria-label="Filter games by mood">
+            <button type="button" data-mood="all" class="mood-btn active">All</button>
+            <button type="button" data-mood="quick" class="mood-btn">⚡ 2-Min Fix</button>
+            <button type="button" data-mood="deep" class="mood-btn">🧠 Deep Logic</button>
+            <button type="button" data-mood="speed" class="mood-btn">🔥 High Adrenaline</button>
+            <button type="button" data-mood="chill" class="mood-btn">🌊 Chill & Flow</button>
+          </div>
         </div>
-        <div class="text-xs text-slate-400 font-mono">
+        <div class="mood-filter-count text-xs text-slate-400 font-mono">
           Showing <span id="visibleGamesCount" class="text-white font-bold">27</span> games
         </div>
       </section>
