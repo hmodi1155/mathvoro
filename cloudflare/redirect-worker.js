@@ -7,8 +7,7 @@
  *      * All 60 empty removed gaming category hubs in removed languages
  *  - 301 Moved Permanently (preserving subpaths & query strings, zero loops):
  *      * /en/games/ -> https://mathvoro.com/#games
- *      * /pt/*      -> https://mathvoro.com/es/* (closest linguistic equivalent)
- *      * /(en|fr|de|tr|hi|id|ja|ko|zh-CN|ar)/* -> https://mathvoro.com/*
+ *      * /en/, /ar/, /de/, /fr/, /pt/, /tr/, /hi/, /id/, /ja/, /ko/, /zh-CN/ -> matching English path or root
  *  - noindex, follow for retained /gaming/ magazine pages
  *  - Pass-through (fetch) for live English (/) and Spanish (/es/) URLs.
  */
@@ -24,10 +23,7 @@ const GONE_EMPTY_GAMING_RE = /^\/(?:en|fr|de|pt|tr|hi|id|ja|ko|zh-CN|ar)\/gaming
 // 3. Removed /en/games/ catalog hub -> unified All Games grid on /#games
 const EN_GAMES_HUB_RE = /^\/en\/games(?:\/index\.html|\/)?$/i;
 
-// 4. Portuguese -> closest equivalent in Spanish (/es/*)
-
-
-// 5. All other removed language prefixes (+ legacy /en/*) -> exact English root equivalent (/*)
+// 4. All removed language prefixes (+ legacy /en/*) -> exact English root equivalent (/*)
 const REMOVED_TO_EN_RE = /^\/(?:en|fr|de|pt|tr|hi|id|ja|ko|zh-CN|ar|it)(\/.*)?$/;
 
 function cleanPath(path) {
@@ -111,12 +107,26 @@ export default {
     if (result.status === 301 && result.location) {
       return redirect301(result.location);
     }
-    const response = await fetch(request);
-    if (/^\/(?:es\/)?gaming(?:\/|$)/i.test(new URL(request.url).pathname)) {
-      const headers = new Headers(response.headers);
-      headers.set('X-Robots-Tag', 'noindex, follow');
-      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    const pathname = new URL(request.url).pathname;
+    const isGaming = /^\/(?:es\/)?gaming(?:\/|$)/i.test(pathname);
+    let response = await fetch(request);
+    const headers = new Headers(response.headers);
+    if (isGaming) headers.set('X-Robots-Tag', 'noindex, follow');
+    response = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+
+    // Remove the old Gaming Magazine link from every site's navigation and footer.
+    // Keep /gaming/ pages reachable for existing visitors, but mark them noindex.
+    const rewriter = new HTMLRewriter()
+      .on('nav a[href*="gaming/"], footer a[href*="gaming/"]', {
+        element(element) { element.remove(); }
+      });
+    if (isGaming) {
+      rewriter.on('head', {
+        element(element) {
+          element.append('<meta name="robots" content="noindex, follow">', { html: true });
+        }
+      });
     }
-    return response;
+    return rewriter.transform(response);
   },
 };
