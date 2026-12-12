@@ -2,10 +2,10 @@
 """Static multilingual build for MathVoro.
 
 Reads the pristine templates in scripts/templates and the content data in
-scripts/content, then writes fully translated, SEO-ready HTML pages for all
-twelve languages, plus sitemap.xml, 404.html and robots.txt.
+scripts/content, then writes SEO-ready
+English and Spanish HTML pages, plus sitemap.xml, 404.html and robots.txt.
 """
-import json, os, re, html, shutil, runpy
+import json, os, re, html, shutil
 from bs4 import BeautifulSoup, NavigableString
 from site_config import CSS_VERSION
 
@@ -163,8 +163,6 @@ def header_html(lang, out_file):
     ui = SITE["guideUi"][lang]
     home = href(out_file, page_file("home", lang))
     guides = href(out_file, page_file("guides", lang))
-    gaming = href(out_file, page_file("gaming", lang))
-    gaming_labels = {"en": "Gaming Magazine", "es": "Revista Gaming"}
     about = href(out_file, page_file("about", lang))
     privacy = href(out_file, page_file("privacy", lang))
     options = []
@@ -177,7 +175,6 @@ def header_html(lang, out_file):
         f'<nav aria-label="{esc(ui["mainNav"])}">'
         f'<a href="{home}">{esc(nav["play"])}</a>'
         f'<a href="{guides}">{esc(nav["guides"])}</a>'
-        f'<a href="{gaming}">{esc(gaming_labels[lang])}</a>'
         f'<a href="{about}">{esc(nav["about"])}</a>'
         f'<a href="{privacy}">{esc(nav["privacy"])}</a>'
         '</nav>'
@@ -193,7 +190,6 @@ def footer_html(lang, out_file):
     links = [
         ("home", nav["play"]),
         ("guides", nav["guides"]),
-        ("gaming", {"en": "Gaming Magazine", "es": "Revista Gaming"}[lang]),
         ("about", nav["about"]),
         ("privacy", nav["privacy"]),
         ("terms", nav["terms"]),
@@ -663,7 +659,7 @@ def build_404():
 
 def build_sitemap():
     entries = []
-    kinds = [("home", None, "daily", "1.0"), ("guides", None, "weekly", "0.8"), ("gaming", None, "weekly", "0.8")]
+    kinds = [("home", None, "daily", "1.0"), ("guides", None, "weekly", "0.8")]
     for slug in GUIDE_SLUGS:
         kinds.append(("guide", slug, "monthly", "0.7"))
     for slug in ("number-puzzle", "math-rush", "number-merge", "logic-master", "math-memory"):
@@ -729,10 +725,7 @@ def main():
     build_404()
     build_sitemap()
     build_robots()
-    # Add the gaming magazine after the core site build so generated home pages,
-    # legal pages, and existing browser games remain untouched.
-    runpy.run_path(os.path.join(ROOT, "scripts", "build_gaming_magazine.py"), run_name="__main__")
-    print(f"built {len(written)} core pages + gaming magazine + 404 + sitemap + robots")
+    print(f"built {len(written)} English and Spanish core pages + 404 + sitemap + robots")
 
 
 if __name__ == "__main__":
