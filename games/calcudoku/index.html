@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Calcudoku (Mathdoku) Online Free – Daily Logic Math Puzzle | MathVoro</title>
+  <meta name="description" content="Play free Calcudoku (Mathdoku) puzzles online with no download. Enjoy a Daily 5×5 challenge plus 120 verified 4×4, 5×5 &amp; 6×6 math logic puzzles for adults." />
+  <link rel="canonical" href="https://mathvoro.com/games/calcudoku/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/calcudoku/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/calcudoku/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/calcudoku/" />
+  <meta property="og:title" content="Play Calcudoku (Mathdoku) Online Free – Daily Math Logic Puzzle | MathVoro" />
+  <meta property="og:description" content="Sudoku meets arithmetic! Solve Daily Calcudoku and 120 Easy, Medium &amp; Hard boards right in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mathvoro.com/games/calcudoku/" />
+  <link rel="stylesheet" href="./assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MathVoro Calcudoku (Mathdoku)",
+    "url": "https://mathvoro.com/games/calcudoku/",
+    "genre": ["Puzzle", "Logic Game", "Math Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": ["en", "es"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you play Calcudoku (Mathdoku)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fill the N×N grid with digits 1 through N so no number repeats in any row or column, and the numbers inside each bold-bordered cage combine using its operation (+, −, ×, ÷) to match the target clue."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a digit repeat inside a Calcudoku cage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, a digit may repeat inside an L-shaped cage as long as the repeated digits are not in the same row or the same column."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://mathvoro.com/">
+        <span class="brand-icon">M</span>
+        <span>MathVoro</span>
+        <span class="sub">Calcudoku</span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-link" href="./es/index.html" aria-label="Cambiar a Español">🌐 ES</a>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="game-hero">
+      <h1>Play Calcudoku Online Free – Daily &amp; Unlimited</h1>
+      <p>Sudoku meets mental math. Fill every row and column with unique digits and satisfy every bold arithmetic cage.</p>
+    </section>
+
+    <section class="controls-bar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-mode="daily">📅 Daily</button>
+        <button class="seg-btn" data-mode="unlimited">♾️ Unlimited</button>
+      </div>
+
+      <div class="seg-group" id="diff-group" style="display:none;">
+        <button class="seg-btn" data-diff="easy">4×4 Easy</button>
+        <button class="seg-btn active" data-diff="medium">5×5 Medium</button>
+        <button class="seg-btn" data-diff="hard">6×6 Hard</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill"><strong id="puzzle-title">Daily Calcudoku</strong></span>
+        <span class="stat-pill">⏱️ <span id="timer-val">00:00</span></span>
+        <span class="stat-pill">🔥 <span id="streak-val">0</span></span>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-card">
+        <div class="cage-helper" id="cage-helper">Select a cell to view its cage clue.</div>
+        <div class="cd-grid" id="cd-grid" role="grid" aria-label="Calcudoku puzzle board"></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="keypad" id="keypad"></div>
+
+        <div class="tools-grid">
+          <button class="tool-btn" id="btn-notes">✏️ Notes</button>
+          <button class="tool-btn" id="btn-erase">⌫ Erase</button>
+          <button class="tool-btn" id="btn-undo">↩️ Undo</button>
+          <button class="tool-btn" id="btn-hint">💡 Hint</button>
+        </div>
+
+        <button class="primary-btn" id="btn-check">✓ Check Board</button>
+        <button class="secondary-btn" id="btn-next" style="display:none;">Next Puzzle →</button>
+        <button class="secondary-btn" id="btn-reset">↺ Clear Board</button>
+        <div class="status-toast" id="status-toast" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="seo-section">
+      <article class="seo-card">
+        <h2>Calcudoku (Mathdoku) Rules &amp; Solving Guide</h2>
+        <p><strong>Calcudoku</strong> (also known as Mathdoku or KenKen-style puzzles) is one of the best math logic puzzles for adults and students alike.</p>
+        <ol>
+          <li><strong>No Repeats in Rows or Columns:</strong> On a 4×4 board use digits <code>1–4</code>; on 5×5 use <code>1–5</code>; on 6×6 use <code>1–6</code>. Every row and column must contain each digit exactly once.</li>
+          <li><strong>Match Every Bold Cage:</strong> Each heavily outlined group of cells has a target number and operator (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) in its top-left corner. Combine the numbers in that cage to hit the target.</li>
+          <li><strong>Single-Cell Freebies:</strong> A cage with just one cell and no operator tells you that exact number—always fill those in first!</li>
+        </ol>
+
+        <h3>Pro Solving Tips</h3>
+        <ul>
+          <li><strong>Order Doesn't Matter for − and ÷:</strong> A <code>2−</code> cage can be <code>4</code> and <code>2</code> in either order; a <code>3÷</code> cage can be <code>6</code> and <code>2</code> or <code>3</code> and <code>1</code>.</li>
+          <li><strong>Use Row Sums:</strong> On a 5×5 grid, every row and column sums to <code>15</code> (and <code>21</code> on 6×6). Add up known cages in a row to deduce the remaining cell instantly.</li>
+        </ul>
+      </article>
+
+      <article class="seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>How do you play Calcudoku (Mathdoku)?</summary>
+          <p>Place digits 1 to N into every row and column without repeating, while making each outlined cage equal its top-left arithmetic clue.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can a digit repeat inside the same cage?</summary>
+          <p>Yes—if the cage bends into an L-shape across two rows and two columns, the same digit can appear in diagonal corners of that cage as long as it doesn't repeat in a row or column.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🎉 Puzzle Solved!</h2>
+      <div class="modal-stats">
+        <div class="m-stat"><div class="val" id="win-time">00:00</div><div class="lbl">Time</div></div>
+        <div class="m-stat"><div class="val" id="win-hints">0</div><div class="lbl">Hints</div></div>
+        <div class="m-stat"><div class="val" id="win-streak">1</div><div class="lbl">Streak</div></div>
+      </div>
+      <div class="share-preview" id="share-preview"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modal-share-btn">📋 Share Result</button>
+        <button class="secondary-btn" id="modal-next-btn">Next Puzzle →</button>
+        <button class="secondary-btn" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="site-footer">
+    <p>© 2026 <a href="https://mathvoro.com/">MathVoro</a> — Free Daily Math &amp; Logic Browser Games.</p>
+  </footer>
+
+  <script src="./assets/puzzles.js"></script>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
