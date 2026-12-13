@@ -237,6 +237,143 @@ html.dark #moodFilterChips .mood-btn.active {
   #moodFilterBar .mood-filter-count { align-self:flex-end; padding-right:2px; }
 }
 
+
+    /* ===== MathVoro homepage light-mode refinement ===== */
+    html:not(.dark) header.sticky.glass-panel,
+    html:not(.dark) #desktopSidebar > .glass-panel,
+    html:not(.dark) #continuePlayingSection,
+    html:not(.dark) main > section.grid > .glass-panel,
+    html:not(.dark) .game-card,
+    html:not(.dark) #emptyState {
+      background:#fff !important;
+      border:1px solid #e2e8f0 !important;
+      box-shadow:0 4px 16px rgba(15,23,42,.06) !important;
+      color:#0f172a;
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+    html:not(.dark) header.sticky.glass-panel { border-bottom-color:#e2e8f0 !important; }
+    html:not(.dark) header.sticky .text-slate-300,
+    html:not(.dark) header.sticky .text-slate-400,
+    html:not(.dark) #desktopSidebar .text-slate-400,
+    html:not(.dark) #continuePlayingSection .text-slate-400,
+    html:not(.dark) main > section.grid > .glass-panel .text-slate-400,
+    html:not(.dark) .game-card .text-slate-400 { color:#475569 !important; }
+    html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active) { color:#334155 !important; }
+    html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active):hover,
+    html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active):focus-visible { color:#1e293b !important; }
+    html:not(.dark) #desktopSidebar .nav-cat-btn [data-count-for] {
+      color:#475569 !important; background:#e2e8f0 !important;
+      border-radius:999px; padding:2px 7px; opacity:1 !important;
+    }
+    html:not(.dark) #desktopSidebar .nav-cat-btn.active [data-count-for] {
+      color:#0e7490 !important; background:#cffafe !important;
+    }
+    html:not(.dark) #visibleGamesCount { color:#0f172a !important; font-weight:700 !important; }
+    html:not(.dark) #searchInput {
+      color:#0f172a !important; background:#f8fafc !important;
+      border:1px solid #e2e8f0 !important;
+    }
+    html:not(.dark) #searchInput::placeholder { color:#64748b !important; }
+    html:not(.dark) #searchInput:focus { border-color:#06b6d4 !important; }
+    html:not(.dark) #soundToggleBtn,
+    html:not(.dark) #langToggleBtn,
+    html:not(.dark) #themeToggleBtn,
+    html:not(.dark) #sidebarToggleBtn {
+      color:#334155 !important; background:#f8fafc !important;
+      border-color:#e2e8f0 !important;
+    }
+    html:not(.dark) #soundToggleBtn:hover,
+    html:not(.dark) #langToggleBtn:hover,
+    html:not(.dark) #themeToggleBtn:hover,
+    html:not(.dark) #sidebarToggleBtn:hover { background:#e2e8f0 !important; }
+    html:not(.dark) #desktopSidebar #openBadgesBtn { color:#6d28d9 !important; }
+    html:not(.dark) #desktopSidebar #rankTitle { color:#0f172a !important; }
+    html:not(.dark) #desktopSidebar #xpProgressBar { filter:saturate(1.08); }
+    html:not(.dark) #continuePlayingSection { padding:10px 14px !important; }
+    #continuePlayingSection .animate-ping {
+      width:10px !important; height:10px !important; flex:0 0 10px;
+      background:#06b6d4 !important; opacity:1 !important;
+      animation:none !important; box-shadow:0 0 0 3px rgba(6,182,212,.15),0 0 12px rgba(6,182,212,.55);
+    }
+    html:not(.dark) #continueChips button {
+      color:#0e7490 !important; background:#ecfeff !important;
+      border:1px solid #a5f3fc !important;
+    }
+    html:not(.dark) #continueChips button:hover { color:#083344 !important; background:#cffafe !important; }
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) {
+      color:#0f172a !important; background:#f8fafc !important;
+      border-color:#e2e8f0 !important;
+    }
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]):hover { background:#f1f5f9 !important; border-color:#cbd5e1 !important; }
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) span:last-child { color:#0e7490 !important; }
+    html:not(.dark) main > section.grid > .glass-panel > div:last-child { border-color:#e2e8f0 !important; }
+    html:not(.dark) main > section.grid > .glass-panel > div:last-child .text-cyan-300 { color:#0e7490 !important; }
+    html:not(.dark) #moodFilterChips .mood-btn:not(.active) {
+      color:#1e293b !important; background:#fff !important; border-color:#cbd5e1 !important;
+    }
+    html:not(.dark) #moodFilterChips .mood-btn:not(.active):hover,
+    html:not(.dark) #moodFilterChips .mood-btn:not(.active):focus-visible {
+      color:#0f172a !important; background:#f1f5f9 !important; border-color:#94a3b8 !important;
+    }
+    html:not(.dark) #moodFilterChips .mood-btn.active {
+      color:#083344 !important; background:#67e8f9 !important; border-color:#06b6d4 !important;
+    }
+    html:not(.dark) .game-card h3 { color:#0f172a !important; }
+    html:not(.dark) .game-card .group-hover\\:text-cyan-300 { color:#0e7490 !important; }
+    html:not(.dark) .game-card .border-b { border-color:#e2e8f0 !important; }
+    html:not(.dark) .game-card > div:last-child > span:last-child {
+      color:#0e7490 !important; background:#ecfeff !important;
+    }
+    /* The featured Neon Sum Grid card intentionally remains dark in both themes. */
+    .hero-preview-wrap { z-index:2; }
+    .hero-preview-row { display:flex; align-items:center; gap:7px; }
+    .hero-preview-grid {
+      display:grid; grid-template-columns:repeat(3,64px); gap:8px;
+      align-items:center; justify-items:center;
+    }
+    .hero-tile {
+      width:64px; height:64px; border-radius:13px; display:flex;
+      align-items:center; justify-content:center; font:800 21px 'JetBrains Mono',monospace;
+      border:1px solid; box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 14px rgba(0,0,0,.18);
+    }
+    .hero-tile.cyan { color:#67e8f9; background:rgba(6,182,212,.17); border-color:rgba(34,211,238,.5); }
+    .hero-tile.rose { color:#fda4af; background:rgba(244,63,94,.13); border-color:rgba(251,113,133,.35); }
+    .hero-tile.violet { color:#ddd6fe; background:rgba(139,92,246,.24); border-color:rgba(167,139,250,.55); }
+    .hero-tile.emerald { color:#6ee7b7; background:rgba(16,185,129,.17); border-color:rgba(52,211,153,.4); }
+    .hero-row-targets,.hero-col-targets {
+      display:flex; color:#a5f3fc; font:700 10px 'JetBrains Mono',monospace;
+      letter-spacing:.02em; text-shadow:0 0 8px rgba(34,211,238,.4);
+    }
+    .hero-row-targets { flex-direction:column; justify-content:space-around; height:208px; padding:3px 0; }
+    .hero-col-targets { width:222px; justify-content:space-around; margin-left:27px; }
+    @media(min-width:640px) {
+      .hero-preview-wrap { right:22px !important; }
+      .hero-preview-wrap + .relative { max-width:58%; }
+    }
+    /* Tighten the first viewport without changing content or behavior. */
+    main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top:1rem !important; }
+    #continuePlayingSection { padding:10px 14px !important; }
+    main > section.grid { gap:16px !important; }
+    main > section.grid > div { padding:20px !important; }
+    main > section.grid > div:first-child { min-height:250px !important; }
+    #moodFilterBar { margin-top:2px; margin-bottom:0; }
+    #moodFilterChips { padding-top:3px; padding-bottom:5px; }
+    @media(min-width:1024px) {
+      main.flex-1 { padding-top:16px !important; padding-bottom:16px !important; }
+    }
+    @media(max-width:767px) {
+      .hero-preview-wrap { display:none !important; }
+      main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top:14px !important; }
+      main > section.grid > div { padding:16px !important; }
+    }
+    @media(max-width:430px) {
+      #continuePlayingSection, #moodFilterBar, #moodFilterChips { max-width:100%; min-width:0; }
+      #continueChips { width:100%; }
+      #moodFilterChips { overflow-x:auto; }
+      .hero-preview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+
   </style>
 
   <link rel="canonical" href="https://mathvoro.com/" />
@@ -399,16 +536,16 @@ html.dark #moodFilterChips .mood-btn.active {
         <!-- Spotlight Hero Card (8 cols) -->
         <div class="xl:col-span-8 relative rounded-3xl overflow-hidden border border-violet-500/30 bg-gradient-to-br from-[#121A2F] via-[#0D1324] to-[#171230] p-6 sm:p-8 flex flex-col justify-between min-h-[290px] shadow-2xl">
           <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none"></div>
-          <div class="absolute right-6 bottom-6 hidden sm:grid grid-cols-3 gap-2.5 opacity-90 pointer-events-none select-none">
-            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">7</div>
-            <div class="w-14 h-14 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center font-mono font-bold text-rose-300 text-lg">✕</div>
-            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">5</div>
-            <div class="w-14 h-14 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center font-mono font-bold text-rose-300 text-lg">✕</div>
-            <div class="w-14 h-14 rounded-xl bg-violet-500/25 border border-violet-400/50 flex items-center justify-center font-mono font-extrabold text-violet-200 text-xl">6</div>
-            <div class="w-14 h-14 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-cyan-300 text-xl">3</div>
-            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">12</div>
-            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">9</div>
-            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-mono font-extrabold text-emerald-300 text-lg">10</div>
+          <div class="hero-preview-wrap absolute right-6 top-1/2 hidden sm:flex -translate-y-1/2 flex-col items-center gap-1.5 opacity-95 pointer-events-none select-none" aria-hidden="true">
+            <div class="hero-col-targets"><span>19</span><span>15</span><span>18</span></div>
+            <div class="hero-preview-row">
+              <div class="hero-row-targets"><span>12</span><span>9</span><span>31</span></div>
+              <div class="hero-preview-grid">
+                <div class="hero-tile cyan">7</div><div class="hero-tile rose">✕</div><div class="hero-tile cyan">5</div>
+                <div class="hero-tile rose">✕</div><div class="hero-tile violet">6</div><div class="hero-tile cyan">3</div>
+                <div class="hero-tile emerald">12</div><div class="hero-tile emerald">9</div><div class="hero-tile emerald">10</div>
+              </div>
+            </div>
           </div>
 
           <div class="relative z-10 max-w-lg">
