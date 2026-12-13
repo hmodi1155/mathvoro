@@ -374,6 +374,88 @@ html.dark #moodFilterChips .mood-btn.active {
       .hero-preview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     }
 
+
+    /* ===== Dark theme root + sidebar hardening ===== */
+    html.dark {
+      background-color:#0b1120 !important;
+      color:#f8fafc;
+      color-scheme:dark;
+    }
+    html.dark body,
+    html.dark body.ambient-bg {
+      min-height:100vh;
+      background-color:#0b1120 !important;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(139,92,246,.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(6,182,212,.10), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(59,130,246,.08), transparent 40%) !important;
+      color:#f8fafc !important;
+    }
+    html.dark body > .max-w-\\[1600px\\] {
+      background-color:transparent !important;
+    }
+    html.dark #desktopSidebar {
+      background:#0f172a !important;
+      border-right:1px solid rgba(148,163,184,.12) !important;
+      color:#e2e8f0;
+    }
+    html.dark #desktopSidebar .nav-cat-btn:not(.active) {
+      color:#cbd5e1 !important;
+      background:transparent !important;
+      border-color:transparent !important;
+    }
+    html.dark #desktopSidebar .nav-cat-btn:not(.active):hover,
+    html.dark #desktopSidebar .nav-cat-btn:not(.active):focus-visible {
+      color:#f8fafc !important;
+      background:rgba(255,255,255,.06) !important;
+    }
+    html.dark #desktopSidebar .nav-cat-btn [data-count-for],
+    html.dark #desktopSidebar #favCountBadge {
+      color:#94a3b8 !important;
+      background:rgba(255,255,255,.06) !important;
+      border:1px solid rgba(148,163,184,.10);
+    }
+    html.dark #desktopSidebar .nav-cat-btn.active {
+      color:#22d3ee !important;
+      background:rgba(6,182,212,.15) !important;
+      border:1px solid rgba(34,211,238,.35) !important;
+      box-shadow:inset 0 0 0 1px rgba(6,182,212,.04);
+    }
+    html.dark #desktopSidebar .nav-cat-btn.active [data-count-for],
+    html.dark #desktopSidebar .nav-cat-btn.active #favCountBadge {
+      color:#a5f3fc !important;
+      background:rgba(6,182,212,.12) !important;
+      border-color:rgba(34,211,238,.18) !important;
+    }
+    html.dark #moodFilterBar .mood-filter-label,
+    html.dark #moodFilterBar .mood-filter-count {
+      color:#94a3b8 !important;
+    }
+    html.dark #visibleGamesCount {
+      color:#f8fafc !important;
+      font-weight:700 !important;
+    }
+    html.dark #moodFilterChips .mood-btn:not(.active) {
+      color:#cbd5e1 !important;
+      background:#182338 !important;
+      border-color:#475569 !important;
+    }
+    html.dark #moodFilterChips .mood-btn:not(.active):hover,
+    html.dark #moodFilterChips .mood-btn:not(.active):focus-visible {
+      color:#fff !important;
+      background:#263750 !important;
+      border-color:#94a3b8 !important;
+    }
+    html.dark #moodFilterChips .mood-btn.active {
+      color:#082f49 !important;
+      background:#06b6d4 !important;
+      border-color:#22d3ee !important;
+    }
+    html.dark #desktopSidebar .text-slate-400,
+    html.dark #desktopSidebar #sidebarRecentList {
+      color:#94a3b8 !important;
+    }
+
   </style>
 
   <link rel="canonical" href="https://mathvoro.com/" />
@@ -1636,7 +1718,8 @@ html.dark #moodFilterChips .mood-btn.active {
     const themeBtn = document.getElementById('themeToggleBtn');
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
-      themeBtn.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+      themeBtn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      themeBtn.setAttribute('aria-label', state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
     applyTheme();
     themeBtn.addEventListener('click', () => {
