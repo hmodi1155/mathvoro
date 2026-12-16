@@ -326,7 +326,7 @@ def page(lang, slug):
                 '@id': canonical + '#game',
                 'name': name, 'url': canonical, 'description': desc,
                 'applicationCategory': 'GameApplication',
-                'gamePlatform': 'Web browser', 'genre': genre,
+                'gamePlatform': 'Web Browser', 'genre': genre,
                 'operatingSystem': 'Any device with a supported web browser',
                 'inLanguage': lang, 'isAccessibleForFree': True,
                 'image': BASE + '/assets/og-mathvoro.png',
