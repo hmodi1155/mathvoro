@@ -688,10 +688,6 @@
     {
      "q": "¿Por qué sigo obteniendo la respuesta incorrecta?",
      "a": "La causa más común es interpretar mal una relación o añadir una suposición que el acertijo no enunció. Escribe los datos y comprueba la respuesta frente al enunciado original."
-    },
-    {
-     "q": "¿Dónde puedo encontrar más acertijos como estos?",
-     "a": "Prueba las otras guías de MathVoro para estrategias, acertijos de ecuaciones y práctica lógica, o juega el rompecabezas diario de ecuaciones para aplicar el mismo razonamiento en un formato cronometrado."
     }
    ],
    "related": [
@@ -800,10 +796,6 @@
     {
      "q": "¿Cuánto tiempo de pantalla es apropiado?",
      "a": "Muchas familias apuntan a quince o veinte minutos de juego con propósito a la vez, pero la cantidad correcta depende del niño y del día. Jugar juntos y tener puntos claros para parar importa más que un número exacto."
-    },
-    {
-     "q": "¿Los juegos de rompecabezas mejoran las notas escolares?",
-     "a": "Pueden apoyar la fluidez, el razonamiento y la confianza, pero no sustituyen la instrucción o la práctica con un profesor. Úsalos como parte de una rutina equilibrada."
     }
    ],
    "related": [
@@ -901,10 +893,6 @@
     {
      "q": "¿Pueden los acertijos lógicos mejorar el coeficiente intelectual?",
      "a": "No hay evidencia fiable de que un acertijo en particular aumente el CI. Sí ofrecen práctica en atención, razonamiento y memoria de trabajo, que son habilidades útiles."
-    },
-    {
-     "q": "¿Cuánto tiempo debería dedicar a un acertijo?",
-     "a": "Diez a veinte minutos es un límite razonable. Si estás atascado, escribe lo que sabes, da un descanso y vuelve con un enfoque fresco."
     }
    ],
    "related": [
@@ -1013,10 +1001,6 @@
     {
      "q": "¿Por qué sigo fallando en el orden de operaciones?",
      "a": "Es una convención, no un instinto. Los paréntesis van primero, luego multiplicación y división, luego suma y resta. Escribe los pasos hasta que el orden se vuelva automático."
-    },
-    {
-     "q": "¿MathVoro enseña a resolver ecuaciones?",
-     "a": "Ofrece práctica con ecuaciones válidas y retroalimentación por cada intento. Las guías explican las estrategias, pero el juego no reemplaza un curso estructurado de matemáticas."
     }
    ],
    "related": [
@@ -1141,10 +1125,6 @@
     {
      "q": "¿Cómo puedo practicar cálculo mental cada día?",
      "a": "Usa una rutina de diez minutos con un calentamiento, un truco nuevo y una breve revisión. Totales reales, descuentos y un juego diario de acertijos proporcionan práctica natural."
-    },
-    {
-     "q": "¿Estos trucos funcionan con decimales?",
-     "a": "Sí. La misma lógica de valor posicional se aplica; solo tienes que seguir la coma decimal. Multiplicar por 10 la desplaza un puesto, y partir por la mitad o dividir entre 4 funciona igual. "
     }
    ],
    "related": [
