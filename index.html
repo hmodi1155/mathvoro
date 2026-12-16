@@ -111,10 +111,72 @@
     html:not(.dark) #badgesModal .glass-panel {
       color: #0f172a;
     }
-    html:not(.dark) #badgesModal .glass-panel button {
+    html:not(.dark) #badgesModal .glass-panel button:not(.mv-primary-btn) {
       color: #334155;
       background-color: #eef2f7;
       border: 1px solid #d7deea;
+    }
+    html:not(.dark) #badgesModal .glass-panel input {
+      color: #0f172a;
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    html:not(.dark) #headerGuidesLink {
+      color: #1e293b !important;
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) #headerGuidesLink:hover {
+      background-color: #e2e8f0 !important;
+    }
+    html:not(.dark) #sidebarGuidesLink {
+      color: #0e7490 !important;
+      background-color: #ecfeff !important;
+      border-color: #a5f3fc !important;
+    }
+    html:not(.dark) #sidebarGuidesLink:hover {
+      background-color: #cffafe !important;
+    }
+    html:not(.dark) #siteFooter {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #334155;
+      box-shadow: 0 4px 16px rgba(15,23,42,.05);
+    }
+    html:not(.dark) #siteFooter h2,
+    html:not(.dark) #siteFooter h3 {
+      color: #0f172a !important;
+    }
+    html:not(.dark) #siteFooter p,
+    html:not(.dark) #siteFooter small {
+      color: #475569 !important;
+    }
+    html:not(.dark) #siteFooter a {
+      color: #0e7490 !important;
+    }
+    html:not(.dark) #siteFooter a:hover {
+      color: #083344 !important;
+    }
+    html:not(.dark) #shareDailyBtn {
+      color: #083344 !important;
+      background: #cffafe !important;
+      border-color: #67e8f9 !important;
+    }
+    html:not(.dark) #shareDailyBtn:hover {
+      background: #a5f3fc !important;
+    }
+    html:not(.dark) .mobile-new-badge {
+      color: #0e7490 !important;
+      background: #cffafe !important;
+      border-color: #67e8f9 !important;
+    }
+    #mvToast {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #mvToast.toast-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
     }
   
 /* ===== Mobile responsive repair ===== */
@@ -307,6 +369,11 @@ html.dark #moodFilterChips .mood-btn.active {
     }
     html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]):hover { background:#f1f5f9 !important; border-color:#cbd5e1 !important; }
     html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) span:last-child { color:#0e7490 !important; }
+    html:not(.dark) #questStepsList > button[class*="bg-emerald"] {
+      color:#065f46 !important; background:#ecfdf5 !important;
+      border-color:#6ee7b7 !important;
+    }
+    html:not(.dark) #questStepsList > button[class*="bg-emerald"] span:last-child { color:#047857 !important; }
     html:not(.dark) main > section.grid > .glass-panel > div:last-child { border-color:#e2e8f0 !important; }
     html:not(.dark) main > section.grid > .glass-panel > div:last-child .text-cyan-300 { color:#0e7490 !important; }
     html:not(.dark) #moodFilterChips .mood-btn:not(.active) {
@@ -471,7 +538,7 @@ html.dark #moodFilterChips .mood-btn.active {
   <meta name="twitter:description" content="Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required." />
   <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mathvoro.com/#website","url":"https://mathvoro.com/","name":"MathVoro","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required."},{"@type":"VideoGame","@id":"https://mathvoro.com/#game","name":"MathVoro","url":"https://mathvoro.com/","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":["Puzzle","Arcade","Strategy"],"gamePlatform":"Web","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}},{"@type":"ItemList","@id":"https://mathvoro.com/#catalog","name":"MathVoro Browser Games","numberOfItems":27,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kakuro","url":"https://mathvoro.com/games/kakuro/"},{"@type":"ListItem","position":2,"name":"Crossmath","url":"https://mathvoro.com/games/crossmath/"},{"@type":"ListItem","position":3,"name":"Calcudoku","url":"https://mathvoro.com/games/calcudoku/"},{"@type":"ListItem","position":4,"name":"Make 24","url":"https://mathvoro.com/games/make-24/"},{"@type":"ListItem","position":5,"name":"Sky Hopper","url":"https://mathvoro.com/games/sky-hopper/"},{"@type":"ListItem","position":6,"name":"Pixel Nonogram","url":"https://mathvoro.com/games/pixel-nonogram/"},{"@type":"ListItem","position":7,"name":"Stack Surge","url":"https://mathvoro.com/games/stack-surge/"},{"@type":"ListItem","position":8,"name":"Cyber Sudoku","url":"https://mathvoro.com/games/cyber-sudoku/"},{"@type":"ListItem","position":9,"name":"Neon Mines","url":"https://mathvoro.com/games/neon-mines/"},{"@type":"ListItem","position":10,"name":"Flow Nexus","url":"https://mathvoro.com/games/flow-nexus/"},{"@type":"ListItem","position":11,"name":"Equation Alchemy","url":"https://mathvoro.com/games/equation-alchemy/"},{"@type":"ListItem","position":12,"name":"Meteor Ricochet","url":"https://mathvoro.com/games/meteor-ricochet/"},{"@type":"ListItem","position":13,"name":"Block Cascade","url":"https://mathvoro.com/games/block-cascade/"},{"@type":"ListItem","position":14,"name":"Neon Sum Grid","url":"https://mathvoro.com/games/neon-sum-grid/"},{"@type":"ListItem","position":15,"name":"Factor Surge","url":"https://mathvoro.com/games/factor-surge/"},{"@type":"ListItem","position":16,"name":"Prism Circuit","url":"https://mathvoro.com/games/prism-circuit/"},{"@type":"ListItem","position":17,"name":"Hex Dominion","url":"https://mathvoro.com/games/hex-dominion/"},{"@type":"ListItem","position":18,"name":"Orbital Pulse","url":"https://mathvoro.com/games/orbital-pulse/"},{"@type":"ListItem","position":19,"name":"Chrono Relics","url":"https://mathvoro.com/games/chrono-relics/"},{"@type":"ListItem","position":20,"name":"2048 Adventure","url":"https://mathvoro.com/games/2048-adventure/"},{"@type":"ListItem","position":21,"name":"Math Rush","url":"https://mathvoro.com/games/math-rush.html"},{"@type":"ListItem","position":22,"name":"Math Memory","url":"https://mathvoro.com/games/math-memory.html"},{"@type":"ListItem","position":23,"name":"Number Puzzle","url":"https://mathvoro.com/games/number-puzzle.html"},{"@type":"ListItem","position":24,"name":"Number Merge","url":"https://mathvoro.com/games/number-merge.html"},{"@type":"ListItem","position":25,"name":"Logic Master","url":"https://mathvoro.com/games/logic-master.html"},{"@type":"ListItem","position":26,"name":"Queens Unlimited","url":"https://mathvoro.com/games/queens-unlimited/"},{"@type":"ListItem","position":27,"name":"Zip Unlimited","url":"https://mathvoro.com/games/zip-unlimited/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mathvoro.com/#organization","name":"MathVoro","url":"https://mathvoro.com/","logo":{"@type":"ImageObject","url":"https://mathvoro.com/assets/favicon-192.png"}},{"@type":"WebSite","@id":"https://mathvoro.com/#website","url":"https://mathvoro.com/","name":"MathVoro","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required.","publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"VideoGame","@id":"https://mathvoro.com/#game","name":"MathVoro","url":"https://mathvoro.com/","applicationCategory":"GameApplication","operatingSystem":"Web browser","genre":["Puzzle","Arcade","Strategy"],"gamePlatform":"Web","inLanguage":"en","description":"Play free browser games on MathVoro: logic puzzles, math challenges, strategy, arcade adventures, and daily brain games. No sign-up or download required.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mathvoro.com/#organization"}},{"@type":"ItemList","@id":"https://mathvoro.com/#catalog","name":"MathVoro Browser Games","numberOfItems":28,"itemListElement":[{"@type":"ListItem","position":1,"name":"The Perfectionist Test","url":"https://mathvoro.com/games/perfectionist-test/"},{"@type":"ListItem","position":2,"name":"Kakuro","url":"https://mathvoro.com/games/kakuro/"},{"@type":"ListItem","position":3,"name":"Crossmath","url":"https://mathvoro.com/games/crossmath/"},{"@type":"ListItem","position":4,"name":"Calcudoku","url":"https://mathvoro.com/games/calcudoku/"},{"@type":"ListItem","position":5,"name":"Make 24","url":"https://mathvoro.com/games/make-24/"},{"@type":"ListItem","position":6,"name":"Sky Hopper","url":"https://mathvoro.com/games/sky-hopper/"},{"@type":"ListItem","position":7,"name":"Pixel Nonogram","url":"https://mathvoro.com/games/pixel-nonogram/"},{"@type":"ListItem","position":8,"name":"Stack Surge","url":"https://mathvoro.com/games/stack-surge/"},{"@type":"ListItem","position":9,"name":"Cyber Sudoku","url":"https://mathvoro.com/games/cyber-sudoku/"},{"@type":"ListItem","position":10,"name":"Neon Mines","url":"https://mathvoro.com/games/neon-mines/"},{"@type":"ListItem","position":11,"name":"Flow Nexus","url":"https://mathvoro.com/games/flow-nexus/"},{"@type":"ListItem","position":12,"name":"Equation Alchemy","url":"https://mathvoro.com/games/equation-alchemy/"},{"@type":"ListItem","position":13,"name":"Meteor Ricochet","url":"https://mathvoro.com/games/meteor-ricochet/"},{"@type":"ListItem","position":14,"name":"Block Cascade","url":"https://mathvoro.com/games/block-cascade/"},{"@type":"ListItem","position":15,"name":"Neon Sum Grid","url":"https://mathvoro.com/games/neon-sum-grid/"},{"@type":"ListItem","position":16,"name":"Factor Surge","url":"https://mathvoro.com/games/factor-surge/"},{"@type":"ListItem","position":17,"name":"Prism Circuit","url":"https://mathvoro.com/games/prism-circuit/"},{"@type":"ListItem","position":18,"name":"Hex Dominion","url":"https://mathvoro.com/games/hex-dominion/"},{"@type":"ListItem","position":19,"name":"Orbital Pulse","url":"https://mathvoro.com/games/orbital-pulse/"},{"@type":"ListItem","position":20,"name":"Chrono Relics","url":"https://mathvoro.com/games/chrono-relics/"},{"@type":"ListItem","position":21,"name":"2048 Adventure","url":"https://mathvoro.com/games/2048-adventure/"},{"@type":"ListItem","position":22,"name":"Math Rush","url":"https://mathvoro.com/games/math-rush.html"},{"@type":"ListItem","position":23,"name":"Math Memory: Mental Arithmetic Card Matching","url":"https://mathvoro.com/games/math-memory.html"},{"@type":"ListItem","position":24,"name":"Number Puzzle: 15-Tile Sliding Logic Game","url":"https://mathvoro.com/games/number-puzzle.html"},{"@type":"ListItem","position":25,"name":"Number Merge: 2048-Style Tile Strategy","url":"https://mathvoro.com/games/number-merge.html"},{"@type":"ListItem","position":26,"name":"Logic Master: Number Sequence & Pattern IQ","url":"https://mathvoro.com/games/logic-master.html"},{"@type":"ListItem","position":27,"name":"Queens Unlimited","url":"https://mathvoro.com/games/queens-unlimited/"},{"@type":"ListItem","position":28,"name":"Zip Unlimited","url":"https://mathvoro.com/games/zip-unlimited/"}]}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
 </head>
@@ -504,10 +571,15 @@ html.dark #moodFilterChips .mood-btn.active {
         </div>
       </div>
 
-      <!-- Right: Surprise Me + Sound + Lang + Theme -->
+      <!-- Right: Guides + Surprise Me + Sound + Lang + Theme -->
       <div class="flex items-center gap-2">
+        <a id="headerGuidesLink" data-lang-path="guides" href="/guides/" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition whitespace-nowrap">
+          <span aria-hidden="true">📖</span>
+          <span data-i18n="guides">Guides</span>
+        </a>
+
         <button id="surpriseBtn" class="flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition active:scale-95">
-          <span>🎲</span>
+          <span aria-hidden="true">🎲</span>
           <span data-i18n="surprise">Surprise Me</span>
         </button>
 
@@ -558,41 +630,46 @@ html.dark #moodFilterChips .mood-btn.active {
       <!-- Categories -->
       <div>
         <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="categories">Categories</div>
-        <nav id="sidebarNav" class="flex flex-col gap-1">
-          <button data-cat="all" class="nav-cat-btn active flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
-            <span class="flex items-center gap-2.5"><span>🏠</span> <span data-i18n="allGames">All Games</span></span>
-            <span class="text-xs font-mono opacity-80" data-count-for="all">27</span>
+        <nav id="sidebarNav" aria-label="Game categories" class="flex flex-col gap-1">
+          <button data-cat="all" class="nav-cat-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">🏠</span> <span data-i18n="allGames">All Games</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/10 opacity-90 shrink-0" data-count-for="all">28</span>
           </button>
-          <button data-cat="popular" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span>🔥</span> <span data-i18n="popular">Popular</span></span>
-            <span class="text-xs font-mono text-slate-500" data-count-for="popular">6</span>
+          <button data-cat="popular" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">🔥</span> <span data-i18n="popular">Popular</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="popular">7</span>
           </button>
-          <button data-cat="logic" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span>🧩</span> <span data-i18n="logic">Logic & Grids</span></span>
-            <span class="text-xs font-mono text-slate-500" data-count-for="logic">12</span>
+          <button data-cat="logic" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">🧩</span> <span data-i18n="logic">Logic & Grids</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="logic">12</span>
           </button>
-          <button data-cat="math" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span>🔢</span> <span data-i18n="mathSpeed">Math & Speed</span></span>
-            <span class="text-xs font-mono text-slate-500" data-count-for="math">8</span>
+          <button data-cat="math" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">🔢</span> <span data-i18n="mathSpeed">Math & Speed</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="math">8</span>
           </button>
-          <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span>🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
-            <span class="text-xs font-mono text-slate-500" data-count-for="arcade">7</span>
+          <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="arcade">8</span>
           </button>
-          <button data-cat="new" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition"><span class="flex items-center gap-2.5"><span>✨</span> <span>New Games</span></span><span class="text-xs font-mono text-slate-500" data-count-for="new">5</span></button>
-          <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span>❤️</span> <span data-i18n="favorites">Saved Favorites</span></span>
-            <span id="favCountBadge" class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-white/10">0</span>
+          <button data-cat="new" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">✨</span> <span data-i18n="newGames">New Games</span></span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="new">6</span>
           </button>
+          <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">❤️</span> <span data-i18n="favorites">Saved Favorites</span></span>
+            <span id="favCountBadge" class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/10 shrink-0">0</span>
+          </button>
+          <a id="sidebarGuidesLink" data-lang-path="guides" href="/guides/" class="mt-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/25 transition">
+            <span class="flex items-center gap-2.5"><span aria-hidden="true">📖</span> <span data-i18n="strategyGuides">Guides &amp; Tips</span></span>
+            <span class="text-xs opacity-80" aria-hidden="true">↗</span>
+          </a>
         </nav>
       </div>
 
-      <!-- Recent History -->
-      <div class="mt-auto">
+      <!-- Recent History (auto-hidden when empty) -->
+      <div id="sidebarRecentSection" class="mt-auto hidden" style="display: none;">
         <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="recentlyPlayed">Recently Played</div>
-        <div id="sidebarRecentList" class="flex flex-col gap-1.5 text-xs text-slate-400 px-2">
-          <span class="italic opacity-75">Pick any game to start tracking...</span>
-        </div>
+        <div id="sidebarRecentList" class="flex flex-col gap-1.5 text-xs text-slate-400 px-2"></div>
       </div>
     </aside>
 
@@ -600,7 +677,7 @@ html.dark #moodFilterChips .mood-btn.active {
     <main class="flex-1 min-w-0 p-4 lg:p-6 space-y-6">
 
       <!-- CONTINUE PLAYING BAR (Auto-shows when history exists) -->
-      <section id="continuePlayingSection" class="hidden glass-panel rounded-2xl p-3.5 border border-cyan-400/25">
+      <section id="continuePlayingSection" class="hidden glass-panel rounded-2xl p-3.5 border border-cyan-400/25" style="display: none;">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
@@ -660,9 +737,12 @@ html.dark #moodFilterChips .mood-btn.active {
             <div id="questStepsList" class="space-y-2.5"></div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-            <span class="text-slate-400" data-i18n="sessionTime">Active Session</span>
-            <span id="sessionTimerDisplay" class="font-mono font-bold text-cyan-300">00:00</span>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+            <span class="text-slate-400 font-mono">🔥 <span id="dailyStreakInline">1</span>d <span data-i18n="streakWord">streak</span></span>
+            <button id="shareDailyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-cyan-300 font-bold text-xs transition active:scale-95">
+              <span aria-hidden="true">📋</span>
+              <span data-i18n="shareResult">Share Result</span>
+            </button>
           </div>
         </div>
       </section>
@@ -680,7 +760,7 @@ html.dark #moodFilterChips .mood-btn.active {
           </div>
         </div>
         <div class="mood-filter-count text-xs text-slate-400 font-mono">
-          Showing <span id="visibleGamesCount" class="text-white font-bold">27</span> games
+          <span data-i18n="showing">Showing</span> <span id="visibleGamesCount" class="text-white font-bold">28</span> <span data-i18n="gamesWord">games</span>
         </div>
       </section>
 
@@ -689,32 +769,78 @@ html.dark #moodFilterChips .mood-btn.active {
         <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"></div>
         <div id="emptyState" class="hidden glass-panel rounded-3xl p-12 text-center my-4">
           <div class="text-4xl mb-3">🔍</div>
-          <h3 class="font-bold text-lg mb-1">No matching puzzles found</h3>
-          <p class="text-sm text-slate-400 mb-4">Try clearing your search or switching back to All Games.</p>
-          <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm">Reset Filters</button>
+          <h3 class="font-bold text-lg mb-1" data-i18n="emptyTitle">No matching puzzles found</h3>
+          <p class="text-sm text-slate-400 mb-4" data-i18n="emptyDesc">Try clearing your search or switching back to All Games.</p>
+          <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm" data-i18n="resetFilters">Reset Filters</button>
         </div>
       </section>
+
+      <!-- LIGHTWEIGHT SEO FOOTER -->
+      <footer id="siteFooter" class="glass-panel rounded-3xl p-6 sm:p-8 mt-6 border border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-2.5">
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white" data-i18n="footerHeading">MathVoro — Free Daily Math &amp; Logic Browser Games</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="footerPara1">
+              Play free daily math puzzles, logic grids, and quick mental arithmetic challenges directly in your browser. From Kakuro, Crossmath, and Calcudoku to Queens Unlimited, Zip Unlimited, and Neon Sum Grid, every game launches instantly on desktop, tablet, and mobile with zero downloads and no sign-up required.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="footerPara2">
+              Your streaks, Brain XP, badges, and favorites stay saved locally on your device via localStorage—and you can export a compact backup code anytime to move your progress across devices.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-6 sm:gap-10">
+            <div>
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="footerExplore">Explore</h3>
+              <ul class="space-y-2 text-sm font-medium">
+                <li><a data-lang-path="guides" href="/guides/" class="text-cyan-300 hover:text-cyan-200 underline-offset-4 hover:underline transition" data-i18n="guides">Guides</a></li>
+                <li><a data-lang-path="about" href="/about.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="aboutLink">About</a></li>
+                <li><a data-lang-path="privacy" href="/privacy-policy.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="privacyLink">Privacy Policy</a></li>
+                <li><a data-lang-path="contact" href="/contact.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="contactLink">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="footerLanguages">Languages</h3>
+              <ul class="space-y-2 text-sm font-medium">
+                <li><a href="/" hreflang="en" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition">English</a></li>
+                <li><a href="/es/" hreflang="es" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition">Español</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
+          <small data-i18n="footerCopy">© 2026 MathVoro. Free browser games — instant play, no account needed.</small>
+          <a data-lang-path="terms" href="/terms.html" class="text-slate-400 hover:text-white transition" data-i18n="termsLink">Terms of Use</a>
+        </div>
+      </footer>
 
     </main>
   </div>
 
   <!-- MOBILE BOTTOM TAB BAR -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-white/10 px-2 py-2 flex items-center justify-around">
-    <button data-cat="all" class="mobile-tab active flex flex-col items-center gap-0.5 text-[11px] font-bold text-cyan-400">
-      <span class="text-base">🏠</span><span>Home</span>
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-white/10 px-1.5 py-2 flex items-center justify-around gap-0.5">
+    <button data-cat="all" class="mobile-tab active flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-bold text-cyan-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">🏠</span><span data-i18n="mobileHome">Home</span>
     </button>
-    <button data-cat="logic" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
-      <span class="text-base">🧩</span><span>Logic</span>
+    <button data-cat="logic" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">🧩</span><span data-i18n="mobileLogic">Logic</span>
     </button>
-    <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
-      <span class="text-base">🔢</span><span>Math</span>
+    <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">🔢</span><span data-i18n="mobileMath">Math</span>
     </button>
-    <button data-cat="new" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400"><span class="text-base">✨</span><span>New</span><small data-count-for="new">5</small></button>
-    <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
-      <span class="text-base">❤️</span><span>Saved</span>
+    <button data-cat="new" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="relative inline-flex items-center justify-center text-base">
+        <span aria-hidden="true">✨</span>
+        <span class="mobile-new-badge absolute -top-1 -right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-cyan-500/25 border border-cyan-400/50 text-[9px] font-mono font-bold text-cyan-300 flex items-center justify-center leading-none" data-count-for="new">6</span>
+      </span>
+      <span data-i18n="mobileNew">New</span>
     </button>
-    <button id="mobileBadgesBtn" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-400">
-      <span class="text-base">⚡</span><span>Rank</span>
+    <a id="mobileGuidesLink" data-lang-path="guides" href="/guides/" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">📖</span><span data-i18n="guides">Guides</span>
+    </a>
+    <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">❤️</span><span data-i18n="mobileSaved">Saved</span>
+    </button>
+    <button id="mobileBadgesBtn" class="flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
+      <span class="text-base" aria-hidden="true">⚡</span><span data-i18n="mobileRank">Rank</span>
     </button>
   </nav>
 
@@ -757,9 +883,14 @@ html.dark #moodFilterChips .mood-btn.active {
             <div class="text-sm font-bold mb-0.5" id="modalSubTitle">Sum Logic • 2 Min Session</div>
             <p class="text-xs text-slate-400" id="modalRulesText">Tap cells to toggle them on or off so every row and column matches the green target numbers.</p>
           </div>
-          <a id="modalLaunchLink" href="/games/neon-sum-grid/" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/20 hover:opacity-95 transition shrink-0">
-            Launch Full Game ↗
-          </a>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
+            <a id="modalGuideLink" href="/guides/" class="hidden text-center px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-cyan-300 font-bold text-xs sm:text-sm transition whitespace-nowrap">
+              <span aria-hidden="true">📖</span> <span data-i18n="strategyGuideLink">Strategy Guide</span>
+            </a>
+            <a id="modalLaunchLink" href="/games/neon-sum-grid/" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/20 hover:opacity-95 transition shrink-0">
+              Launch Full Game ↗
+            </a>
+          </div>
         </div>
 
         <!-- Up Next Recommendations (Retention Loop) -->
@@ -772,17 +903,56 @@ html.dark #moodFilterChips .mood-btn.active {
   </div>
 
   <!-- ACHIEVEMENTS / BADGES MODAL -->
-  <div id="badgesModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-panel w-full max-w-lg rounded-3xl border border-white/15 p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
+  <div id="badgesModal" role="dialog" aria-modal="true" aria-labelledby="badgesModalTitle" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-lg rounded-3xl border border-white/15 p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <h3 class="font-black text-lg">Your Local Brain Badges</h3>
-          <p class="text-xs text-slate-400">Saved automatically on your device — no account needed.</p>
+          <h3 id="badgesModalTitle" class="font-black text-lg" data-i18n="badgesModalTitle">Your Local Brain Badges</h3>
+          <p class="text-xs text-slate-400" data-i18n="badgesModalSub">Saved automatically on your device — no account needed.</p>
         </div>
-        <button onclick="document.getElementById('badgesModal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-bold">✕</button>
+        <button id="closeBadgesModalBtn" aria-label="Close" onclick="document.getElementById('badgesModal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-bold shrink-0">✕</button>
       </div>
+
       <div id="badgesGrid" class="grid grid-cols-2 gap-3"></div>
+
+      <!-- Export / Import Local Save Backup Code -->
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h4 class="font-bold text-sm" data-i18n="backupTitle">Transfer Local Save (Backup Code)</h4>
+            <p class="text-[11px] text-slate-400" data-i18n="backupDesc">Copy your XP, streak, badges, favorites, and daily challenges to another device.</p>
+          </div>
+          <button id="exportProgressBtn" type="button" class="mv-primary-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 hover:opacity-95 transition active:scale-95 whitespace-nowrap">
+            <span aria-hidden="true">📤</span> <span data-i18n="exportProgress">Export Progress</span>
+          </button>
+        </div>
+
+        <div id="exportedCodeBox" class="hidden rounded-xl bg-slate-900/70 border border-cyan-400/30 p-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1" data-i18n="exportedCodeLabel">Your Backup Code</div>
+          <input id="exportedCodeValue" type="text" readonly class="w-full bg-transparent font-mono text-[11px] text-slate-200 focus:outline-none select-all" aria-label="Exported backup code" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input id="importProgressInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste backup code here..." class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-slate-900/80 border border-white/15 text-xs font-mono text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400/60" aria-label="Import progress backup code" />
+          <button id="importProgressBtn" type="button" class="px-4 h-10 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold transition whitespace-nowrap">
+            <span aria-hidden="true">📥</span> <span data-i18n="importProgress">Import Progress</span>
+          </button>
+        </div>
+        <p id="backupStatusMsg" role="status" aria-live="polite" class="hidden text-xs font-semibold"></p>
+      </div>
+
+      <!-- Subtle session summary inside modal -->
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <span data-i18n="sessionTime">Active Session</span>
+        <span id="sessionTimerDisplay" class="font-bold text-cyan-300">00:00</span>
+      </div>
     </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="mvToast" role="status" aria-live="polite" class="toast-hidden fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-400/45 text-cyan-200 text-xs sm:text-sm font-bold shadow-2xl shadow-cyan-500/20 flex items-center gap-2">
+    <span aria-hidden="true">✓</span>
+    <span id="mvToastText">Copied!</span>
   </div>
 
   <script>
@@ -1123,7 +1293,7 @@ html.dark #moodFilterChips .mood-btn.active {
   {
     "id": "math-memory",
     "title": "Math Memory",
-    "subtitle": "Memory & matching",
+    "subtitle": "Equation Card Matching",
     "category": "math",
     "mood": "chill",
     "popular": false,
@@ -1138,7 +1308,7 @@ html.dark #moodFilterChips .mood-btn.active {
   {
     "id": "number-puzzle",
     "title": "Number Puzzle",
-    "subtitle": "Sliding numbers",
+    "subtitle": "15-Tile Sliding Number Puzzle",
     "category": "math",
     "mood": "chill",
     "popular": false,
@@ -1153,7 +1323,7 @@ html.dark #moodFilterChips .mood-btn.active {
   {
     "id": "number-merge",
     "title": "Number Merge",
-    "subtitle": "Merging & strategy",
+    "subtitle": "2048-Style Tile Merge Strategy",
     "category": "math",
     "mood": "quick",
     "popular": false,
@@ -1168,7 +1338,7 @@ html.dark #moodFilterChips .mood-btn.active {
   {
     "id": "logic-master",
     "title": "Logic Master",
-    "subtitle": "Patterns & logic",
+    "subtitle": "Number Sequence & Pattern IQ",
     "category": "logic",
     "mood": "deep",
     "popular": false,
@@ -1215,21 +1385,85 @@ html.dark #moodFilterChips .mood-btn.active {
 
     const NEW_GAME_IDS = new Set(["number-puzzle","number-merge","logic-master","queens-unlimited","zip-unlimited","perfectionist-test"]);
     const DAILY_CHALLENGE_IDS = ['kakuro', 'crossmath', 'calcudoku', 'make-24', 'queens-unlimited', 'zip-unlimited'];
+    const GAME_GUIDES = {
+      'neon-sum-grid': 'neon-sum-grid-guide.html',
+      'block-cascade': 'block-cascade-guide.html',
+      'meteor-ricochet': 'meteor-ricochet-guide.html',
+      'equation-alchemy': 'equation-alchemy-guide.html',
+      'flow-nexus': 'flow-nexus-guide.html',
+      'factor-surge': 'factor-surge-guide.html',
+      'prism-circuit': 'prism-circuit-guide.html',
+      'hex-dominion': 'hex-dominion-guide.html',
+      'orbital-pulse': 'orbital-pulse-guide.html',
+      'chrono-relics': 'chrono-relics-guide.html',
+      'sky-hopper': 'sky-hopper-guide.html',
+      'pixel-nonogram': 'pixel-nonogram-guide.html',
+      'stack-surge': 'stack-surge-guide.html',
+      'cyber-sudoku': 'cyber-sudoku-guide.html',
+      'neon-mines': 'neon-mines-guide.html',
+      'kakuro': 'how-to-solve-number-puzzles.html',
+      'crossmath': 'equation-puzzles.html',
+      'calcudoku': 'how-to-solve-number-puzzles.html',
+      'make-24': 'mental-math-tricks.html',
+      'math-rush': 'mental-math-tricks.html',
+      'math-memory': 'brain-training.html',
+      'number-puzzle': 'how-to-solve-number-puzzles.html',
+      'number-merge': 'math-puzzle-strategies.html',
+      'logic-master': 'logic-puzzles-for-adults.html',
+      'queens-unlimited': 'logic-puzzles-for-adults.html',
+      'zip-unlimited': 'logic-puzzles-for-adults.html',
+      'perfectionist-test': 'brain-training.html'
+    };
 
     // =========================================================================
     // 2. STATE & LOCAL STORAGE
     // =========================================================================
     const STORAGE_KEY = 'mathvoro_portal_v3';
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_STATE = {
       xp: 40,
       streak: 1,
       favorites: ['neon-sum-grid'],
       recent: [],
       questCompleted: [],
+      questDate: getTodayISO(),
       sound: true,
       lang: 'en',
       theme: 'dark'
     };
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw || typeof raw !== 'object') return { ...DEFAULT_STATE };
+        const loaded = {
+          ...DEFAULT_STATE,
+          ...raw,
+          favorites: Array.isArray(raw.favorites) ? raw.favorites : DEFAULT_STATE.favorites,
+          recent: Array.isArray(raw.recent) ? raw.recent : [],
+          questCompleted: Array.isArray(raw.questCompleted) ? raw.questCompleted : []
+        };
+        const today = getTodayISO();
+        if (loaded.questDate && loaded.questDate !== today) {
+          loaded.questCompleted = [];
+          loaded.questDate = today;
+        } else if (!loaded.questDate) {
+          loaded.questDate = today;
+        }
+        return loaded;
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadState();
 
     let activeCategory = 'all';
     let activeMood = 'all';
@@ -1268,10 +1502,10 @@ html.dark #moodFilterChips .mood-btn.active {
     // =========================================================================
     function getThumbMarkup(game) {
       if (game.img) {
-        return `<img src="${game.img}" alt="${game.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`;
+        return `<img src="${game.img}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`;
       }
       return `
-        <div class="w-full h-full relative flex items-center justify-center bg-[#090F1D] overflow-hidden">
+        <div aria-hidden="true" class="w-full h-full relative flex items-center justify-center bg-[#090F1D] overflow-hidden">
           <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(${game.accent} 1px, transparent 1px); background-size: 16px 16px;"></div>
           <div class="absolute w-28 h-28 rounded-full blur-2xl opacity-30" style="background:${game.accent}"></div>
           <div class="relative z-10 flex items-center gap-2 font-mono font-black text-lg px-4 py-2 rounded-2xl border bg-slate-950/80 shadow-lg" style="border-color:${game.accent}66; color:${game.accent}">
@@ -1293,6 +1527,7 @@ html.dark #moodFilterChips .mood-btn.active {
         const matchesCat =
           activeCategory === 'all' ||
           (activeCategory === 'popular' && g.popular) ||
+          (activeCategory === 'new' && NEW_GAME_IDS.has(g.id)) ||
           (activeCategory === 'favorites' && state.favorites.includes(g.id)) ||
           g.category === activeCategory;
         const matchesMood = activeMood === 'all' || g.mood === activeMood;
@@ -1325,21 +1560,24 @@ html.dark #moodFilterChips .mood-btn.active {
 
       grid.innerHTML = filtered.map(game => {
         const isFav = state.favorites.includes(game.id);
+        const favLabel = state.lang === 'es'
+          ? (isFav ? 'Quitar de favoritos' : 'Guardar en favoritos')
+          : (isFav ? 'Remove from favorites' : 'Save to favorites');
         return `
-          <article data-game-id="${game.id}" class="game-card group glass-panel rounded-2xl overflow-hidden flex flex-col cursor-pointer relative" onclick="openGameModal('${game.id}')">
+          <article data-game-id="${game.id}" aria-labelledby="game-title-${game.id}" tabindex="0" role="button" class="game-card group glass-panel rounded-2xl overflow-hidden flex flex-col cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400" onclick="openGameModal('${game.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('${game.id}');}">
             <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10">
               ${getThumbMarkup(game)}
               ${(() => { const label = NEW_GAME_IDS.has(game.id) ? 'NEW' : (game.popular ? 'POPULAR' : ''); return label ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">${label}</span>` : ''; })()}
-              <button onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-white/15 flex items-center justify-center text-xs transition">
-                ${isFav ? '❤️' : '🤍'}
+              <button type="button" onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="${favLabel}" aria-pressed="${isFav}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-white/15 flex items-center justify-center text-xs transition">
+                <span aria-hidden="true">${isFav ? '❤️' : '🤍'}</span>
               </button>
             </div>
             <div class="p-3.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <h3 class="font-bold text-sm sm:text-base truncate group-hover:text-cyan-300 transition">${game.title}</h3>
+                <h3 id="game-title-${game.id}" class="font-bold text-sm sm:text-base truncate group-hover:text-cyan-300 transition">${game.title}</h3>
                 <p class="text-xs text-slate-400 truncate">${game.subtitle}</p>
               </div>
-              <span class="shrink-0 w-8 h-8 rounded-xl bg-white/5 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-xs font-black transition">
+              <span aria-hidden="true" class="shrink-0 w-8 h-8 rounded-xl bg-white/5 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-xs font-black transition">
                 ▶
               </span>
             </div>
@@ -1394,6 +1632,8 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('rankTitle').textContent = currentRank.title;
       document.getElementById('xpValue').textContent = state.xp;
       document.getElementById('streakValue').textContent = state.streak;
+      const dailyStreakEl = document.getElementById('dailyStreakInline');
+      if (dailyStreakEl) dailyStreakEl.textContent = state.streak;
       document.getElementById('xpProgressBar').style.width = `${Math.max(12, pct)}%`;
       document.getElementById('xpNextLabel').textContent = `${Math.max(0, currentRank.next - state.xp)} XP to next`;
       document.getElementById('favCountBadge').textContent = state.favorites.length;
@@ -1402,27 +1642,35 @@ html.dark #moodFilterChips .mood-btn.active {
       const questGames = DAILY_CHALLENGE_IDS.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
       const completedDaily = DAILY_CHALLENGE_IDS.filter(id => state.questCompleted.includes(id)).length;
       document.getElementById('questCounter').textContent = `${completedDaily} / ${DAILY_CHALLENGE_IDS.length}`;
+      const doneLabel = state.lang === 'es' ? 'Hecho' : 'Done';
+      const playLabel = state.lang === 'es' ? 'Jugar →' : 'Play →';
       document.getElementById('questStepsList').innerHTML = questGames.map(g => {
         const done = state.questCompleted.includes(g.id);
         return `
           <button onclick="openGameModal('${g.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/10'}">
             <span class="flex items-center gap-2.5 text-xs font-bold">
-              <span>${done ? '✅' : '⭕'}</span>
+              <span aria-hidden="true">${done ? '✅' : '⭕'}</span>
               <span>${g.title}</span>
             </span>
-            <span class="text-[11px] font-mono ${done ? 'text-emerald-300' : 'text-cyan-400'}">${done ? 'Done' : 'Play →'}</span>
+            <span class="text-[11px] font-mono ${done ? 'text-emerald-300' : 'text-cyan-400'}">${done ? doneLabel : playLabel}</span>
           </button>
         `;
       }).join('');
 
-      // Continue Playing Bar & Sidebar Recent
+      // Continue Playing Bar & Sidebar Recent (auto-hidden completely when empty)
       const contSec = document.getElementById('continuePlayingSection');
       const contChips = document.getElementById('continueChips');
+      const sideRecentSec = document.getElementById('sidebarRecentSection');
       const sideRecent = document.getElementById('sidebarRecentList');
 
-      if (state.recent.length > 0) {
+      const recentObjs = state.recent.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+      if (recentObjs.length > 0) {
         contSec.classList.remove('hidden');
-        const recentObjs = state.recent.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+        contSec.style.display = '';
+        if (sideRecentSec) {
+          sideRecentSec.classList.remove('hidden');
+          sideRecentSec.style.display = '';
+        }
         contChips.innerHTML = recentObjs.map(g => `
           <button onclick="openGameModal('${g.id}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-xs font-bold whitespace-nowrap transition">
             ▶ ${g.title}
@@ -1431,9 +1679,18 @@ html.dark #moodFilterChips .mood-btn.active {
         sideRecent.innerHTML = recentObjs.slice(0, 3).map(g => `
           <button onclick="openGameModal('${g.id}')" class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-white/5 text-left text-slate-300 transition">
             <span class="truncate">${g.title}</span>
-            <span class="text-cyan-400">↗</span>
+            <span class="text-cyan-400" aria-hidden="true">↗</span>
           </button>
         `).join('');
+      } else {
+        contSec.classList.add('hidden');
+        contSec.style.display = 'none';
+        contChips.innerHTML = '';
+        if (sideRecentSec) {
+          sideRecentSec.classList.add('hidden');
+          sideRecentSec.style.display = 'none';
+        }
+        if (sideRecent) sideRecent.innerHTML = '';
       }
 
       // Badges count
@@ -1463,6 +1720,17 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('modalSubTitle').textContent = `${game.subtitle} • Instant Browser Play`;
       document.getElementById('modalRulesText').textContent = game.rules;
       document.getElementById('modalLaunchLink').href = game.url;
+      const modalGuideLink = document.getElementById('modalGuideLink');
+      if (modalGuideLink) {
+        const guideFile = GAME_GUIDES[game.id];
+        if (guideFile) {
+          const prefix = state.lang === 'es' ? '/es/guides/' : '/guides/';
+          modalGuideLink.href = prefix + guideFile;
+          modalGuideLink.classList.remove('hidden');
+        } else {
+          modalGuideLink.classList.add('hidden');
+        }
+      }
       document.getElementById('modalFavBtn').textContent = state.favorites.includes(game.id) ? '❤️' : '🤍';
       document.getElementById('modalFavBtn').onclick = () => toggleFavorite(game.id);
       document.getElementById('newMiniPuzzleBtn').onclick = () => launchMiniEngine(game.engine);
@@ -1637,17 +1905,17 @@ html.dark #moodFilterChips .mood-btn.active {
     // =========================================================================
     // 8. INTERACTIONS: FILTERS, SURPRISE ROULETTE, THEME, LANG, BADGES
     // =========================================================================
-    document.querySelectorAll('.nav-cat-btn, .mobile-tab').forEach(btn => {
+    document.querySelectorAll('.nav-cat-btn, button.mobile-tab[data-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
         playTone(500, 0.04);
         activeCategory = btn.dataset.cat;
         document.querySelectorAll('.nav-cat-btn').forEach(b => {
           const active = b.dataset.cat === activeCategory;
           b.className = active
-            ? 'nav-cat-btn active flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition'
-            : 'nav-cat-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition';
+            ? 'nav-cat-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition'
+            : 'nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition';
         });
-        document.querySelectorAll('.mobile-tab').forEach(b => {
+        document.querySelectorAll('button.mobile-tab[data-cat]').forEach(b => {
           b.classList.toggle('text-cyan-400', b.dataset.cat === activeCategory);
           b.classList.toggle('text-slate-400', b.dataset.cat !== activeCategory);
         });
@@ -1745,6 +2013,9 @@ html.dark #moodFilterChips .mood-btn.active {
     const I18N = {
       en: {
         surprise: 'Surprise Me',
+        guides: 'Guides',
+        strategyGuides: 'Guides & Tips',
+        strategyGuideLink: 'Strategy Guide',
         brainRank: 'Brain Rank',
         badges: 'Badges',
         categories: 'Categories',
@@ -1753,6 +2024,7 @@ html.dark #moodFilterChips .mood-btn.active {
         logic: 'Logic & Grids',
         mathSpeed: 'Math & Speed',
         arcade: 'Strategy & Arcade',
+        newGames: 'New Games',
         favorites: 'Saved Favorites',
         recentlyPlayed: 'Recently Played',
         continuePlaying: 'Continue Playing',
@@ -1762,11 +2034,49 @@ html.dark #moodFilterChips .mood-btn.active {
         fullGamePage: 'Full Game Page →',
         dailyQuest: "Today's Daily Challenges",
         questSub: 'Play all six daily challenges to earn +150 Bonus XP.',
+        streakWord: 'streak',
+        shareResult: 'Share Result',
         sessionTime: 'Active Session',
-        moodLabel: 'Mood:'
+        moodLabel: 'Mood:',
+        showing: 'Showing',
+        gamesWord: 'games',
+        emptyTitle: 'No matching puzzles found',
+        emptyDesc: 'Try clearing your search or switching back to All Games.',
+        resetFilters: 'Reset Filters',
+        footerHeading: 'MathVoro — Free Daily Math & Logic Browser Games',
+        footerPara1: 'Play free daily math puzzles, logic grids, and quick mental arithmetic challenges directly in your browser. From Kakuro, Crossmath, and Calcudoku to Queens Unlimited, Zip Unlimited, and Neon Sum Grid, every game launches instantly on desktop, tablet, and mobile with zero downloads and no sign-up required.',
+        footerPara2: 'Your streaks, Brain XP, badges, and favorites stay saved locally on your device via localStorage—and you can export a compact backup code anytime to move your progress across devices.',
+        footerExplore: 'Explore',
+        footerLanguages: 'Languages',
+        aboutLink: 'About',
+        privacyLink: 'Privacy Policy',
+        contactLink: 'Contact',
+        termsLink: 'Terms of Use',
+        footerCopy: '© 2026 MathVoro. Free browser games — instant play, no account needed.',
+        mobileHome: 'Home',
+        mobileLogic: 'Logic',
+        mobileMath: 'Math',
+        mobileNew: 'New',
+        mobileSaved: 'Saved',
+        mobileRank: 'Rank',
+        badgesModalTitle: 'Your Local Brain Badges',
+        badgesModalSub: 'Saved automatically on your device — no account needed.',
+        backupTitle: 'Transfer Local Save (Backup Code)',
+        backupDesc: 'Copy your XP, streak, badges, favorites, and daily challenges to another device.',
+        exportProgress: 'Export Progress',
+        exportedCodeLabel: 'Your Backup Code',
+        importProgress: 'Import Progress',
+        importPlaceholder: 'Paste backup code here...',
+        copiedToast: 'Copied!',
+        backupCopied: 'Backup code copied to clipboard!',
+        importSuccess: 'Progress restored successfully!',
+        importInvalid: 'Invalid backup code. Please paste a valid MathVoro backup code.'
       },
       es: {
         surprise: 'Sorpréndeme',
+        guides: 'Guías',
+        strategyGuides: 'Guías y Trucos',
+        strategyGuideLink: 'Guía de Estrategia',
         brainRank: 'Rango Mental',
         badges: 'Logros',
         categories: 'Categorías',
@@ -1775,6 +2085,7 @@ html.dark #moodFilterChips .mood-btn.active {
         logic: 'Lógica y Cuadrículas',
         mathSpeed: 'Matemáticas Rápidas',
         arcade: 'Estrategia y Arcade',
+        newGames: 'Juegos Nuevos',
         favorites: 'Favoritos',
         recentlyPlayed: 'Jugados Recientemente',
         continuePlaying: 'Seguir Jugando',
@@ -1784,8 +2095,60 @@ html.dark #moodFilterChips .mood-btn.active {
         fullGamePage: 'Ir al Juego Completo →',
         dailyQuest: 'Desafíos diarios de hoy',
         questSub: 'Completa los seis desafíos diarios para ganar +150 XP.',
+        streakWord: 'racha',
+        shareResult: 'Compartir',
         sessionTime: 'Sesión Activa',
-        moodLabel: 'Modo:'
+        moodLabel: 'Modo:',
+        showing: 'Mostrando',
+        gamesWord: 'juegos',
+        emptyTitle: 'No se encontraron juegos',
+        emptyDesc: 'Prueba borrando la búsqueda o volviendo a Todos los Juegos.',
+        resetFilters: 'Restablecer filtros',
+        footerHeading: 'MathVoro — Juegos Diarios Gratis de Matemáticas y Lógica',
+        footerPara1: 'Juega gratis a rompecabezas matemáticos diarios, cuadrículas de lógica y retos rápidos de cálculo mental directamente en tu navegador. Desde Kakuro, Crossmath y Calcudoku hasta Queens Unlimited, Zip Unlimited y Neon Sum Grid, cada juego carga al instante en móvil, tablet y ordenador sin descargas ni registro.',
+        footerPara2: 'Tus rachas, XP mental, logros y favoritos se guardan localmente en tu dispositivo con localStorage, y puedes exportar un código de respaldo en cualquier momento para mover tu progreso entre dispositivos.',
+        footerExplore: 'Explorar',
+        footerLanguages: 'Idiomas',
+        aboutLink: 'Acerca de',
+        privacyLink: 'Política de Privacidad',
+        contactLink: 'Contacto',
+        termsLink: 'Términos de Uso',
+        footerCopy: '© 2026 MathVoro. Juegos gratis en tu navegador — juega al instante, sin registro.',
+        mobileHome: 'Inicio',
+        mobileLogic: 'Lógica',
+        mobileMath: 'Mates',
+        mobileNew: 'Nuevos',
+        mobileSaved: 'Guard.',
+        mobileRank: 'Rango',
+        badgesModalTitle: 'Tus Logros Mentales Locales',
+        badgesModalSub: 'Guardados automáticamente en tu dispositivo — sin cuenta.',
+        backupTitle: 'Transferir Progreso Local (Código de Respaldo)',
+        backupDesc: 'Copia tu XP, racha, logros, favoritos y desafíos diarios a otro dispositivo.',
+        exportProgress: 'Exportar Progreso',
+        exportedCodeLabel: 'Tu Código de Respaldo',
+        importProgress: 'Importar Progreso',
+        importPlaceholder: 'Pega aquí tu código de respaldo...',
+        copiedToast: '¡Copiado!',
+        backupCopied: '¡Código de respaldo copiado al portapapeles!',
+        importSuccess: '¡Progreso restaurado correctamente!',
+        importInvalid: 'Código no válido. Pega un código de respaldo válido de MathVoro.'
+      }
+    };
+
+    const LANG_PATHS = {
+      en: {
+        guides: '/guides/',
+        about: '/about.html',
+        privacy: '/privacy-policy.html',
+        contact: '/contact.html',
+        terms: '/terms.html'
+      },
+      es: {
+        guides: '/es/guides/',
+        about: '/es/about.html',
+        privacy: '/es/privacy-policy.html',
+        contact: '/es/contact.html',
+        terms: '/es/terms.html'
       }
     };
 
@@ -1797,16 +2160,181 @@ html.dark #moodFilterChips .mood-btn.active {
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
+      const paths = LANG_PATHS[state.lang] || LANG_PATHS.en;
+      document.querySelectorAll('[data-lang-path]').forEach(el => {
+        const key = el.dataset.langPath;
+        if (paths[key]) el.setAttribute('href', paths[key]);
+      });
+      const impInput = document.getElementById('importProgressInput');
+      if (impInput) impInput.placeholder = dict.importPlaceholder;
     }
     applyLang();
     langBtn.addEventListener('click', () => {
       state.lang = state.lang === 'en' ? 'es' : 'en';
       applyLang();
       saveState();
+      renderGames();
+    });
+
+    // Toast + Clipboard helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('mvToast');
+      const text = document.getElementById('mvToastText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('toast-hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('toast-hidden');
+      }, 2400);
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Daily Challenges Emoji Share Button
+    function buildDailyShareCard() {
+      const today = getTodayISO();
+      const squares = DAILY_CHALLENGE_IDS.map(id => state.questCompleted.includes(id) ? '🟩' : '⬜').join('');
+      const completed = DAILY_CHALLENGE_IDS.filter(id => state.questCompleted.includes(id)).length;
+      if (state.lang === 'es') {
+        return `Desafíos Diarios de MathVoro 🧠\n${today} • ${completed}/${DAILY_CHALLENGE_IDS.length} Completados\n${squares}\n🔥 Racha: ${state.streak}d\nhttps://mathvoro.com/es/`;
+      }
+      return `MathVoro Daily Challenges 🧠\n${today} • ${completed}/${DAILY_CHALLENGE_IDS.length} Completed\n${squares}\n🔥 Streak: ${state.streak}d\nhttps://mathvoro.com/`;
+    }
+
+    document.getElementById('shareDailyBtn').addEventListener('click', async () => {
+      playTone(680, 0.06);
+      const dict = I18N[state.lang] || I18N.en;
+      const card = buildDailyShareCard();
+      await copyTextToClipboard(card);
+      showToast(dict.copiedToast);
+    });
+
+    // Export / Import Local Save (Base64 Backup Code)
+    function encodeBackupState(st) {
+      const payload = {
+        v: 3,
+        xp: Math.max(0, Math.floor(Number(st.xp) || 0)),
+        streak: Math.max(1, Math.floor(Number(st.streak) || 1)),
+        favorites: Array.isArray(st.favorites) ? st.favorites : [],
+        recent: Array.isArray(st.recent) ? st.recent.slice(0, 5) : [],
+        questCompleted: Array.isArray(st.questCompleted) ? st.questCompleted : [],
+        questDate: typeof st.questDate === 'string' ? st.questDate : getTodayISO(),
+        sound: Boolean(st.sound),
+        lang: st.lang === 'es' ? 'es' : 'en',
+        theme: st.theme === 'light' ? 'light' : 'dark'
+      };
+      const json = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function decodeBackupState(code) {
+      const trimmed = String(code || '').trim();
+      if (!trimmed || trimmed.length > 4096) return null;
+      try {
+        const bin = atob(trimmed);
+        const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+        const json = new TextDecoder().decode(bytes);
+        const data = JSON.parse(json);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+        if (typeof data.xp !== 'number' || !Number.isFinite(data.xp) || data.xp < 0 || data.xp > 10000000) return null;
+        if (typeof data.streak !== 'number' || !Number.isFinite(data.streak) || data.streak < 1 || data.streak > 100000) return null;
+        if (!Array.isArray(data.favorites) || !Array.isArray(data.recent) || !Array.isArray(data.questCompleted)) return null;
+
+        const validGameIds = new Set(GAMES.map(g => g.id));
+        const validDailyIds = new Set(DAILY_CHALLENGE_IDS);
+        const sanitizeIds = (arr, allowed, max) => [...new Set(arr.filter(id => typeof id === 'string' && allowed.has(id)))].slice(0, max);
+
+        return {
+          xp: Math.floor(data.xp),
+          streak: Math.floor(data.streak),
+          favorites: sanitizeIds(data.favorites, validGameIds, GAMES.length),
+          recent: sanitizeIds(data.recent, validGameIds, 5),
+          questCompleted: sanitizeIds(data.questCompleted, validDailyIds, DAILY_CHALLENGE_IDS.length),
+          questDate: typeof data.questDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.questDate) ? data.questDate : getTodayISO(),
+          sound: typeof data.sound === 'boolean' ? data.sound : state.sound,
+          lang: data.lang === 'es' ? 'es' : 'en',
+          theme: data.theme === 'light' ? 'light' : 'dark'
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setBackupStatus(msg, isError) {
+      const el = document.getElementById('backupStatusMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+      el.classList.add(isError ? 'text-rose-400' : 'text-emerald-400');
+    }
+
+    document.getElementById('exportProgressBtn').addEventListener('click', async () => {
+      playTone(620, 0.06);
+      const dict = I18N[state.lang] || I18N.en;
+      const code = encodeBackupState(state);
+      const box = document.getElementById('exportedCodeBox');
+      const val = document.getElementById('exportedCodeValue');
+      if (box && val) {
+        val.value = code;
+        box.classList.remove('hidden');
+      }
+      await copyTextToClipboard(code);
+      setBackupStatus(dict.backupCopied, false);
+      showToast(dict.copiedToast);
+    });
+
+    document.getElementById('importProgressBtn').addEventListener('click', () => {
+      const input = document.getElementById('importProgressInput');
+      const dict = I18N[state.lang] || I18N.en;
+      const parsed = decodeBackupState(input ? input.value : '');
+      if (!parsed) {
+        playTone(220, 0.1);
+        setBackupStatus(dict.importInvalid, true);
+        return;
+      }
+      state = parsed;
+      saveState();
+      applyTheme();
+      applyLang();
+      soundBtn.textContent = state.sound ? '🔊' : '🔇';
+      renderGames();
+      renderBadgesGrid();
+      if (input) input.value = '';
+      playTone(820, 0.08);
+      const newDict = I18N[state.lang] || I18N.en;
+      setBackupStatus(newDict.importSuccess, false);
+      showToast(newDict.importSuccess);
     });
 
     // Badges Modal
-    function openBadgesModal() {
+    function renderBadgesGrid() {
       const allBadges = [
         { icon: '🚀', name: 'First Spark', desc: 'Open your first puzzle', unlocked: state.recent.length >= 1 },
         { icon: '🧭', name: 'Explorer', desc: 'Try 3 different games', unlocked: state.recent.length >= 3 },
@@ -1817,22 +2345,47 @@ html.dark #moodFilterChips .mood-btn.active {
       ];
       document.getElementById('badgesGrid').innerHTML = allBadges.map(b => `
         <div class="p-3.5 rounded-2xl border ${b.unlocked ? 'bg-cyan-400/10 border-cyan-400/35' : 'bg-white/5 border-white/10 opacity-50'}">
-          <div class="text-2xl mb-1">${b.icon}</div>
+          <div class="text-2xl mb-1" aria-hidden="true">${b.icon}</div>
           <div class="font-bold text-sm">${b.name}</div>
           <div class="text-xs text-slate-400">${b.desc}</div>
         </div>
       `).join('');
+    }
+
+    function openBadgesModal() {
+      renderBadgesGrid();
+      const statusEl = document.getElementById('backupStatusMsg');
+      if (statusEl) statusEl.classList.add('hidden');
+      const exportedBox = document.getElementById('exportedCodeBox');
+      if (exportedBox) exportedBox.classList.add('hidden');
       document.getElementById('badgesModal').classList.remove('hidden');
     }
     document.getElementById('openBadgesBtn').onclick = openBadgesModal;
     document.getElementById('mobileBadgesBtn').onclick = openBadgesModal;
 
-    // Session Timer
+    // Close modals on backdrop click or Escape key
+    document.getElementById('badgesModal').addEventListener('click', e => {
+      if (e.target.id === 'badgesModal') e.currentTarget.classList.add('hidden');
+    });
+    document.getElementById('gameModal').addEventListener('click', e => {
+      if (e.target.id === 'gameModal') closeGameModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('badgesModal').classList.add('hidden');
+        closeGameModal();
+      }
+    });
+
+    // Subtle Session Timer (only displayed inside Brain Rank modal)
     setInterval(() => {
       sessionSeconds++;
-      const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
-      const s = String(sessionSeconds % 60).padStart(2, '0');
-      document.getElementById('sessionTimerDisplay').textContent = `${m}:${s}`;
+      const timerEl = document.getElementById('sessionTimerDisplay');
+      if (timerEl) {
+        const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+        const s = String(sessionSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+      }
     }, 1000);
 
     // Init
