@@ -333,7 +333,6 @@ def page(lang, slug):
                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                 'publisher': {'@type': 'Organization', 'name': 'MathVoro', 'url': BASE + '/'},
                 'featureList': [t['stages100'], t['touch'], t['saved']],
-                'browserRequirements': t['scriptNote']
             },
             {
                 '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb',
