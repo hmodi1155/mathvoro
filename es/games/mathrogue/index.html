@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathRogue — Roguelike Matemático de Cartas Gratis Online | MathVoro</title>
+  <meta name="description" content="Juega gratis a MathRogue online: construye ecuaciones con tu mano de 8 cartas, activa combos de Primos y Palíndromos, colecciona 22 Reliquias y supera 8 Antes + Modo Infinito." />
+  <link rel="canonical" href="https://mathvoro.com/es/games/mathrogue/" />
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/mathrogue/" />
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/mathrogue/" />
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/mathrogue/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MathVoro" />
+  <meta property="og:title" content="MathRogue — Roguelike Matemático de Cartas Gratis Online | MathVoro" />
+  <meta property="og:description" content="Combina números y operadores, acumula 22 Reliquias sinérgicas, activa combos de Primos y Palíndromos y conquista 8 Antes + Modo Infinito." />
+  <meta property="og:url" content="https://mathvoro.com/es/games/mathrogue/" />
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MathRogue — Roguelike Matemático de Cartas Gratis Online | MathVoro" />
+  <meta name="twitter:description" content="Forja ecuaciones, activa combos matemáticos y colecciona 22 Reliquias en 8 Antes + Modo Infinito. Juego gratis en tu navegador." />
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../games/mathrogue/assets/style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"MathRogue","url":"https://mathvoro.com/es/games/mathrogue/","description":"Construye ecuaciones de alta puntuación con tu mano de 8 cartas, activa combos de Primos y Palíndromos, colecciona 22 Reliquias en 8 Antes + Modo Infinito y supera a los Jefes.","genre":["Estrategia","Roguelike","Construcción de Mazos","Puzzle Matemático"],"playMode":"SinglePlayer","applicationCategory":"GameApplication","operatingSystem":"Web Browser","gamePlatform":"Web Browser","inLanguage":"es","isAccessibleForFree":true,"image":"https://mathvoro.com/assets/og-mathvoro.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos de MathVoro","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"MathRogue","item":"https://mathvoro.com/es/games/mathrogue/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo funciona la puntuación en MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Tu ecuación se evalúa respetando estrictamente la jerarquía de operaciones (multiplicación y división antes que suma y resta). La puntuación total equivale a (Resultado + Fichas Extra) multiplicado por tus mejoras de cartas, Combos Matemáticos y Reliquias."}},{"@type":"Question","name":"¿MathRogue guarda mi partida si cierro el navegador?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada acción guarda automáticamente tu partida activa, mazo, Reliquias, Monedas y récords en localStorage para que puedas pulsar Continuar Partida cuando quieras."}},{"@type":"Question","name":"¿Cuáles son los Combos Matemáticos de MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Obtienes ×1.5 por resultados Primos o Múltiplos de 10, y ×2 por Palíndromos (como 121), Dígitos Dobles (como 77 u 88) y Cadenas Largas de 5 o más cartas."}}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+</head>
+<body>
+  <header class="mr-header">
+    <div class="mr-header-inner">
+      <a class="mr-brand" href="../../">
+        <div class="mr-brand-badge"><div class="mr-brand-badge-inner">MR</div></div>
+        <div class="mr-brand-text">
+          <strong>MathRogue</strong>
+          <small>por MathVoro</small>
+        </div>
+      </a>
+      <div class="mr-header-actions">
+        <a class="mr-icon-btn" href="../../">🏠</a>
+        <a class="mr-icon-btn" href="../../../games/mathrogue/" hreflang="en" title="English">EN</a>
+        <button type="button" class="mr-icon-btn" id="btnCodex" title="Códice de Reliquias">🔮</button>
+        <button type="button" class="mr-icon-btn" id="btnHelp" title="Cómo Jugar">?</button>
+        <button type="button" class="mr-icon-btn" id="btnSound" title="Sonido">🔊</button>
+        <button type="button" class="mr-icon-btn" id="btnTheme" title="Cambiar Tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mr-main">
+    <!-- MENÚ INICIAL -->
+    <section id="viewMenu" class="mr-panel">
+      <div class="mr-menu-hero">
+        <div>
+          <span class="mr-kicker">🃏 ROGUELIKE DE ECUACIONES Y CARTAS</span>
+          <h1 class="mr-menu-title">Forja Ecuaciones. Supera el Objetivo.</h1>
+          <p class="mr-menu-desc">Elige cartas de tu mano de 8, respeta la jerarquía de operaciones, activa combos de Primos y Palíndromos, combina 22 Reliquias en 8 Antes + Modo Infinito y vence a los Jefes.</p>
+          <div class="mr-menu-cta-row">
+            <button type="button" id="btnResumeRun" class="mr-btn mr-btn-resume" hidden>Continuar Partida</button>
+            <button type="button" id="btnStartRun" class="mr-btn mr-btn-primary">▶ Nueva Partida</button>
+            <button type="button" id="btnMenuCodex" class="mr-btn mr-btn-secondary">🔮 Códice de Reliquias</button>
+            <button type="button" id="btnMenuHelp" class="mr-btn mr-btn-secondary">? Cómo Jugar</button>
+          </div>
+          <div class="mr-stats-strip">
+            <div class="mr-stat-box"><strong id="menuBestHand" class="mono">0</strong><span>Mejor Mano</span></div>
+            <div class="mr-stat-box"><strong id="menuHighestAnte" class="mono">1</strong><span>Ante Máximo</span></div>
+            <div class="mr-stat-box"><strong id="menuWins" class="mono">0</strong><span>Victorias</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">Elige tu Mazo Inicial</div>
+          <div id="decksGrid" class="mr-decks-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIDA ACTIVA -->
+    <section id="viewPlay" class="mr-play-view" hidden>
+      <div class="mr-hud">
+        <div class="mr-hud-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <span id="hudAnte" class="mr-hud-label">Ante 1 / 8</span>
+            <span id="hudBlindName" class="mr-hud-label" style="color:var(--cyan);">Ciega Pequeña</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px;">
+            <span class="mr-hud-value mono"><span id="hudScore">0</span> / <span id="hudTarget" style="color:var(--muted);font-size:14px;">60</span></span>
+          </div>
+          <div class="mr-progress-track"><div id="hudProgressFill" class="mr-progress-fill"></div></div>
+        </div>
+        <div class="mr-hud-card">
+          <span class="mr-hud-label">Manos</span>
+          <span id="hudHands" class="mr-hud-value mono" style="color:var(--cyan);">4</span>
+        </div>
+        <div class="mr-hud-card">
+          <span class="mr-hud-label">Descartes</span>
+          <span id="hudDiscards" class="mr-hud-value mono" style="color:var(--rose);">3</span>
+        </div>
+        <div class="mr-hud-card">
+          <span class="mr-hud-label">Monedas</span>
+          <span id="hudCoins" class="mr-hud-value mono" style="color:var(--amber);">$4</span>
+        </div>
+        <div class="mr-hud-card">
+          <button type="button" id="btnViewDeck" class="mr-btn mr-btn-secondary" style="min-height:38px;padding:6px 10px;font-size:12px;">🃏 Mazo</button>
+        </div>
+      </div>
+
+      <div id="bossBanner" class="mr-boss-banner" hidden>
+        <strong id="bossTitle">Jefe</strong>
+        <span id="bossDesc">Regla</span>
+      </div>
+
+      <div>
+        <div class="mr-hud-label" style="margin-bottom:6px;">Reliquias Activas (5 Ranuras — Vende Cuando Quieras)</div>
+        <div id="playRelicsBar" class="mr-relics-bar"></div>
+      </div>
+
+      <div id="tallyBanner" class="mr-tally-banner" hidden>
+        <span id="tallyStepLabel">Calculando...</span>
+        <span id="tallyStepMath" class="mono">0 × 1</span>
+      </div>
+
+      <div class="mr-equation-zone">
+        <div id="equationTray" class="mr-equation-slots" aria-label="Constructor de ecuaciones"></div>
+
+        <div class="mr-preview-bar">
+          <div>
+            <div class="mr-preview-math">
+              <span id="previewResult" class="mono" style="font-size:18px;font-weight:900;">= ?</span>
+              <span id="previewChips" class="mr-chip-pill mono">Fichas: 0</span>
+              <span id="previewMult" class="mr-mult-pill mono">Mult: ×1</span>
+              <span id="previewCombos" style="display:flex;flex-wrap:wrap;gap:5px;"></span>
+            </div>
+            <div id="previewHint" style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;"></div>
+          </div>
+          <button type="button" id="btnPlayHand" class="mr-btn mr-btn-primary" disabled>▶ Jugar Mano</button>
+        </div>
+
+        <div id="handGrid" class="mr-hand-grid" aria-label="Cartas en mano"></div>
+
+        <div class="mr-controls-row">
+          <div class="mr-controls-group">
+            <button type="button" id="btnDiscardMode" class="mr-btn mr-btn-secondary">Modo Descarte (3)</button>
+            <button type="button" id="btnClearTray" class="mr-btn mr-btn-secondary">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIENDA ENTRE RONDAS -->
+    <section id="viewShop" class="mr-panel" hidden>
+      <div class="mr-shop-head">
+        <div>
+          <h2 style="margin:0;font-size:22px;font-weight:900;">Tienda Entre Rondas</h2>
+          <p style="margin:2px 0 0;font-size:13px;color:var(--muted);">Siguiente: <strong id="shopNextLabel" style="color:var(--ink);"></strong></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="mr-chip-pill mono" style="font-size:15px;">Monedas: <strong id="shopCoins">$0</strong></span>
+          <button type="button" id="btnShopReroll" class="mr-btn mr-btn-secondary">🔄 Actualizar ($3)</button>
+          <button type="button" id="btnNextBlind" class="mr-btn mr-btn-primary">Siguiente Ciega →</button>
+        </div>
+      </div>
+
+      <div id="shopPayoutBanner" class="mr-boss-banner" style="border-color:rgba(0,245,212,0.45);background:rgba(0,245,212,0.1);margin-bottom:12px;" hidden></div>
+
+      <div style="margin-bottom:14px;">
+        <div class="mr-hud-label" style="margin-bottom:6px;">Tus Reliquias (Pulsa Vender para liberar espacio)</div>
+        <div id="shopRelicsBar" class="mr-relics-bar"></div>
+      </div>
+
+      <div id="shopOffersGrid" class="mr-shop-grid"></div>
+    </section>
+
+    <!-- GUÍA SEO COLAPSABLE -->
+    <details class="mr-seo-details">
+      <summary>
+        <span>📖 Cómo Jugar a MathRogue y Guía de Estrategia</span>
+        <span style="font-size:12px;color:var(--cyan);">Abrir ▾</span>
+      </summary>
+      <div class="mr-seo-body">
+        <h2>Cómo funciona MathRogue</h2>
+        <p><strong>MathRogue</strong> es un roguelike matemático de construcción de mazos gratuito para navegador. Cada partida recorre <strong>8 Antes</strong> (Ciega Pequeña, Ciega Grande y Jefe Ciego con reglas especiales), seguidos por un <strong>Modo Infinito</strong> con dificultad exponencial. Toca cartas numéricas (1–9) y operadores (+, −, ×, ÷) de tu mano de 8 cartas para formar ecuaciones que superen el objetivo en 4 Manos.</p>
+        <h3>Jerarquía de Operaciones y Combos Matemáticos</h3>
+        <ul>
+          <li><strong>Orden estricto (PEMDAS):</strong> La multiplicación (×) y división (÷) se resuelven de izquierda a derecha antes que suma (+) y resta (−). Revisa la vista previa en vivo antes de jugar tu mano.</li>
+          <li><strong>Combos Base:</strong> Resultado Primo (×1.5), Múltiplo de 10 (×1.5), Palíndromo como 121 (×2), Dígitos Dobles como 77 u 88 (×2) y Cadena Larga de 5+ cartas (×2).</li>
+          <li><strong>Economía y Reliquias:</strong> Ahorra monedas para ganar +1 de interés por cada $5 (máx. +$5, o +$10 con Bóveda de Interés) y combina hasta 5 Reliquias con cartas Foil, Doradas y ×2 Mult.</li>
+        </ul>
+        <p style="margin-top:10px;">¿Quieres perfeccionar tu cálculo? Lee nuestra <a href="/es/guides/equation-puzzles.html" style="color:var(--cyan);font-weight:700;">Guía de Acertijos de Ecuaciones →</a> o <a href="/es/guides/mental-math-tricks.html" style="color:var(--cyan);font-weight:700;">Trucos de Cálculo Mental →</a></p>
+      </div>
+    </details>
+
+    <footer class="mr-footer">
+      © 2026 <a href="../../">MathVoro</a> · <a href="../../guides/">Guías de Estrategia</a> · <a href="../../about.html">Acerca de</a> · <a href="../../privacy-policy.html">Privacidad</a>
+    </footer>
+  </main>
+
+  <!-- CÓDICE DE RELIQUIAS -->
+  <div id="modalCodex" class="mr-modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="mr-modal">
+      <div class="mr-modal-head">
+        <div>
+          <h2 id="codexTitle">Códice de Reliquias</h2>
+          <p id="codexSub" style="margin:2px 0 0;font-size:12px;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="mr-icon-btn" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <div id="codexGrid" class="mr-codex-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE MAZO -->
+  <div id="modalDeck" class="mr-modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="mr-modal">
+      <div class="mr-modal-head">
+        <h2 id="deckModalTitle">Mazo Actual</h2>
+        <button type="button" class="mr-icon-btn" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <div id="deckModalGrid" class="mr-hand-grid" style="grid-template-columns:repeat(auto-fill,minmax(68px,1fr));"></div>
+    </div>
+  </div>
+
+  <!-- SELECTOR DE CARTA PARA SOBRES -->
+  <div id="modalCardPicker" class="mr-modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="mr-modal">
+      <div class="mr-modal-head">
+        <h2 id="cardPickerTitle">Elige una Carta de tu Mazo</h2>
+        <button type="button" class="mr-icon-btn" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <div id="cardPickerGrid" class="mr-hand-grid" style="grid-template-columns:repeat(auto-fill,minmax(68px,1fr));"></div>
+    </div>
+  </div>
+
+  <!-- VICTORIA / FIN DE PARTIDA -->
+  <div id="modalOutcome" class="mr-modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="mr-modal" style="max-width:480px;text-align:center;">
+      <h2 id="outcomeTitle" style="margin:0 0 6px;font-size:26px;font-weight:900;">Partida Terminada</h2>
+      <p id="outcomeSub" style="margin:0 0 16px;font-size:13px;color:var(--muted);"></p>
+      <div class="mr-stats-strip" style="margin-bottom:16px;">
+        <div class="mr-stat-box"><strong id="outAnte" class="mono">Ante 1</strong><span>Alcanzado</span></div>
+        <div class="mr-stat-box"><strong id="outBestHand" class="mono">0</strong><span>Mejor Mano</span></div>
+        <div class="mr-stat-box"><strong id="outRelics" class="mono">0/5</strong><span>Reliquias</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" id="btnEnterEndless" class="mr-btn mr-btn-primary" hidden>Entrar en Modo Infinito →</button>
+        <button type="button" id="btnShareRun" class="mr-btn mr-btn-secondary">📋 Compartir Partida</button>
+        <button type="button" id="btnOutcomeNewRun" class="mr-btn mr-btn-primary">▶ Nueva Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE AYUDA -->
+  <div id="modalHelp" class="mr-modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="mr-modal">
+      <div class="mr-modal-head">
+        <h2>Cómo Jugar a MathRogue</h2>
+        <button type="button" class="mr-icon-btn" data-close-modal aria-label="Cerrar">✕</button>
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px;">
+        <li><strong style="color:var(--ink);">Ecuaciones al Toque:</strong> Toca cartas numéricas y de operador de tu mano de 8 para armar expresiones válidas. Respeta PEMDAS (× y ÷ antes que + y −).</li>
+        <li><strong style="color:var(--ink);">Combos Matemáticos:</strong> Resultado Primo (×1.5), Múltiplo de 10 (×1.5), Palíndromo (×2), Dígitos Dobles como 77 u 88 (×2) y Cadena Larga de 5+ cartas (×2).</li>
+        <li><strong style="color:var(--ink);">Reliquias y Tienda:</strong> Gana Monedas e Interés (+1 por cada $5 ahorrados, máx. +$5). Compra hasta 5 Reliquias, mejora cartas (Foil +20, Dorado +$2, ×2 Mult) o elimina cartas.</li>
+        <li><strong style="color:var(--ink);">8 Antes + Infinito:</strong> Supera la Ciega Pequeña, Grande y Jefe durante 8 Antes para ganar y desbloquear el Modo Infinito.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="mrToast" class="mr-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../../../games/mathrogue/assets/audio.js"></script>
+  <script src="../../../games/mathrogue/assets/math-parser.js"></script>
+  <script src="../../../games/mathrogue/assets/relics-data.js"></script>
+  <script src="../../../games/mathrogue/assets/engine.js"></script>
+  <script src="../../../games/mathrogue/assets/ui-renderer.js"></script>
+</body>
+</html>

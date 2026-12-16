@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Tango Unlimited Sun and Moon logic puzzle cover art">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="55%" stop-color="#132244"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <circle cx="52" cy="34" r="56" fill="#f59e0b" opacity="0.10"/>
+  <circle cx="276" cy="146" r="64" fill="#38bdf8" opacity="0.12"/>
+  <g transform="translate(88, 18)">
+    <rect x="0" y="0" width="144" height="144" rx="16" fill="#0d1b33" stroke="#243b63" stroke-width="2.5"/>
+    <g fill="#162848" stroke="#233c66" stroke-width="1.4">
+      <rect x="10" y="10" width="38" height="38" rx="8"/>
+      <rect x="53" y="10" width="38" height="38" rx="8"/>
+      <rect x="96" y="10" width="38" height="38" rx="8"/>
+      <rect x="10" y="53" width="38" height="38" rx="8"/>
+      <rect x="53" y="53" width="38" height="38" rx="8"/>
+      <rect x="96" y="53" width="38" height="38" rx="8"/>
+      <rect x="10" y="96" width="38" height="38" rx="8"/>
+      <rect x="53" y="96" width="38" height="38" rx="8"/>
+      <rect x="96" y="96" width="38" height="38" rx="8"/>
+    </g>
+    <!-- Row 1: Sun, Sun, Moon -->
+    <circle cx="29" cy="29" r="10.5" fill="url(#sunGlow)"/>
+    <circle cx="72" cy="29" r="10.5" fill="url(#sunGlow)"/>
+    <path d="M120 20a10.5 10.5 0 1 0 5.5 19.3 8.5 8.5 0 1 1-5.5-19.3z" fill="url(#moonGrad)"/>
+    <!-- Row 2: Moon, Sun, Moon -->
+    <path d="M34 63a10.5 10.5 0 1 0 5.5 19.3 8.5 8.5 0 1 1-5.5-19.3z" fill="url(#moonGrad)"/>
+    <circle cx="72" cy="72" r="10.5" fill="url(#sunGlow)"/>
+    <path d="M120 63a10.5 10.5 0 1 0 5.5 19.3 8.5 8.5 0 1 1-5.5-19.3z" fill="url(#moonGrad)"/>
+    <!-- Row 3: Sun, Moon, Sun -->
+    <circle cx="29" cy="115" r="10.5" fill="url(#sunGlow)"/>
+    <path d="M77 106a10.5 10.5 0 1 0 5.5 19.3 8.5 8.5 0 1 1-5.5-19.3z" fill="url(#moonGrad)"/>
+    <circle cx="115" cy="115" r="10.5" fill="url(#sunGlow)"/>
+    <!-- Constraint badges = and x -->
+    <circle cx="50.5" cy="29" r="8.5" fill="#0b132b" stroke="#10b981" stroke-width="1.8"/>
+    <text x="50.5" y="33" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#34d399">=</text>
+    <circle cx="93.5" cy="72" r="8.5" fill="#0b132b" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="93.5" y="75.8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fb7185">×</text>
+    <circle cx="29" cy="93.5" r="8.5" fill="#0b132b" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="29" y="97.3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fb7185">×</text>
+    <circle cx="115" cy="50.5" r="8.5" fill="#0b132b" stroke="#10b981" stroke-width="1.8"/>
+    <text x="115" y="54.3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#34d399">=</text>
+  </g>
+  <rect x="14" y="14" width="60" height="22" rx="11" fill="url(#badgeGrad)"/>
+  <text x="44" y="29" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#04151f">TANGO</text>
+</svg>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tango Unlimited — Play Free Daily &amp; Unlimited Sun &amp; Moon Logic Puzzle | MathVoro</title>
+  <meta name="description" content="Play Tango Unlimited (Binairo+ / Takuzu) free online with no daily lockout. Balance Suns and Moons using = and × clues on Daily 6×6 and unlimited 6×6 &amp; 8×8 boards.">
+  <link rel="canonical" href="https://mathvoro.com/games/tango-unlimited/">
+  <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/tango-unlimited/">
+  <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/tango-unlimited/">
+  <link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/tango-unlimited/">
+  <meta property="og:title" content="Tango Unlimited — Free Daily &amp; Unlimited Sun &amp; Moon Logic Puzzle | MathVoro">
+  <meta property="og:description" content="Play Tango Unlimited free in your browser. Solve Daily 6×6 challenges and endless 6×6 &amp; 8×8 Sun &amp; Moon logic grids with = and × clues and smart logical hints.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mathvoro.com/games/tango-unlimited/">
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tango Unlimited — Free Daily &amp; Unlimited Sun &amp; Moon Logic Puzzle">
+  <meta name="twitter:description" content="Balance Suns and Moons on Daily 6×6 and unlimited 6×6 &amp; 8×8 boards. Free instant browser play with logical hints.">
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png">
+  <meta name="theme-color" content="#0c1427">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "Tango Unlimited",
+        "url": "https://mathvoro.com/games/tango-unlimited/",
+        "description": "Play Tango Unlimited (Sun & Moon Binairo+) free online. Fill every grid with equal Suns and Moons, no three in a row, and obey = and × edge clues across Daily 6x6 and unlimited 6x6 & 8x8 puzzles.",
+        "genre": ["Puzzle", "Logic"],
+        "playMode": "SinglePlayer",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "MathVoro", "url": "https://mathvoro.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MathVoro", "item": "https://mathvoro.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Games", "item": "https://mathvoro.com/#games" },
+          { "@type": "ListItem", "position": 3, "name": "Tango Unlimited", "item": "https://mathvoro.com/games/tango-unlimited/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you play Tango Unlimited?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Fill every square with either a Sun or a Moon so that no more than two identical symbols sit consecutively in any row or column, each row and column has an equal number of Suns and Moons, cells joined by = match, and cells joined by × are opposite." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does every Tango Unlimited board have a single unique solution?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every Daily 6×6 and Unlimited 6×6 or 8×8 puzzle on MathVoro is verified by an automated constraint solver so it has exactly one valid solution with no guessing required." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Tango, Binairo, and Takuzu?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Binairo and Takuzu are classic binary grid puzzles using equal counts and no three-in-a-row. Tango (Binairo+) adds = (same) and × (opposite) clues between neighboring squares for deeper, faster deduction." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play Tango Unlimited on mobile and keyboard?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap or click any square to cycle Empty, Sun, and Moon, right-click to cycle backward, or use Arrow keys with 1/S (Sun), 2/M (Moon), and Backspace (clear) on desktop." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-RD1XVSEEF1");</script>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Tango Unlimited</span>
+          <span class="brand-sub">by MathVoro</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="../../es/games/tango-unlimited/" title="Español" aria-label="Switch to Spanish">ES</a>
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle Sound" title="Sound"></button>
+        <button class="icon-btn" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-stats" aria-label="Statistics" title="Stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-help" aria-label="How to Play" title="Help">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">MathVoro</a>
+      <span>/</span>
+      <a href="../../#games">Games</a>
+      <span>/</span>
+      <span aria-current="page">Tango Unlimited</span>
+    </nav>
+
+    <div class="hero-head">
+      <h1>Tango Unlimited</h1>
+      <p>Fill every square with a Sun or Moon—never 3 in a row, balanced rows &amp; columns, and follow every <strong>=</strong> and <strong>×</strong> clue.</p>
+    </div>
+
+    <section class="game-card" aria-label="Tango Unlimited Puzzle Board">
+      <div class="mode-bar" role="tablist">
+        <button class="mode-btn active" data-mode="daily"><span class="daily-dot"></span>Daily 6×6</button>
+        <button class="mode-btn" data-mode="easy6">6×6 Easy</button>
+        <button class="mode-btn" data-mode="hard6">6×6 Hard</button>
+        <button class="mode-btn" data-mode="hard8">8×8 Expert</button>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-group">
+          <div class="hud-item" title="Timer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="hud-timer">00:00</span>
+          </div>
+          <div class="hud-item" title="Streak">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span id="hud-streak">0</span>
+          </div>
+        </div>
+        <span class="hud-badge" id="hud-mode-badge">Daily 6×6</span>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="status-banner" id="status-banner" aria-live="polite"></div>
+
+      <div class="board-shell">
+        <div class="board-wrap" id="board-wrap" data-size="6">
+          <div class="board-grid" id="board-grid"></div>
+          <div class="constraint-layer" id="constraint-layer" aria-hidden="true"></div>
+        </div>
+        <div class="legend-strip">
+          <span class="legend-chip"><span class="legend-pill">=</span> Same symbol</span>
+          <span class="legend-chip"><span class="legend-pill diff">×</span> Opposite symbols</span>
+          <span class="legend-chip">Tap to cycle: Sun → Moon → Empty</span>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <button class="ctrl-btn" id="btn-undo" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <span>Undo</span>
+        </button>
+        <button class="ctrl-btn" id="btn-reset" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          <span>Reset</span>
+        </button>
+        <button class="ctrl-btn" id="btn-hint">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Hint</span>
+        </button>
+        <button class="ctrl-btn primary" id="btn-new">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>New</span>
+        </button>
+      </div>
+
+      <div class="quick-footer">
+        <strong id="cells-count">0 / 36 cells</strong>
+        <span>Keyboard: Arrows + 1/S (Sun), 2/M (Moon), H (Hint)</span>
+      </div>
+    </section>
+
+    <section class="seo-content" aria-label="Tango Unlimited Guide and FAQ">
+      <article class="seo-card">
+        <h2>How to Play Tango Unlimited (Binairo+ / Takuzu)</h2>
+        <p><strong>Tango Unlimited</strong> brings the viral Sun &amp; Moon binary logic puzzle to your browser with zero daily waiting. Beat today’s shared <strong>Daily 6×6</strong> board, then keep sharpening your deduction across endless <strong>6×6 Easy</strong>, <strong>6×6 Hard</strong>, and <strong>8×8 Expert</strong> grids—all verified for a single unique solution.</p>
+        <h3>The Three Essential Rules</h3>
+        <ol>
+          <li><strong>No three in a row:</strong> Never place three Suns or three Moons side by side horizontally or vertically.</li>
+          <li><strong>Equal balance:</strong> Every row and every column must hold the exact same count of Suns and Moons (3 each on 6×6; 4 each on 8×8).</li>
+          <li><strong>Respect every clue:</strong> An <strong>=</strong> badge means the two adjacent squares share the same symbol; an <strong>×</strong> badge means they must be opposite.</li>
+        </ol>
+        <h3>Pro Strategies to Solve Faster</h3>
+        <ul>
+          <li><strong>Cap every adjacent pair immediately:</strong> Whenever two Suns or two Moons sit next to each other, both ends outside the pair are automatically the opposite symbol.</li>
+          <li><strong>Watch split pairs (A _ A):</strong> If two matching symbols have a single empty square between them, that middle square must be opposite to prevent a triple.</li>
+          <li><strong>Use = next to a known symbol:</strong> A symbol sitting right beside an <strong>=</strong> pair forces that pair to be the opposite symbol—otherwise you would create three in a row!</li>
+          <li><strong>Count with × pairs:</strong> Every empty <strong>×</strong> pair guarantees exactly one Sun and one Moon. On a 6×6 row that already has two Suns plus one empty × pair, every other empty cell in that row must be a Moon.</li>
+        </ul>
+      </article>
+
+      <article class="seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">Is every Tango Unlimited board uniquely solvable?</div>
+          <p>Yes. Every puzzle is generated and checked by a constraint-propagation and backtracking solver before it appears, ensuring exactly one valid solution.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How is Tango different from classic Binairo or Takuzu?</div>
+          <p>Classic Binairo/Takuzu relies purely on starting tiles. Tango (Binairo+) adds <strong>=</strong> and <strong>×</strong> relational badges between cells, enabling clever multi-step chain deductions even with fewer starting tiles.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Are my streaks and fastest times saved?</div>
+          <p>Yes. Your solved count, streak, and best solve times for Daily, 6×6 Easy, 6×6 Hard, and 8×8 Expert are saved locally in your browser with no account needed.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I play with a keyboard or right-click?</div>
+          <p>Yes. Left-click or tap cycles Empty → Sun → Moon → Empty. Right-click cycles in reverse. On desktop, move with Arrow keys and press <strong>1/S</strong> for Sun, <strong>2/M</strong> for Moon, <strong>0/Backspace</strong> to clear, or <strong>H</strong> for a logical hint.</p>
+        </div>
+      </article>
+
+      <article class="seo-card">
+        <h2>More Logic &amp; Daily Puzzles on MathVoro</h2>
+        <p>Finished today’s Tango? Try these companion deduction games on MathVoro:</p>
+        <div class="related-grid">
+          <a class="related-link" href="../queens-unlimited/">
+            <strong>Queens Unlimited</strong>
+            <span>Daily &amp; unlimited crown logic</span>
+          </a>
+          <a class="related-link" href="../zip-unlimited/">
+            <strong>Zip Unlimited</strong>
+            <span>Continuous number path puzzle</span>
+          </a>
+          <a class="related-link" href="../cyber-sudoku/">
+            <strong>Cyber Sudoku</strong>
+            <span>Classic 9×9 deduction grid</span>
+          </a>
+          <a class="related-link" href="../pixel-nonogram/">
+            <strong>Pixel Nonogram</strong>
+            <span>Picross picture logic boards</span>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <a href="https://mathvoro.com/">MathVoro</a> — Tango Unlimited · <a href="../../#games">All Games</a></p>
+  </footer>
+
+  <!-- Victory Modal -->
+  <div class="modal-backdrop" id="modal-win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal win-center">
+      <button class="modal-close" data-close aria-label="Close" style="position:absolute;top:16px;right:16px;">&times;</button>
+      <div class="win-trophy">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+      </div>
+      <h2 class="modal-title" id="win-title">Tango Solved!</h2>
+      <p class="win-sub" id="win-sub"></p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="win-time">00:00</div><div class="stat-lbl">Time</div></div>
+        <div class="stat-box"><div class="stat-val" id="win-hints">0</div><div class="stat-lbl">Hints</div></div>
+        <div class="stat-box"><div class="stat-val" id="win-streak">0</div><div class="stat-lbl">Streak</div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-full" id="btn-share">Share</button>
+        <button class="btn-full primary" id="btn-win-new">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="help-title">How to Play Tango</h2>
+        <button class="modal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">1</span><span>Place a <strong>Sun</strong> or <strong>Moon</strong> in every cell so no more than <strong>2 identical symbols</strong> touch consecutively.</span></li>
+        <li class="rule-item"><span class="rule-num">2</span><span>Every row and column must contain an <strong>equal number</strong> of Suns and Moons (3 each on 6×6, 4 each on 8×8).</span></li>
+        <li class="rule-item"><span class="rule-num">3</span><span>Cells separated by <strong>=</strong> must have the <strong>same</strong> symbol; cells separated by <strong>×</strong> must be <strong>opposite</strong>.</span></li>
+        <li class="rule-item"><span class="rule-num">4</span><span>Tap or click to cycle symbols, right-click to reverse, or tap <strong>Hint</strong> for a step-by-step logical clue.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div class="modal-backdrop" id="modal-stats" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="stats-title">Statistics</h2>
+        <button class="modal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="st-played">0</div><div class="stat-lbl">Solved</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-streak">0</div><div class="stat-lbl">Streak</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-best-streak">0</div><div class="stat-lbl">Best Streak</div></div>
+      </div>
+      <h3 style="font-size:0.9rem;margin:0 0 8px;color:var(--text-muted);">Best Times</h3>
+      <div class="best-times-list" id="best-times-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
