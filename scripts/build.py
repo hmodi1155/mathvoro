@@ -425,6 +425,7 @@ def build_guide_page(lang, slug):
             "@type": "Article",
             "headline": page["h1"],
             "description": page["desc"],
+            "url": url,
             "inLanguage": lang,
             "datePublished": SITE["lastmod"],
             "dateModified": SITE["lastmod"],
