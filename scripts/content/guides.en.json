@@ -688,10 +688,6 @@
     {
      "q": "Why do I keep getting the wrong answer?",
      "a": "The most common cause is misreading a relationship or adding an assumption that the puzzle did not state. Write the facts down and check the answer against the original wording."
-    },
-    {
-     "q": "Where can I find more puzzles like these?",
-     "a": "Try the other MathVoro guides for strategies, equation puzzles and logic practice, or play the daily equation puzzle to apply the same reasoning in a timed format."
     }
    ],
    "related": [
@@ -816,10 +812,6 @@
     {
      "q": "How can I practise mental math every day?",
      "a": "Use a ten-minute routine with one warm-up, one new trick and a short review. Real-life totals, discounts and a daily puzzle game provide natural practice."
-    },
-    {
-     "q": "Do these tricks work with decimals?",
-     "a": "Yes. The same place-value logic applies; you simply track the decimal point. Multiplying by 10 shifts it one place, and halving or dividing by 4 works the same way."
     }
    ],
    "related": [
@@ -928,10 +920,6 @@
     {
      "q": "How much screen time is appropriate?",
      "a": "Many families aim for fifteen to twenty minutes of purposeful play at a time, but the right amount depends on the child and the day. Co-play and clear stopping points matter more than an exact number."
-    },
-    {
-     "q": "Do puzzle games improve school grades?",
-     "a": "They can support fluency, reasoning and confidence, but they are not a substitute for instruction or practice with a teacher. Use them as one part of a balanced routine."
     }
    ],
    "related": [
@@ -1029,10 +1017,6 @@
     {
      "q": "Can logic puzzles improve IQ?",
      "a": "There is no reliable evidence that a particular puzzle raises IQ. They do provide practice in attention, reasoning and working memory, which are useful skills."
-    },
-    {
-     "q": "How long should I spend on one puzzle?",
-     "a": "Ten to twenty minutes is a reasonable limit. If you are stuck, write down what you know, take a break and return with a fresh approach."
     }
    ],
    "related": [
@@ -1141,10 +1125,6 @@
     {
      "q": "Why do I keep getting order of operations wrong?",
      "a": "It is a convention, not an instinct. Parentheses come first, then multiplication and division, then addition and subtraction. Write the steps down until the order becomes automatic."
-    },
-    {
-     "q": "Does MathVoro teach equation solving?",
-     "a": "It gives you practice with valid equations and feedback on each guess. The guides explain the strategies, but the game is not a replacement for a structured math course."
     }
    ],
    "related": [
