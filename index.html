@@ -35,6 +35,8 @@
     body {
       background-color: #070B14;
       color: #F8FAFC;
+      font-size: 15px;
+      line-height: 1.5;
       overflow-x: hidden;
     }
     html:not(.dark) body {
@@ -254,25 +256,25 @@ html.dark .mood-btn:not(.active) {
   width:100%; min-width:0; max-width:100%;
 }
 #moodFilterBar .mood-filter-main { display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; }
-#moodFilterBar .mood-filter-label {
-  flex:0 0 auto; color:#64748b; font-size:11px; font-weight:900;
-  letter-spacing:.12em; text-transform:uppercase;
-}
-#moodFilterChips {
-  display:flex; align-items:center; gap:8px; min-width:0; max-width:100%;
-  overflow-x:auto; overflow-y:hidden; padding:5px 2px 8px;
-  white-space:nowrap; -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain; scrollbar-width:thin;
-  scrollbar-color:#94a3b8 transparent;
-}
-#moodFilterChips .mood-btn {
-  flex:0 0 auto; min-height:40px; padding:0 15px!important;
-  border-radius:999px!important; border:1px solid #cbd5e1!important;
-  background:#f1f5f9!important; color:#243247!important;
-  font-size:13px!important; font-weight:800!important; line-height:1.2;
-  opacity:1!important; white-space:nowrap; cursor:pointer;
-  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
-}
+    #moodFilterBar .mood-filter-label {
+      flex:0 0 auto; color:#475569; font-size:14px; font-weight:800;
+      letter-spacing:.08em; text-transform:uppercase;
+    }
+    #moodFilterChips {
+      display:flex; align-items:center; gap:10px; min-width:0; max-width:100%;
+      overflow-x:auto; overflow-y:hidden; padding:6px 2px 8px;
+      white-space:nowrap; -webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain; scrollbar-width:thin;
+      scrollbar-color:#94a3b8 transparent;
+    }
+    #moodFilterChips .mood-btn {
+      flex:0 0 auto; min-height:44px; padding:0 18px!important;
+      border-radius:999px!important; border:1px solid #cbd5e1!important;
+      background:#f1f5f9!important; color:#1e293b!important;
+      font-size:14.5px!important; font-weight:800!important; line-height:1.25;
+      opacity:1!important; white-space:nowrap; cursor:pointer;
+      transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+    }
 #moodFilterChips .mood-btn:hover { background:#e2e8f0!important; color:#0f172a!important; border-color:#64748b!important; }
 #moodFilterChips .mood-btn.active {
   background:#0e7490!important; color:#fff!important; border-color:#0e7490!important;
@@ -287,15 +289,15 @@ html.dark #moodFilterChips .mood-btn.active {
 }
 #moodFilterBar .mood-filter-count { flex:0 0 auto; white-space:nowrap; }
 @media(max-width:767px) {
-  #moodFilterBar { display:flex; flex-direction:column; align-items:stretch; gap:5px; }
-  #moodFilterBar .mood-filter-main { display:flex; flex-direction:column; align-items:stretch; gap:4px; width:100%; }
-  #moodFilterBar .mood-filter-label { display:block; padding-left:2px; font-size:11px; }
+  #moodFilterBar { display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+  #moodFilterBar .mood-filter-main { display:flex; flex-direction:column; align-items:stretch; gap:6px; width:100%; }
+  #moodFilterBar .mood-filter-label { display:block; padding-left:2px; font-size:13.5px; }
   #moodFilterChips {
     width:100%; max-width:100%; min-width:0; overflow-x:auto;
     padding:7px 3px 11px; scroll-snap-type:x proximity;
     scrollbar-width:thin; scrollbar-color:#94a3b8 rgba(148,163,184,.15);
   }
-  #moodFilterChips .mood-btn { min-height:42px; padding:0 16px!important; scroll-snap-align:start; }
+  #moodFilterChips .mood-btn { min-height:44px; padding:0 18px!important; font-size:14px!important; scroll-snap-align:start; }
   #moodFilterBar .mood-filter-count { align-self:flex-end; padding-right:2px; }
 }
 
@@ -320,13 +322,40 @@ html.dark #moodFilterChips .mood-btn.active {
     html:not(.dark) #desktopSidebar .text-slate-400,
     html:not(.dark) #continuePlayingSection .text-slate-400,
     html:not(.dark) main > section.grid > .glass-panel .text-slate-400,
-    html:not(.dark) .game-card .text-slate-400 { color:#475569 !important; }
+    html:not(.dark) .game-card .text-slate-400,
+    html:not(.dark) .game-card p { color:#475569 !important; }
+    html:not(.dark) #desktopSidebar [data-i18n="categories"],
+    html:not(.dark) #desktopSidebar [data-i18n="recentlyPlayed"] { color:#334155 !important; }
+    html:not(.dark) #desktopSidebar [data-i18n="brainRank"] { color:#0e7490 !important; }
+    html:not(.dark) #desktopSidebar #xpValue,
+    html:not(.dark) #desktopSidebar #streakValue,
+    html:not(.dark) #desktopSidebar #xpNextLabel,
+    html:not(.dark) #desktopSidebar .font-mono { color:#334155 !important; }
+    html:not(.dark) #desktopSidebar #xpProgressBar { filter:saturate(1.08); }
+    html:not(.dark) #desktopSidebar .bg-slate-800 { background:#e2e8f0 !important; }
+    html:not(.dark) main > section.grid > .glass-panel [data-i18n="questSub"],
+    html:not(.dark) main > section.grid > .glass-panel > div:last-child > span { color:#334155 !important; }
+    html:not(.dark) main > section.grid > .glass-panel [data-i18n="dailyQuest"] { color:#b45309 !important; }
+    html:not(.dark) #questCounter { color:#92400e !important; background:#fef3c7 !important; border-color:#fcd34d !important; }
+    html:not(.dark) #moodFilterBar .mood-filter-label,
+    html:not(.dark) #moodFilterBar .mood-filter-count { color:#334155 !important; }
+    html:not(.dark) #emptyState h3 { color:#0f172a !important; }
+    html:not(.dark) #emptyState p { color:#475569 !important; }
+    html:not(.dark) #mobileBadgesBtn { color:#334155 !important; }
+    html:not(.dark) #badgesModal .glass-panel div[class*="text-[#CBD5E1]"],
+    html:not(.dark) #badgesModal .glass-panel p { color:#475569 !important; }
+    html:not(.dark) #continuePlayingSection [data-i18n="continuePlaying"] { color:#0e7490 !important; }
     html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active) { color:#334155 !important; }
     html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active):hover,
     html:not(.dark) #desktopSidebar .nav-cat-btn:not(.active):focus-visible { color:#1e293b !important; }
     html:not(.dark) #desktopSidebar .nav-cat-btn [data-count-for] {
       color:#475569 !important; background:#e2e8f0 !important;
       border-radius:999px; padding:2px 7px; opacity:1 !important;
+    }
+    html:not(.dark) #desktopSidebar .nav-cat-btn.active {
+      color:#0e7490 !important;
+      background:#ecfeff !important;
+      border:1px solid #67e8f9 !important;
     }
     html:not(.dark) #desktopSidebar .nav-cat-btn.active [data-count-for] {
       color:#0e7490 !important; background:#cffafe !important;
@@ -409,11 +438,11 @@ html.dark #moodFilterChips .mood-btn.active {
     .hero-tile.violet { color:#ddd6fe; background:rgba(139,92,246,.24); border-color:rgba(167,139,250,.55); }
     .hero-tile.emerald { color:#6ee7b7; background:rgba(16,185,129,.17); border-color:rgba(52,211,153,.4); }
     .hero-row-targets,.hero-col-targets {
-      display:flex; color:#a5f3fc; font:700 10px 'JetBrains Mono',monospace;
-      letter-spacing:.02em; text-shadow:0 0 8px rgba(34,211,238,.4);
+      display:flex; color:#cffafe; font:800 15px 'JetBrains Mono',monospace;
+      letter-spacing:.02em; text-shadow:0 0 10px rgba(34,211,238,.55);
     }
-    .hero-row-targets { flex-direction:column; justify-content:space-around; height:208px; padding:3px 0; }
-    .hero-col-targets { width:222px; justify-content:space-around; margin-left:27px; }
+    .hero-row-targets { flex-direction:column; justify-content:space-around; align-items:flex-end; min-width:26px; height:208px; padding:3px 2px 3px 0; }
+    .hero-col-targets { width:208px; justify-content:space-around; margin-left:33px; }
     @media(min-width:640px) {
       .hero-preview-wrap { right:22px !important; }
       .hero-copy { max-width:58%; }
@@ -475,9 +504,9 @@ html.dark #moodFilterChips .mood-btn.active {
     }
     html.dark #desktopSidebar .nav-cat-btn [data-count-for],
     html.dark #desktopSidebar #favCountBadge {
-      color:#94a3b8 !important;
-      background:rgba(255,255,255,.06) !important;
-      border:1px solid rgba(148,163,184,.10);
+      color:#cbd5e1 !important;
+      background:rgba(255,255,255,.08) !important;
+      border:1px solid rgba(148,163,184,.18);
     }
     html.dark #desktopSidebar .nav-cat-btn.active {
       color:#22d3ee !important;
@@ -488,19 +517,19 @@ html.dark #moodFilterChips .mood-btn.active {
     html.dark #desktopSidebar .nav-cat-btn.active [data-count-for],
     html.dark #desktopSidebar .nav-cat-btn.active #favCountBadge {
       color:#a5f3fc !important;
-      background:rgba(6,182,212,.12) !important;
-      border-color:rgba(34,211,238,.18) !important;
+      background:rgba(6,182,212,.16) !important;
+      border-color:rgba(34,211,238,.28) !important;
     }
     html.dark #moodFilterBar .mood-filter-label,
     html.dark #moodFilterBar .mood-filter-count {
-      color:#94a3b8 !important;
+      color:#cbd5e1 !important;
     }
     html.dark #visibleGamesCount {
       color:#f8fafc !important;
-      font-weight:700 !important;
+      font-weight:800 !important;
     }
     html.dark #moodFilterChips .mood-btn:not(.active) {
-      color:#cbd5e1 !important;
+      color:#e2e8f0 !important;
       background:#182338 !important;
       border-color:#475569 !important;
     }
@@ -516,8 +545,30 @@ html.dark #moodFilterChips .mood-btn.active {
       border-color:#22d3ee !important;
     }
     html.dark #desktopSidebar .text-slate-400,
-    html.dark #desktopSidebar #sidebarRecentList {
-      color:#94a3b8 !important;
+    html.dark #desktopSidebar #sidebarRecentList,
+    html.dark #siteFooter .text-slate-400,
+    html.dark .game-card .text-slate-400,
+    html.dark main > section.grid > .glass-panel .text-slate-400 {
+      color:#cbd5e1 !important;
+    }
+
+    /* ===== Roomier 4-column desktop game grid & readable sidebar rows ===== */
+    #gamesGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 639px) {
+      #gamesGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+    #desktopSidebar .nav-cat-btn,
+    #desktopSidebar #sidebarGuidesLink {
+      padding: 11px 14px;
+      font-size: 15px;
+      line-height: 1.35;
     }
 
   </style>
@@ -546,52 +597,52 @@ html.dark #moodFilterChips .mood-btn.active {
 
   <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
-    <div class="max-w-[1600px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6 h-[72px] flex items-center justify-between gap-3">
       <!-- Left: Sidebar Toggle + Logo -->
       <div class="flex items-center gap-3">
-        <button id="sidebarToggleBtn" aria-label="Toggle Sidebar" class="hidden lg:flex w-9 h-9 rounded-xl items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
+        <button id="sidebarToggleBtn" aria-label="Toggle Sidebar" class="hidden lg:flex w-10 h-10 rounded-xl items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
         </button>
         <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-400 p-[1.5px] shadow-lg shadow-violet-600/25">
-            <div class="w-full h-full rounded-[10px] bg-[#090E1A] flex items-center justify-center font-black text-lg text-transparent bg-clip-text bg-gradient-to-tr from-cyan-300 to-violet-400">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-400 p-[1.5px] shadow-lg shadow-violet-600/25">
+            <div class="w-full h-full rounded-[10px] bg-[#090E1A] flex items-center justify-center font-black text-xl text-transparent bg-clip-text bg-gradient-to-tr from-cyan-300 to-violet-400">
               M
             </div>
           </div>
-          <span class="font-extrabold text-xl tracking-tight">Math<span class="text-cyan-400">Voro</span></span>
+          <span class="font-extrabold text-2xl tracking-tight">Math<span class="text-cyan-400">Voro</span></span>
         </a>
       </div>
 
       <!-- Center: Search -->
-      <div class="flex-1 max-w-md mx-2">
+      <div class="flex-1 max-w-lg mx-2">
         <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input id="searchInput" type="text" placeholder="Search math, logic & arcade puzzles..." class="w-full h-10 pl-10 pr-9 rounded-full bg-slate-900/80 dark:bg-slate-900/90 text-slate-100 placeholder-slate-400 text-sm border border-white/10 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 transition" />
-          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold">✕</button>
+          <svg class="w-5 h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Search math, logic & arcade puzzles..." class="w-full h-11 pl-11 pr-10 rounded-full bg-slate-900/80 dark:bg-slate-900/90 text-slate-100 placeholder-slate-300 text-[15px] border border-white/15 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 transition" />
+          <button id="clearSearchBtn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white text-sm font-bold">✕</button>
         </div>
       </div>
 
       <!-- Right: Guides + Surprise Me + Sound + Lang + Theme -->
-      <div class="flex items-center gap-2">
-        <a id="headerGuidesLink" data-lang-path="guides" href="/guides/" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition whitespace-nowrap">
+      <div class="flex items-center gap-2.5">
+        <a id="headerGuidesLink" data-lang-path="guides" href="/guides/" class="hidden md:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[15px] font-bold text-slate-100 transition whitespace-nowrap">
           <span aria-hidden="true">📖</span>
           <span data-i18n="guides">Guides</span>
         </a>
 
-        <button id="surpriseBtn" class="flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition active:scale-95">
+        <button id="surpriseBtn" class="flex items-center gap-2 h-10 px-4.5 sm:px-5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-slate-950 font-extrabold text-[15px] shadow-lg shadow-cyan-500/20 transition active:scale-95">
           <span aria-hidden="true">🎲</span>
           <span data-i18n="surprise">Surprise Me</span>
         </button>
 
-        <button id="soundToggleBtn" title="Toggle Sound Effects" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-sm transition">
+        <button id="soundToggleBtn" title="Toggle Sound Effects" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-base transition">
           🔊
         </button>
 
-        <button id="langToggleBtn" class="h-9 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold tracking-wide transition">
+        <button id="langToggleBtn" class="h-10 px-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[15px] font-bold tracking-wide transition">
           EN
         </button>
 
-        <button id="themeToggleBtn" title="Toggle Theme" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-sm transition">
+        <button id="themeToggleBtn" title="Toggle Theme" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-base transition">
           🌙
         </button>
       </div>
@@ -599,77 +650,77 @@ html.dark #moodFilterChips .mood-btn.active {
   </header>
 
   <!-- MAIN SHELL -->
-  <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4rem)] pb-20 lg:pb-8">
+  <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4.5rem)] pb-20 lg:pb-8">
 
     <!-- DESKTOP SIDEBAR -->
-    <aside id="desktopSidebar" class="hidden lg:flex flex-col w-64 shrink-0 border-r border-white/10 p-4 gap-5 transition-all duration-300">
+    <aside id="desktopSidebar" class="hidden lg:flex flex-col w-[260px] shrink-0 border-r border-white/10 p-4 gap-5 transition-all duration-300">
       <!-- Local Brain Rank Card (No Login Required) -->
       <div class="glass-panel rounded-2xl p-4 relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400" data-i18n="brainRank">Brain Rank</span>
-          <button id="openBadgesBtn" class="text-[11px] font-semibold text-violet-300 hover:text-white underline underline-offset-2">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[13px] font-extrabold uppercase tracking-wider text-cyan-400" data-i18n="brainRank">Brain Rank</span>
+          <button id="openBadgesBtn" class="text-[13px] font-bold text-violet-200 hover:text-white underline underline-offset-2">
             <span id="badgeCountLabel">0/6</span> <span data-i18n="badges">Badges</span>
           </button>
         </div>
-        <div class="flex items-center gap-3 mb-3">
-          <div id="rankIcon" class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/25 border border-cyan-400/30 flex items-center justify-center text-xl">⚡</div>
-          <div>
-            <div id="rankTitle" class="font-extrabold text-sm">Logic Spark</div>
-            <div class="text-xs text-slate-400 font-mono"><span id="xpValue">0</span> XP • 🔥 <span id="streakValue">1</span>d</div>
+        <div class="flex items-center gap-3 mb-3.5">
+          <div id="rankIcon" class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-2xl shrink-0">⚡</div>
+          <div class="min-w-0">
+            <div id="rankTitle" class="font-extrabold text-[17px] leading-tight text-white">Logic Spark</div>
+            <div class="text-[14px] text-[#CBD5E1] font-mono font-semibold mt-0.5"><span id="xpValue">0</span> XP • 🔥 <span id="streakValue">1</span>d</div>
           </div>
         </div>
-        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
           <div id="xpProgressBar" class="h-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-500" style="width: 15%"></div>
         </div>
-        <div class="flex justify-between text-[10px] text-slate-400 mt-1.5 font-mono">
+        <div class="flex items-center justify-between gap-2 text-[12.5px] text-[#CBD5E1] mt-2 font-mono font-medium">
           <span id="xpNextLabel">100 XP to Adept</span>
-          <span>Local Save</span>
+          <span class="shrink-0">Local Save</span>
         </div>
       </div>
 
       <!-- Categories -->
       <div>
-        <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="categories">Categories</div>
-        <nav id="sidebarNav" aria-label="Game categories" class="flex flex-col gap-1">
-          <button data-cat="all" class="nav-cat-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
+        <div class="px-2 mb-2.5 text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0]" data-i18n="categories">Categories</div>
+        <nav id="sidebarNav" aria-label="Game categories" class="flex flex-col gap-1.5">
+          <button data-cat="all" class="nav-cat-btn active flex items-center justify-between gap-2 rounded-xl text-[15px] font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">🏠</span> <span data-i18n="allGames">All Games</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/10 opacity-90 shrink-0" data-count-for="all">29</span>
+            <span class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 opacity-95 shrink-0" data-count-for="all">29</span>
           </button>
-          <button data-cat="popular" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <button data-cat="popular" class="nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">🔥</span> <span data-i18n="popular">Popular</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="popular">7</span>
+            <span class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/5 text-[#CBD5E1] shrink-0" data-count-for="popular">7</span>
           </button>
-          <button data-cat="logic" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <button data-cat="logic" class="nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">🧩</span> <span data-i18n="logic">Logic & Grids</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="logic">12</span>
+            <span class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/5 text-[#CBD5E1] shrink-0" data-count-for="logic">12</span>
           </button>
-          <button data-cat="math" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <button data-cat="math" class="nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">🔢</span> <span data-i18n="mathSpeed">Math & Speed</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="math">8</span>
+            <span class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/5 text-[#CBD5E1] shrink-0" data-count-for="math">8</span>
           </button>
-          <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
-            <span class="flex items-center gap-2.5"><span aria-hidden="true">🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="arcade">9</span>
+          <button data-cat="arcade" class="nav-cat-btn flex items-center justify-between gap-1.5 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
+            <span class="flex items-center gap-2 whitespace-nowrap"><span aria-hidden="true">🕹️</span> <span data-i18n="arcade">Strategy & Arcade</span></span>
+            <span class="ml-1 px-2 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/5 text-[#CBD5E1] shrink-0" data-count-for="arcade">9</span>
           </button>
-          <button data-cat="new" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <button data-cat="new" class="nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">✨</span> <span data-i18n="newGames">New Games</span></span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 shrink-0" data-count-for="new">7</span>
+            <span class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/5 text-[#CBD5E1] shrink-0" data-count-for="new">7</span>
           </button>
-          <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition">
+          <button data-cat="favorites" class="nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">❤️</span> <span data-i18n="favorites">Saved Favorites</span></span>
-            <span id="favCountBadge" class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/10 shrink-0">0</span>
+            <span id="favCountBadge" class="ml-2 px-2.5 py-0.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 shrink-0">0</span>
           </button>
-          <a id="sidebarGuidesLink" data-lang-path="guides" href="/guides/" class="mt-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/25 transition">
+          <a id="sidebarGuidesLink" data-lang-path="guides" href="/guides/" class="mt-2 flex items-center justify-between gap-2 rounded-xl text-[15px] font-semibold text-cyan-300 bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/25 transition">
             <span class="flex items-center gap-2.5"><span aria-hidden="true">📖</span> <span data-i18n="strategyGuides">Guides &amp; Tips</span></span>
-            <span class="text-xs opacity-80" aria-hidden="true">↗</span>
+            <span class="text-sm opacity-90" aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>
 
       <!-- Recent History (auto-hidden when empty) -->
       <div id="sidebarRecentSection" class="mt-auto hidden" style="display: none;">
-        <div class="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="recentlyPlayed">Recently Played</div>
-        <div id="sidebarRecentList" class="flex flex-col gap-1.5 text-xs text-slate-400 px-2"></div>
+        <div class="px-2 mb-2 text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0]" data-i18n="recentlyPlayed">Recently Played</div>
+        <div id="sidebarRecentList" class="flex flex-col gap-1.5 text-[14px] text-[#CBD5E1] px-2"></div>
       </div>
     </aside>
 
@@ -681,7 +732,7 @@ html.dark #moodFilterChips .mood-btn.active {
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300" data-i18n="continuePlaying">Continue Playing</span>
+            <span class="text-[14px] font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="continuePlaying">Continue Playing</span>
           </div>
           <div id="continueChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
         </div>
@@ -705,18 +756,18 @@ html.dark #moodFilterChips .mood-btn.active {
           </div>
 
           <div class="hero-copy relative z-10 max-w-lg">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 border border-violet-400/35 text-violet-200 text-xs font-bold mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/25 border border-violet-400/40 text-violet-100 text-[13px] font-extrabold tracking-wider mb-4">
               <span>★</span> <span data-i18n="dailySpotlight">DAILY FEATURED CHALLENGE</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-2.5">Neon Sum Grid</h1>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="heroDesc">
+            <h1 class="text-3xl sm:text-[2.5rem] leading-tight font-black tracking-tight text-white mb-3">Neon Sum Grid</h1>
+            <p class="text-[#E2E8F0] text-[16px] sm:text-[17px] leading-relaxed mb-6" data-i18n="heroDesc">
               Eliminate the right tiles so every row and column hits its exact target sum. Fast logic, zero sign-ups, instant brain flow.
             </p>
             <div class="flex flex-wrap items-center gap-3">
-              <button onclick="openGameModal('neon-sum-grid')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 hover:from-cyan-300 hover:to-violet-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/25 transition active:scale-95 flex items-center gap-2">
+              <button onclick="openGameModal('neon-sum-grid')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 hover:from-cyan-300 hover:to-violet-400 text-slate-950 font-extrabold text-[15px] shadow-lg shadow-cyan-400/25 transition active:scale-95 flex items-center gap-2">
                 <span>▶</span> <span data-i18n="playInstant">Play Instant Warm-Up</span>
               </button>
-              <a href="/games/neon-sum-grid/" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition">
+              <a href="/games/neon-sum-grid/" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-[15px] transition">
                 <span data-i18n="fullGamePage">Full Game Page →</span>
               </a>
             </div>
@@ -726,20 +777,20 @@ html.dark #moodFilterChips .mood-btn.active {
         <!-- Today's Daily Challenges -->
         <div class="xl:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between border border-cyan-400/20">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-[14px] font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                 <span>🏆</span> <span data-i18n="dailyQuest">Today's Daily Challenges</span>
               </span>
-              <span id="questCounter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">0 / 6</span>
+              <span id="questCounter" class="text-[13px] font-mono font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 shrink-0">0 / 6</span>
             </div>
-            <p class="text-xs text-slate-400 mb-4" data-i18n="questSub">Complete 3 different puzzles in one session to earn +150 Bonus XP.</p>
+            <p class="text-[14px] leading-relaxed text-[#CBD5E1] mb-4" data-i18n="questSub">Complete 3 different puzzles in one session to earn +150 Bonus XP.</p>
 
-            <div id="questStepsList" class="space-y-2.5"></div>
+            <div id="questStepsList" class="space-y-3"></div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-            <span class="text-slate-400 font-mono">🔥 <span id="dailyStreakInline">1</span>d <span data-i18n="streakWord">streak</span></span>
-            <button id="shareDailyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-cyan-300 font-bold text-xs transition active:scale-95">
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-[14px]">
+            <span class="text-[#E2E8F0] font-mono font-semibold">🔥 <span id="dailyStreakInline">1</span>d <span data-i18n="streakWord">streak</span></span>
+            <button id="shareDailyBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-200 font-bold text-[14px] transition active:scale-95">
               <span aria-hidden="true">📋</span>
               <span data-i18n="shareResult">Share Result</span>
             </button>
@@ -759,56 +810,56 @@ html.dark #moodFilterChips .mood-btn.active {
             <button type="button" data-mood="chill" class="mood-btn">🌊 Chill & Flow</button>
           </div>
         </div>
-        <div class="mood-filter-count text-xs text-slate-400 font-mono">
-          <span data-i18n="showing">Showing</span> <span id="visibleGamesCount" class="text-white font-bold">29</span> <span data-i18n="gamesWord">games</span>
+        <div class="mood-filter-count text-[14px] sm:text-[15px] text-[#CBD5E1] font-mono font-medium">
+          <span data-i18n="showing">Showing</span> <span id="visibleGamesCount" class="text-white font-extrabold">29</span> <span data-i18n="gamesWord">games</span>
         </div>
       </section>
 
       <!-- GAMES GRID -->
       <section>
-        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"></div>
+        <div id="gamesGrid"></div>
         <div id="emptyState" class="hidden glass-panel rounded-3xl p-12 text-center my-4">
           <div class="text-4xl mb-3">🔍</div>
-          <h3 class="font-bold text-lg mb-1" data-i18n="emptyTitle">No matching puzzles found</h3>
-          <p class="text-sm text-slate-400 mb-4" data-i18n="emptyDesc">Try clearing your search or switching back to All Games.</p>
-          <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm" data-i18n="resetFilters">Reset Filters</button>
+          <h3 class="font-bold text-xl mb-1.5" data-i18n="emptyTitle">No matching puzzles found</h3>
+          <p class="text-[15px] text-[#CBD5E1] mb-5" data-i18n="emptyDesc">Try clearing your search or switching back to All Games.</p>
+          <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-[15px]" data-i18n="resetFilters">Reset Filters</button>
         </div>
       </section>
 
       <!-- LIGHTWEIGHT SEO FOOTER -->
       <footer id="siteFooter" class="glass-panel rounded-3xl p-6 sm:p-8 mt-6 border border-white/10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 space-y-2.5">
-            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white" data-i18n="footerHeading">MathVoro — Free Daily Math &amp; Logic Browser Games</h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="footerPara1">
+          <div class="lg:col-span-7 space-y-3">
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white" data-i18n="footerHeading">MathVoro — Free Daily Math &amp; Logic Browser Games</h2>
+            <p class="text-[14px] sm:text-[15px] text-[#E2E8F0] leading-relaxed" data-i18n="footerPara1">
               Play free daily math puzzles, math roguelike deckbuilders, logic grids, and quick mental arithmetic challenges directly in your browser. From MathRogue, Kakuro, Crossmath, and Calcudoku to Queens Unlimited, Zip Unlimited, and Neon Sum Grid, every game launches instantly on desktop, tablet, and mobile with zero downloads and no sign-up required.
             </p>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="footerPara2">
+            <p class="text-[14px] sm:text-[15px] text-[#CBD5E1] leading-relaxed" data-i18n="footerPara2">
               Your streaks, Brain XP, badges, and favorites stay saved locally on your device via localStorage—and you can export a compact backup code anytime to move your progress across devices.
             </p>
           </div>
           <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-6 sm:gap-10">
             <div>
-              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="footerExplore">Explore</h3>
-              <ul class="space-y-2 text-sm font-medium">
+              <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0] mb-3" data-i18n="footerExplore">Explore</h3>
+              <ul class="space-y-2.5 text-[15px] font-medium">
                 <li><a data-lang-path="guides" href="/guides/" class="text-cyan-300 hover:text-cyan-200 underline-offset-4 hover:underline transition" data-i18n="guides">Guides</a></li>
-                <li><a data-lang-path="about" href="/about.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="aboutLink">About</a></li>
-                <li><a data-lang-path="privacy" href="/privacy-policy.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="privacyLink">Privacy Policy</a></li>
-                <li><a data-lang-path="contact" href="/contact.html" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition" data-i18n="contactLink">Contact</a></li>
+                <li><a data-lang-path="about" href="/about.html" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition" data-i18n="aboutLink">About</a></li>
+                <li><a data-lang-path="privacy" href="/privacy-policy.html" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition" data-i18n="privacyLink">Privacy Policy</a></li>
+                <li><a data-lang-path="contact" href="/contact.html" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition" data-i18n="contactLink">Contact</a></li>
               </ul>
             </div>
             <div>
-              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="footerLanguages">Languages</h3>
-              <ul class="space-y-2 text-sm font-medium">
-                <li><a href="/" hreflang="en" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition">English</a></li>
-                <li><a href="/es/" hreflang="es" class="text-slate-300 hover:text-white underline-offset-4 hover:underline transition">Español</a></li>
+              <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0] mb-3" data-i18n="footerLanguages">Languages</h3>
+              <ul class="space-y-2.5 text-[15px] font-medium">
+                <li><a href="/" hreflang="en" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">English</a></li>
+                <li><a href="/es/" hreflang="es" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Español</a></li>
               </ul>
             </div>
           </div>
         </div>
-        <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
-          <small data-i18n="footerCopy">© 2026 MathVoro. Free browser games — instant play, no account needed.</small>
-          <a data-lang-path="terms" href="/terms.html" class="text-slate-400 hover:text-white transition" data-i18n="termsLink">Terms of Use</a>
+        <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[14px] text-[#CBD5E1]">
+          <small class="text-[14px]" data-i18n="footerCopy">© 2026 MathVoro. Free browser games — instant play, no account needed.</small>
+          <a data-lang-path="terms" href="/terms.html" class="text-[#CBD5E1] hover:text-white transition" data-i18n="termsLink">Terms of Use</a>
         </div>
       </footer>
 
@@ -817,30 +868,30 @@ html.dark #moodFilterChips .mood-btn.active {
 
   <!-- MOBILE BOTTOM TAB BAR -->
   <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-white/10 px-1.5 py-2 flex items-center justify-around gap-0.5">
-    <button data-cat="all" class="mobile-tab active flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-bold text-cyan-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">🏠</span><span data-i18n="mobileHome">Home</span>
+    <button data-cat="all" class="mobile-tab active flex flex-col items-center gap-0.5 text-[12px] font-bold text-cyan-400 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">🏠</span><span data-i18n="mobileHome">Home</span>
     </button>
-    <button data-cat="logic" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">🧩</span><span data-i18n="mobileLogic">Logic</span>
+    <button data-cat="logic" class="mobile-tab flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">🧩</span><span data-i18n="mobileLogic">Logic</span>
     </button>
-    <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">🔢</span><span data-i18n="mobileMath">Math</span>
+    <button data-cat="math" class="mobile-tab flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">🔢</span><span data-i18n="mobileMath">Math</span>
     </button>
-    <button data-cat="new" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="relative inline-flex items-center justify-center text-base">
+    <button data-cat="new" class="mobile-tab flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="relative inline-flex items-center justify-center text-lg">
         <span aria-hidden="true">✨</span>
-        <span class="mobile-new-badge absolute -top-1 -right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-cyan-500/25 border border-cyan-400/50 text-[9px] font-mono font-bold text-cyan-300 flex items-center justify-center leading-none" data-count-for="new">7</span>
+        <span class="mobile-new-badge absolute -top-1 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-cyan-500/25 border border-cyan-400/50 text-[11px] font-mono font-bold text-cyan-200 flex items-center justify-center leading-none" data-count-for="new">7</span>
       </span>
       <span data-i18n="mobileNew">New</span>
     </button>
-    <a id="mobileGuidesLink" data-lang-path="guides" href="/guides/" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">📖</span><span data-i18n="guides">Guides</span>
+    <a id="mobileGuidesLink" data-lang-path="guides" href="/guides/" class="mobile-tab flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">📖</span><span data-i18n="guides">Guides</span>
     </a>
-    <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">❤️</span><span data-i18n="mobileSaved">Saved</span>
+    <button data-cat="favorites" class="mobile-tab flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">❤️</span><span data-i18n="mobileSaved">Saved</span>
     </button>
-    <button id="mobileBadgesBtn" class="flex flex-col items-center gap-0.5 text-[10px] sm:text-[11px] font-medium text-slate-400 min-w-0 px-1">
-      <span class="text-base" aria-hidden="true">⚡</span><span data-i18n="mobileRank">Rank</span>
+    <button id="mobileBadgesBtn" class="flex flex-col items-center gap-0.5 text-[12px] font-medium text-slate-300 min-w-0 px-1">
+      <span class="text-lg" aria-hidden="true">⚡</span><span data-i18n="mobileRank">Rank</span>
     </button>
   </nav>
 
@@ -850,12 +901,12 @@ html.dark #moodFilterChips .mood-btn.active {
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-400/20 text-cyan-300 border border-cyan-400/30">LOGIC</span>
-          <h2 id="modalTitle" class="font-black text-lg sm:text-xl">Neon Sum Grid</h2>
+          <span id="modalBadge" class="px-3 py-1 rounded-full text-[12px] font-extrabold bg-cyan-400/20 text-cyan-200 border border-cyan-400/35">LOGIC</span>
+          <h2 id="modalTitle" class="font-black text-xl sm:text-2xl">Neon Sum Grid</h2>
         </div>
         <div class="flex items-center gap-2">
-          <button id="modalFavBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-base transition" title="Save to Favorites">🤍</button>
-          <button onclick="closeGameModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 flex items-center justify-center font-bold transition">✕</button>
+          <button id="modalFavBtn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-base transition" title="Save to Favorites">🤍</button>
+          <button onclick="closeGameModal()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 flex items-center justify-center font-bold transition">✕</button>
         </div>
       </div>
 
@@ -865,12 +916,12 @@ html.dark #moodFilterChips .mood-btn.active {
         <div class="rounded-2xl bg-[#070B14] border border-white/10 p-5">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Interactive Quick-Play Warmup</span>
-              <p id="modalPromptText" class="text-xs text-slate-400">Solve this quick puzzle right here, or launch the full-screen game below.</p>
+              <span class="text-[13px] font-extrabold uppercase tracking-wider text-cyan-400">Interactive Quick-Play Warmup</span>
+              <p id="modalPromptText" class="text-[14px] text-[#CBD5E1] mt-0.5">Solve this quick puzzle right here, or launch the full-screen game below.</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="miniScoreBadge" class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/30 font-mono text-xs font-bold text-violet-200">XP +25 on win</span>
-              <button id="newMiniPuzzleBtn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold transition">↻ New Puzzle</button>
+              <span id="miniScoreBadge" class="px-3 py-1.5 rounded-lg bg-violet-500/20 border border-violet-400/35 font-mono text-[13px] font-bold text-violet-200">XP +25 on win</span>
+              <button id="newMiniPuzzleBtn" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[13px] font-bold transition">↻ New Puzzle</button>
             </div>
           </div>
 
@@ -880,14 +931,14 @@ html.dark #moodFilterChips .mood-btn.active {
         <!-- Launch Full Game + Rules -->
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/5 rounded-2xl p-4 border border-white/10">
           <div>
-            <div class="text-sm font-bold mb-0.5" id="modalSubTitle">Sum Logic • 2 Min Session</div>
-            <p class="text-xs text-slate-400" id="modalRulesText">Tap cells to toggle them on or off so every row and column matches the green target numbers.</p>
+            <div class="text-[15px] font-bold mb-1" id="modalSubTitle">Sum Logic • 2 Min Session</div>
+            <p class="text-[14px] text-[#CBD5E1] leading-relaxed" id="modalRulesText">Tap cells to toggle them on or off so every row and column matches the green target numbers.</p>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
-            <a id="modalGuideLink" href="/guides/" class="hidden text-center px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-cyan-300 font-bold text-xs sm:text-sm transition whitespace-nowrap">
+            <a id="modalGuideLink" href="/guides/" class="hidden text-center px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-cyan-300 font-bold text-[14px] transition whitespace-nowrap">
               <span aria-hidden="true">📖</span> <span data-i18n="strategyGuideLink">Strategy Guide</span>
             </a>
-            <a id="modalLaunchLink" href="/games/neon-sum-grid/" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-400/20 hover:opacity-95 transition shrink-0">
+            <a id="modalLaunchLink" href="/games/neon-sum-grid/" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-[15px] shadow-lg shadow-cyan-400/20 hover:opacity-95 transition shrink-0">
               Launch Full Game ↗
             </a>
           </div>
@@ -895,7 +946,7 @@ html.dark #moodFilterChips .mood-btn.active {
 
         <!-- Up Next Recommendations (Retention Loop) -->
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Play Next — Similar Brain Flow</div>
+          <div class="text-[13px] font-extrabold uppercase tracking-wider text-[#CBD5E1] mb-3">Play Next — Similar Brain Flow</div>
           <div id="modalRelatedGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </div>
       </div>
@@ -907,10 +958,10 @@ html.dark #moodFilterChips .mood-btn.active {
     <div class="glass-panel w-full max-w-lg rounded-3xl border border-white/15 p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h3 id="badgesModalTitle" class="font-black text-lg" data-i18n="badgesModalTitle">Your Local Brain Badges</h3>
-          <p class="text-xs text-slate-400" data-i18n="badgesModalSub">Saved automatically on your device — no account needed.</p>
+          <h3 id="badgesModalTitle" class="font-black text-xl" data-i18n="badgesModalTitle">Your Local Brain Badges</h3>
+          <p class="text-[14px] text-[#CBD5E1] mt-0.5" data-i18n="badgesModalSub">Saved automatically on your device — no account needed.</p>
         </div>
-        <button id="closeBadgesModalBtn" aria-label="Close" onclick="document.getElementById('badgesModal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-bold shrink-0">✕</button>
+        <button id="closeBadgesModalBtn" aria-label="Close" onclick="document.getElementById('badgesModal').classList.add('hidden')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center font-bold shrink-0">✕</button>
       </div>
 
       <div id="badgesGrid" class="grid grid-cols-2 gap-3"></div>
@@ -919,30 +970,30 @@ html.dark #moodFilterChips .mood-btn.active {
       <div class="pt-4 border-t border-white/10 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h4 class="font-bold text-sm" data-i18n="backupTitle">Transfer Local Save (Backup Code)</h4>
-            <p class="text-[11px] text-slate-400" data-i18n="backupDesc">Copy your XP, streak, badges, favorites, and daily challenges to another device.</p>
+            <h4 class="font-bold text-[15px]" data-i18n="backupTitle">Transfer Local Save (Backup Code)</h4>
+            <p class="text-[13px] text-[#CBD5E1] mt-0.5" data-i18n="backupDesc">Copy your XP, streak, badges, favorites, and daily challenges to another device.</p>
           </div>
-          <button id="exportProgressBtn" type="button" class="mv-primary-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 hover:opacity-95 transition active:scale-95 whitespace-nowrap">
+          <button id="exportProgressBtn" type="button" class="mv-primary-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-extrabold text-[13px] shadow-md shadow-cyan-500/20 hover:opacity-95 transition active:scale-95 whitespace-nowrap">
             <span aria-hidden="true">📤</span> <span data-i18n="exportProgress">Export Progress</span>
           </button>
         </div>
 
-        <div id="exportedCodeBox" class="hidden rounded-xl bg-slate-900/70 border border-cyan-400/30 p-2.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1" data-i18n="exportedCodeLabel">Your Backup Code</div>
-          <input id="exportedCodeValue" type="text" readonly class="w-full bg-transparent font-mono text-[11px] text-slate-200 focus:outline-none select-all" aria-label="Exported backup code" />
+        <div id="exportedCodeBox" class="hidden rounded-xl bg-slate-900/70 border border-cyan-400/30 p-3">
+          <div class="text-[12px] font-bold uppercase tracking-wider text-cyan-400 mb-1" data-i18n="exportedCodeLabel">Your Backup Code</div>
+          <input id="exportedCodeValue" type="text" readonly class="w-full bg-transparent font-mono text-[13px] text-slate-200 focus:outline-none select-all" aria-label="Exported backup code" />
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <input id="importProgressInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste backup code here..." class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-slate-900/80 border border-white/15 text-xs font-mono text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400/60" aria-label="Import progress backup code" />
-          <button id="importProgressBtn" type="button" class="px-4 h-10 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold transition whitespace-nowrap">
+          <input id="importProgressInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste backup code here..." class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-slate-900/80 border border-white/15 text-[14px] font-mono text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400/60" aria-label="Import progress backup code" />
+          <button id="importProgressBtn" type="button" class="px-4 h-11 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[14px] font-bold transition whitespace-nowrap">
             <span aria-hidden="true">📥</span> <span data-i18n="importProgress">Import Progress</span>
           </button>
         </div>
-        <p id="backupStatusMsg" role="status" aria-live="polite" class="hidden text-xs font-semibold"></p>
+        <p id="backupStatusMsg" role="status" aria-live="polite" class="hidden text-[14px] font-semibold"></p>
       </div>
 
       <!-- Subtle session summary inside modal -->
-      <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[13px] text-[#CBD5E1] font-mono">
         <span data-i18n="sessionTime">Active Session</span>
         <span id="sessionTimerDisplay" class="font-bold text-cyan-300">00:00</span>
       </div>
@@ -1581,19 +1632,19 @@ html.dark #moodFilterChips .mood-btn.active {
           : (isFav ? 'Remove from favorites' : 'Save to favorites');
         return `
           <article data-game-id="${game.id}" aria-labelledby="game-title-${game.id}" tabindex="0" role="button" class="game-card group glass-panel rounded-2xl overflow-hidden flex flex-col cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400" onclick="openGameModal('${game.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('${game.id}');}">
-            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10">
+            <div class="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#0b1224]">
               ${getThumbMarkup(game)}
-              ${(() => { const label = NEW_GAME_IDS.has(game.id) ? 'NEW' : (game.popular ? 'POPULAR' : ''); return label ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">${label}</span>` : ''; })()}
-              <button type="button" onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="${favLabel}" aria-pressed="${isFav}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-900 border border-white/15 flex items-center justify-center text-xs transition">
+              ${(() => { const label = NEW_GAME_IDS.has(game.id) ? 'NEW' : (game.popular ? 'POPULAR' : ''); return label ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[12px] font-extrabold tracking-wider border backdrop-blur-md ${badgeStyles[game.badgeColor] || badgeStyles.cyan}">${label}</span>` : ''; })()}
+              <button type="button" onclick="event.stopPropagation(); toggleFavorite('${game.id}')" aria-label="${favLabel}" aria-pressed="${isFav}" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/20 flex items-center justify-center text-sm transition">
                 <span aria-hidden="true">${isFav ? '❤️' : '🤍'}</span>
               </button>
             </div>
-            <div class="p-3.5 flex items-center justify-between gap-2">
+            <div class="p-4 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <h3 id="game-title-${game.id}" class="font-bold text-sm sm:text-base truncate group-hover:text-cyan-300 transition">${game.title}</h3>
-                <p class="text-xs text-slate-400 truncate">${game.subtitle}</p>
+                <h3 id="game-title-${game.id}" class="font-extrabold text-[18px] sm:text-[19px] leading-snug text-white truncate group-hover:text-cyan-300 transition">${game.title}</h3>
+                <p class="text-[14px] leading-normal text-[#CBD5E1] truncate mt-0.5">${game.subtitle}</p>
               </div>
-              <span aria-hidden="true" class="shrink-0 w-8 h-8 rounded-xl bg-white/5 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-xs font-black transition">
+              <span aria-hidden="true" class="shrink-0 w-10 h-10 rounded-xl bg-white/10 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-sm font-black transition">
                 ▶
               </span>
             </div>
@@ -1663,12 +1714,12 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('questStepsList').innerHTML = questGames.map(g => {
         const done = state.questCompleted.includes(g.id);
         return `
-          <button onclick="openGameModal('${g.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/10'}">
-            <span class="flex items-center gap-2.5 text-xs font-bold">
+          <button onclick="openGameModal('${g.id}')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/15'}">
+            <span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold">
               <span aria-hidden="true">${done ? '✅' : '⭕'}</span>
               <span>${g.title}</span>
             </span>
-            <span class="text-[11px] font-mono ${done ? 'text-emerald-300' : 'text-cyan-400'}">${done ? doneLabel : playLabel}</span>
+            <span class="text-[14px] font-mono font-bold shrink-0 ${done ? 'text-emerald-300' : 'text-cyan-300'}">${done ? doneLabel : playLabel}</span>
           </button>
         `;
       }).join('');
@@ -1688,12 +1739,12 @@ html.dark #moodFilterChips .mood-btn.active {
           sideRecentSec.style.display = '';
         }
         contChips.innerHTML = recentObjs.map(g => `
-          <button onclick="openGameModal('${g.id}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-xs font-bold whitespace-nowrap transition">
+          <button onclick="openGameModal('${g.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-[14px] font-bold whitespace-nowrap transition">
             ▶ ${g.title}
           </button>
         `).join('');
         sideRecent.innerHTML = recentObjs.slice(0, 3).map(g => `
-          <button onclick="openGameModal('${g.id}')" class="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-white/5 text-left text-slate-300 transition">
+          <button onclick="openGameModal('${g.id}')" class="flex items-center justify-between py-2 px-2.5 rounded-lg hover:bg-white/5 text-left text-[14px] text-[#E2E8F0] transition">
             <span class="truncate">${g.title}</span>
             <span class="text-cyan-400" aria-hidden="true">↗</span>
           </button>
@@ -1756,12 +1807,12 @@ html.dark #moodFilterChips .mood-btn.active {
       const sameMood = GAMES.filter(g => g.id !== game.id && g.mood === game.mood && !sameCategory.some(c => c.id === g.id));
       const related = [...sameCategory, ...sameMood, ...GAMES.filter(g => g.id !== game.id && !sameCategory.some(c => c.id === g.id) && !sameMood.some(m => m.id === g.id))].slice(0, 3);
       document.getElementById('modalRelatedGrid').innerHTML = related.map(r => `
-        <button onclick="openGameModal('${r.id}')" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
-          <div>
-            <div class="font-bold text-xs">${r.title}</div>
-            <div class="text-[11px] text-slate-400">${r.subtitle}</div>
+        <button onclick="openGameModal('${r.id}')" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
+          <div class="min-w-0 pr-2">
+            <div class="font-bold text-[15px] truncate">${r.title}</div>
+            <div class="text-[13px] text-[#CBD5E1] truncate">${r.subtitle}</div>
           </div>
-          <span class="text-cyan-400 font-bold text-xs">▶</span>
+          <span class="text-cyan-400 font-bold text-sm shrink-0">▶</span>
         </button>
       `).join('');
 
@@ -1972,12 +2023,12 @@ html.dark #moodFilterChips .mood-btn.active {
         document.querySelectorAll('.nav-cat-btn').forEach(b => {
           const active = b.dataset.cat === activeCategory;
           b.className = active
-            ? 'nav-cat-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition'
-            : 'nav-cat-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition';
+            ? 'nav-cat-btn active flex items-center justify-between gap-2 rounded-xl text-[15px] font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition'
+            : 'nav-cat-btn flex items-center justify-between gap-2 rounded-xl text-[15px] font-medium text-slate-200 hover:bg-white/5 transition';
         });
         document.querySelectorAll('button.mobile-tab[data-cat]').forEach(b => {
           b.classList.toggle('text-cyan-400', b.dataset.cat === activeCategory);
-          b.classList.toggle('text-slate-400', b.dataset.cat !== activeCategory);
+          b.classList.toggle('text-slate-300', b.dataset.cat !== activeCategory);
         });
         renderGames();
       });
@@ -1989,9 +2040,7 @@ html.dark #moodFilterChips .mood-btn.active {
         activeMood = btn.dataset.mood;
         document.querySelectorAll('.mood-btn').forEach(b => {
           const active = b.dataset.mood === activeMood;
-          b.className = active
-            ? 'mood-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 transition'
-            : 'mood-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition';
+          b.className = active ? 'mood-btn active' : 'mood-btn';
         });
         renderGames();
       });
@@ -2404,10 +2453,10 @@ html.dark #moodFilterChips .mood-btn.active {
         { icon: '👑', name: 'Neon Mind', desc: 'Reach 200 Brain XP', unlocked: state.xp >= 200 }
       ];
       document.getElementById('badgesGrid').innerHTML = allBadges.map(b => `
-        <div class="p-3.5 rounded-2xl border ${b.unlocked ? 'bg-cyan-400/10 border-cyan-400/35' : 'bg-white/5 border-white/10 opacity-50'}">
-          <div class="text-2xl mb-1" aria-hidden="true">${b.icon}</div>
-          <div class="font-bold text-sm">${b.name}</div>
-          <div class="text-xs text-slate-400">${b.desc}</div>
+        <div class="p-4 rounded-2xl border ${b.unlocked ? 'bg-cyan-400/10 border-cyan-400/35' : 'bg-white/5 border-white/10 opacity-60'}">
+          <div class="text-2xl mb-1.5" aria-hidden="true">${b.icon}</div>
+          <div class="font-bold text-[15px]">${b.name}</div>
+          <div class="text-[13px] text-[#CBD5E1] mt-0.5">${b.desc}</div>
         </div>
       `).join('');
     }

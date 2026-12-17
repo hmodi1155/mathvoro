@@ -6,6 +6,8 @@ html[data-theme="dark"] body.gp-home {
   background: #edf1f8;
   color: #0f172a;
   font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
   overflow-x: clip;
 }
 
@@ -112,14 +114,14 @@ html body.gp-home .site-header .gp-nav {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 7px 14px;
+  min-height: 42px;
+  padding: 9px 16px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #1e293b;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -183,10 +185,10 @@ html body.gp-home .site-header .gp-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border-radius: 10px;
   color: #1e293b;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.14s ease, color 0.14s ease;
@@ -231,12 +233,12 @@ html[data-theme] body.gp-home .site-header .language-select {
   background: transparent;
   color: #0f172a;
   font: inherit;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
-  padding: 3px 2px;
-  min-height: 32px;
+  padding: 4px 4px;
+  min-height: 36px;
   min-width: 0;
-  max-width: 112px;
+  max-width: 120px;
   order: 0;
   cursor: pointer;
 }
@@ -263,19 +265,19 @@ html body.gp-home .site-header .theme-toggle:hover {
   position: relative;
   display: flex;
   align-items: center;
-  width: 210px;
+  width: 240px;
 }
 
 .gp-search-box input {
   width: 100%;
-  min-height: 38px;
-  padding: 7px 34px 7px 34px;
-  border: 1px solid #e2e8f0;
+  min-height: 42px;
+  padding: 8px 36px 8px 38px;
+  border: 1px solid #cbd5e1;
   border-radius: 999px;
   background: #f1f5f9;
   color: #0f172a;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
@@ -637,14 +639,14 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
   background: rgba(15, 23, 42, 0.45);
 }
 
-/* ---------- 5-Column Card Grid ---------- */
+/* ---------- Roomier 4-Column Card Grid ---------- */
 .gp-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
   list-style: none;
   margin: 0;
-  padding: 14px;
+  padding: 18px;
 }
 
 .gp-item {
@@ -694,14 +696,14 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
 
 .gp-badge-new {
   position: absolute;
-  top: 8px;
-  inset-inline-start: 8px;
+  top: 10px;
+  inset-inline-start: 10px;
   z-index: 2;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: linear-gradient(135deg, #ec4899, #f43f5e);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -713,33 +715,33 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 10px 9px 12px;
-  gap: 3px;
+  padding: 14px 14px 16px;
+  gap: 5px;
   flex: 1;
 }
 
 .gp-card-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 850;
   line-height: 1.25;
   color: #0f172a;
 }
 
 .gp-card-tag {
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #64748b;
-  line-height: 1.3;
+  color: #475569;
+  line-height: 1.4;
 }
 
 .gp-card-desc {
   display: none;
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 5px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.45;
-  color: #475569;
+  line-height: 1.5;
+  color: #334155;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -942,17 +944,17 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
 }
 
 .gp-catalog-search {
-  width: 240px;
+  width: 280px;
 }
 
 .gp-results-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 16px 0;
-  font-size: 12.5px;
+  padding: 8px 18px 0;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #64748b;
+  color: #334155;
 }
 
 .gp-results-meta p {
@@ -981,11 +983,11 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
 
 .gp-catalog-foot {
   margin: 0;
-  padding: 0 16px 16px;
+  padding: 0 18px 18px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #64748b;
+  color: #475569;
 }
 
 /* ---------- Daily Challenge & Legacy SEO Zone (Preserved Dark Theme) ---------- */
@@ -1038,7 +1040,9 @@ html body.gp-home .site-header .mv-mobile-nav a:hover {
 }
 
 .gp-dark-zone .guide-card p {
-  color: #94a3b8;
+  color: #cbd5e1;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 /* ---------- Footer Override for Portal Home ---------- */
@@ -1066,7 +1070,7 @@ html body.gp-home .mv-footer-v2 .mv-footer-col a:hover {
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1180px) {
   .gp-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
 }
 
@@ -1219,12 +1223,14 @@ html body.gp-home .mv-footer-v2 .mv-footer-col a:hover {
 @media(max-width:600px){.gp-daily-feature{gap:10px;margin:10px 10px 2px;padding:12px}.gp-daily-feature-icon{flex-basis:40px;width:40px;height:40px;font-size:21px}.gp-daily-feature-copy small{font-size:12px}.gp-daily-feature-action{padding:8px 10px;font-size:12px}}
 
 /* Daily challenge strip and direct guide actions */
-.gp-daily-challenges{width:min(1240px,calc(100% - 36px));margin:18px auto 24px;padding:20px;border:1px solid #334155;border-radius:20px;background:linear-gradient(130deg,#101a30,#11172a);color:#f8fafc}
-.gp-daily-challenges-head h2{margin:2px 0 4px;font-size:clamp(20px,3vw,26px);font-weight:900}
-.gp-daily-challenges-head p:last-child{margin:0;color:#94a3b8;font-size:13px}
-.gp-daily-challenges-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.gp-daily-challenges-grid>a{display:flex;min-width:0;flex-direction:column;gap:4px;padding:13px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08;text-decoration:none;color:#f8fafc}
-.gp-daily-challenges-grid>a strong{font-size:14px}.gp-daily-challenges-grid>a span{color:#94a3b8;font-size:11px}.gp-daily-challenges-grid>a b{margin-top:5px;color:#67e8f9;font-size:11px}
-.gp-guide-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.gp-guide-actions a{display:inline-flex;padding:7px 9px;border-radius:8px;font-size:10px;font-weight:850;text-decoration:none}.gp-guide-read{background:#e2e8f0;color:#334155}.gp-guide-play{background:#0e7490;color:#fff}
-.gp-panel-guides .gp-card{display:block;height:100%;padding:10px}
-@media(max-width:700px){.gp-daily-challenges{width:calc(100% - 20px);padding:14px}.gp-daily-challenges-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gp-daily-challenges-grid>a{padding:10px}.gp-guide-actions a{font-size:9px;padding:7px 8px}}
+.gp-daily-challenges{width:min(1240px,calc(100% - 36px));margin:18px auto 24px;padding:24px;border:1px solid #334155;border-radius:20px;background:linear-gradient(130deg,#101a30,#11172a);color:#f8fafc}
+.gp-daily-challenges .eyebrow{font-size:13.5px;font-weight:800;letter-spacing:.08em;color:#67e8f9}
+.gp-daily-challenges-head h2{margin:4px 0 6px;font-size:clamp(22px,3vw,28px);font-weight:900}
+.gp-daily-challenges-head p:last-child{margin:0;color:#cbd5e1;font-size:15px;line-height:1.5}
+.gp-daily-challenges-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.gp-daily-challenges-grid>a{display:flex;min-width:0;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);text-decoration:none;color:#f8fafc;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.gp-daily-challenges-grid>a:hover{background:rgba(255,255,255,.1);border-color:rgba(103,232,249,.45);transform:translateY(-2px)}
+.gp-daily-challenges-grid>a strong{font-size:16px;font-weight:800;color:#ffffff}.gp-daily-challenges-grid>a span{color:#cbd5e1;font-size:14px;line-height:1.4}.gp-daily-challenges-grid>a b{margin-top:6px;color:#67e8f9;font-size:14px;font-weight:800}
+.gp-guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}.gp-guide-actions a{display:inline-flex;padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:800;text-decoration:none}.gp-guide-read{background:#e2e8f0;color:#1e293b}.gp-guide-play{background:#0e7490;color:#fff}
+.gp-panel-guides .gp-card{display:block;height:100%;padding:12px}
+@media(max-width:700px){.gp-daily-challenges{width:calc(100% - 20px);padding:16px}.gp-daily-challenges-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gp-daily-challenges-grid>a{padding:12px}.gp-guide-actions a{font-size:13px;padding:8px 10px}}
