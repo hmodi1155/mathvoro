@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play Calcudoku (Mathdoku) Online Free – Daily Logic Math Puzzle | MathVoro</title>
   <meta name="description" content="Play free Calcudoku (Mathdoku) puzzles online with no download. Enjoy a Daily 5×5 challenge plus 120 verified 4×4, 5×5 &amp; 6×6 math logic puzzles for adults." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://mathvoro.com/games/calcudoku/" />
   <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/calcudoku/" />
   <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/calcudoku/" />
@@ -34,7 +35,31 @@
         "name": "Can a digit repeat inside a Calcudoku cage?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, a digit may repeat inside an L-shaped cage as long as the repeated digits are not in the same row or the same column."
+          "text": "Yes. A digit can repeat inside an L-shaped or bent cage as long as the repeated digits sit in different rows and different columns—only straight-line duplicates in the same row or column are forbidden."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does order matter for subtraction (−) and division (÷) cages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Subtraction and division cages always calculate from the larger digit to the smaller digit, regardless of cell order. For example, a 2− cage can be 5 and 3 in either cell, and a 3÷ cage can be 6 and 2 or 3 and 1."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Calcudoku, Mathdoku, and KenKen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They share the exact same Latin-square and arithmetic-cage rules. KenKen is a trademarked brand name, while Calcudoku and Mathdoku are the standard open names for the same logic puzzle format."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do all MathVoro Calcudoku puzzles have a unique solution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every Daily 5×5 board and all 120 Easy (4×4), Medium (5×5), and Hard (6×6) puzzles on MathVoro are verified to be 100% logic-solvable with one unique solution, and your progress saves locally in your browser."
         }
       }
     ]
@@ -111,32 +136,88 @@
 
     <section class="seo-section">
       <article class="seo-card">
-        <h2>Calcudoku (Mathdoku) Rules &amp; Solving Guide</h2>
-        <p><strong>Calcudoku</strong> (also known as Mathdoku or KenKen-style puzzles) is one of the best math logic puzzles for adults and students alike.</p>
+        <h2>How to Play Calcudoku (Mathdoku): Rules &amp; Step-by-Step Example</h2>
+        <p><strong>Calcudoku</strong> (also known as Mathdoku or KenKen-style arithmetic Sudoku) blends classic Latin-square deduction with fast mental math. Unlike standard 9×9 Sudoku, you do not have 3×3 boxes—instead, the board is divided into bold-outlined regions called <strong>cages</strong>, each labeled with a target number and a math symbol.</p>
         <ol>
-          <li><strong>No Repeats in Rows or Columns:</strong> On a 4×4 board use digits <code>1–4</code>; on 5×5 use <code>1–5</code>; on 6×6 use <code>1–6</code>. Every row and column must contain each digit exactly once.</li>
-          <li><strong>Match Every Bold Cage:</strong> Each heavily outlined group of cells has a target number and operator (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) in its top-left corner. Combine the numbers in that cage to hit the target.</li>
-          <li><strong>Single-Cell Freebies:</strong> A cage with just one cell and no operator tells you that exact number—always fill those in first!</li>
+          <li><strong>Use Digits 1 to N With Zero Repeats:</strong> On a 4×4 Easy board use <code>1–4</code>; on a 5×5 Daily or Medium board use <code>1–5</code>; on a 6×6 Hard board use <code>1–6</code>. Every row and every column must contain each digit exactly once.</li>
+          <li><strong>Satisfy Every Bold Cage Clue:</strong> Each cage displays a target and operator (<code>+</code>, <code>−</code>, <code>×</code>, or <code>÷</code>) in its top-left corner. Combine the numbers in that cage to produce the target.</li>
+          <li><strong>Lock Single-Cell Freebies First:</strong> Any 1-cell cage with a bare number (and no operator) is a free given—fill every freebie on the board before calculating anything else.</li>
         </ol>
 
-        <h3>Pro Solving Tips</h3>
+        <div class="worked-example">
+          <strong>Step-by-Step Example (Solving a 4×4 Row Using Logic &amp; Row Sums)</strong>
+          <ol>
+            <li>On a 4×4 grid (digits <code>1–4</code>), every row sums to exactly <strong>10</strong> (<code>1 + 2 + 3 + 4</code>). Suppose Row 1 contains a single-cell freebie <code>3</code>, a 2-cell horizontal cage <code>2×</code>, and a fourth cell belonging to a vertical cage.</li>
+            <li>Fill in the freebie <code>3</code> immediately. Next, evaluate the <code>2×</code> cage: the only two digits from 1–4 that multiply to 2 are <code>1</code> and <code>2</code> (whose sum is <code>3</code>).</li>
+            <li>Apply the row-sum trick: the first three cells in Row 1 must sum to <code>3 + 1 + 2 = 6</code>, which instantly forces the fourth cell to be <code>10 − 6 = 4</code>—even before you know the order of <code>1</code> and <code>2</code>.</li>
+            <li>Finally, check the intersecting columns for <code>1</code> or <code>2</code> to place the remaining pair cleanly without guessing.</li>
+          </ol>
+        </div>
+
+        <h3>Winning Calcudoku Strategies &amp; Pro Tips</h3>
         <ul>
-          <li><strong>Order Doesn't Matter for − and ÷:</strong> A <code>2−</code> cage can be <code>4</code> and <code>2</code> in either order; a <code>3÷</code> cage can be <code>6</code> and <code>2</code> or <code>3</code> and <code>1</code>.</li>
-          <li><strong>Use Row Sums:</strong> On a 5×5 grid, every row and column sums to <code>15</code> (and <code>21</code> on 6×6). Add up known cages in a row to deduce the remaining cell instantly.</li>
+          <li><strong>Master the Rule of 10, 15, and 21 (Row &amp; Column Sums):</strong> Every row and column sums to <code>10</code> on a 4×4 grid, <code>15</code> on 5×5, and <code>21</code> on 6×6. Add all complete addition cages inside one row (or pair of rows) and subtract from the total to deduce a protruding single cell immediately.</li>
+          <li><strong>Hunt Forced Prime Multiplications:</strong> On a 5×5 or 6×6 grid, multiplication clues like <code>15×</code> (<code>3 × 5</code>), <code>20×</code> (<code>4 × 5</code>), or <code>30×</code> (<code>5 × 6</code>) have only one possible digit pair. Pencil those candidates in with <strong>Notes</strong> right away.</li>
+          <li><strong>Remember Order Never Matters for − and ÷:</strong> A <code>2−</code> cage works as <code>4 − 2</code> or <code>2</code> then <code>4</code>; a <code>3÷</code> cage on a 6×6 board can only be <code>{6, 2}</code> or <code>{3, 1}</code>, eliminating <code>4</code> and <code>5</code> from both cells immediately.</li>
+          <li><strong>Check Parity and Maximum Bounds:</strong> A 2-cell <code>11+</code> cage on a 6×6 board must be <code>{5, 6}</code>, and a 2-cell <code>3+</code> cage must be <code>{1, 2}</code>. Extreme high and low sums shrink the search space faster than mid-range clues.</li>
+          <li><strong>Use Notes on Intersecting Cages:</strong> Turn on <strong>Notes (✏️)</strong> to track 2-digit pairs; when two cells in the same row share the exact same pair (a naked pair), eliminate those two digits from every other cell in that row.</li>
         </ul>
-        <p style="margin-top:12px;"><a href="/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 How to Play &amp; Number Logic Strategy Guide →</a></p>
+        <p style="margin-top:12px;"><a href="/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Read the Complete Number Logic &amp; Puzzle Strategy Guide →</a></p>
       </article>
 
       <article class="seo-card">
         <h2>Frequently Asked Questions</h2>
         <details class="faq-item" open>
           <summary>How do you play Calcudoku (Mathdoku)?</summary>
-          <p>Place digits 1 to N into every row and column without repeating, while making each outlined cage equal its top-left arithmetic clue.</p>
+          <p>Fill the N×N grid with digits 1 through N so no number repeats in any row or column, and the numbers inside each bold-bordered cage combine using its operation (+, −, ×, ÷) to match the target clue.</p>
         </details>
         <details class="faq-item">
-          <summary>Can a digit repeat inside the same cage?</summary>
-          <p>Yes—if the cage bends into an L-shape across two rows and two columns, the same digit can appear in diagonal corners of that cage as long as it doesn't repeat in a row or column.</p>
+          <summary>Can a digit repeat inside a Calcudoku cage?</summary>
+          <p>Yes. A digit can repeat inside an L-shaped or bent cage as long as the repeated digits sit in different rows and different columns—only straight-line duplicates in the same row or column are forbidden.</p>
         </details>
+        <details class="faq-item">
+          <summary>Does order matter for subtraction (−) and division (÷) cages?</summary>
+          <p>No. Subtraction and division cages always calculate from the larger digit to the smaller digit, regardless of cell order. For example, a 2− cage can be 5 and 3 in either cell, and a 3÷ cage can be 6 and 2 or 3 and 1.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between Calcudoku, Mathdoku, and KenKen?</summary>
+          <p>They share the exact same Latin-square and arithmetic-cage rules. KenKen is a trademarked brand name, while Calcudoku and Mathdoku are the standard open names for the same logic puzzle format.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do all MathVoro Calcudoku puzzles have a unique solution?</summary>
+          <p>Yes. Every Daily 5×5 board and all 120 Easy (4×4), Medium (5×5), and Hard (6×6) puzzles on MathVoro are verified to be 100% logic-solvable with one unique solution, and your progress saves locally in your browser.</p>
+        </details>
+      </article>
+
+      <article class="seo-card" aria-label="Related Puzzle Games">
+        <h2>Related Puzzle Games on MathVoro</h2>
+        <p>Finished today's Calcudoku? Keep your streak alive with more free daily math and logic puzzles:</p>
+        <div class="related-games-grid">
+          <a class="related-game-card" href="/games/kakuro/">
+            <strong>➕ Kakuro (Cross Sums)</strong>
+            <span>Classic mathematical crossword puzzles with 120+ logic-solvable sum grids.</span>
+          </a>
+          <a class="related-game-card" href="/games/crossmath/">
+            <strong>✖️ Crossmath</strong>
+            <span>Solve intersecting horizontal and vertical equations across daily and unlimited boards.</span>
+          </a>
+          <a class="related-game-card" href="/games/make-24/">
+            <strong>🎯 Make 24 (The 24 Game)</strong>
+            <span>Combine 4 numbers with +, −, ×, ÷ to hit exactly 24 in fast daily rounds.</span>
+          </a>
+          <a class="related-game-card" href="/games/cyber-sudoku/">
+            <strong>🔢 Cyber Sudoku</strong>
+            <span>Quick 6×6 and classic 9×9 dark-mode Sudoku with smart auto-cleaning notes.</span>
+          </a>
+          <a class="related-game-card" href="/games/neon-sum-grid/">
+            <strong>⚡ Neon Sum Grid</strong>
+            <span>Eliminate numbers until every row and column hits its exact target sum.</span>
+          </a>
+          <a class="related-game-card" href="/games/queens-unlimited/">
+            <strong>👑 Queens Unlimited</strong>
+            <span>Place one crown per row, column, and color region with zero touching queens.</span>
+          </a>
+        </div>
       </article>
     </section>
   </main>

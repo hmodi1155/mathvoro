@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jugar Calcudoku (Mathdoku) Online Gratis – Reto Diario de Lógica | MathVoro</title>
   <meta name="description" content="Juega Calcudoku (Mathdoku) online gratis sin descargar. Reto diario 5×5 y 120 tableros de lógica matemática 4×4, 5×5 y 6×6 para entrenar tu mente." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://mathvoro.com/es/games/calcudoku/" />
   <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/calcudoku/" />
   <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/calcudoku/" />
@@ -34,7 +35,31 @@
         "name": "¿Se puede repetir un número dentro de la misma caja?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí, si la caja tiene forma de L, el mismo dígito puede aparecer en esquinas opuestas siempre que no coincida en la misma fila ni en la misma columna."
+          "text": "Sí. Si la caja tiene forma de L o ángulo, el mismo dígito puede repetirse en esquinas diagonales siempre que no coincida en la misma fila ni en la misma columna."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Importa el orden en la resta (−) y la división (÷) en Calcudoku?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. La resta y la división siempre se calculan del número mayor al menor sin importar el orden de las casillas. Por ejemplo, una caja 2− puede ser 5 y 3 en cualquier orden, y 3÷ puede ser 6 y 2 o 3 y 1."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuál es la diferencia entre Calcudoku, Mathdoku y KenKen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Comparten exactamente las mismas reglas de cuadrado latino y cajas aritméticas. KenKen es una marca registrada, mientras que Calcudoku y Mathdoku son los nombres abiertos del mismo formato de rompecabezas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Todos los tableros de Calcudoku en MathVoro tienen solución única?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Tanto el reto diario 5×5 como los 120 niveles Fácil (4×4), Medio (5×5) y Difícil (6×6) están verificados para resolverse 100 % con lógica y una solución única."
         }
       }
     ]
@@ -111,26 +136,87 @@
 
     <section class="seo-section">
       <article class="seo-card">
-        <h2>Cómo se juega al Calcudoku (Mathdoku)</h2>
-        <p>El <strong>Calcudoku</strong> es uno de los mejores juegos de lógica matemática para adultos y estudiantes, uniendo las reglas del Sudoku con operaciones aritméticas.</p>
+        <h2>Cómo se juega al Calcudoku (Mathdoku): Reglas y Ejemplo Paso a Paso</h2>
+        <p>El <strong>Calcudoku</strong> (también conocido como Mathdoku o Sudoku aritmético estilo KenKen) combina la deducción del cuadrado latino con el cálculo mental ágil. En lugar de bloques fijos 3×3, el tablero se divide en <strong>cajas con borde grueso</strong> marcadas con un objetivo y una operación matemática.</p>
         <ol>
-          <li><strong>Sin repetir en filas ni columnas:</strong> Usa los números del <code>1 al 4</code> en tableros 4×4, del <code>1 al 5</code> en 5×5 y del <code>1 al 6</code> en 6×6 sin repetir ninguno en la misma fila o columna.</li>
-          <li><strong>Resuelve cada caja matemática:</strong> Cada bloque con borde grueso muestra un número objetivo y un signo (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) en su esquina superior izquierda.</li>
-          <li><strong>Empieza por las cajas de una casilla:</strong> Si una caja solo tiene un cuadro sin signo, ese número ya está regalado.</li>
+          <li><strong>Sin repetir en filas ni columnas:</strong> Usa los números del <code>1 al 4</code> en tableros 4×4, del <code>1 al 5</code> en 5×5 y del <code>1 al 6</code> en 6×6. Cada dígito debe aparecer exactamente una vez por fila y por columna.</li>
+          <li><strong>Cumple cada caja matemática:</strong> Cada grupo con borde grueso muestra un número objetivo y un signo (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) en la esquina superior izquierda.</li>
+          <li><strong>Rellena primero las cajas de una casilla:</strong> Si una caja tiene una sola casilla sin operador, ese número ya está regalado y desbloquea toda su fila y columna.</li>
         </ol>
-        <p style="margin-top:12px;"><a href="/es/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Cómo jugar y Guía de Lógica Numérica →</a></p>
+
+        <div class="worked-example">
+          <strong>Ejemplo Paso a Paso (Cómo resolver una fila 4×4 usando la suma total)</strong>
+          <ol>
+            <li>En un tablero 4×4, cada fila suma exactamente <strong>10</strong> (<code>1 + 2 + 3 + 4</code>). Supón que la fila 1 tiene una caja individual con <code>3</code>, una caja horizontal <code>2×</code> de dos casillas y una cuarta casilla que baja hacia otra caja vertical.</li>
+            <li>Coloca de inmediato el <code>3</code> en la casilla regalada. La caja <code>2×</code> solo puede formarse con <code>1</code> y <code>2</code> (que suman <code>3</code>).</li>
+            <li>Usa el truco de suma por fila: los tres primeros cuadros suman <code>3 + 1 + 2 = 6</code>, así que la cuarta casilla es obligatoriamente <code>10 − 6 = 4</code>, incluso antes de saber el orden exacto del <code>1</code> y el <code>2</code>.</li>
+            <li>Finalmente, mira las columnas que cruzan la caja <code>2×</code> para colocar el <code>1</code> y el <code>2</code> sin adivinar.</li>
+          </ol>
+        </div>
+
+        <h3>Estrategias Ganadoras y Consejos Pro de Calcudoku</h3>
+        <ul>
+          <li><strong>Aplica la regla del 10, 15 y 21:</strong> Cada fila y columna suma <code>10</code> en 4×4, <code>15</code> en 5×5 y <code>21</code> en 6×6. Suma las cajas completas de una fila y réstalas del total para deducir cualquier casilla suelta al instante.</li>
+          <li><strong>Busca multiplicaciones únicas:</strong> En tableros 5×5 y 6×6, pistas como <code>15×</code> (<code>3 × 5</code>), <code>20×</code> (<code>4 × 5</code>) o <code>30×</code> (<code>5 × 6</code>) solo tienen un par posible de dígitos.</li>
+          <li><strong>El orden no importa en − y ÷:</strong> Una caja <code>2−</code> puede ser <code>5</code> y <code>3</code> en cualquier dirección, y una caja <code>3÷</code> en 6×6 solo admite <code>{6, 2}</code> o <code>{3, 1}</code>, descartando <code>4</code> y <code>5</code> al momento.</li>
+          <li><strong>Usa el modo Notas (✏️) en pares cerrados:</strong> Anota candidatos en cajas con pocas opciones para detectar parejas exclusivas y limpiar el resto de la fila o columna.</li>
+        </ul>
+        <p style="margin-top:12px;"><a href="/es/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Leer la Guía Completa de Estrategias de Lógica Numérica →</a></p>
       </article>
 
       <article class="seo-card">
         <h2>Preguntas frecuentes</h2>
         <details class="faq-item" open>
-          <summary>¿Cómo funciona la resta y la división en Calcudoku?</summary>
-          <p>El orden no importa: una caja <code>2−</code> puede contener <code>5</code> y <code>3</code> en cualquier posición, y una caja <code>2÷</code> puede ser <code>6</code> y <code>3</code> o <code>4</code> y <code>2</code>.</p>
+          <summary>¿Cómo se juega al Calcudoku (Mathdoku)?</summary>
+          <p>Rellena la cuadrícula N×N con números del 1 al N sin repetir ninguno en la misma fila o columna, logrando que los números de cada caja con borde grueso den el resultado indicado con su operación (+, −, ×, ÷).</p>
         </details>
         <details class="faq-item">
-          <summary>¿Todos los tableros tienen una solución única?</summary>
-          <p>Sí, los 120 tableros de MathVoro están verificados para resolverse 100% con lógica y tienen una única solución.</p>
+          <summary>¿Se puede repetir un número dentro de la misma caja?</summary>
+          <p>Sí. Si la caja tiene forma de L o ángulo, el mismo dígito puede repetirse en esquinas diagonales siempre que no coincida en la misma fila ni en la misma columna.</p>
         </details>
+        <details class="faq-item">
+          <summary>¿Importa el orden en la resta (−) y la división (÷) en Calcudoku?</summary>
+          <p>No. La resta y la división siempre se calculan del número mayor al menor sin importar el orden de las casillas. Por ejemplo, una caja 2− puede ser 5 y 3 en cualquier orden, y 3÷ puede ser 6 y 2 o 3 y 1.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuál es la diferencia entre Calcudoku, Mathdoku y KenKen?</summary>
+          <p>Comparten exactamente las mismas reglas de cuadrado latino y cajas aritméticas. KenKen es una marca registrada, mientras que Calcudoku y Mathdoku son los nombres abiertos del mismo formato de rompecabezas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Todos los tableros de Calcudoku en MathVoro tienen solución única?</summary>
+          <p>Sí. Tanto el reto diario 5×5 como los 120 niveles Fácil (4×4), Medio (5×5) y Difícil (6×6) están verificados para resolverse 100 % con lógica y una solución única.</p>
+        </details>
+      </article>
+
+      <article class="seo-card" aria-label="Juegos de Lógica Relacionados">
+        <h2>Juegos de Lógica Relacionados en MathVoro</h2>
+        <p>¿Terminaste el Calcudoku de hoy? Sigue entrenando tu mente con más rompecabezas matemáticos gratis:</p>
+        <div class="related-games-grid">
+          <a class="related-game-card" href="/es/games/kakuro/">
+            <strong>➕ Kakuro (Sumas Cruzadas)</strong>
+            <span>Crucigramas de sumas con reto diario y más de 120 tableros de lógica pura.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/crossmath/">
+            <strong>✖️ Crossmath</strong>
+            <span>Resuelve ecuaciones horizontales y verticales entrelazadas en cada cuadrícula.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/make-24/">
+            <strong>🎯 Juego del 24 (Make 24)</strong>
+            <span>Combina 4 números con +, −, ×, ÷ para llegar exactamente a 24.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/cyber-sudoku/">
+            <strong>🔢 Cyber Sudoku</strong>
+            <span>Sudoku 6×6 rápido y 9×9 clásico en modo oscuro con notas inteligentes.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/neon-sum-grid/">
+            <strong>⚡ Neon Sum Grid</strong>
+            <span>Tacha números sobrantes hasta igualar cada objetivo de fila y columna.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/queens-unlimited/">
+            <strong>👑 Queens Unlimited</strong>
+            <span>Coloca una reina por fila, columna y región de color sin que se toquen.</span>
+          </a>
+        </div>
       </article>
     </section>
   </main>

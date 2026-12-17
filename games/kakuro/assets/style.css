@@ -634,6 +634,49 @@ body {
   margin-bottom: 0;
 }
 
+.worked-example {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.worked-example strong { color: var(--text); }
+.worked-example ol, .worked-example ul { margin-top: 8px; margin-bottom: 0; }
+
+.related-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.related-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.related-game-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.related-game-card strong {
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.related-game-card span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;

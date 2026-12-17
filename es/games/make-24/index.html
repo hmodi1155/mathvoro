@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Juego del 24 Online Gratis – Reto Diario de Cálculo Mental | MathVoro</title>
-  <meta name="description" content="Juega al clásico Juego del 24 (Make 24) online gratis. Combina 4 números con +, −, × y ÷ para llegar a 24. Reto diario y 120 ejercicios de cálculo mental con pistas paso a paso." />
+  <meta name="description" content="Juega al clásico Juego del 24 (Make 24) online gratis. Combina 4 números con +, −, × y ÷ para llegar a 24 en el reto diario y 120 puzzles con pistas." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://mathvoro.com/es/games/make-24/" />
   <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/make-24/" />
   <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/make-24/" />
@@ -23,18 +24,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Cómo se juega al Juego del 24?",
+        "name": "¿Cuáles son las reglas del Juego del 24?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Debes usar los 4 números una sola vez con suma (+), resta (−), multiplicación (×) o división (÷) para obtener exactamente 24."
+          "text": "Recibes 4 números y debes usar cada número exactamente una vez con suma (+), resta (−), multiplicación (×) o división (÷) hasta que quede una sola carta con el valor 24."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Sirve el Juego del 24 para mejorar el cálculo mental?",
+        "name": "¿Se permiten fracciones en el Juego del 24?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí, es uno de los mejores ejercicios de cálculo mental porque entrena tablas de multiplicar, divisiones exactas y agilidad numérica en menos de un minuto."
+          "text": "Sí. Los niveles Fácil y Medio siempre tienen solución con números enteros, mientras que el modo Difícil incluye retos clásicos como 3, 3, 8, 8 y 1, 3, 4, 6 que usan fracciones intermedias para llegar a 24."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Todos los niveles del Juego del 24 tienen solución garantizada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. El reto diario y los 120 niveles Fácil, Medio y Difícil de MathVoro están verificados matemáticamente e incluyen pistas paso a paso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puede haber más de una forma correcta de formar 24?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Muchas veces sí. Varias combinaciones de cuatro cartas permiten llegar a 24 por distintos caminos, y el juego acepta cualquier secuencia válida que utilice los 4 números una sola vez."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué el Juego del 24 es excelente para practicar cálculo mental?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cada partida dura entre 15 y 60 segundos y entrena factores de multiplicación, divisiones exactas, pensamiento inverso y flexibilidad numérica de forma amena."
         }
       }
     ]
@@ -54,7 +79,7 @@
         <span class="sub">Juego 24</span>
       </a>
       <div class="header-actions">
-        <a class="lang-link" href="../../../games/make-24/" aria-label="Switch to English">🌐 EN</a>
+        <a class="lang-link" href="/games/make-24/" aria-label="Switch to English">🌐 EN</a>
         <button class="icon-btn" id="btn-sound" title="Sonido" aria-label="Sonido">🔊</button>
         <button class="icon-btn" id="btn-theme" title="Tema" aria-label="Tema">☀️</button>
       </div>
@@ -115,28 +140,86 @@
 
     <section class="seo-section">
       <article class="seo-card">
-        <h2>Cómo jugar al Juego del 24 y trucos de cálculo mental</h2>
-        <p>El <strong>Juego del 24</strong> es un desafío matemático clásico para entrenar la agilidad mental todos los días.</p>
+        <h2>Cómo jugar al Juego del 24 (Make 24): Reglas y Ejemplo Paso a Paso</h2>
+        <p>El <strong>Juego del 24</strong> (<em>Make 24</em>) es uno de los desafíos de cálculo mental más rápidos y efectivos para entrenar tu cerebro a diario. En cada ronda recibes cuatro cartas numéricas y debes combinarlas con operaciones básicas hasta que el resultado final sea exactamente <strong>24</strong>.</p>
         <ol>
-          <li><strong>Combina dos cartas:</strong> Toca un número, elige una operación (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) y toca otro número para fusionarlos.</li>
-          <li><strong>Llega a 24:</strong> Sigue combinando hasta que solo quede una carta con el valor exacto <strong>24</strong>.</li>
+          <li><strong>Elige tu primera carta y un operador:</strong> Toca un número, selecciona <code>+</code>, <code>−</code>, <code>×</code> o <code>÷</code> y toca una segunda carta para fusionarlas en un nuevo valor.</li>
+          <li><strong>Usa las 4 cartas una sola vez:</strong> Cada paso reduce el tablero de 4 cartas a 3, luego a 2 y finalmente a 1. Puedes deshacer o reiniciar en cualquier momento.</li>
+          <li><strong>Alcanza exactamente 24:</strong> Cualquier secuencia matemática válida que termine en <strong>24</strong> completa el reto y suma a tu racha diaria.</li>
         </ol>
 
-        <h3>Trucos clave para resolver rápido</h3>
+        <div class="worked-example">
+          <strong>Ejemplo Paso a Paso (Resolviendo 2, 4, 6, 7 y el clásico 3, 3, 8, 8)</strong>
+          <ol>
+            <li><strong>Ejemplo con enteros (<code>2, 4, 6, 7</code>):</strong> Busca formar los factores <code>8 × 3</code>. Primero resta <code>7 − 4 = 3</code>, luego suma <code>6 + 2 = 8</code> y por último multiplica <code>8 × 3 = 24</code>.</li>
+            <li><strong>Ejemplo con fracciones en modo Difícil (<code>3, 3, 8, 8</code>):</strong> Ninguna combinación entera llega a 24, así que piensa al revés desde <code>8 ÷ (1/3) = 24</code>: divide <code>8 ÷ 3 = 8/3</code>, resta <code>3 − 8/3 = 1/3</code> y termina con <code>8 ÷ (1/3) = 24</code>.</li>
+          </ol>
+        </div>
+
+        <h3>Estrategias Ganadoras y Trucos de Cálculo Mental</h3>
         <ul>
-          <li><strong>Busca factores de 24:</strong> Intenta construir <code>3 × 8</code>, <code>4 × 6</code> o <code>2 × 12</code>.</li>
-          <li><strong>Usa sumas y restas cercanas:</strong> Prueba llegar a <code>20 + 4</code>, <code>30 − 6</code> o <code>25 − 1</code>.</li>
-          <li><strong>Fracciones en modo Difícil:</strong> Algunos retos clásicos como <code>1, 3, 4, 6</code> usan fracciones intermedias: <code>6 ÷ (1 − 3/4) = 24</code>.</li>
+          <li><strong>Piensa en las 4 parejas de factores de 24:</strong> Busca siempre <code>3 × 8</code>, <code>4 × 6</code>, <code>2 × 12</code> y <code>1 × 24</code>. Si ya tienes un <code>6</code>, comprueba primero si las otras tres cartas pueden formar un <code>4</code>.</li>
+          <li><strong>Usa sumas y restas objetivo:</strong> Si multiplicar no funciona, intenta acercarte con <code>20 + 4</code>, <code>18 + 6</code>, <code>25 − 1</code>, <code>30 − 6</code> o <code>36 − 12</code>.</li>
+          <li><strong>Aprovecha el "1 gratis" o el "0 gratis":</strong> Dos cartas iguales (como dos <code>5</code>) siempre se dividen para dar <code>1</code> o se restan para dar <code>0</code>, útil cuando las otras dos cartas ya forman 24.</li>
+          <li><strong>Multiplica en grande y divide después:</strong> Con números altos como <code>8</code> y <code>9</code>, prueba llegar a <code>72 ÷ 3 = 24</code> o <code>48 ÷ 2 = 24</code>.</li>
+          <li><strong>Domina las fracciones recíprocas en modo Difícil:</strong> En retos famosos como <code>1, 3, 4, 6</code>, dividir por una fracción desbloquea la solución: <code>6 ÷ (1 − 3/4) = 24</code>.</li>
         </ul>
-        <p style="margin-top:12px;"><a href="/es/guides/mental-math-tricks.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Cómo jugar y Guía de Trucos de Cálculo Mental →</a></p>
+        <p style="margin-top:12px;"><a href="/es/guides/mental-math-tricks.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Leer la Guía de 7 Trucos de Cálculo Mental →</a></p>
       </article>
 
       <article class="seo-card">
         <h2>Preguntas frecuentes</h2>
         <details class="faq-item" open>
-          <summary>¿Todos los niveles del Juego del 24 tienen solución?</summary>
-          <p>Sí, los 120 retos de MathVoro están verificados matemáticamente e incluyen pistas paso a paso.</p>
+          <summary>¿Cuáles son las reglas del Juego del 24?</summary>
+          <p>Recibes 4 números y debes usar cada número exactamente una vez con suma (+), resta (−), multiplicación (×) o división (÷) hasta que quede una sola carta con el valor 24.</p>
         </details>
+        <details class="faq-item">
+          <summary>¿Se permiten fracciones en el Juego del 24?</summary>
+          <p>Sí. Los niveles Fácil y Medio siempre tienen solución con números enteros, mientras que el modo Difícil incluye retos clásicos como 3, 3, 8, 8 y 1, 3, 4, 6 que usan fracciones intermedias para llegar a 24.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Todos los niveles del Juego del 24 tienen solución garantizada?</summary>
+          <p>Sí. El reto diario y los 120 niveles Fácil, Medio y Difícil de MathVoro están verificados matemáticamente e incluyen pistas paso a paso.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puede haber más de una forma correcta de formar 24?</summary>
+          <p>Muchas veces sí. Varias combinaciones de cuatro cartas permiten llegar a 24 por distintos caminos, y el juego acepta cualquier secuencia válida que utilice los 4 números una sola vez.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Por qué el Juego del 24 es excelente para practicar cálculo mental?</summary>
+          <p>Cada partida dura entre 15 y 60 segundos y entrena factores de multiplicación, divisiones exactas, pensamiento inverso y flexibilidad numérica de forma amena.</p>
+        </details>
+      </article>
+
+      <article class="seo-card" aria-label="Juegos de Lógica Relacionados">
+        <h2>Juegos de Matemáticas y Lógica Relacionados</h2>
+        <p>¿Te gustan las ecuaciones rápidas y el cálculo mental? Prueba estos juegos gratis en MathVoro:</p>
+        <div class="related-games-grid">
+          <a class="related-game-card" href="/es/games/equation-alchemy/">
+            <strong>⚗️ Equation Alchemy</strong>
+            <span>Combina runas numéricas con +, −, × y ÷ para alcanzar objetivos en 30 capítulos.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/calcudoku/">
+            <strong>🧮 Calcudoku (Mathdoku)</strong>
+            <span>Sudoku con jaulas aritméticas en reto diario 5×5 y 120 niveles verificados.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/crossmath/">
+            <strong>✖️ Crossmath</strong>
+            <span>Crucigramas de ecuaciones cruzadas de suma, resta, multiplicación y división.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/kakuro/">
+            <strong>➕ Kakuro</strong>
+            <span>Crucigramas numéricos de sumas cruzadas con más de 120 tableros lógicos.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/mathrogue/">
+            <strong>🃏 MathRogue</strong>
+            <span>Roguelike de cartas matemáticas con combos de primos, reliquias y jefes.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/math-rush.html">
+            <strong>⏱️ Carrera Matemática</strong>
+            <span>100 etapas de cálculo mental contrarreloj para mejorar tu velocidad.</span>
+          </a>
+        </div>
       </article>
     </section>
   </main>

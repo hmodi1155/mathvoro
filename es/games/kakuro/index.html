@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jugar Kakuro Online Gratis – Reto Diario e Ilimitado | MathVoro</title>
-  <meta name="description" content="Juega Kakuro online gratis sin descargar ni registrarte. Reto diario de Kakuro, 120 tableros Fácil, Medio y Difícil, notas, pistas y guía completa de cómo se juega al Kakuro." />
+  <meta name="description" content="Juega Kakuro online gratis sin descargar ni registrarte. Reto diario de Kakuro, 120 tableros Fácil, Medio y Difícil, notas, pistas y guía de estrategias." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://mathvoro.com/es/games/kakuro/" />
   <link rel="alternate" hreflang="en" href="https://mathvoro.com/games/kakuro/" />
   <link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/kakuro/" />
@@ -23,10 +24,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Cómo se juega al Kakuro?",
+        "name": "¿Cuáles son las reglas básicas del Kakuro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Rellena cada casilla blanca con un número del 1 al 9 de modo que la suma de cada bloque horizontal o vertical coincida con el número de la pista, sin repetir dígitos dentro del mismo bloque."
+          "text": "Rellena cada casilla blanca con un número del 1 al 9 de modo que la suma de cada bloque horizontal o vertical coincida con el número de la pista diagonal, sin repetir dígitos dentro del mismo bloque continuo."
         }
       },
       {
@@ -34,7 +35,7 @@
         "name": "¿Se puede repetir un número en la misma fila o columna en Kakuro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No se puede repetir dentro de un mismo bloque continuo de casillas blancas, pero sí en otro bloque distinto de la misma fila o columna separado por una casilla negra."
+          "text": "No se puede repetir dentro de un mismo bloque continuo de casillas blancas, pero sí en otro bloque distinto de la misma fila o columna separado por una casilla negra o de pista."
         }
       },
       {
@@ -42,7 +43,23 @@
         "name": "¿Cómo se leen las pistas diagonales del Kakuro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "El número en la parte superior derecha indica la suma de las casillas blancas a su derecha (horizontal), y el número en la parte inferior izquierda indica la suma de las casillas blancas debajo (vertical)."
+          "text": "Cada casilla de pista está dividida por una diagonal: el número de la parte superior derecha indica la suma del bloque horizontal a su derecha y el de la parte inferior izquierda indica la suma del bloque vertical hacia abajo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es el Kakuro más difícil que el Sudoku?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El Kakuro añade sumas mentales sencillas a la eliminación lógica del Sudoku. Empezar en nivel Fácil y memorizar las combinaciones únicas de 2 y 3 casillas hace que sea muy accesible desde el primer día."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Se puede usar el número cero (0) en Kakuro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. En Kakuro solo se permiten dígitos del 1 al 9, por lo que un bloque de 2 casillas siempre suma como mínimo 3 (1+2) y como máximo 17 (8+9)."
         }
       }
     ]
@@ -62,7 +79,7 @@
         <span class="sub">Kakuro</span>
       </a>
       <div class="header-actions">
-        <a class="lang-link" href="https://mathvoro.com/games/kakuro/" aria-label="Switch to English">🌐 EN</a>
+        <a class="lang-link" href="/games/kakuro/" aria-label="Switch to English">🌐 EN</a>
         <button class="icon-btn" id="btn-sound" title="Sonido" aria-label="Sonido">🔊</button>
         <button class="icon-btn" id="btn-theme" title="Tema" aria-label="Tema">☀️</button>
       </div>
@@ -130,16 +147,26 @@
     <!-- Guía SEO en Español -->
     <section class="seo-section">
       <article class="seo-card">
-        <h2>Cómo se juega al Kakuro: Reglas en 60 segundos</h2>
-        <p>El <strong>Kakuro</strong> es como un crucigrama de sumas. En lugar de letras, debes colocar números del <strong>1 al 9</strong> en todas las casillas blancas.</p>
+        <h2>Cómo se juega al Kakuro: Reglas y Ejemplo Paso a Paso</h2>
+        <p>El <strong>Kakuro</strong> (también llamado sumas cruzadas) une la lógica del Sudoku con el formato de un crucigrama clásico. En lugar de letras, debes llenar todas las casillas blancas con dígitos del <strong>1 al 9</strong> (el cero nunca se utiliza).</p>
         <ol>
-          <li><strong>Cumple la suma de cada pista:</strong> El número en la <strong>esquina superior derecha</strong> indica la suma del bloque horizontal a su derecha; el de la <strong>esquina inferior izquierda</strong> indica la suma del bloque vertical hacia abajo.</li>
-          <li><strong>Sin repetir dígitos:</strong> Ningún número puede repetirse dentro de un mismo bloque continuo (por ejemplo, una suma de 4 en 2 casillas siempre es <code>1 + 3</code>, nunca <code>2 + 2</code>).</li>
-          <li><strong>Pura lógica:</strong> Todos los tableros de MathVoro están verificados para tener una solución única.</li>
+          <li><strong>Lee las pistas diagonales:</strong> El número en la <strong>esquina superior derecha</strong> indica la suma del bloque horizontal a su derecha; el de la <strong>esquina inferior izquierda</strong> indica la suma del bloque vertical hacia abajo.</li>
+          <li><strong>Sin repetir dígitos en el mismo bloque:</strong> Ningún número puede repetirse dentro de una secuencia continua de casillas blancas (por ejemplo, una suma de <code>4</code> en 2 casillas siempre es <code>1 + 3</code>, nunca <code>2 + 2</code>).</li>
+          <li><strong>Pura lógica sin adivinar:</strong> Cada tablero diario e ilimitado de MathVoro está verificado para tener exactamente una solución única.</li>
         </ol>
 
-        <h3>Tabla de combinaciones únicas (Truco clave para resolver rápido)</h3>
-        <p>Empieza siempre por las sumas que solo tienen una combinación posible de dígitos:</p>
+        <div class="worked-example">
+          <strong>Ejemplo Paso a Paso (Cómo deducir tu primer cruce)</strong>
+          <ol>
+            <li>Localiza un bloque horizontal de 2 casillas con pista <code>3</code>: los únicos dos dígitos distintos del 1 al 9 que suman 3 son <code>{1, 2}</code>.</li>
+            <li>Observa que su casilla izquierda se cruza con un bloque vertical de 2 casillas con pista <code>4</code>, cuyos únicos dígitos posibles son <code>{1, 3}</code>.</li>
+            <li>Compara ambos conjuntos: el único número presente en <code>{1, 2}</code> y <code>{1, 3}</code> es el <strong>1</strong>. Coloca <code>1</code> en la casilla del cruce.</li>
+            <li>De inmediato sabes que la otra casilla horizontal es <code>2</code> y la casilla inferior vertical es <code>3</code>, abriendo deducciones en cadena por todo el tablero.</li>
+          </ol>
+        </div>
+
+        <h3>Estrategias Ganadoras y Combinaciones Únicas</h3>
+        <p>Empieza siempre por las <strong>combinaciones mágicas</strong>, es decir, las sumas que solo admiten un conjunto único de dígitos:</p>
         <table class="combo-table">
           <thead>
             <tr><th>Casillas</th><th>Suma</th><th>Únicos dígitos posibles</th></tr>
@@ -149,23 +176,71 @@
             <tr><td>2 casillas</td><td>16 / 17</td><td>7+9 &nbsp;|&nbsp; 8+9</td></tr>
             <tr><td>3 casillas</td><td>6 / 7</td><td>1+2+3 &nbsp;|&nbsp; 1+2+4</td></tr>
             <tr><td>3 casillas</td><td>23 / 24</td><td>6+8+9 &nbsp;|&nbsp; 7+8+9</td></tr>
-            <tr><td>4 casillas</td><td>10 / 30</td><td>1+2+3+4 &nbsp;|&nbsp; 6+7+8+9</td></tr>
+            <tr><td>4 casillas</td><td>10 / 11</td><td>1+2+3+4 &nbsp;|&nbsp; 1+2+3+5</td></tr>
+            <tr><td>4 casillas</td><td>29 / 30</td><td>5+7+8+9 &nbsp;|&nbsp; 6+7+8+9</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:10px;"><strong>Consejo:</strong> Busca cruces entre combinaciones únicas. Si un bloque horizontal de suma <code>3</code> (1, 2) se cruza con uno vertical de suma <code>4</code> (1, 3), la casilla del cruce es obligatoriamente <strong>1</strong>.</p>
-        <p style="margin-top:12px;"><a href="/es/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Cómo jugar y Guía de Estrategia para Rompecabezas Numéricos →</a></p>
+        <ul style="margin-top:12px;">
+          <li><strong>Cruza sumas altas con sumas bajas:</strong> Cuando un bloque de 2 casillas con suma <code>17</code> (<code>8, 9</code>) cruza una suma baja, el <code>9</code> suele quedar descartado rápidamente dejando la solución forzada.</li>
+          <li><strong>Resta mentalmente lo que ya colocaste:</strong> Cada dígito confirmado reduce el bloque restante a una suma más corta y fácil de acotar.</li>
+          <li><strong>Usa el modo Notas (✏️) en niveles Medio y Difícil:</strong> Anota candidatos en casillas dudosas para detectar valores únicos sin perder el hilo.</li>
+        </ul>
+        <p style="margin-top:12px;"><a href="/es/guides/how-to-solve-number-puzzles.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;">📖 Leer la Guía Completa de Estrategia para Rompecabezas Numéricos →</a></p>
       </article>
 
       <article class="seo-card">
         <h2>Preguntas frecuentes</h2>
         <details class="faq-item" open>
-          <summary>¿Cómo se juega al Kakuro paso a paso?</summary>
-          <p>Selecciona una casilla blanca, revisa la suma horizontal y vertical en la barra superior, usa el modo Notas para anotar candidatos y completa el tablero sin repetir dígitos en cada bloque.</p>
+          <summary>¿Cuáles son las reglas básicas del Kakuro?</summary>
+          <p>Rellena cada casilla blanca con un número del 1 al 9 de modo que la suma de cada bloque horizontal o vertical coincida con el número de la pista diagonal, sin repetir dígitos dentro del mismo bloque continuo.</p>
         </details>
         <details class="faq-item">
-          <summary>¿Puedo jugar Kakuro gratis desde el móvil?</summary>
-          <p>Sí, MathVoro Kakuro funciona al instante en el navegador de tu móvil, tablet o PC sin descargar nada y guarda tu racha diaria automáticamente.</p>
+          <summary>¿Se puede repetir un número en la misma fila o columna en Kakuro?</summary>
+          <p>No se puede repetir dentro de un mismo bloque continuo de casillas blancas, pero sí en otro bloque distinto de la misma fila o columna separado por una casilla negra o de pista.</p>
         </details>
+        <details class="faq-item">
+          <summary>¿Cómo se leen las pistas diagonales del Kakuro?</summary>
+          <p>Cada casilla de pista está dividida por una diagonal: el número de la parte superior derecha indica la suma del bloque horizontal a su derecha y el de la parte inferior izquierda indica la suma del bloque vertical hacia abajo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Es el Kakuro más difícil que el Sudoku?</summary>
+          <p>El Kakuro añade sumas mentales sencillas a la eliminación lógica del Sudoku. Empezar en nivel Fácil y memorizar las combinaciones únicas de 2 y 3 casillas hace que sea muy accesible desde el primer día.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Se puede usar el número cero (0) en Kakuro?</summary>
+          <p>No. En Kakuro solo se permiten dígitos del 1 al 9, por lo que un bloque de 2 casillas siempre suma como mínimo 3 (1+2) y como máximo 17 (8+9).</p>
+        </details>
+      </article>
+
+      <article class="seo-card" aria-label="Juegos de Lógica Relacionados">
+        <h2>Juegos de Lógica Relacionados en MathVoro</h2>
+        <p>¿Disfrutaste el Kakuro de hoy? Pon a prueba tu mente con más juegos diarios de cuadrículas y matemáticas:</p>
+        <div class="related-games-grid">
+          <a class="related-game-card" href="/es/games/calcudoku/">
+            <strong>🧮 Calcudoku (Mathdoku)</strong>
+            <span>Lógica estilo Sudoku combinada con jaulas de +, −, × y ÷ en 4×4, 5×5 y 6×6.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/crossmath/">
+            <strong>✖️ Crossmath</strong>
+            <span>Crucigramas de ecuaciones con reto diario y 120 tableros verificados.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/neon-sum-grid/">
+            <strong>⚡ Neon Sum Grid</strong>
+            <span>Elimina números sobrantes hasta igualar todas las sumas de filas y columnas.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/cyber-sudoku/">
+            <strong>🔢 Cyber Sudoku</strong>
+            <span>Sudoku 6×6 rápido y 9×9 clásico en modo oscuro con notas inteligentes.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/make-24/">
+            <strong>🎯 Juego del 24 (Make 24)</strong>
+            <span>Combina 4 cartas con +, −, × y ÷ para conseguir exactamente 24.</span>
+          </a>
+          <a class="related-game-card" href="/es/games/tango-unlimited/">
+            <strong>🌗 Tango Unlimited</strong>
+            <span>Puzzles diarios e ilimitados de deducción binaria de Sol y Luna.</span>
+          </a>
+        </div>
       </article>
     </section>
   </main>

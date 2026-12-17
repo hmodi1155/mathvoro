@@ -392,17 +392,22 @@ html.dark #moodFilterChips .mood-btn.active {
       border:1px solid #a5f3fc !important;
     }
     html:not(.dark) #continueChips button:hover { color:#083344 !important; background:#cffafe !important; }
-    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) {
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]),
+    html:not(.dark) #questStepsList > a:not([class*="bg-emerald"]) {
       color:#0f172a !important; background:#f8fafc !important;
       border-color:#e2e8f0 !important;
     }
-    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]):hover { background:#f1f5f9 !important; border-color:#cbd5e1 !important; }
-    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) span:last-child { color:#0e7490 !important; }
-    html:not(.dark) #questStepsList > button[class*="bg-emerald"] {
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]):hover,
+    html:not(.dark) #questStepsList > a:not([class*="bg-emerald"]):hover { background:#f1f5f9 !important; border-color:#cbd5e1 !important; }
+    html:not(.dark) #questStepsList > button:not([class*="bg-emerald"]) span:last-child,
+    html:not(.dark) #questStepsList > a:not([class*="bg-emerald"]) span:last-child { color:#0e7490 !important; }
+    html:not(.dark) #questStepsList > button[class*="bg-emerald"],
+    html:not(.dark) #questStepsList > a[class*="bg-emerald"] {
       color:#065f46 !important; background:#ecfdf5 !important;
       border-color:#6ee7b7 !important;
     }
-    html:not(.dark) #questStepsList > button[class*="bg-emerald"] span:last-child { color:#047857 !important; }
+    html:not(.dark) #questStepsList > button[class*="bg-emerald"] span:last-child,
+    html:not(.dark) #questStepsList > a[class*="bg-emerald"] span:last-child { color:#047857 !important; }
     html:not(.dark) main > section.grid > .glass-panel > div:last-child { border-color:#e2e8f0 !important; }
     html:not(.dark) main > section.grid > .glass-panel > div:last-child .text-cyan-300 { color:#0e7490 !important; }
     html:not(.dark) #moodFilterChips .mood-btn:not(.active) {
@@ -785,7 +790,14 @@ html.dark #moodFilterChips .mood-btn.active {
             </div>
             <p class="text-[14px] leading-relaxed text-[#CBD5E1] mb-4" data-i18n="questSub">Complete 3 different puzzles in one session to earn +150 Bonus XP.</p>
 
-            <div id="questStepsList" class="space-y-3"></div>
+            <div id="questStepsList" class="space-y-3">
+              <a href="/games/kakuro/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Kakuro</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+              <a href="/games/crossmath/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Crossmath</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+              <a href="/games/calcudoku/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Calcudoku</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+              <a href="/games/make-24/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Make 24</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+              <a href="/games/queens-unlimited/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Queens Unlimited</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+              <a href="/games/zip-unlimited/" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition bg-white/5 hover:bg-white/10 border-white/15"><span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold"><span aria-hidden="true">⭕</span><span>Zip Unlimited</span></span><span class="text-[14px] font-mono font-bold shrink-0 text-cyan-300">Play →</span></a>
+            </div>
           </div>
 
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-[14px]">
@@ -839,6 +851,19 @@ html.dark #moodFilterChips .mood-btn.active {
             </p>
           </div>
           <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-6 sm:gap-10">
+            <div>
+              <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0] mb-3">Daily Puzzles</h3>
+              <ul class="space-y-2 text-[14px] font-medium">
+                <li><a href="/games/calcudoku/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Calcudoku</a></li>
+                <li><a href="/games/make-24/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Make 24</a></li>
+                <li><a href="/games/kakuro/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Kakuro</a></li>
+                <li><a href="/games/crossmath/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Crossmath</a></li>
+                <li><a href="/games/queens-unlimited/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Queens Unlimited</a></li>
+                <li><a href="/games/tango-unlimited/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Tango Unlimited</a></li>
+                <li><a href="/games/zip-unlimited/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">Zip Unlimited</a></li>
+                <li><a href="/games/mathrogue/" class="text-[#E2E8F0] hover:text-white underline-offset-4 hover:underline transition">MathRogue</a></li>
+              </ul>
+            </div>
             <div>
               <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-[#E2E8F0] mb-3" data-i18n="footerExplore">Explore</h3>
               <ul class="space-y-2.5 text-[15px] font-medium">
@@ -1641,7 +1666,7 @@ html.dark #moodFilterChips .mood-btn.active {
             </div>
             <div class="p-4 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <h3 id="game-title-${game.id}" class="font-extrabold text-[18px] sm:text-[19px] leading-snug text-white truncate group-hover:text-cyan-300 transition">${game.title}</h3>
+                <h3 id="game-title-${game.id}" class="font-extrabold text-[18px] sm:text-[19px] leading-snug text-white truncate group-hover:text-cyan-300 transition"><a href="${game.url}" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0){event.preventDefault();}" class="focus:outline-none">${game.title}</a></h3>
                 <p class="text-[14px] leading-normal text-[#CBD5E1] truncate mt-0.5">${game.subtitle}</p>
               </div>
               <span aria-hidden="true" class="shrink-0 w-10 h-10 rounded-xl bg-white/10 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center text-sm font-black transition">
@@ -1714,13 +1739,13 @@ html.dark #moodFilterChips .mood-btn.active {
       document.getElementById('questStepsList').innerHTML = questGames.map(g => {
         const done = state.questCompleted.includes(g.id);
         return `
-          <button onclick="openGameModal('${g.id}')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/15'}">
+          <a href="${g.url}" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0){event.preventDefault();openGameModal('${g.id}');}" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition ${done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200' : 'bg-white/5 hover:bg-white/10 border-white/15'}">
             <span class="flex items-center gap-2.5 text-[15px] sm:text-[16px] font-bold">
               <span aria-hidden="true">${done ? '✅' : '⭕'}</span>
               <span>${g.title}</span>
             </span>
             <span class="text-[14px] font-mono font-bold shrink-0 ${done ? 'text-emerald-300' : 'text-cyan-300'}">${done ? doneLabel : playLabel}</span>
-          </button>
+          </a>
         `;
       }).join('');
 
