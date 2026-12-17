@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"MathRogue","url":"https://mathvoro.com/games/mathrogue/","description":"Build high-scoring equations from an 8-card hand, trigger Prime and Palindrome combos, collect 22 synergistic Relics across 8 Antes + Endless Mode, and outsmart Boss Blinds.","genre":["Strategy","Roguelike","Deckbuilder","Math Puzzle"],"playMode":"SinglePlayer","applicationCategory":"GameApplication","operatingSystem":"Web Browser","gamePlatform":"Web Browser","inLanguage":"en","isAccessibleForFree":true,"image":"https://mathvoro.com/assets/og-mathvoro.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/"},{"@type":"ListItem","position":2,"name":"MathVoro Games","item":"https://mathvoro.com/#games"},{"@type":"ListItem","position":3,"name":"MathRogue","item":"https://mathvoro.com/games/mathrogue/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does scoring work in MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Your played equation is evaluated with strict order of operations (multiplication and division before addition and subtraction). The total score equals (Equation Result + Bonus Chips) multiplied by all card, Math Combo, and Relic multipliers."}},{"@type":"Question","name":"Does MathRogue save my run if I close the tab?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every action auto-saves your active run, deck, Relics, Coins, and personal best stats in localStorage so you can click Resume Run anytime."}},{"@type":"Question","name":"What are the built-in Math Combos in MathRogue?","acceptedAnswer":{"@type":"Answer","text":"You earn ×1.5 for Prime results or Multiples of 10, and ×2 for Palindromes (like 121), Double Digits (like 77 or 88), and Long Chains of 5 or more cards."}}]}</script>
@@ -83,30 +83,30 @@
     <!-- ACTIVE RUN VIEW -->
     <section id="viewPlay" class="mr-play-view" hidden>
       <div class="mr-hud">
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--score">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
-            <span id="hudAnte" class="mr-hud-label">Ante 1 / 8</span>
-            <span id="hudBlindName" class="mr-hud-label" style="color:var(--cyan);">Small Blind</span>
+            <span id="hudAnte" class="mr-hud-ante">Ante 1 / 8</span>
+            <span id="hudBlindName" class="mr-hud-blind">Small Blind</span>
           </div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px;">
-            <span class="mr-hud-value mono"><span id="hudScore">0</span> / <span id="hudTarget" style="color:var(--muted);font-size:14px;">60</span></span>
+            <span class="mr-hud-value mono"><span id="hudScore">0</span> / <span id="hudTarget" class="mr-hud-target">60</span></span>
           </div>
           <div class="mr-progress-track"><div id="hudProgressFill" class="mr-progress-fill"></div></div>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--hands">
           <span class="mr-hud-label">Hands</span>
-          <span id="hudHands" class="mr-hud-value mono" style="color:var(--cyan);">4</span>
+          <span id="hudHands" class="mr-hud-value mono">4</span>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--discards">
           <span class="mr-hud-label">Discards</span>
-          <span id="hudDiscards" class="mr-hud-value mono" style="color:var(--rose);">3</span>
+          <span id="hudDiscards" class="mr-hud-value mono">3</span>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--coins">
           <span class="mr-hud-label">Coins</span>
-          <span id="hudCoins" class="mr-hud-value mono" style="color:var(--amber);">$4</span>
+          <span id="hudCoins" class="mr-hud-value mono">$4</span>
         </div>
-        <div class="mr-hud-card">
-          <button type="button" id="btnViewDeck" class="mr-btn mr-btn-secondary" style="min-height:38px;padding:6px 10px;font-size:12px;">🃏 Deck</button>
+        <div class="mr-hud-card mr-hud-card--deck">
+          <button type="button" id="btnViewDeck" class="mr-btn mr-btn-secondary" style="min-height:42px;padding:8px 12px;font-size:13px;">🃏 Deck</button>
         </div>
       </div>
 
@@ -131,12 +131,12 @@
         <div class="mr-preview-bar">
           <div>
             <div class="mr-preview-math">
-              <span id="previewResult" class="mono" style="font-size:18px;font-weight:900;">= ?</span>
+              <span id="previewResult" class="mr-preview-result mono">= ?</span>
               <span id="previewChips" class="mr-chip-pill mono">Chips: 0</span>
               <span id="previewMult" class="mr-mult-pill mono">Mult: ×1</span>
               <span id="previewCombos" style="display:flex;flex-wrap:wrap;gap:5px;"></span>
             </div>
-            <div id="previewHint" style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;"></div>
+            <div id="previewHint" class="mr-preview-hint"></div>
           </div>
           <button type="button" id="btnPlayHand" class="mr-btn mr-btn-primary" disabled>▶ Play Hand</button>
         </div>
@@ -160,7 +160,7 @@
           <p style="margin:2px 0 0;font-size:13px;color:var(--muted);">Next: <strong id="shopNextLabel" style="color:var(--ink);"></strong></p>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mr-chip-pill mono" style="font-size:15px;">Coins: <strong id="shopCoins">$0</strong></span>
+          <span class="mr-coin-counter mono"><strong id="shopCoins">$0</strong></span>
           <button type="button" id="btnShopReroll" class="mr-btn mr-btn-secondary">🔄 Reroll ($3)</button>
           <button type="button" id="btnNextBlind" class="mr-btn mr-btn-primary">Next Blind →</button>
         </div>
@@ -272,10 +272,11 @@
 
   <div id="mrToast" class="mr-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./assets/audio.js"></script>
-  <script src="./assets/math-parser.js"></script>
-  <script src="./assets/relics-data.js"></script>
-  <script src="./assets/engine.js"></script>
-  <script src="./assets/ui-renderer.js"></script>
+  <script src="./assets/audio.js?v=2"></script>
+  <script src="./assets/math-parser.js?v=2"></script>
+  <script src="./assets/relics-data.js?v=2"></script>
+  <script src="./assets/emblems.js?v=2"></script>
+  <script src="./assets/engine.js?v=2"></script>
+  <script src="./assets/ui-renderer.js?v=2"></script>
 </body>
 </html>

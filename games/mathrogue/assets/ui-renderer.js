@@ -6,6 +6,7 @@
   const D = () => window.MathRogueData;
   const E = () => window.MathRogueEngine;
   const A = () => window.MathRogueAudio;
+  const M = () => window.MathRogueEmblems;
 
   const THEME_KEY = 'mathvoro-theme';
   const PORTAL_KEY = 'mathvoro_portal_v3';
@@ -28,6 +29,29 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function highlightStats(escapedText) {
+    return escapedText.replace(
+      /(×\s?\d+(?:[.,]\d+)?(?:\s?Mult)?)|(\+\d+(?:[.,]\d+)?\s?Mult)|(\+?\$\d+(?:\s?(?:Coins?|Monedas?))?)|(\+\d+(?:[.,]\d+)?\s?(?:Chips|Fichas))/g,
+      (match, m1, m2, coin, chips) => {
+        if (m1 || m2) return `<span class="mr-stat stat-mult">${match}</span>`;
+        if (coin) return `<span class="mr-stat stat-coin">${match}</span>`;
+        if (chips) return `<span class="mr-stat stat-chips">${match}</span>`;
+        return match;
+      }
+    );
+  }
+
+  function statPillClass(text) {
+    if (text.includes('×')) return 'pill-mult';
+    if (text.includes('$')) return 'pill-coin';
+    return 'pill-chips';
+  }
+
+  function relicDescText(relic, run) {
+    const stacks = (run && run.discardEngineStacks) || 0;
+    return relic.desc[LANG].replace('{chips}', String(stacks * 12));
   }
 
   function showToast(msg) {
@@ -161,18 +185,29 @@
     for (let i = 0; i < 5; i++) {
       const rid = run.relics[i];
       if (!rid) {
-        html.push(`<div class="mr-relic-slot is-empty" data-slot="${i}">${escapeHtml(copy.emptySlot)}</div>`);
+        html.push(`
+          <div class="mr-relic-slot is-empty" data-slot="${i}">
+            <span class="mr-socket-plus">+</span>
+            <span>${escapeHtml(copy.emptySlot)}</span>
+          </div>
+        `);
       } else {
         const relic = D().getRelicById(rid);
         const refund = relic ? Math.max(2, Math.floor(relic.cost / 2)) : 2;
-        const rawDesc = relic.desc[LANG].replace('{chips}', String((run.discardEngineStacks || 0) * 12));
+        const name = escapeHtml(relic.name[LANG]);
+        const desc = relicDescText(relic, run);
+        const statText = M().stat(rid);
+        const pillCls = statPillClass(statText);
         html.push(`
-          <div class="mr-relic-slot" data-slot="${i}" data-relic-id="${rid}">
-            <div class="mr-relic-top">
-              <span class="mr-relic-name" title="${escapeHtml(relic.name[LANG])}">${relic.icon} ${escapeHtml(relic.name[LANG])}</span>
-              ${allowSell ? `<button type="button" class="mr-sell-pill" data-sell-slot="${i}">${copy.sell} +$${refund}</button>` : ''}
+          <div class="mr-relic-slot rarity-${relic.rarity}" data-slot="${i}" data-relic-id="${rid}" tabindex="0" aria-label="${name}">
+            <div class="mr-medallion rarity-${relic.rarity}">${M().relic(rid)}</div>
+            <div class="mr-relic-name">${name}</div>
+            <div class="mr-stat-pill ${pillCls}">${escapeHtml(statText)}</div>
+            ${allowSell ? `<button type="button" class="mr-sell-pill" data-sell-slot="${i}">${escapeHtml(copy.sell)} +$${refund}</button>` : ''}
+            <div class="mr-relic-tip" role="tooltip">
+              <strong>${relic.icon} ${name}</strong>
+              <p>${highlightStats(escapeHtml(desc))}</p>
             </div>
-            <div class="mr-relic-desc" title="${escapeHtml(rawDesc)}">${escapeHtml(rawDesc)}</div>
           </div>
         `);
       }
@@ -181,7 +216,8 @@
 
     if (allowSell) {
       el.querySelectorAll('[data-sell-slot]').forEach((btn) => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           if (isAnimating) return;
           const slot = Number(btn.dataset.sellSlot);
           const refund = E().sellRelic(run, slot);
@@ -196,7 +232,8 @@
     }
   }
 
-  function renderCardContent(card) {
+  function cardHTML(card, { tag = 'button', extraClass = '', attrs = '', disabled = false, sub = true } = {}) {
+    const copy = t();
     const enhLabel = card.enhancement === 'foil'
       ? '+20'
       : card.enhancement === 'gold'
@@ -205,8 +242,23 @@
       ? '×2'
       : '';
     const enhClass = card.enhancement ? `enh-${card.enhancement}` : '';
-    const opClass = card.type === 'op' ? 'is-op' : '';
-    return { enhLabel, enhClass, opClass };
+    const familyClass = card.type === 'op' ? 'mr-card--op' : 'mr-card--num';
+    const val = escapeHtml(card.value);
+    const subLabel = card.enhancement ? copy.enhLabels[card.enhancement] : (card.type === 'op' ? 'OP' : 'NUM');
+    const openTag = tag === 'div'
+      ? `<div class="mr-card ${familyClass} ${enhClass} ${extraClass}" ${attrs}>`
+      : `<button type="button" class="mr-card ${familyClass} ${enhClass} ${extraClass}" ${attrs} ${disabled ? 'disabled' : ''}>`;
+    const closeTag = tag === 'div' ? '</div>' : '</button>';
+    return `
+      ${openTag}
+        <span class="mr-card-frame"></span>
+        <span class="mr-pip mr-pip--tl mono">${val}</span>
+        ${enhLabel ? `<span class="mr-card-ribbon mono">${enhLabel}</span>` : ''}
+        <span class="mr-card-val mono">${val}</span>
+        <span class="mr-pip mr-pip--br mono">${val}</span>
+        ${sub ? `<span class="mr-card-sub">${escapeHtml(subLabel)}</span>` : ''}
+      ${closeTag}
+    `;
   }
 
   function getHintText(reasonCode, zeroTaxed) {
@@ -269,15 +321,14 @@
     if (!trayCards.length) {
       trayEl.innerHTML = `<div class="mr-equation-placeholder">${escapeHtml(run.discardMode ? copy.discardHint : copy.equationPlaceholder)}</div>`;
     } else {
-      trayEl.innerHTML = trayCards.map((card, idx) => {
-        const { enhLabel, enhClass, opClass } = renderCardContent(card);
-        return `
-          <button type="button" class="mr-card in-tray ${enhClass} ${opClass}" data-tray-idx="${idx}" ${isAnimating ? 'disabled' : ''}>
-            ${enhLabel ? `<span class="mr-card-badge mono">${enhLabel}</span>` : ''}
-            <span class="mr-card-val mono">${escapeHtml(card.value)}</span>
-          </button>
-        `;
-      }).join('');
+      trayEl.innerHTML = trayCards.map((card, idx) =>
+        cardHTML(card, {
+          extraClass: 'in-tray',
+          attrs: `data-tray-idx="${idx}"`,
+          disabled: isAnimating,
+          sub: false
+        })
+      ).join('');
 
       trayEl.querySelectorAll('[data-tray-idx]').forEach((btn) => {
         btn.onclick = () => {
@@ -342,21 +393,20 @@
     const usedSet = new Set(run.trayUids);
     const discSet = new Set(run.discardUids);
     handEl.innerHTML = run.hand.map((card) => {
-      const { enhLabel, enhClass, opClass } = renderCardContent(card);
       const used = usedSet.has(card.uid);
       const selDiscard = discSet.has(card.uid);
       const bossDisabled = E().isCardDisabledByBoss(run, card);
-      const subLabel = card.enhancement ? copy.enhLabels[card.enhancement] : (card.type === 'op' ? 'OP' : 'NUM');
-      return `
-        <button type="button"
-          class="mr-card ${enhClass} ${opClass} ${used ? 'is-used' : ''} ${selDiscard ? 'is-discard-selected' : ''} ${bossDisabled ? 'is-boss-disabled' : ''}"
-          data-card-uid="${card.uid}"
-          ${isAnimating || bossDisabled ? 'disabled' : ''}>
-          ${enhLabel ? `<span class="mr-card-badge mono">${enhLabel}</span>` : ''}
-          <span class="mr-card-val mono">${escapeHtml(card.value)}</span>
-          <span class="mr-card-sub">${escapeHtml(subLabel)}</span>
-        </button>
-      `;
+      const extraClass = [
+        used ? 'is-used' : '',
+        selDiscard ? 'is-discard-selected' : '',
+        bossDisabled ? 'is-boss-disabled' : ''
+      ].filter(Boolean).join(' ');
+      return cardHTML(card, {
+        extraClass,
+        attrs: `data-card-uid="${card.uid}"`,
+        disabled: isAnimating || bossDisabled,
+        sub: true
+      });
     }).join('');
 
     handEl.querySelectorAll('[data-card-uid]').forEach((btn) => {
@@ -440,6 +490,20 @@
     }
   }
 
+  function buyButtonHTML({ sold, blocked, blockedLabel, affordable, cost, attr, idx }) {
+    const copy = t();
+    if (sold) {
+      return `<button type="button" class="mr-btn mr-buy is-sold" disabled>✓ ${escapeHtml(copy.soldOut.toUpperCase())}</button>`;
+    }
+    if (blocked) {
+      return `<button type="button" class="mr-btn mr-buy is-blocked" ${attr}="${idx}" disabled>${escapeHtml(blockedLabel || copy.slotsFull)}</button>`;
+    }
+    if (!affordable) {
+      return `<button type="button" class="mr-btn mr-buy is-unaffordable" ${attr}="${idx}" disabled title="${escapeHtml(copy.notEnoughCoins)}">🔒 ${escapeHtml(copy.buy)} <span class="mr-price">$${cost}</span></button>`;
+    }
+    return `<button type="button" class="mr-btn mr-buy is-affordable" ${attr}="${idx}">${escapeHtml(copy.buy)} $${cost}</button>`;
+  }
+
   function renderShop() {
     if (!currentRun || !currentRun.shop) return;
     showView('viewShop');
@@ -463,8 +527,10 @@
     }
 
     const rerollBtn = $('btnShopReroll');
-    rerollBtn.textContent = `🔄 ${copy.rerollBtn} ($${shop.rerollCost})`;
-    rerollBtn.disabled = run.coins < shop.rerollCost;
+    const rerollAffordable = run.coins >= shop.rerollCost;
+    rerollBtn.classList.toggle('is-unaffordable', !rerollAffordable);
+    rerollBtn.innerHTML = `🔄 ${escapeHtml(copy.rerollBtn)} <span class="mr-price">$${shop.rerollCost}</span>`;
+    rerollBtn.disabled = !rerollAffordable;
 
     renderRelicSlots('shopRelicsBar', run, true);
 
@@ -473,41 +539,63 @@
 
     shop.relics.forEach((offer, idx) => {
       const relic = D().getRelicById(offer.relicId);
-      const canBuy = !offer.sold && run.coins >= offer.cost && run.relics.length < 5;
-      let btnLabel = `${copy.buy} $${offer.cost}`;
-      if (offer.sold) btnLabel = copy.soldOut;
-      else if (run.relics.length >= 5) btnLabel = copy.slotsFull;
-      else if (run.coins < offer.cost) btnLabel = `$${offer.cost}`;
+      const blocked = !offer.sold && run.relics.length >= 5;
+      const affordable = !offer.sold && !blocked && run.coins >= offer.cost;
+      const desc = relicDescText(relic, run);
 
       cardsHtml.push(`
-        <div class="mr-shop-item">
+        <article class="mr-relic-card rarity-${relic.rarity}">
+          <span class="mr-rarity ${relic.rarity}">${relic.rarity.toUpperCase()}</span>
+          <div class="mr-medallion lg rarity-${relic.rarity}">${M().relic(offer.relicId)}</div>
           <div>
-            <span class="mr-rarity ${relic.rarity}">${relic.rarity}</span>
-            <h4 style="margin-top:6px;">${relic.icon} ${escapeHtml(relic.name[LANG])}</h4>
-            <p>${escapeHtml(relic.desc[LANG].replace('{chips}', String((run.discardEngineStacks || 0) * 12)))}</p>
+            <h4>${escapeHtml(relic.name[LANG])}</h4>
+            <p class="mr-desc">${highlightStats(escapeHtml(desc))}</p>
           </div>
-          <button type="button" class="mr-btn mr-btn-primary" data-buy-relic="${idx}" ${canBuy ? '' : 'disabled'}>${escapeHtml(btnLabel)}</button>
-        </div>
+          ${buyButtonHTML({
+            sold: offer.sold,
+            blocked,
+            blockedLabel: copy.slotsFull,
+            affordable,
+            cost: offer.cost,
+            attr: 'data-buy-relic',
+            idx
+          })}
+        </article>
       `);
     });
 
     shop.boosters.forEach((b, idx) => {
-      const titleKey = `${b.key}Title`;
-      const descKey = `${b.key}Desc`;
-      const title = copy.shopBoosters[titleKey];
-      const desc = copy.shopBoosters[descKey];
-      const canBuy = !b.sold && run.coins >= b.cost && (b.kind !== 'remove_card' || run.deck.length > 10);
-      const btnLabel = b.sold ? copy.soldOut : `${copy.buy} $${b.cost}`;
+      const title = copy.shopBoosters[`${b.key}Title`];
+      const desc = copy.shopBoosters[`${b.key}Desc`];
+      const blocked = !b.sold && b.kind === 'remove_card' && run.deck.length <= 10;
+      const affordable = !b.sold && !blocked && run.coins >= b.cost;
+      const packClass = b.kind === 'enhance'
+        ? `pack-${b.enhancement}`
+        : b.kind === 'add_upgraded'
+        ? 'pack-add'
+        : 'pack-remove';
+      const ribbon = b.kind === 'remove_card' ? 'DECK' : 'BOOSTER';
 
       cardsHtml.push(`
-        <div class="mr-shop-item">
+        <article class="mr-pack ${packClass}">
+          <span class="mr-pack-crimp top" aria-hidden="true"></span>
+          <span class="mr-rarity">${ribbon}</span>
+          <div class="mr-medallion lg">${M().booster(b.key)}</div>
           <div>
-            <span class="mr-rarity">${b.kind === 'remove_card' ? 'DECK' : 'BOOSTER'}</span>
-            <h4 style="margin-top:6px;">🃏 ${escapeHtml(title)}</h4>
-            <p>${escapeHtml(desc)}</p>
+            <h4>${escapeHtml(title)}</h4>
+            <p class="mr-desc">${highlightStats(escapeHtml(desc))}</p>
           </div>
-          <button type="button" class="mr-btn mr-btn-secondary" data-buy-booster="${idx}" ${canBuy ? '' : 'disabled'}>${escapeHtml(btnLabel)}</button>
-        </div>
+          ${buyButtonHTML({
+            sold: b.sold,
+            blocked,
+            blockedLabel: LANG === 'es' ? 'Mín. 10 cartas' : 'Min 10 cards',
+            affordable,
+            cost: b.cost,
+            attr: 'data-buy-booster',
+            idx
+          })}
+          <span class="mr-pack-crimp bottom" aria-hidden="true"></span>
+        </article>
       `);
     });
 
@@ -554,17 +642,12 @@
     const copy = t();
     $('cardPickerTitle').textContent = copy.pickCardTitle;
     const list = $('cardPickerGrid');
-    list.innerHTML = currentRun.deck.map((card) => {
-      const { enhLabel, enhClass, opClass } = renderCardContent(card);
-      const subLabel = card.enhancement ? copy.enhLabels[card.enhancement] : (card.type === 'op' ? 'OP' : 'NUM');
-      return `
-        <button type="button" class="mr-card ${enhClass} ${opClass}" data-pick-uid="${card.uid}">
-          ${enhLabel ? `<span class="mr-card-badge mono">${enhLabel}</span>` : ''}
-          <span class="mr-card-val mono">${escapeHtml(card.value)}</span>
-          <span class="mr-card-sub">${escapeHtml(subLabel)}</span>
-        </button>
-      `;
-    }).join('');
+    list.innerHTML = currentRun.deck.map((card) =>
+      cardHTML(card, {
+        attrs: `data-pick-uid="${card.uid}"`,
+        sub: true
+      })
+    ).join('');
 
     list.querySelectorAll('[data-pick-uid]').forEach((btn) => {
       btn.onclick = () => {
@@ -591,13 +674,17 @@
     $('codexSub').textContent = copy.codexSub;
     $('codexGrid').innerHTML = D().RELICS.map((r) => {
       const isDisc = discovered.has(r.id);
+      const desc = relicDescText(r, null);
       return `
-        <div class="mr-codex-card ${isDisc ? '' : 'is-undiscovered'}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;">
-            <span>${r.icon} ${escapeHtml(r.name[LANG])}</span>
-            <span class="mr-rarity ${r.rarity}">${r.rarity}</span>
+        <div class="mr-codex-card rarity-${r.rarity} ${isDisc ? '' : 'is-undiscovered'}">
+          <div class="mr-medallion sm rarity-${r.rarity}">${M().relic(r.id)}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="mr-codex-title">${escapeHtml(r.name[LANG])}</span>
+              <span class="mr-rarity ${r.rarity}">${r.rarity.toUpperCase()}</span>
+            </div>
+            <p class="mr-codex-desc">${highlightStats(escapeHtml(desc))}</p>
           </div>
-          <p style="margin:6px 0 0;color:var(--muted);">${escapeHtml(r.desc[LANG].replace('{chips}', '0'))}</p>
         </div>
       `;
     }).join('');
@@ -608,17 +695,13 @@
     if (!currentRun) return;
     const copy = t();
     $('deckModalTitle').textContent = `${copy.deckModalTitle} (${currentRun.deck.length})`;
-    $('deckModalGrid').innerHTML = currentRun.deck.map((card) => {
-      const { enhLabel, enhClass, opClass } = renderCardContent(card);
-      const subLabel = card.enhancement ? copy.enhLabels[card.enhancement] : (card.type === 'op' ? 'OP' : 'NUM');
-      return `
-        <div class="mr-card ${enhClass} ${opClass}" style="cursor:default;">
-          ${enhLabel ? `<span class="mr-card-badge mono">${enhLabel}</span>` : ''}
-          <span class="mr-card-val mono">${escapeHtml(card.value)}</span>
-          <span class="mr-card-sub">${escapeHtml(subLabel)}</span>
-        </div>
-      `;
-    }).join('');
+    $('deckModalGrid').innerHTML = currentRun.deck.map((card) =>
+      cardHTML(card, {
+        tag: 'div',
+        attrs: 'style="cursor:default;"',
+        sub: true
+      })
+    ).join('');
     $('modalDeck').hidden = false;
   }
 

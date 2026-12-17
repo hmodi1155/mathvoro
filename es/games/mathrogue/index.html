@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../games/mathrogue/assets/style.css" />
+  <link rel="stylesheet" href="../../../games/mathrogue/assets/style.css?v=2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"MathRogue","url":"https://mathvoro.com/es/games/mathrogue/","description":"Construye ecuaciones de alta puntuación con tu mano de 8 cartas, activa combos de Primos y Palíndromos, colecciona 22 Reliquias en 8 Antes + Modo Infinito y supera a los Jefes.","genre":["Estrategia","Roguelike","Construcción de Mazos","Puzzle Matemático"],"playMode":"SinglePlayer","applicationCategory":"GameApplication","operatingSystem":"Web Browser","gamePlatform":"Web Browser","inLanguage":"es","isAccessibleForFree":true,"image":"https://mathvoro.com/assets/og-mathvoro.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MathVoro","url":"https://mathvoro.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MathVoro","item":"https://mathvoro.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos de MathVoro","item":"https://mathvoro.com/es/#games"},{"@type":"ListItem","position":3,"name":"MathRogue","item":"https://mathvoro.com/es/games/mathrogue/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo funciona la puntuación en MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Tu ecuación se evalúa respetando estrictamente la jerarquía de operaciones (multiplicación y división antes que suma y resta). La puntuación total equivale a (Resultado + Fichas Extra) multiplicado por tus mejoras de cartas, Combos Matemáticos y Reliquias."}},{"@type":"Question","name":"¿MathRogue guarda mi partida si cierro el navegador?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada acción guarda automáticamente tu partida activa, mazo, Reliquias, Monedas y récords en localStorage para que puedas pulsar Continuar Partida cuando quieras."}},{"@type":"Question","name":"¿Cuáles son los Combos Matemáticos de MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Obtienes ×1.5 por resultados Primos o Múltiplos de 10, y ×2 por Palíndromos (como 121), Dígitos Dobles (como 77 u 88) y Cadenas Largas de 5 o más cartas."}}]}</script>
@@ -83,30 +83,30 @@
     <!-- PARTIDA ACTIVA -->
     <section id="viewPlay" class="mr-play-view" hidden>
       <div class="mr-hud">
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--score">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
-            <span id="hudAnte" class="mr-hud-label">Ante 1 / 8</span>
-            <span id="hudBlindName" class="mr-hud-label" style="color:var(--cyan);">Ciega Pequeña</span>
+            <span id="hudAnte" class="mr-hud-ante">Ante 1 / 8</span>
+            <span id="hudBlindName" class="mr-hud-blind">Ciega Pequeña</span>
           </div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px;">
-            <span class="mr-hud-value mono"><span id="hudScore">0</span> / <span id="hudTarget" style="color:var(--muted);font-size:14px;">60</span></span>
+            <span class="mr-hud-value mono"><span id="hudScore">0</span> / <span id="hudTarget" class="mr-hud-target">60</span></span>
           </div>
           <div class="mr-progress-track"><div id="hudProgressFill" class="mr-progress-fill"></div></div>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--hands">
           <span class="mr-hud-label">Manos</span>
-          <span id="hudHands" class="mr-hud-value mono" style="color:var(--cyan);">4</span>
+          <span id="hudHands" class="mr-hud-value mono">4</span>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--discards">
           <span class="mr-hud-label">Descartes</span>
-          <span id="hudDiscards" class="mr-hud-value mono" style="color:var(--rose);">3</span>
+          <span id="hudDiscards" class="mr-hud-value mono">3</span>
         </div>
-        <div class="mr-hud-card">
+        <div class="mr-hud-card mr-hud-card--coins">
           <span class="mr-hud-label">Monedas</span>
-          <span id="hudCoins" class="mr-hud-value mono" style="color:var(--amber);">$4</span>
+          <span id="hudCoins" class="mr-hud-value mono">$4</span>
         </div>
-        <div class="mr-hud-card">
-          <button type="button" id="btnViewDeck" class="mr-btn mr-btn-secondary" style="min-height:38px;padding:6px 10px;font-size:12px;">🃏 Mazo</button>
+        <div class="mr-hud-card mr-hud-card--deck">
+          <button type="button" id="btnViewDeck" class="mr-btn mr-btn-secondary" style="min-height:42px;padding:8px 12px;font-size:13px;">🃏 Mazo</button>
         </div>
       </div>
 
@@ -131,12 +131,12 @@
         <div class="mr-preview-bar">
           <div>
             <div class="mr-preview-math">
-              <span id="previewResult" class="mono" style="font-size:18px;font-weight:900;">= ?</span>
+              <span id="previewResult" class="mr-preview-result mono">= ?</span>
               <span id="previewChips" class="mr-chip-pill mono">Fichas: 0</span>
               <span id="previewMult" class="mr-mult-pill mono">Mult: ×1</span>
               <span id="previewCombos" style="display:flex;flex-wrap:wrap;gap:5px;"></span>
             </div>
-            <div id="previewHint" style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;"></div>
+            <div id="previewHint" class="mr-preview-hint"></div>
           </div>
           <button type="button" id="btnPlayHand" class="mr-btn mr-btn-primary" disabled>▶ Jugar Mano</button>
         </div>
@@ -160,7 +160,7 @@
           <p style="margin:2px 0 0;font-size:13px;color:var(--muted);">Siguiente: <strong id="shopNextLabel" style="color:var(--ink);"></strong></p>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mr-chip-pill mono" style="font-size:15px;">Monedas: <strong id="shopCoins">$0</strong></span>
+          <span class="mr-coin-counter mono"><strong id="shopCoins">$0</strong></span>
           <button type="button" id="btnShopReroll" class="mr-btn mr-btn-secondary">🔄 Actualizar ($3)</button>
           <button type="button" id="btnNextBlind" class="mr-btn mr-btn-primary">Siguiente Ciega →</button>
         </div>
@@ -272,10 +272,11 @@
 
   <div id="mrToast" class="mr-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../../../games/mathrogue/assets/audio.js"></script>
-  <script src="../../../games/mathrogue/assets/math-parser.js"></script>
-  <script src="../../../games/mathrogue/assets/relics-data.js"></script>
-  <script src="../../../games/mathrogue/assets/engine.js"></script>
-  <script src="../../../games/mathrogue/assets/ui-renderer.js"></script>
+  <script src="../../../games/mathrogue/assets/audio.js?v=2"></script>
+  <script src="../../../games/mathrogue/assets/math-parser.js?v=2"></script>
+  <script src="../../../games/mathrogue/assets/relics-data.js?v=2"></script>
+  <script src="../../../games/mathrogue/assets/emblems.js?v=2"></script>
+  <script src="../../../games/mathrogue/assets/engine.js?v=2"></script>
+  <script src="../../../games/mathrogue/assets/ui-renderer.js?v=2"></script>
 </body>
 </html>
