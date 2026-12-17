@@ -18,6 +18,7 @@ def extract_re(const_name):
     flags = re.IGNORECASE if "i" in match.group(2) else 0
     return re.compile(match.group(1), flags)
 
+CRAWLER_FILES_RE = extract_re("CRAWLER_FILES_RE")
 GONE_KAKURO_RE = extract_re("GONE_KAKURO_RE")
 GONE_EMPTY_GAMING_RE = extract_re("GONE_EMPTY_GAMING_RE")
 EN_GAMES_HUB_RE = extract_re("EN_GAMES_HUB_RE")
@@ -36,6 +37,8 @@ def resolve_redirect(url_string):
     pathname = parsed.path or "/"
     query = ("?" + parsed.query) if parsed.query else ""
 
+    if CRAWLER_FILES_RE.match(pathname):
+        return 200, None
     if GONE_KAKURO_RE.match(pathname) or GONE_EMPTY_GAMING_RE.match(pathname):
         return 410, None
     if EN_GAMES_HUB_RE.match(pathname):
@@ -91,6 +94,9 @@ def main():
         ("https://mathvoro.com/es/guides/how-to-play-kakuro.html", 410, None),
         ("https://mathvoro.com/fr/gaming/fortnite/", 410, None),
         ("https://www.mathvoro.com/games/kakuro/", 301, "https://mathvoro.com/games/kakuro/"),
+        ("https://mathvoro.com/robots.txt", 200, None),
+        ("https://mathvoro.com/ads.txt", 200, None),
+        ("https://mathvoro.com/sitemap.xml", 200, None),
     ]
     for source, expected_status, expected_location in cases:
         status, location = resolve_redirect(source)

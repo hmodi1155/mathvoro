@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -15,9 +15,13 @@
   <meta property="og:url" content="https://mathvoro.com/games/perfectionist-test/" />
   <meta property="og:title" content="The Perfectionist Test — Are You a Human Laser?" />
   <meta property="og:description" content="5 brutally honest precision challenges in 60 seconds. Score 95%+ to earn the Human Laser stamp." />
+  <meta property="og:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Perfectionist Test — Can You Beat 95%?" />
   <meta name="twitter:description" content="5 quick precision tests. Most people fail to break 85%." />
+  <meta name="twitter:image" content="https://mathvoro.com/assets/og-mathvoro.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the Perfectionist Test score calculated?","acceptedAnswer":{"@type":"Answer","text":"Your overall precision rating is the average of your accuracy scores across all five tests: 50/50 Pizza Cut, Blind 5.00s Chronograph, Crooked Frame, Perfect Pour, and Dead Center."}},{"@type":"Question","name":"Is my personal best saved automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your personal best precision score is saved locally in your browser using localStorage with no account or sign-in required."}},{"@type":"Question","name":"Can I play The Perfectionist Test on mobile and desktop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every challenge supports both touch gestures on phones/tablets and mouse or trackpad controls on desktop browsers."}}]}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1128,18 +1132,49 @@ canvas {
         <div class="more-games">
           <div class="more-title" data-i18n="moreGames">MORE DAILY CHALLENGES ON MATHVORO</div>
           <div class="more-grid">
-            <a href="/queens-unlimited/" class="more-card">👑 Queens Unlimited</a>
-            <a href="/tango-unlimited/" class="more-card">☀️ Tango Unlimited</a>
-            <a href="/strands-unlimited/" class="more-card">🔤 Strands Unlimited</a>
-            <a href="/crossmath/" class="more-card">➕ Crossmath</a>
+            <a href="/games/queens-unlimited/" class="more-card">👑 Queens Unlimited</a>
+            <a href="/games/tango-unlimited/" class="more-card">☀️ Tango Unlimited</a>
+            <a href="/games/zip-unlimited/" class="more-card">⚡ Zip Unlimited</a>
+            <a href="/games/crossmath/" class="more-card">➕ Crossmath</a>
           </div>
         </div>
       </section>
     </main>
-    <footer style="margin-top:16px;text-align:center;font-size:12px;color:var(--muted);">
-      <a href="/guides/brain-training.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700;">📖 Brain Training Strategy Guide →</a>
-      <span style="margin:0 8px;">·</span>
-      <a href="/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">All MathVoro Games</a>
+    <section aria-label="How to play and strategy guide" style="margin-top:24px;padding:18px;border-radius:16px;background:var(--surface);border:2px solid var(--border);font-size:14px;line-height:1.6;color:var(--ink);">
+      <h2 style="font-size:18px;margin-bottom:8px;">How to Play &amp; Rules</h2>
+      <p style="margin-bottom:10px;color:var(--muted);"><strong>The Perfectionist Test</strong> measures visual estimation, internal timing, and motor control across five rapid 60-second precision challenges. Complete each round in sequence to earn your overall accuracy percentage and official rank stamp:</p>
+      <ul style="padding-left:18px;margin-bottom:14px;color:var(--muted);">
+        <li><strong>50/50 Pizza Cut:</strong> Swipe a straight cut across the circle to divide the area into two equal halves.</li>
+        <li><strong>Blind 5.00s:</strong> Start the stopwatch and stop it at exactly 5.00 seconds after the readout blacks out at 2.00s.</li>
+        <li><strong>Fix the Crooked Frame:</strong> Rotate the tilted artwork back to a level 0.0° horizon.</li>
+        <li><strong>Perfect Pour:</strong> Hold to fill the cup to the 80% crimson target line while accounting for drip inertia.</li>
+        <li><strong>Dead Center:</strong> Tap the exact geometric center of the blueprint disc with zero grid guides.</li>
+      </ul>
+      <h2 style="font-size:18px;margin-bottom:8px;">Strategy Tips</h2>
+      <ul style="padding-left:18px;margin-bottom:14px;color:var(--muted);">
+        <li><strong>Count rhythmically on Blind 5.00s:</strong> Match the tempo of the first two visible seconds ("one-thousand-one, one-thousand-two") and carry that exact cadence to five.</li>
+        <li><strong>Release early on Perfect Pour:</strong> Liquid momentum continues briefly after lifting your finger—stop roughly 3–4% below the crimson line.</li>
+        <li><strong>Compare opposite edges:</strong> On Dead Center and Crooked Frame, scan top-to-bottom and left-to-right symmetry rather than staring at one corner.</li>
+      </ul>
+      <h2 style="font-size:18px;margin-bottom:8px;">FAQ</h2>
+      <details style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">How is my precision rating calculated?</summary><p style="margin-top:4px;color:var(--muted);">Your final score is the mean accuracy across all five rounds. Scoring 95% or higher unlocks the top Human Laser stamp.</p></details>
+      <details style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">Where is my personal best stored?</summary><p style="margin-top:4px;color:var(--muted);">Your best score stays strictly on your own device via browser localStorage—no account or sign-in is required.</p></details>
+      <details><summary style="cursor:pointer;font-weight:700;">Can I replay individual challenges?</summary><p style="margin-top:4px;color:var(--muted);">Every run plays all five challenges back-to-back in under a minute so you can compare full-run scores fairly.</p></details>
+    </section>
+    <footer style="margin-top:16px;text-align:center;font-size:12px;color:var(--muted);line-height:1.9;">
+      <div>
+        <a href="/guides/brain-training.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700;">📖 Brain Training Strategy Guide →</a>
+        <span style="margin:0 8px;">·</span>
+        <a href="/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">All MathVoro Games</a>
+      </div>
+      <div>
+        <a href="/about.html" style="color:inherit;text-decoration:underline;margin:0 6px;">About Us</a>
+        <a href="/privacy-policy.html" style="color:inherit;text-decoration:underline;margin:0 6px;">Privacy Policy</a>
+        <a href="/terms.html" style="color:inherit;text-decoration:underline;margin:0 6px;">Terms of Use</a>
+        <a href="/contact.html" style="color:inherit;text-decoration:underline;margin:0 6px;">Contact Us</a>
+        <a href="mailto:contact@mathvoro.com" style="color:inherit;text-decoration:underline;margin:0 6px;">contact@mathvoro.com</a>
+      </div>
+      <div>© 2026 MathVoro. All rights reserved.</div>
     </footer>
   </div>
 

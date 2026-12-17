@@ -1026,4 +1026,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/mathrogue/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/mathrogue/" />
   </url>
+  <url>
+    <loc>https://mathvoro.com/games/tango-unlimited/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/tango-unlimited/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/tango-unlimited/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/tango-unlimited/" />
+  </url>
+  <url>
+    <loc>https://mathvoro.com/es/games/tango-unlimited/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mathvoro.com/games/tango-unlimited/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://mathvoro.com/es/games/tango-unlimited/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mathvoro.com/games/tango-unlimited/" />
+  </url>
 </urlset>

@@ -14,6 +14,9 @@
 
 const ORIGIN = 'https://mathvoro.com';
 
+// 0. Root crawler & monetization files must NEVER be redirected, blocked, or modified
+const CRAWLER_FILES_RE = /^\/(?:robots\.txt|ads\.txt|sitemap\.xml)$/i;
+
 // 1. Permanently removed Kakuro guide across root and all legacy locales (12 URLs)
 const GONE_KAKURO_RE = /^\/(?:(?:en|es|fr|de|pt|tr|hi|id|ja|ko|zh-CN|ar)\/)?guides\/how-to-play-kakuro(?:\.html)?\/?$/i;
 
@@ -76,6 +79,11 @@ export function resolveRedirect(urlInput) {
   const pathname = url.pathname;
   const search = url.search || '';
 
+  // Step 0: Never redirect, block, or modify /robots.txt, /ads.txt, or /sitemap.xml
+  if (CRAWLER_FILES_RE.test(pathname)) {
+    return { status: 200, location: null };
+  }
+
   // Step 1: 410 Gone checks (must run BEFORE language 301s so removed pages never redirect to 404)
   if (GONE_KAKURO_RE.test(pathname) || GONE_EMPTY_GAMING_RE.test(pathname)) {
     return { status: 410, location: null };
@@ -105,14 +113,17 @@ export function resolveRedirect(urlInput) {
 
 export default {
   async fetch(request) {
+    const pathname = new URL(request.url).pathname;
+    if (CRAWLER_FILES_RE.test(pathname)) {
+      return fetch(request);
+    }
     const result = resolveRedirect(request.url);
     if (result.status === 410) {
-      return goneResponse(new URL(request.url).pathname);
+      return goneResponse(pathname);
     }
     if (result.status === 301 && result.location) {
       return redirect301(result.location);
     }
-    const pathname = new URL(request.url).pathname;
     const isGaming = /^\/(?:es\/)?gaming(?:\/|$)/i.test(pathname);
     let response = await fetch(request);
     const headers = new Headers(response.headers);
