@@ -1,0 +1,385 @@
+/* MathVoro Internal Game Page UX & Retention Kit (Scoped .mv-ux-*) */
+:root {
+  --mv-ux-bg: rgba(15, 23, 42, 0.86);
+  --mv-ux-card: rgba(30, 41, 59, 0.72);
+  --mv-ux-card-hover: rgba(30, 41, 59, 0.96);
+  --mv-ux-border: rgba(148, 163, 184, 0.22);
+  --mv-ux-text: #f8fafc;
+  --mv-ux-muted: #cbd5e1;
+  --mv-ux-accent: #38bdf8;
+  --mv-ux-accent-2: #a855f7;
+  --mv-ux-gold: #fbbf24;
+  --mv-ux-green: #34d399;
+  --mv-ux-shadow: 0 14px 36px rgba(2, 6, 23, 0.42);
+}
+
+html[data-theme="light"] {
+  --mv-ux-bg: rgba(255, 255, 255, 0.92);
+  --mv-ux-card: rgba(248, 250, 252, 0.96);
+  --mv-ux-card-hover: #ffffff;
+  --mv-ux-border: rgba(15, 23, 42, 0.14);
+  --mv-ux-text: #0f172a;
+  --mv-ux-muted: #475569;
+  --mv-ux-accent: #2563eb;
+  --mv-ux-accent-2: #7c3aed;
+  --mv-ux-gold: #d97706;
+  --mv-ux-green: #059669;
+  --mv-ux-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+}
+
+/* Engagement Utility Bar */
+.mv-ux-bar-wrap {
+  width: min(1100px, calc(100% - 24px));
+  margin: 12px auto 14px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.mv-ux-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--mv-ux-bg);
+  border: 1px solid var(--mv-ux-border);
+  box-shadow: var(--mv-ux-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--mv-ux-text);
+}
+
+.mv-ux-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mv-ux-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--mv-ux-card);
+  border: 1px solid var(--mv-ux-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mv-ux-text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mv-ux-pill strong {
+  color: var(--mv-ux-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-ux-pill.is-xp strong {
+  color: var(--mv-ux-accent);
+}
+
+.mv-ux-pill.is-done {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.mv-ux-pill.is-done strong {
+  color: var(--mv-ux-green);
+}
+
+.mv-ux-progress-track {
+  width: 44px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.mv-ux-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mv-ux-accent), var(--mv-ux-green));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mv-ux-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mv-ux-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--mv-ux-border);
+  background: var(--mv-ux-card);
+  color: var(--mv-ux-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mv-ux-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--mv-ux-accent);
+  background: var(--mv-ux-card-hover);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+}
+
+.mv-ux-btn.is-primary {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.mv-ux-btn.is-primary:hover {
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4);
+}
+
+.mv-ux-btn[aria-pressed="true"] {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--mv-ux-accent);
+  color: var(--mv-ux-accent);
+}
+
+/* Focus / Theater Mode */
+body.mv-ux-focus header,
+body.mv-ux-focus footer,
+body.mv-ux-focus .mv-ux-shelf,
+body.mv-ux-focus .bc-seo,
+body.mv-ux-focus .seo-section,
+body.mv-ux-focus .game-info-grid,
+body.mv-ux-focus .daily-game-learning,
+body.mv-ux-focus .mr-seo-details {
+  opacity: 0.16;
+  transition: opacity 0.25s ease;
+}
+
+body.mv-ux-focus header:hover,
+body.mv-ux-focus footer:hover,
+body.mv-ux-focus .mv-ux-shelf:hover {
+  opacity: 0.95;
+}
+
+/* Play Next Discovery Shelf */
+.mv-ux-shelf {
+  width: min(1100px, calc(100% - 24px));
+  margin: 28px auto 26px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--mv-ux-bg);
+  border: 1px solid var(--mv-ux-border);
+  box-shadow: var(--mv-ux-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--mv-ux-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.mv-ux-shelf * {
+  box-sizing: border-box;
+}
+
+.mv-ux-shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mv-ux-shelf-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mv-ux-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mv-ux-accent);
+}
+
+.mv-ux-shelf-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--mv-ux-text);
+  line-height: 1.25;
+}
+
+.mv-ux-shelf-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--mv-ux-muted);
+}
+
+.mv-ux-shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mv-ux-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .mv-ux-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .mv-ux-grid {
+    grid-template-columns: 1fr;
+  }
+  .mv-ux-shelf {
+    padding: 16px;
+  }
+}
+
+.mv-ux-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--mv-ux-card);
+  border: 1px solid var(--mv-ux-border);
+  text-decoration: none;
+  color: var(--mv-ux-text);
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mv-ux-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mv-ux-accent);
+  background: var(--mv-ux-card-hover);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+}
+
+.mv-ux-icon {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.mv-ux-card-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mv-ux-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mv-ux-card-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mv-ux-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mv-ux-tag {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--mv-ux-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mv-ux-card-desc {
+  font-size: 12.5px;
+  color: var(--mv-ux-muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mv-ux-card-cta {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mv-ux-accent);
+}
+
+.mv-ux-played-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mv-ux-green);
+}
+
+/* Milestone Toast */
+.mv-ux-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55);
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.mv-ux-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}

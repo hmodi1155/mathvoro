@@ -31,6 +31,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does scoring work in MathRogue?","acceptedAnswer":{"@type":"Answer","text":"Your played equation is evaluated with strict order of operations (multiplication and division before addition and subtraction). The total score equals (Equation Result + Bonus Chips) multiplied by all card, Math Combo, and Relic multipliers."}},{"@type":"Question","name":"Does MathRogue save my run if I close the tab?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every action auto-saves your active run, deck, Relics, Coins, and personal best stats in localStorage so you can click Resume Run anytime."}},{"@type":"Question","name":"What are the built-in Math Combos in MathRogue?","acceptedAnswer":{"@type":"Answer","text":"You earn ×1.5 for Prime results or Multiples of 10, and ×2 for Palindromes (like 121), Double Digits (like 77 or 88), and Long Chains of 5 or more cards."}}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD1XVSEEF1"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RD1XVSEEF1');</script>
+  <link rel="stylesheet" href="/assets/game-ux.css?v=1">
 </head>
 <body>
   <header class="mr-header">
@@ -284,5 +285,6 @@
   <script src="./assets/emblems.js?v=2"></script>
   <script src="./assets/engine.js?v=2"></script>
   <script src="./assets/ui-renderer.js?v=2"></script>
+  <script defer src="/assets/game-ux.js?v=1"></script>
 </body>
 </html>
