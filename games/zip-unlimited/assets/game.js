@@ -1,4 +1,4 @@
-/* Zip Unlimited Pro v2.0 - MathVoro
+/* Number Trail Pro v2.0 - MathVoro
  * Features:
  * - Instant Backbite Hamiltonian Path Generator (5x5, 6x6, 7x7, 8x8) + Daily Seeded Mode
  * - Strategic Wall Placement
@@ -16,7 +16,7 @@
 
   const I18N = {
     en: {
-      dailyLabel: 'Daily Zip',
+      dailyLabel: 'Daily Trail',
       unlimitedLabel: 'Unlimited',
       readyMsg: 'Drag from 1 to connect every number in order and fill every square.',
       errOrder: 'Connect checkpoint {next} before visiting {got}!',
@@ -24,20 +24,20 @@
       errFinishFull: 'Fill every empty square before ending at {max}!',
       hintBacktrack: 'Hint: Your path went off-track! Tap Hint again to rewind to the highlighted square.',
       hintNext: 'Hint: Continue toward the highlighted square (tap Hint again to auto-step).',
-      winBanner: 'Zip Complete! Every square connected!',
-      winTitle: 'Zip Solved!',
-      winSubDaily: 'Daily Zip #{num} completed',
-      winSubUnlimited: '{size}×{size} Unlimited Zip completed',
+      winBanner: 'Trail complete! Every square connected!',
+      winTitle: 'Trail Complete!',
+      winSubDaily: 'Daily Number Trail #{num} completed',
+      winSubUnlimited: '{size}×{size} Unlimited trail completed',
       copied: 'Result copied to clipboard!',
       noBest: '—',
       cellsLabel: '{cur} / {tot} cells',
-      shareDaily: '⚡ Zip Unlimited — Daily #{num}',
-      shareUnlim: '⚡ Zip Unlimited ({size}×{size})',
+      shareDaily: '⚡ Number Trail — Daily #{num}',
+      shareUnlim: '⚡ Number Trail ({size}×{size})',
       shareMeta: '⏱️ {time} | 💡 {hints} hints',
       shareUrl: 'https://mathvoro.com/games/zip-unlimited/'
     },
     es: {
-      dailyLabel: 'Zip Diario',
+      dailyLabel: 'Camino diario',
       unlimitedLabel: 'Ilimitado',
       readyMsg: 'Arrastra desde el 1 para unir cada número en orden y llenar todo el tablero.',
       errOrder: '¡Conecta el número {next} antes de ir al {got}!',
@@ -45,15 +45,15 @@
       errFinishFull: '¡Llena todas las casillas vacías antes de terminar en el {max}!',
       hintBacktrack: 'Pista: Te desviaste del camino. Toca Pista de nuevo para volver a la casilla resaltada.',
       hintNext: 'Pista: Avanza hacia la casilla resaltada (toca Pista otra vez para avanzar).',
-      winBanner: '¡Zip Completado! ¡Todas las casillas conectadas!',
-      winTitle: '¡Zip Resuelto!',
-      winSubDaily: 'Zip Diario #{num} completado',
-      winSubUnlimited: 'Zip Ilimitado {size}×{size} completado',
+      winBanner: '¡Camino completado! ¡Todas las casillas conectadas!',
+      winTitle: '¡Camino completado!',
+      winSubDaily: 'Number Trail diario #{num} completado',
+      winSubUnlimited: 'Camino ilimitado {size}×{size} completado',
       copied: '¡Resultado copiado al portapapeles!',
       noBest: '—',
       cellsLabel: '{cur} / {tot} casillas',
-      shareDaily: '⚡ Zip Unlimited — Diario #{num}',
-      shareUnlim: '⚡ Zip Unlimited ({size}×{size})',
+      shareDaily: '⚡ Number Trail — Diario #{num}',
+      shareUnlim: '⚡ Number Trail ({size}×{size})',
       shareMeta: '⏱️ {time} | 💡 {hints} pistas',
       shareUrl: 'https://mathvoro.com/es/games/zip-unlimited/'
     }

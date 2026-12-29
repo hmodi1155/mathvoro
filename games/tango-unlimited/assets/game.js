@@ -1,4 +1,4 @@
-/* MathVoro — Tango Unlimited (Sun & Moon / Binairo+ Logic Engine) */
+/* MathVoro — Sun Moon Grid (Sun & Moon / Binairo+ Logic Engine) */
 (() => {
   'use strict';
 
@@ -25,13 +25,13 @@
     hintConstraint: (r, c, sym, sign) => `Pista: el signo ${sign} obliga a colocar ${sym} en (F${r}, C${c}).`,
     hintBalance: (r, c, sym) => `Pista: la fila o columna ya completó el otro símbolo; (F${r}, C${c}) debe ser ${sym}.`,
     hintGeneral: (r, c, sym) => `Pista lógica: coloca ${sym} en (F${r}, C${c}).`,
-    winTitleDaily: '¡Tango Diario Resuelto!',
+    winTitleDaily: '¡Puzzle diario resuelto!',
     winTitleFree: '¡Tablero Resuelto!',
     winSub: (mode, time) => `${mode} completado en ${time}.`,
     copied: 'Resultado copiado al portapapeles',
     copyFail: 'No se pudo copiar el resultado',
     newPuzzle: 'Nuevo tablero generado',
-    dailyDone: '¡Ya completaste el Tango Diario de hoy! Prueba otro modo ilimitado.',
+    dailyDone: '¡Ya completaste el puzzle diario de hoy! Prueba otro modo ilimitado.',
     soundOn: 'Sonido activado',
     soundOff: 'Sonido silenciado',
     noTime: '—'
@@ -56,13 +56,13 @@
     hintConstraint: (r, c, sym, sign) => `Hint: The ${sign} clue forces ${sym} at (R${r}, C${c}).`,
     hintBalance: (r, c, sym) => `Hint: That row or column already reached its limit — (R${r}, C${c}) must be ${sym}.`,
     hintGeneral: (r, c, sym) => `Logical hint: Place ${sym} at (R${r}, C${c}).`,
-    winTitleDaily: 'Daily Tango Solved!',
+    winTitleDaily: 'Daily Puzzle Solved!',
     winTitleFree: 'Puzzle Solved!',
     winSub: (mode, time) => `${mode} cleared in ${time}.`,
     copied: 'Result copied to clipboard',
     copyFail: 'Could not copy result',
     newPuzzle: 'Fresh puzzle ready',
-    dailyDone: 'Today’s Daily Tango is solved! Try unlimited 6×6 or 8×8 boards.',
+    dailyDone: 'Today’s daily puzzle is solved! Try unlimited 6×6 or 8×8 boards.',
     soundOn: 'Sound on',
     soundOff: 'Sound muted',
     noTime: '—'
@@ -127,7 +127,7 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Generate a valid complete N×N Tango board (values 1 = Sun, 2 = Moon)
+  // Generate a valid complete N×N board (values 1 = Sun, 2 = Moon)
   function generateSolvedGrid(n, rng) {
     const half = n >> 1;
     const grid = new Uint8Array(n * n);
@@ -289,7 +289,7 @@
     return solutions;
   }
 
-  // Generate a uniquely solvable Tango puzzle for a mode
+  // Generate a uniquely solvable puzzle for a mode
   function generatePuzzle(mode, customSeed) {
     const is8 = mode === 'hard8';
     const n = is8 ? 8 : 6;
@@ -937,7 +937,7 @@
       for (let c = 0; c < n; c++) line += state.board[r * n + c] === 1 ? '☀️' : '🌙';
       rows.push(line);
     }
-    const text = `Tango Unlimited (${T.modes[state.mode]}) — ${formatTime(state.elapsed)}\n${rows.join('\n')}\nhttps://mathvoro.com${IS_ES ? '/es' : ''}/games/tango-unlimited/`;
+    const text = `Sun Moon Grid (${T.modes[state.mode]}) — ${formatTime(state.elapsed)}\n${rows.join('\n')}\nhttps://mathvoro.com${IS_ES ? '/es' : ''}/games/tango-unlimited/`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast(T.copied), () => showToast(T.copyFail));
     } else {

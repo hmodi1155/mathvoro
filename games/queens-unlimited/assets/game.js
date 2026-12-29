@@ -1,4 +1,4 @@
-/* Queens Unlimited Pro v2.0 - MathVoro
+/* Crown Logic Pro v2.0 - MathVoro
  * Features:
  * - Guaranteed unique-solution puzzle generator (6x6 to 9x9) + Daily Seeded Mode
  * - Click & Drag X-painting (desktop & mobile)
@@ -36,14 +36,14 @@
       hintGeneral: 'Hint: A crown belongs in the highlighted square.',
       winBanner: 'Brilliant! Puzzle solved!',
       winTitle: 'Puzzle Solved!',
-      winSubDaily: 'Daily Queens #{num} completed',
+      winSubDaily: 'Daily Crown Logic #{num} completed',
       winSubUnlimited: '{size}×{size} Unlimited puzzle completed',
       copied: 'Result copied to clipboard!',
       newPuzzle: 'New Puzzle',
       nextDailyIn: 'Next Daily in',
       noBest: '—',
-      shareHeaderDaily: '👑 Queens Unlimited — Daily #{num}',
-      shareHeaderUnlim: '👑 Queens Unlimited ({size}×{size})',
+      shareHeaderDaily: '👑 Crown Logic — Daily #{num}',
+      shareHeaderUnlim: '👑 Crown Logic ({size}×{size})',
       shareTime: '⏱️ {time} | 💡 {hints} hints',
       shareUrl: 'https://mathvoro.com/games/queens-unlimited/'
     },
@@ -67,14 +67,14 @@
       hintGeneral: 'Pista: Una corona va en la casilla resaltada.',
       winBanner: '¡Brillante! ¡Rompecabezas resuelto!',
       winTitle: '¡Rompecabezas Resuelto!',
-      winSubDaily: 'Queens Diario #{num} completado',
+      winSubDaily: 'Crown Logic diario #{num} completado',
       winSubUnlimited: 'Modo ilimitado {size}×{size} completado',
       copied: '¡Resultado copiado al portapapeles!',
       newPuzzle: 'Nuevo Juego',
       nextDailyIn: 'Siguiente Diario en',
       noBest: '—',
-      shareHeaderDaily: '👑 Queens Unlimited — Diario #{num}',
-      shareHeaderUnlim: '👑 Queens Unlimited ({size}×{size})',
+      shareHeaderDaily: '👑 Crown Logic — Diario #{num}',
+      shareHeaderUnlim: '👑 Crown Logic ({size}×{size})',
       shareTime: '⏱️ {time} | 💡 {hints} pistas',
       shareUrl: 'https://mathvoro.com/es/games/queens-unlimited/'
     }

@@ -1,4 +1,4 @@
-/* Zip Unlimited Pro v2.0 - MathVoro */
+/* Number Trail Pro v2.0 - MathVoro */
 :root {
   --bg: #f6f7fb;
   --surface: #ffffff;
@@ -741,4 +741,38 @@ body {
   .controls-grid { gap: 6px; }
   .ctrl-btn { padding: 8px 4px; font-size: 0.74rem; }
   .mode-btn { padding: 7px 9px; font-size: 0.78rem; }
+}
+
+/* Phones: keep the game name on one line */
+@media (max-width: 520px) {
+  .header-inner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .header-actions .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 0;
+    padding: 0;
+  }
+  .brand {
+    min-width: 0;
+    gap: 7px;
+  }
+  .brand-icon {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+  }
+  .brand-title {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    display: none;
+  }
 }

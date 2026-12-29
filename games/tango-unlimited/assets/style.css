@@ -1,4 +1,4 @@
-/* MathVoro — Tango Unlimited Stylesheet */
+/* MathVoro — Sun Moon Grid Stylesheet */
 :root {
   --bg: #0c1427;
   --bg-elev: #111c36;
@@ -762,4 +762,38 @@ a:hover { text-decoration: underline; }
   .board-wrap[data-size="8"] .c-badge { width: 16px; height: 16px; font-size: 0.64rem; }
   .controls-grid { gap: 7px; }
   .ctrl-btn { padding: 9px 4px; font-size: 0.76rem; }
+}
+
+/* Phones: keep the game name on one line */
+@media (max-width: 520px) {
+  .header-inner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .header-actions .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 0;
+    padding: 0;
+  }
+  .brand {
+    min-width: 0;
+    gap: 7px;
+  }
+  .brand-icon {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+  }
+  .brand-title {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    display: none;
+  }
 }
