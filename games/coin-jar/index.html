@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Coin Jar</title>
+<!-- YouTube Playables SDK must load before the game code; the game also runs without it. -->
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#10172f;overscroll-behavior:none;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application"></canvas>
+<script>
+'use strict';
+const yt = (typeof ytgame !== 'undefined') ? ytgame : null;
+const inYT = !!(yt && yt.IN_PLAYABLES_ENV);
+const cv = document.getElementById('c');
+const mainCtx = cv.getContext('2d', { alpha: false });
+let g = mainCtx;                              // current drawing target (swapped while pre-rendering sprites)
+
+/* ---------- world: the jar never changes size, only the camera and the HUD do ---------- */
+const L = 22, R = 378, FLOOR = 655, LINE = 150, DROP_Y = 112, TAU = Math.PI * 2;
+const STEP = 1 / 480, GRAV = 1500, LOSE_AFTER = 2.2, STAGE_DROPS = 22, COMBO_TIME = .7;
+const RUST = -1, JOKER = -2;
+const COINS = [                                // radius, fill, rim, label, light, ink
+  [17,'#d27a3c','#7d3d15','1','#ffc99a','#421a04'],   [23,'#b4c1cf','#5f6f82','2','#f6faff','#1e2935'],
+  [30,'#ee7690','#93274a','5','#ffd0da','#4d0a20'],   [37,'#f3bd45','#74839a','10','#fff0b5','#4a2c00'],
+  [45,'#f7b51f','#a56a08','20','#fff2ad','#4f2e00'],  [54,'#35b98a','#0f6a4c','50','#b4f7dc','#03291e'],
+  [64,'#6f8ff5','#2540a5','100','#d2deff','#091548'], [76,'#ffc21f','#a86b00','★','#fff8c4','#6b3f00']
+];
+const TOP = COINS.length - 1;
+const sizeOf = l => l >= 0 ? COINS[l][0] : l === RUST ? 22 : 24;
+
+const TXT = {
+  ar:{score:'النقاط',best:'الأفضل',next:'الجاية',hammer:'المطرقة',used:'خلصت',
+      over:'امتلت الحصّالة!',again:'العب مرة ثانية',thief:'حرامي! اضغطه',stolen:'انسرقت!',junk:'وترك لك خردة',caught:'مسكته!',
+      back:'رجّعت العملة!',help:'حرّك واترك',help2:'كل عملتين متشابهتين تكبر',gold:'سبيكة ذهب!',jackpot:'جاكبوت!',
+      nosmall:'ما فيه عملات صغيرة',stage:'مرحلة',record:'رقم قياسي جديد!',daily:'مهمة اليوم',done:'خلّصتها! جوكر كل جولة اليوم',
+      doneNow:'خلّصت مهمة اليوم!',joker:'جوكر يندمج مع أي عملة',rustTip:'المصدّية تنكسر إذا دمجت جنبها',fastTip:'الحرامي صار أسرع',
+      cont:'كمّلنا من وين وقفت',big:'أكبر عملة',combo:'كومبو',thieves:'حرامية',praise:['','','','حلو!','قوي!','خرافي!','أسطوري!'],
+      m:{make:n=>'اصنع عملة '+n,bar:()=>'اصنع سبيكة ذهب',thief:()=>'امسك الحرامي',combo:()=>'وصّل الكومبو',score:()=>'اجمع نقاط بجولة وحدة',merge:()=>'ادمج عملات',rust:()=>'اكسر عملات مصدّية'},
+      aria:'لعبة الحصّالة. الأسهم للتحريك، المسافة للإسقاط، H للمطرقة، T لمسك الحرامي'},
+  en:{score:'Score',best:'Best',next:'Next',hammer:'Hammer',used:'Used',
+      over:'The jar is full!',again:'Play again',thief:'Thief! Tap him',stolen:'Stolen!',junk:'He left you junk',caught:'Caught!',
+      back:'Coin saved!',help:'Move and release',help2:'Two equal coins grow',gold:'Gold bar!',jackpot:'Jackpot!',
+      nosmall:'No small coins',stage:'Stage',record:'New best!',daily:'Daily mission',done:'Done! Joker every round today',
+      doneNow:'Daily mission done!',joker:'Joker merges with any coin',rustTip:'Merge next to rusty coins to break them',fastTip:'The thief is faster now',
+      cont:'Back where you left off',big:'Top coin',combo:'Combo',thieves:'Thieves',praise:['','','','Nice!','Great!','Epic!','Legendary!'],
+      m:{make:n=>'Make a '+n+' coin',bar:()=>'Make a gold bar',thief:()=>'Catch the thief',combo:()=>'Reach this combo',score:()=>'Score in one round',merge:()=>'Merge coins',rust:()=>'Break rusty coins'},
+      aria:'Coin jar game. Arrow keys move, space drops, H hammer, T catch the thief'},
+  es:{score:'Puntos',best:'Récord',next:'Sigue',hammer:'Martillo',used:'Usado',
+      over:'¡La hucha está llena!',again:'Jugar otra vez',thief:'¡Ladrón! ¡Tócalo!',stolen:'¡Robada!',junk:'Te dejó chatarra',caught:'¡Atrapado!',
+      back:'¡Moneda salvada!',help:'Mueve y suelta',help2:'Dos monedas iguales crecen',gold:'¡Lingote de oro!',jackpot:'¡Premio gordo!',
+      nosmall:'No hay monedas pequeñas',stage:'Nivel',record:'¡Nuevo récord!',daily:'Misión del día',done:'¡Hecha! Comodín en cada partida hoy',
+      doneNow:'¡Misión cumplida!',joker:'El comodín se une a cualquier moneda',rustTip:'Une monedas junto a las oxidadas',fastTip:'El ladrón es más rápido',
+      cont:'Sigues donde lo dejaste',big:'Mayor',combo:'Combo',thieves:'Ladrones',praise:['','','','¡Bien!','¡Genial!','¡Épico!','¡Legendario!'],
+      m:{make:n=>'Crea monedas de '+n,bar:()=>'Crea un lingote de oro',thief:()=>'Atrapa al ladrón',combo:()=>'Alcanza este combo',score:()=>'Puntos en una partida',merge:()=>'Une monedas',rust:()=>'Rompe monedas oxidadas'},
+      aria:'Juego de la hucha. Flechas para mover, espacio para soltar, H martillo, T atrapar al ladrón'},
+  pt:{score:'Pontos',best:'Recorde',next:'Próxima',hammer:'Martelo',used:'Usado',
+      over:'O cofrinho encheu!',again:'Jogar de novo',thief:'Ladrão! Toque nele!',stolen:'Roubada!',junk:'Ele deixou sucata',caught:'Pegou!',
+      back:'Moeda salva!',help:'Mova e solte',help2:'Duas moedas iguais crescem',gold:'Barra de ouro!',jackpot:'Bolada!',
+      nosmall:'Sem moedas pequenas',stage:'Fase',record:'Novo recorde!',daily:'Missão do dia',done:'Feita! Curinga em toda partida hoje',
+      doneNow:'Missão cumprida!',joker:'O curinga se une a qualquer moeda',rustTip:'Junte moedas ao lado das enferrujadas',fastTip:'O ladrão está mais rápido',
+      cont:'De onde você parou',big:'Maior',combo:'Combo',thieves:'Ladrões',praise:['','','','Boa!','Ótimo!','Épico!','Lendário!'],
+      m:{make:n=>'Faça moedas de '+n,bar:()=>'Faça uma barra de ouro',thief:()=>'Pegue o ladrão',combo:()=>'Alcance este combo',score:()=>'Pontos em uma partida',merge:()=>'Junte moedas',rust:()=>'Quebre moedas enferrujadas'},
+      aria:'Jogo do cofrinho. Setas para mover, espaço para soltar, H martelo, T pegar o ladrão'},
+  fr:{score:'Score',best:'Record',next:'Suivante',hammer:'Marteau',used:'Utilisé',
+      over:'La tirelire est pleine !',again:'Rejouer',thief:'Voleur ! Touchez-le !',stolen:'Volée !',junk:'Il a laissé de la ferraille',caught:'Attrapé !',
+      back:'Pièce sauvée !',help:'Glissez et lâchez',help2:'Deux pièces égales grandissent',gold:'Lingot d\u2019or !',jackpot:'Jackpot !',
+      nosmall:'Aucune petite pièce',stage:'Niveau',record:'Nouveau record !',daily:'Mission du jour',done:'Réussie ! Joker à chaque partie',
+      doneNow:'Mission réussie !',joker:'Le joker fusionne avec toute pièce',rustTip:'Fusionnez à côté des pièces rouillées',fastTip:'Le voleur est plus rapide',
+      cont:'Reprise de la partie',big:'Meilleure',combo:'Combo',thieves:'Voleurs',praise:['','','','Bien !','Super !','Épique !','Légendaire !'],
+      m:{make:n=>'Créez des pièces de '+n,bar:()=>'Créez un lingot d\u2019or',thief:()=>'Attrapez le voleur',combo:()=>'Atteignez ce combo',score:()=>'Score en une partie',merge:()=>'Fusionnez des pièces',rust:()=>'Cassez des pièces rouillées'},
+      aria:'Jeu de la tirelire. Flèches pour bouger, espace pour lâcher, H marteau, T attraper le voleur'},
+  hi:{score:'स्कोर',best:'बेस्ट',next:'अगला',hammer:'हथौड़ा',used:'खत्म',
+      over:'गुल्लक भर गई!',again:'फिर से खेलें',thief:'चोर! उसे टैप करें',stolen:'चोरी हो गया!',junk:'वह कबाड़ छोड़ गया',caught:'पकड़ लिया!',
+      back:'सिक्का बच गया!',help:'खिसकाएं और छोड़ें',help2:'दो एक जैसे सिक्के बड़े बनते हैं',gold:'सोने की ईंट!',jackpot:'जैकपॉट!',
+      nosmall:'छोटे सिक्के नहीं हैं',stage:'चरण',record:'नया रिकॉर्ड!',daily:'आज का मिशन',done:'पूरा! आज हर राउंड में जोकर',
+      doneNow:'आज का मिशन पूरा!',joker:'जोकर किसी भी सिक्के से जुड़ता है',rustTip:'जंग लगे सिक्कों के पास जोड़ें',fastTip:'चोर अब और तेज़ है',
+      cont:'जहां छोड़ा था वहीं से',big:'सबसे बड़ा',combo:'कॉम्बो',thieves:'चोर',praise:['','','','बढ़िया!','शानदार!','ज़बरदस्त!','लाजवाब!'],
+      m:{make:n=>n+' का सिक्का बनाएं',bar:()=>'सोने की ईंट बनाएं',thief:()=>'चोर को पकड़ें',combo:()=>'यह कॉम्बो बनाएं',score:()=>'एक राउंड में स्कोर',merge:()=>'सिक्के जोड़ें',rust:()=>'जंग लगे सिक्के तोड़ें'},
+      aria:'गुल्लक गेम। तीर से खिसकाएं, स्पेस से छोड़ें, H हथौड़ा, T चोर को पकड़ें'},
+  id:{score:'Skor',best:'Terbaik',next:'Lanjut',hammer:'Palu',used:'Habis',
+      over:'Celengan penuh!',again:'Main lagi',thief:'Pencuri! Ketuk dia!',stolen:'Dicuri!',junk:'Dia meninggalkan rongsokan',caught:'Tertangkap!',
+      back:'Koin selamat!',help:'Geser lalu lepas',help2:'Dua koin sama jadi lebih besar',gold:'Emas batangan!',jackpot:'Jackpot!',
+      nosmall:'Tidak ada koin kecil',stage:'Tahap',record:'Rekor baru!',daily:'Misi harian',done:'Selesai! Joker tiap ronde hari ini',
+      doneNow:'Misi harian selesai!',joker:'Joker menyatu dengan koin apa pun',rustTip:'Gabungkan koin di dekat koin berkarat',fastTip:'Pencuri makin cepat',
+      cont:'Lanjut dari yang tadi',big:'Terbesar',combo:'Kombo',thieves:'Pencuri',praise:['','','','Bagus!','Hebat!','Epik!','Legendaris!'],
+      m:{make:n=>'Buat koin '+n,bar:()=>'Buat emas batangan',thief:()=>'Tangkap pencuri',combo:()=>'Capai kombo ini',score:()=>'Skor dalam satu ronde',merge:()=>'Gabungkan koin',rust:()=>'Pecahkan koin berkarat'},
+      aria:'Gim celengan. Panah untuk geser, spasi untuk melepas, H palu, T tangkap pencuri'}
+};
+let lang = 'en', T = TXT.en;                    // English is the default, the player's YouTube language is used when we have it
+function setLang(tag) {
+  let l = String(tag || '').toLowerCase().split(/[-_]/)[0]; if (l === 'in') l = 'id';      // old code for Indonesian
+  if (!Object.prototype.hasOwnProperty.call(TXT, l)) l = 'en';
+  lang = l; T = TXT[l]; document.documentElement.lang = l; cv.setAttribute('aria-label', T.aria);
+}
+
+let coins, score, best = 0, cur, nxt, aimX = 200, cooldown, over, hammerLeft, thief, thiefIn, pops, msg, combo, comboT, drops;
+let paused = false, soundOn = true, loaded = false, ac = null, shake = 0;
+let rings = [], floats = [], confetti = [], stage, rustCount, jokers, merges, caughtN, maxCombo, bigL, oldBest;
+let overT = 0, time = 0, acc = 0, freeze = 0, happy = 0, glow = 0, flash = 0, hamT = 0, danger = 0, beatT = 0;
+let shownScore = 0, scorePop = 0, wantDrop = false, seen = false, comboJoker = false, jokerAt = 0, resultsShown = false, blink = 3;
+let calm = false;
+try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+const rnd = n => Math.floor(Math.random() * n);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const clampX = (x, r) => clamp(x, L + r, R - r);
+const BAGS = [[0,0,0,0,1,1,1,2,2,3], [0,0,0,1,1,1,2,2,3,3], [0,0,1,1,1,2,2,2,3,3], [0,1,1,1,2,2,2,3,3,4]];
+function pick() {
+  if (jokers > 0) { jokers--; return JOKER; }
+  if (stage >= 2 && ++rustCount >= Math.max(3, 11 - stage)) { rustCount = 0; return RUST; }
+  return BAGS[Math.min(3, stage >> 1)][rnd(10)];
+}
+const thiefGap = () => Math.max(9, 21 - stage * 1.6) + rnd(8);
+
+function reset() {
+  checkDay();
+  stage = 1; rustCount = 0; jokers = 0; merges = 0; caughtN = 0; maxCombo = 0; bigL = 0; oldBest = best;
+  coins = []; score = 0; cur = pick(); nxt = mission.done ? JOKER : pick(); aimX = 200; cooldown = 0; over = false;
+  hammerLeft = 1; thief = null; thiefIn = 16; pops = []; rings = []; floats = []; confetti = []; combo = 0; comboT = 0; drops = 0;
+  overT = 0; acc = 0; freeze = 0; danger = 0; shownScore = 0; wantDrop = false; resultsShown = false; comboJoker = false; jokerAt = 0; shake = 0;
+  say(T.help, 4, { sub: T.help2 }); setTheme(0);
+}
+function say(t, life, o) { msg = Object.assign({ t, life, max: life, col: '#fff' }, o); }
+function addScore(n) {
+  score += n; scorePop = 1; if (score > best) best = score;
+  track('score', score, true);
+}
+
+/* ---------- daily mission (same for everyone on the same date, no network needed) ---------- */
+const MISSIONS = [
+  { k: 'make', n: [4, 5], l: 5 }, { k: 'thief', n: [4, 6] }, { k: 'merge', n: [120, 180] }, { k: 'combo', n: [6, 8], max: true },
+  { k: 'score', n: [3000, 4500], max: true }, { k: 'rust', n: [6, 9] }, { k: 'make', n: [2, 3], l: 6 }, { k: 'bar', n: [1, 1] }
+];
+let mission = { day: 0, p: 0, done: false }, streak = 0, streakDay = 0;
+function today() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function missionFor(day) {
+  const m = MISSIONS[day % MISSIONS.length], h = ((day * 2654435761) >>> 0) / 4294967296;
+  const step = m.k === 'score' ? 100 : m.k === 'merge' ? 10 : 1;
+  const goal = m.n[0] + Math.floor(h * ((m.n[1] - m.n[0]) / step + 1)) * step;
+  return { day, k: m.k, l: m.l, max: !!m.max, goal, p: 0, done: false };
+}
+function checkDay() { const d = today(); if (mission.day !== d) mission = missionFor(d); }
+function missionText() { const f = T.m[mission.k]; return mission.k === 'make' ? f(COINS[mission.l][3]) : f(); }
+function track(k, v, isMax) {
+  if (mission.done || mission.k !== k) return;
+  mission.p = Math.min(mission.goal, isMax ? Math.max(mission.p, v) : mission.p + v);
+  if (mission.p < mission.goal) return;
+  mission.done = true;
+  streak = streakDay === mission.day - 1 ? streak + 1 : 1; streakDay = mission.day;
+  jokers++; say(T.doneNow, 2.4, { sub: T.joker, col: '#ffe27a' }); S.mission(); party(40); save();
+}
+
+/* ---------- sound: everything is synthesised here, there are no audio files ---------- */
+let master = null, noiseBuf = null, voices = 0;
+function wakeAudio() {
+  if (paused || !soundOn) return;
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    try { ac = new C(); } catch (e) { return; }
+    const comp = ac.createDynamicsCompressor(); master = ac.createGain(); master.gain.value = .8;
+    master.connect(comp); comp.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+}
+function setSound(on) {
+  soundOn = on;
+  if (master) { master.gain.cancelScheduledValues(0); master.gain.value = on ? .8 : 0; }
+}
+const canPlay = () => soundOn && !paused && ac && ac.state === 'running' && voices < 40;
+function env(node, src, t, d, vol, att) {
+  const a = ac.createGain();
+  a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(vol, t + att); a.gain.exponentialRampToValueAtTime(.0006, t + d);
+  node.connect(a); a.connect(master); src.start(t); src.stop(t + d + .02);
+  voices++; src.onended = () => { voices--; a.disconnect(); };
+}
+function beep(f, d = .12, type = 'triangle', vol = .18, when = 0, to = 0) {
+  if (!canPlay()) return;
+  const t = ac.currentTime + when, o = ac.createOscillator();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  env(o, o, t, d, vol, .004);
+}
+function hiss(d, vol, freq, q = 1, when = 0, type = 'bandpass') {
+  if (!canPlay()) return;
+  const t = ac.currentTime + when, s = ac.createBufferSource(), f = ac.createBiquadFilter();
+  s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; s.connect(f); env(f, s, t, d, vol, .003);
+}
+function clink(f, vol = .1, when = 0, d = .35) {   // inharmonic partials = metal
+  beep(f, d, 'sine', vol, when); beep(f * 2.76, d * .6, 'sine', vol * .55, when); beep(f * 5.4, d * .3, 'sine', vol * .3, when);
+}
+const NOTES = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31];
+const note = i => 262 * Math.pow(2, NOTES[Math.min(i, NOTES.length - 1)] / 12);
+const S = {
+  drop() { beep(620, .07, 'sine', .1, 0, 380); },
+  land(l, v) { clink(2300 - l * 210 + Math.random() * 120, .035 * v, 0, .16); beep(150 - l * 9, .07, 'sine', .1 * v); },
+  merge(l, c) {
+    const i = l + c - 1;
+    beep(note(i), .24, 'triangle', .2); beep(note(i + 2), .3, 'triangle', .14, .055); clink(note(i) * 4, .06, .02, .4);
+    if (l >= 4) { beep(110, .28, 'sine', .3, 0, 45); hiss(.18, .1, 900, .7); }
+    if (c >= 3) for (let k = 0; k < Math.min(c, 6); k++) clink(note(i + k) * 2, .05, .08 + k * .05, .25);
+  },
+  rust() { hiss(.12, .2, 2400, 1.5); beep(240, .1, 'square', .06, 0, 90); },
+  hammer() { hiss(.3, .4, 500, .6, .16); beep(170, .4, 'sine', .5, .16, 38); for (let i = 0; i < 7; i++) clink(1400 + Math.random() * 1800, .05, .2 + i * .045, .2); },
+  thief() { [196, 0, 185, 0, 175, 165].forEach((f, i) => f && beep(f, .13, 'square', .07, i * .1)); },
+  steal() { beep(700, .45, 'sawtooth', .1, 0, 130); hiss(.35, .1, 1500, .8); },
+  caught() { hiss(.08, .3, 1300, .8); beep(320, .16, 'square', .1, 0, 110); clink(1568, .12, .1); clink(2093, .12, .19, .5); },
+  stage() { [0, 2, 4, 5, 7].forEach((n, i) => beep(note(n), .2, 'triangle', .15, i * .07)); },
+  mission() { [3, 4, 5, 7, 8, 10].forEach((n, i) => { beep(note(n), .28, 'triangle', .15, i * .09); clink(note(n) * 2, .05, i * .09); }); },
+  gold() { [5, 7, 8, 10, 12].forEach((n, i) => { beep(note(n), .35, 'triangle', .18, i * .08); clink(note(n) * 2, .08, i * .08, .6); }); beep(80, .6, 'sine', .4, 0, 40); },
+  joker() { [5, 8, 10].forEach((n, i) => beep(note(n), .12, 'sine', .14, i * .05)); },
+  beat() { beep(72, .12, 'sine', .3); beep(62, .14, 'sine', .22, .16); },
+  over() { [392, 370, 330, 247, 165].forEach((f, i) => beep(f, .32, 'triangle', .18, i * .15)); hiss(.5, .12, 300, .5, .75, 'lowpass'); },
+  best() { [5, 5, 7, 10].forEach((n, i) => beep(note(n), .3, 'triangle', .17, i * .12)); }
+};
+
+/* ---------- save: YouTube cloud save inside Playables, localStorage only when testing outside it ---------- */
+let loadP = null, savedBest = 0;
+const int = (v, max = Number.MAX_SAFE_INTEGER) => Number.isFinite(v) ? clamp(Math.floor(v), 0, max) : 0;
+function applySave(raw) {
+  if (!raw) return;
+  let d; try { d = JSON.parse(raw); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;                 // the first version only stored {best}
+  best = Math.max(best, int(d.best)); oldBest = Math.max(oldBest || 0, int(d.best)); seen = seen || !!d.seen;
+  if (int(d.sday) > streakDay) { streak = int(d.streak, 9999); streakDay = int(d.sday); }
+  if (int(d.day) === mission.day) {
+    mission.p = Math.min(mission.goal, mission.max ? Math.max(mission.p, int(d.mp)) : mission.p + int(d.mp));
+    if (d.md) { mission.p = mission.goal; if (!mission.done) { mission.done = true; if (!drops) nxt = JOKER; } }
+  }
+  const r = d.round;
+  if (r && !drops && !over && Array.isArray(r.c) && r.c.length < 200) {
+    const okL = l => Number.isInteger(l) && l >= JOKER && l <= TOP;
+    const list = r.c.filter(c => Array.isArray(c) && okL(c[2]) && Number.isFinite(c[0]) && Number.isFinite(c[1]));
+    if (!list.length || !okL(r.cur) || !okL(r.nxt)) return;
+    coins = list.map(c => newCoin(clampX(c[0], sizeOf(c[2])), clamp(c[1], 0, FLOOR), c[2], 1)); coins.forEach(c => c.hit = true);
+    score = shownScore = int(r.s); drops = int(r.d); cur = r.cur; nxt = r.nxt; hammerLeft = r.h ? 1 : 0;
+    stage = 1 + Math.floor(drops / STAGE_DROPS); merges = int(r.m); caughtN = int(r.t); maxCombo = int(r.x); bigL = int(r.b, TOP);
+    oldBest = Number.isFinite(r.o) ? int(r.o) : best; thiefIn = 12;
+    setTheme(themeFor(stage)); say(T.cont, 2);
+  }
+}
+function load() {
+  if (loadP) return loadP;
+  return loadP = (async () => {
+    try {
+      applySave(inYT ? await yt.game.loadData() : localStorage.getItem('hassala')); loaded = true;
+    } catch (e) { loadP = null; if (!inYT) loaded = true; }
+    return loaded;
+  })();
+}
+function pack() {
+  const d = { v: 2, best, seen, day: mission.day, mp: mission.p, md: mission.done, streak, sday: streakDay };
+  if (!over && drops) d.round = { c: coins.map(c => [Math.round(c.x * 10) / 10, Math.round(c.y * 10) / 10, c.l]), s: score, d: drops, cur, nxt, h: hammerLeft, m: merges, t: caughtN, x: maxCombo, b: bigL, o: oldBest };
+  if (d.round && thief && thief.loot) d.round.c.push([thief.x, 170, thief.loot.l]);
+  return JSON.stringify(d);
+}
+async function save() {
+  // never write before a successful load, or an old save could be overwritten
+  if (!loaded && !(await load())) return false;
+  try { const b = best; if (inYT) await yt.game.saveData(pack()); else localStorage.setItem('hassala', pack()); savedBest = b; return true; } catch (e) { return false; }
+}
+function endGame() {
+  over = true; overT = 0; thief = null; danger = 0; aiming = false; ptr = null; wantDrop = false;
+  shake = .7; flash = .5; S.over();
+  // the score sent is always the best score that is in the save
+  save().then(ok => { if (ok && inYT) return yt.engagement.sendScore({ value: savedBest }); }).catch(() => {});
+}
+function showResults() {                         // natural break: gameplay has ended, results screen opens
+  resultsShown = true;
+  if (score > oldBest && score > 0) { party(90); S.best(); }
+  if (inYT && yt.ads) { try { yt.ads.requestInterstitialAd().catch(() => {}); } catch (e) {} }
+}
+
+/* ---------- play ---------- */
+function newCoin(x, y, l, age) { return { x, y, px: x, py: y, l, age, high: 0, g: 1, a: 0, tilt: 0, sq: 0, hit: false, lock: 0, id: Math.random() * 10 }; }
+function drop() {
+  if (over) return;
+  if (cooldown > 0) { wantDrop = true; return; }          // remember an early release instead of ignoring it
+  const r = sizeOf(cur), c = newCoin(clampX(aimX, r) + (Math.random() - .5), DROP_Y, cur, 0);
+  c.py = DROP_Y - .5; coins.push(c); seen = true; wantDrop = false;
+  cur = nxt; nxt = pick(); cooldown = .45; drops++; S.drop();
+  if (msg.t === T.help) msg.life = Math.min(msg.life, .3);
+  if (cur === JOKER) S.joker();
+  const s = 1 + Math.floor(drops / STAGE_DROPS);
+  if (s > stage) {
+    stage = s; setTheme(themeFor(s)); S.stage(); party(24); glow = 1;
+    say(T.stage + ' ' + s, 2.2, { sub: s === 2 ? T.rustTip : s === 3 || s === 5 ? T.fastTip : '', col: '#ffe27a' }); save();
+  }
+}
+function burst(x, y, col, n, pow = 1) {
+  for (let i = 0; i < n && pops.length < 260; i++) {
+    const a = Math.random() * TAU, s = (60 + Math.random() * 200) * pow, life = .45 + Math.random() * .4;
+    pops.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 70, life, max: life, col: i % 3 ? col : '#fff', r: 2 + Math.random() * 3.2 });
+  }
+}
+function party(n) {
+  const cols = ['#ffd23f', '#ff6b81', '#4fd8c4', '#7da2ff', '#ffffff'];
+  for (let i = 0; i < (calm ? n / 3 : n) && confetti.length < 160; i++)
+    confetti.push({ x: 20 + Math.random() * 360, y: 60 - Math.random() * 160, vx: (Math.random() - .5) * 90, vy: 60 + Math.random() * 160, a: Math.random() * 6, va: (Math.random() - .5) * 12, col: cols[i % 5], life: 3.2 });
+}
+function hammer() {
+  if (over || !hammerLeft || !coins.length) return;
+  if (!coins.some(c => c.l === 0 || c.l === 1 || c.l === RUST)) return say(T.nosmall, 1.2);   // do not waste it
+  hammerLeft = 0; hamT = .55; S.hammer();
+}
+function smash() {                                // the moment the hammer lands
+  shake = 1; flash = .35; freeze = .06;
+  let rust = 0;
+  coins = coins.filter(c => {
+    if (c.l <= 1 && c.l !== JOKER) { burst(c.x, c.y, c.l < 0 ? '#a5633a' : COINS[c.l][1], 9); if (c.l === RUST) rust++; return false; }
+    c.high = 0; c.py = c.y + 420 * STEP; c.sq = .25; return true;
+  });
+  if (rust) track('rust', rust);
+  rings.push({ x: 200, y: 420, r: 20, v: 700, life: .5, col: '#fff' });
+}
+function catchThief() {
+  const t = thief;
+  if (!t || t.state === 'caught') return;
+  if (t.loot) {
+    const c = newCoin(clampX(t.x, sizeOf(t.loot.l)), Math.max(t.y, 170), t.loot.l, 0); coins.push(c); t.loot = null; say(T.back, 1.6, { col: '#8dffcf' });
+  } else say(T.caught, 1.3, { col: '#8dffcf' });
+  addScore(50); caughtN++; track('thief', 1); jokers++;                 // catching him always pays: the next free coin is a joker
+  floats.push({ t: '+50', x: t.x, y: t.y - 40, life: 1, size: 30, col: '#ffd23f' });
+  burst(t.x, t.y, '#ffd23f', 26, 1.2); rings.push({ x: t.x, y: t.y, r: 20, v: 260, life: .4, col: '#ffd23f' });
+  t.state = 'caught'; t.vx = t.x < 200 ? 120 : -120; t.vy = -260; thiefIn = thiefGap();
+  shake = Math.max(shake, .45); happy = 1.2; S.caught();
+}
+function canMerge(a, b) {
+  if (a.lock > 0 || b.lock > 0) return false;
+  return (a.l === b.l && a.l >= 0) || (a.l === JOKER && b.l >= 0) || (b.l === JOKER && a.l >= 0);
+}
+
+let anyDead = false;
+function step(h) {
+  for (const c of coins) {
+    const vx = (c.x - c.px) * .996, vy = (c.y - c.py) * .996;
+    c.px = c.x; c.py = c.y; c.x += vx; c.y += vy + GRAV * h * h;
+  }
+  for (let i = 0; i < coins.length; i++) {
+    const a = coins[i], ra = sizeOf(a.l) * a.g;
+    for (let j = i + 1; j < coins.length; j++) {
+      const b = coins[j];
+      if (a.dead) break;
+      if (b.dead) continue;
+      const rs = ra + sizeOf(b.l) * b.g, dx = b.x - a.x, dy = b.y - a.y;
+      if (dx >= rs || dx <= -rs || dy >= rs || dy <= -rs) continue;
+      const d = Math.hypot(dx, dy) || .01;
+      if (d >= rs) continue;
+      if (canMerge(a, b)) { merge(a, b); continue; }
+      if (!a.hit) land(a); if (!b.hit) land(b);
+      a.px += (a.x - a.px) * .03; b.px += (b.x - b.px) * .03;                 // a little friction, so piles hold their shape
+      const o = (rs - d) * .85, rb = rs - ra, ma = ra * ra, mb = rb * rb, ux = dx / d, uy = dy / d;
+      a.x -= ux * o * mb / (ma + mb); a.y -= uy * o * mb / (ma + mb);
+      b.x += ux * o * ma / (ma + mb); b.y += uy * o * ma / (ma + mb);
+    }
+  }
+  for (const c of coins) {
+    const r = sizeOf(c.l) * c.g;
+    if (c.x < L + r) { c.x = L + r; c.px += (c.x - c.px) * .4; }
+    if (c.x > R - r) { c.x = R - r; c.px += (c.x - c.px) * .4; }
+    if (c.y > FLOOR - r) { c.y = FLOOR - r; c.px += (c.x - c.px) * .08; if (!c.hit) land(c); }
+    // overlaps must never turn into a launch: cap the speed they can give, most of all upwards
+    const dx = c.x - c.px, dy = c.y - c.py, v = Math.hypot(dx, dy), top = 900 * h;
+    if (v > top) { c.px = c.x - dx * top / v; c.py = c.y - dy * top / v; }
+    if (c.py - c.y > 430 * h) c.py = c.y + 430 * h;
+  }
+  if (anyDead) { coins = coins.filter(c => !c.dead); anyDead = false; }
+}
+function land(c) {
+  const v = clamp((c.y - c.py) / STEP / 600, 0, 1); c.hit = true; c.sq = .22 * v;
+  if (v > .15) { S.land(Math.max(0, c.l), v); if (!calm) burst(c.x, c.y + sizeOf(c.l) * .8, 'rgba(255,255,255,.7)', 3, .4); }
+}
+function merge(a, b) {
+  const was = Math.max(a.l, b.l), jack = was === TOP, l = Math.min(TOP, was + 1), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, r = COINS[l][0];
+  a.dead = b.dead = anyDead = true;
+  if (comboT <= 0) comboJoker = false;
+  combo = comboT > 0 ? combo + 1 : 1; comboT = COMBO_TIME; merges++; maxCombo = Math.max(maxCombo, combo); bigL = Math.max(bigL, l);
+  const pts = jack ? 500 : (l + 1) * (l + 1) * Math.min(combo, 8);
+  if (!jack) {
+    const c = newCoin(x, y, l, 1); c.g = .72; c.lock = .07; c.hit = true; c.sq = -.25; c.py = y + .35; coins.push(c);
+  }
+  // push the neighbours a little, and crack rusty coins that touch the new one
+  for (const c of coins) {
+    if (c.dead) continue;
+    const dx = c.x - x, dy = c.y - y, d = Math.hypot(dx, dy) || 1;
+    if (d < r + 90 && d > 1) { const f = (jack ? 260 : 30 + l * 9) * STEP; c.px -= dx / d * f; c.py -= dy / d * f; }
+    if (c.l === RUST && d < r + 25) {
+      c.dead = true; burst(c.x, c.y, '#a5633a', 14); S.rust(); track('rust', 1); addScore(15);
+      floats.push({ t: '+15', x: c.x, y: c.y, life: .8, size: 18, col: '#ffb98a' });
+    }
+  }
+  addScore(pts); track('merge', 1); track('combo', combo, true); if (l === mission.l && !jack) track('make', 1); if (l === TOP && !jack) track('bar', 1);
+  const col = COINS[l][1];
+  burst(x, y, col, 10 + l * 4 + combo * 3, .8 + l * .1 + combo * .08);
+  rings.push({ x, y, r: r * .7, v: 160 + l * 40, life: .35 + l * .02, col: COINS[l][4] });
+  floats.push({ t: '+' + pts, x, y: y - r * .4, life: .9, size: Math.min(40, 17 + l * 2 + combo * 2), col: combo > 1 ? '#ffd23f' : '#fff' });
+  shake = Math.max(shake, clamp(.08 + l * .07 + combo * .07, 0, .8)); happy = .7;
+  if (l >= 4) freeze = Math.max(freeze, .02 + l * .008);
+  if (combo > 1) {
+    glow = Math.min(1, .3 + combo * .15);
+    say('x' + combo, .9 + combo * .05, { sub: T.praise[Math.min(6, combo)], col: ['#fff', '#fff', '#fff3b0', '#ffd23f', '#ff9f43', '#ff6b81', '#ff7bf0'][Math.min(6, combo)], big: 1 });
+    if (combo >= 5 && !comboJoker && drops - jokerAt >= 15) { comboJoker = true; jokers++; jokerAt = drops; }   // one joker per big chain
+  }
+  S.merge(l, combo);
+  if (jack) { say(T.jackpot, 2.4, { col: '#ffd23f', big: 1 }); shake = 1; freeze = .15; flash = .5; glow = 1; party(110); S.gold(); }
+  else if (l === TOP) { say(T.gold, 2, { col: '#ffd23f', big: 1 }); shake = .9; freeze = .12; flash = .3; glow = 1; party(60); S.gold(); }
+}
+
+function effects(dt) {
+  time += dt;
+  shake = Math.max(0, shake - dt * 1.7); happy = Math.max(0, happy - dt); glow = Math.max(0, glow - dt * .6); flash = Math.max(0, flash - dt * 1.6);
+  scorePop = Math.max(0, scorePop - dt * 4); msg.life -= dt; bgT = Math.max(0, bgT - dt * 1.2);
+  shownScore += (score - shownScore) * Math.min(1, dt * 12); if (score - shownScore < .6) shownScore = score;
+  if ((blink -= dt) < 0) blink = 2 + Math.random() * 3;
+  for (const p of pops) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 520 * dt; p.life -= dt; }
+  for (const p of confetti) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy = Math.min(p.vy + 90 * dt, 190); p.a += p.va * dt; p.life -= dt; }
+  for (const p of rings) { p.r += p.v * dt; p.life -= dt; }
+  for (const p of floats) { p.y -= 46 * dt; p.life -= dt; }
+  const live = p => p.life > 0;
+  pops = pops.filter(live); confetti = confetti.filter(live); rings = rings.filter(live); floats = floats.filter(live);
+}
+function update(dt) {
+  effects(dt);
+  if (over) { overT += dt; if (overT > .8 && !resultsShown) showResults(); return; }
+  if (keyDir) aimX = clampX(aimX + keyDir * 330 * dt, sizeOf(cur));
+  cooldown = Math.max(0, cooldown - dt);
+  if (wantDrop && cooldown === 0) drop();
+  if (hamT > 0) { const b = hamT; hamT = Math.max(0, hamT - dt); if (b > .38 && hamT <= .38) smash(); }
+  if (freeze > 0) { freeze -= dt; return; }                                   // hit-stop: input still works
+  comboT = Math.max(0, comboT - dt);
+  acc = Math.min(acc + dt, .05);
+  while (acc >= STEP) { step(STEP); acc -= STEP; }                            // same physics on 30, 60 or 144 Hz screens
+  danger = 0;
+  for (const c of coins) {
+    c.age += dt; c.lock -= dt; c.g = Math.min(1, c.g + dt * 2.6);
+    const vx = (c.x - c.px) / STEP;
+    c.a += vx * dt / sizeOf(c.l); c.tilt += (clamp(vx / 500, -.5, .5) - c.tilt) * Math.min(1, dt * 10); c.sq *= Math.pow(.0008, dt);
+    c.high = (c.age > 1.2 && c.y - sizeOf(c.l) < LINE) ? c.high + dt : 0;
+    if (c.high > LOSE_AFTER) return endGame();
+    danger = Math.max(danger, c.high / LOSE_AFTER);
+  }
+  if (danger > .15 && (beatT -= dt) <= 0) { beatT = .55; S.beat(); }
+  updateThief(dt);
+}
+function junk(t) {                               // he swaps the coin for rusty ones, so letting him win never frees space
+  const n = clamp(t.loot.l + 2, 2, 7), half = (n - 1) * 23, x = clampX(t.x, 23 + half);
+  for (let i = 0; i < n; i++) coins.push(newCoin(x - half + i * 46, DROP_Y - i * 4, RUST, 0));
+  say(T.stolen, 1.8, { sub: T.junk, col: '#ff8a7a' }); shake = .5;
+}
+const target = () => coins.reduce((m, c) => c.l >= 0 && (!m || c.l > m.l) ? c : m, null);   // he takes the biggest coin
+function updateThief(dt) {
+  if (!thief) {
+    if (drops > 6) thiefIn -= dt;
+    if (thiefIn <= 0 && target()) {
+      const T0 = Math.max(1.7, 3.2 - stage * .2);
+      thief = { x0: 90 + Math.random() * 220, x: 200, y: 20, t: T0, T: T0, state: 'in', ph: Math.random() * 6, amp: Math.min(75, (stage - 1) * 16), age: 0, rot: 0, loot: null };
+      say(T.thief, T0, { col: '#ffb3a8' }); S.thief();
+    }
+    return;
+  }
+  const t = thief; t.age += dt;
+  if (t.state === 'caught') {
+    t.x += t.vx * dt; t.y += t.vy * dt; t.vy += 1100 * dt; t.rot += dt * 9; if (t.y > 820) thief = null; return;
+  }
+  t.ph += dt * (1.6 + stage * .15); t.x = clamp(t.x0 + Math.sin(t.ph) * t.amp, 58, 342);
+  if (t.state === 'in') {
+    t.y += (205 - t.y) * Math.min(1, dt * 9);
+    if ((t.t -= dt) <= 0) {
+      const top = target(); t.state = 'out'; t.up = 0; t.vy = 0;
+      if (top) { burst(top.x, top.y, '#ff5a4a', 18); t.loot = { l: top.l, x: top.x, y: top.y }; coins.splice(coins.indexOf(top), 1); S.steal(); }
+    }
+  } else {                                        // he escapes slowly at first: a last chance to save the coin
+    t.up += dt; if (t.up > .4) { t.vy += 420 * dt; t.y -= t.vy * dt; }
+    if (t.loot) { const k = Math.min(1, dt * 12); t.loot.x += (t.x - t.loot.x) * k; t.loot.y += (t.y + 48 - t.loot.y) * k; }
+    if (t.y < -60) { if (t.loot) junk(t); thief = null; thiefIn = thiefGap(); }
+  }
+}
+
+/* ---------- camera + layout ---------- */
+let scale = 1, vx0 = 0, vy0 = 0, VW = 400, VH = 800, DPR = 1, wide = false, dirty = true;
+let ui = {}, pan = { x: 0, y: 0, k: 1 };
+const BTN = { x: 45, y: 290, w: 230, h: 52 };
+function resize() {
+  dirty = false;
+  const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight);
+  DPR = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(9e6 / (w * h)));
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  scale = h / 690; wide = w / scale >= 650;
+  if (!wide) scale = Math.min(w / 406, h / 798);
+  VW = w / scale; VH = h / scale; vx0 = 200 - VW / 2; vy0 = wide ? 50 : -60 - (VH - 798) * .4;
+  if (wide) {                                     // HUD in the two side columns
+    const side = VW / 2 - 200, k = clamp((side - 20) / 124, .9, 2.1), pw = 124 * k, m = Math.min(26, (side - pw) / 2);
+    const rx = 400 + m, lx = -m - pw, cy = vy0 + VH / 2;
+    let y = cy - (56 + 64 + 100 + 20) * k / 2;
+    ui = { score: { x: rx, y, w: 124, h: 56, k }, info: { x: rx, y: y + 66 * k, w: 124, h: 64, k }, mission: { x: rx, y: y + 140 * k, w: 124, h: 100, k } };
+    y = cy - (92 + 10 + 74) * k / 2;
+    ui.next = { x: lx, y, w: 124, h: 92, k }; ui.hammer = { x: lx, y: y + 102 * k, w: 124, h: 74, k };
+  } else {
+    ui = { score: { x: 268, y: -52, w: 126, h: 52, k: 1 }, next: { x: 142, y: -52, w: 116, h: 52, k: 1 }, info: { x: 6, y: -52, w: 126, h: 52, k: 1 },
+      mission: { x: 108, y: 6, w: 286, h: 54, k: 1 }, hammer: { x: 6, y: 6, w: 94, h: 54, k: 1 } };
+  }
+  pan.k = Math.min((VW - 24) / 320, (VH - 50) / 366, 1.7); pan.x = 200 - 160 * pan.k; pan.y = vy0 + VH / 2 - 178 * pan.k;
+  aimX = clamp(aimX, L, R);
+  buildSprites(); bg = paintBg(theme); bgOld = null; bgT = 0;
+}
+const inRect = (p, b) => p.x >= b.x && p.x <= b.x + b.w * (b.k || 1) && p.y >= b.y && p.y <= b.y + b.h * (b.k || 1);
+
+/* ---------- drawing helpers ---------- */
+const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif';
+function path(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function box(x, y, w, h, r, fill) { path(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
+function disc(x, y, r, fill) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = fill; g.fill(); }
+function oval(x, y, rx, ry, fill, a = 0) { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, TAU); g.fillStyle = fill; g.fill(); }
+function lin(x0, y0, x1, y1, ...c) { const q = g.createLinearGradient(x0, y0, x1, y1); c.forEach((v, i) => q.addColorStop(i / (c.length - 1), v)); return q; }
+function text(t, x, y, size, col = '#fff', align = 'center', edge = '', maxW = 0) {
+  g.font = '800 ' + size + 'px ' + FONT;
+  if (maxW) { const w = g.measureText(t).width; if (w > maxW) g.font = '800 ' + size * maxW / w + 'px ' + FONT; }
+  g.textAlign = align; g.textBaseline = 'middle'; g.direction = /[\u0600-\u06ff]/.test(t) ? 'rtl' : 'ltr';
+  if (edge) { g.lineJoin = 'round'; g.lineWidth = size * .22; g.strokeStyle = edge; g.strokeText(t, x, y); }
+  g.fillStyle = col; g.fillText(t, x, y);
+}
+function wrap(t, size, maxW) {
+  g.font = '800 ' + size + 'px ' + FONT;
+  const out = ['']; for (const w of t.split(' ')) { const n = out[out.length - 1], j = n ? n + ' ' + w : w; if (n && g.measureText(j).width > maxW) out.push(w); else out[out.length - 1] = j; }
+  return out;
+}
+function star(x, y, r, col, pts = 5, inner = .45, rot = -Math.PI / 2) {
+  g.beginPath(); for (let i = 0; i < pts * 2; i++) { const a = rot + i * Math.PI / pts, q = i % 2 ? r * inner : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+  g.closePath(); g.fillStyle = col; g.fill();
+}
+function sprite(w, h, k, fn) {                    // pre-render once at the exact screen resolution, then just blit
+  const c = document.createElement('canvas'), keep = g; c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k));
+  g = c.getContext('2d'); g.scale(k, k); fn(); g = keep; return c;
+}
+
+/* ---------- coin art: lit disc + rotating pattern + upright number ---------- */
+let art = {}, jarBack, jarFront, glowSpr;
+function coinArt(l) {
+  const r = sizeOf(l), n = 2 * r + 4, k = DPR * scale * (r < 40 ? 1.15 : 1);
+  const [, mid, dark, label, light, ink] = l >= 0 ? COINS[l] : l === RUST ? [0,'#8c5a3a','#4a2c1c','','#c08a5e','#2c180d'] : [0,'#ffffff','#5b3f9e','','#ffffff','#3d2480'];
+  const mk = fn => sprite(n, n, k, () => { g.translate(r + 2, r + 2); fn(); });
+  const base = mk(() => {
+    disc(0, 0, r, lin(0, -r, 0, r, light, dark, dark));
+    if (l === JOKER) {
+      const c = ['#ff5f6d', '#ff9f43', '#ffd93b', '#5ed66b', '#3fc7e8', '#5b7cfa', '#a55eea', '#ff6fc4'];
+      c.forEach((v, i) => { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r * .88, i * TAU / 8 - .02, (i + 1) * TAU / 8 + .02); g.fillStyle = v; g.fill(); });
+      return;
+    }
+    const face = (q, a, b, c) => { const s = g.createRadialGradient(-q * .35, -q * .45, q * .1, 0, 0, q); s.addColorStop(0, a); s.addColorStop(.55, b); s.addColorStop(1, c); disc(0, 0, q, s); };
+    if (l === 3) { face(r * .9, '#fbfdff', '#b9c5d3', '#8593a6'); disc(0, 0, r * .66, '#8a5c10'); face(r * .63, light, mid, '#d9922a'); }
+    else face(r * .9, light, mid, mid);
+    if (l !== 3) {
+      g.lineWidth = Math.max(1.2, r * .045); const q = r * .73;
+      g.strokeStyle = dark; g.globalAlpha = .6; g.beginPath(); g.arc(0, 0, q, 0, TAU); g.stroke();
+      g.strokeStyle = light; g.globalAlpha = .8; g.beginPath(); g.arc(0, g.lineWidth * .8, q, .15, Math.PI - .15); g.stroke(); g.globalAlpha = 1;
+    }
+  });
+  const pat = mk(() => {
+    const ticks = Math.round(r * 1.3); g.strokeStyle = light; g.globalAlpha = .45; g.lineWidth = 1.1;
+    g.beginPath(); for (let i = 0; i < ticks; i++) { const a = i * TAU / ticks; g.moveTo(Math.cos(a) * r * .92, Math.sin(a) * r * .92); g.lineTo(Math.cos(a) * (r - .8), Math.sin(a) * (r - .8)); } g.stroke();
+    g.globalAlpha = .55; const ringAt = (m, fn) => { for (let i = 0; i < m; i++) { const a = i * TAU / m; fn(Math.cos(a) * r * .815, Math.sin(a) * r * .815, a); } };
+    if (l === 1) ringAt(16, (x, y) => disc(x, y, 1.1, dark));
+    if (l === 2) ringAt(10, (x, y, a) => star(x, y, 3, dark, 3, .5, a));
+    if (l === 3) ringAt(18, (x, y) => disc(x, y, 1.6, dark));
+    if (l === 4) ringAt(14, (x, y, a) => star(x, y, 3.6, dark, 4, .4, a));
+    if (l === 5) ringAt(16, (x, y, a) => { g.save(); g.translate(x, y); g.rotate(a); oval(0, 0, 2.2, 5, dark, .5); g.restore(); });
+    if (l === 6) ringAt(18, (x, y, a) => star(x, y, 5, dark, 4, .55, a));
+    if (l === 7) ringAt(20, (x, y, a) => star(x, y, 6, dark, 5, .45, a));
+    if (l === RUST) {
+      g.globalAlpha = .8; g.strokeStyle = '#2c180d'; g.lineWidth = 2; g.beginPath();
+      g.moveTo(-r * .8, -4); g.lineTo(-7, 1); g.lineTo(-2, -6); g.lineTo(6, 3); g.lineTo(r * .8, -2); g.moveTo(-2, -6); g.lineTo(1, -r * .8); g.moveTo(6, 3); g.lineTo(3, r * .8); g.stroke();
+      [[-9, 9, 4], [9, -9, 3.4], [10, 9, 3], [-10, -10, 2.6]].forEach(([x, y, q]) => disc(x, y, q, '#5f8f7c'));
+    }
+  });
+  const num = mk(() => {
+    if (l === 7) {                                // embossed gold bar
+      const bar = (dy, a, b, c) => {
+        g.beginPath(); g.moveTo(-34, 20 + dy); g.lineTo(34, 20 + dy); g.lineTo(26, -4 + dy); g.lineTo(-26, -4 + dy); g.closePath(); g.fillStyle = a; g.fill();
+        g.beginPath(); g.moveTo(-26, -4 + dy); g.lineTo(26, -4 + dy); g.lineTo(20, -17 + dy); g.lineTo(-20, -17 + dy); g.closePath(); g.fillStyle = b; g.fill();
+        if (c) { g.strokeStyle = '#8a5200'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-34, 20 + dy); g.lineTo(34, 20 + dy); g.lineTo(26, -4 + dy); g.lineTo(20, -17 + dy); g.lineTo(-20, -17 + dy); g.lineTo(-26, -4 + dy); g.closePath(); g.stroke(); }
+      };
+      bar(5, 'rgba(90,50,0,.45)', 'rgba(90,50,0,.45)'); bar(0, lin(0, -4, 0, 20, '#ffe27a', '#e09a10'), '#fff6c2', 1); star(0, 8, 9, '#9a5f00');
+    } else if (l === JOKER) { star(0, 2, 15, 'rgba(40,20,80,.5)'); star(0, 0, 15, '#fff'); }
+    else if (label) { const s = r * (label.length > 2 ? .72 : label.length > 1 ? .8 : 1.02); text(label, 0, r * .06 + r * .045, s, light); text(label, 0, r * .06, s, ink); }
+    // glossy highlight
+    g.save(); g.beginPath(); g.arc(0, 0, r * .9, 0, TAU); g.clip();
+    oval(-r * .22, -r * .52, r * .62, r * .3, lin(0, -r * .85, 0, -r * .2, 'rgba(255,255,255,' + (l === RUST ? .2 : .62) + ')', 'rgba(255,255,255,0)'), -.35);
+    g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = r * .06; g.beginPath(); g.arc(0, 0, r * .84, .5, 1.25); g.stroke(); g.restore();
+  });
+  return { base, pat, num, r, n };
+}
+function coin(x, y, l, alpha = 1, o = null, k = 1) {
+  const s = art[l], h = s.n / 2; if (!s) return;
+  g.save(); g.globalAlpha = alpha; g.translate(x, y);
+  if (o) { const q = o.sq * Math.cos(o.age * 26); g.translate(0, s.r * q * .5); g.scale(o.g * (1 + q), o.g * (1 - q)); } else if (k !== 1) g.scale(k, k);
+  g.drawImage(s.base, -h, -h, s.n, s.n);
+  if (o) { g.rotate(o.a); g.drawImage(s.pat, -h, -h, s.n, s.n); g.rotate(-o.a + o.tilt); } else g.drawImage(s.pat, -h, -h, s.n, s.n);
+  g.drawImage(s.num, -h, -h, s.n, s.n);
+  g.restore();
+}
+function buildSprites() {
+  art = {}; for (let l = JOKER; l <= TOP; l++) art[l] = coinArt(l);
+  const k = DPR * scale;
+  glowSpr = sprite(128, 128, 1, () => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,240,190,1)'); q.addColorStop(.4, 'rgba(255,215,110,.45)'); q.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
+  jarBack = sprite(440, 650, k, () => {
+    g.translate(20, -100);
+    g.save(); g.translate(200, 731); g.scale(1, .1); const q = g.createRadialGradient(0, 0, 40, 0, 0, 215); q.addColorStop(0, 'rgba(0,0,0,.6)'); q.addColorStop(1, 'rgba(0,0,0,0)'); disc(0, 0, 215, q); g.restore();
+    box(L - 8, 128, R - L + 16, FLOOR - 120, 16, lin(0, 128, 0, FLOOR, 'rgba(14,26,58,.55)', 'rgba(8,14,36,.86)'));
+    box(6, 122, 388, 7, 3.5, 'rgba(255,214,110,.45)');            // back edge of the gold rim
+  });
+  jarFront = sprite(440, 650, k, () => {
+    g.translate(20, -100);
+    const wall = (x, a, b) => box(x, 126, 16, 536, 7, lin(x, 0, x + 16, 0, a, 'rgba(120,225,225,.28)', b));
+    wall(6, 'rgba(225,255,255,.85)', 'rgba(170,240,240,.5)'); wall(378, 'rgba(170,240,240,.5)', 'rgba(225,255,255,.7)');
+    box(32, 172, 9, 330, 4.5, lin(0, 172, 0, 502, 'rgba(255,255,255,.26)', 'rgba(255,255,255,.03)')); box(46, 172, 3.5, 210, 2, 'rgba(255,255,255,.13)');
+    box(360, 250, 5, 260, 2.5, 'rgba(255,255,255,.1)');
+    for (const x of [-2, 372]) { box(x, 114, 30, 20, 9, '#8f5a06'); box(x, 113, 30, 18, 9, lin(0, 113, 0, 131, '#fff3b4', '#ffc93c', '#cf8a12')); }
+    // feet and glazed base
+    for (const x of [82, 318]) oval(x, 722, 34, 11, lin(0, 711, 0, 733, '#ffd45c', '#a86c0a'));
+    g.beginPath(); g.moveTo(2, 655); g.lineTo(398, 655); g.lineTo(398, 672); g.quadraticCurveTo(396, 720, 346, 722); g.lineTo(54, 722); g.quadraticCurveTo(4, 720, 2, 672); g.closePath();
+    g.fillStyle = lin(0, 655, 0, 722, '#3fdccb', '#17a79f', '#0a6a70'); g.fill();
+    // Sadu-style weave: plain geometric triangles
+    g.save(); g.clip();
+    for (const [x0, x1] of [[-6, 126], [274, 406]]) {
+      g.fillStyle = '#7d1826'; g.fillRect(x0, 672, x1 - x0, 32); g.fillStyle = '#ffe9c7'; g.fillRect(x0, 671, x1 - x0, 2.5); g.fillRect(x0, 703, x1 - x0, 2.5);
+      for (let i = 0; i < 6; i++) {
+        const x = x0 + i * 22, tri = (a, b, w, c) => { g.beginPath(); g.moveTo(x + 11 - w, b); g.lineTo(x + 11, a); g.lineTo(x + 11 + w, b); g.closePath(); g.fillStyle = c; g.fill(); };
+        tri(675, 688, 10, '#ffe9c7'); tri(679, 688, 6, '#1d1420'); tri(701, 688, 10, '#ffb52e'); tri(697, 688, 6, '#7d1826');
+      }
+    }
+    g.restore();
+    box(-2, 649, 404, 13, 6.5, lin(0, 649, 0, 662, '#fff3b4', '#ffc93c', '#b87a0c'));
+    box(20, 665, 360, 3, 1.5, 'rgba(255,255,255,.28)');
+  });
+}
+
+/* ---------- scenery: four times of day over a mud-brick skyline, repainted only on stage change ---------- */
+const THEMES = [
+  { sky: ['#0d1338', '#2c2a6b', '#8a4a86'], sun: '#fff4cf', far: '#3a2c66', city: '#241c4c', near: ['#4a2f5e', '#1b1436'], win: '#ffcf6b', stars: 1 },
+  { sky: ['#3b1b52', '#b8405e', '#ffb067'], sun: '#ffe08a', far: '#8d3b5c', city: '#4e2148', near: ['#a4513f', '#3d1a33'], win: '#ffe39a', stars: .25 },
+  { sky: ['#0f5f8c', '#3fa9b8', '#ffe1a6'], sun: '#fffbe0', far: '#c98f5b', city: '#8c5a3c', near: ['#d6a263', '#75492f'], win: '#4a2c1e', stars: 0 },
+  { sky: ['#04121f', '#0b3b46', '#1f8a78'], sun: '#dff8ff', far: '#0f4a4e', city: '#072b33', near: ['#125049', '#04161d'], win: '#ffd86b', stars: 1.3 }
+];
+let theme = 0, bg = null, bgOld = null, bgT = 0;
+const themeFor = s => ((s - 1) >> 1) % THEMES.length;
+function setTheme(i) { if (i === theme) return; theme = i; if (dirty) return; bgOld = bg; bgT = 1; bg = paintBg(i); }
+function paintBg(i) {
+  const t = THEMES[i], u = Math.min(cv.width, cv.height) / 400, w = cv.width / u, h = cv.height / u, hy = h * .74;
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return sprite(w, h, u, () => {
+    g.fillStyle = lin(0, 0, 0, hy, ...t.sky); g.fillRect(0, 0, w + 1, h + 1);
+    for (let k = 0; k < 90 * t.stars; k++) { g.globalAlpha = .25 + r() * .7; disc(r() * w, r() * hy * .7, .4 + r() * 1.1, '#fff'); } g.globalAlpha = 1;
+    const mx = w * .8, my = h * .2, q = g.createRadialGradient(mx, my, 10, mx, my, 130); q.addColorStop(0, t.sun); q.addColorStop(.18, t.sun + '55'); q.addColorStop(1, t.sun + '00');
+    g.fillStyle = q; g.fillRect(mx - 130, my - 130, 260, 260); disc(mx, my, 24, t.sun);
+    if (t.stars >= 1) { g.globalAlpha = .12; disc(mx - 7, my - 5, 5, '#8a7a50'); disc(mx + 8, my + 6, 3.5, '#8a7a50'); g.globalAlpha = 1; }
+    const dune = (y, amp, f, p, fill) => { g.beginPath(); g.moveTo(0, h + 1); for (let x = 0; x <= w + 8; x += 8) g.lineTo(x, y + Math.sin(x * f + p) * amp + Math.sin(x * f * 2.3 + p) * amp * .3); g.lineTo(w + 8, h + 1); g.closePath(); g.fillStyle = fill; g.fill(); };
+    dune(hy - 34, 18, .012, 1, t.far);
+    const palm = (x, y, s) => {
+      g.strokeStyle = t.city; g.lineCap = 'round'; g.lineWidth = 3.4 * s; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 5 * s, y - 30 * s, x + 2 * s, y - 60 * s); g.stroke(); g.lineWidth = 2.6 * s;
+      for (let k = 0; k < 8; k++) { const a = -Math.PI + k * Math.PI / 7, ex = x + 2 * s + Math.cos(a) * 26 * s, ey = y - 60 * s + Math.sin(a) * 13 * s + 9 * s; g.beginPath(); g.moveTo(x + 2 * s, y - 60 * s); g.quadraticCurveTo((x + ex) / 2, y - 74 * s + Math.sin(a) * 8 * s, ex, ey); g.stroke(); }
+    };
+    for (let x = -12; x < w;) {                    // Najdi-style houses with triangular battlements
+      const bw = 38 + r() * 46, tower = r() < .24, bh = tower ? 100 + r() * 34 : 42 + r() * 40, top = hy - bh, inset = tower ? 7 : 2, base = hy + 26;
+      g.fillStyle = t.city; g.beginPath(); g.moveTo(x, base); g.lineTo(x + inset, top); g.lineTo(x + bw - inset, top); g.lineTo(x + bw, base); g.closePath(); g.fill();
+      for (let k = x + inset; k < x + bw - inset - 4; k += 8) { g.beginPath(); g.moveTo(k, top + .5); g.lineTo(k + 4, top - 7); g.lineTo(k + 8, top + .5); g.closePath(); g.fill(); }
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) if (r() < .5) { const wx = x + bw * (.25 + a * .25), wy = top + 16 + b * 18; g.globalAlpha = .85; g.beginPath(); g.moveTo(wx - 3, wy + 6); g.lineTo(wx, wy); g.lineTo(wx + 3, wy + 6); g.closePath(); g.fillStyle = t.win; g.fill(); g.globalAlpha = 1; }
+      x += bw + (r() < .4 ? 22 : 0); if (r() < .5) palm(x - 8, hy + 18, .8 + r() * .5);
+    }
+    dune(hy + 14, 9, .017, 2.4, lin(0, hy, 0, h, ...t.near));
+    g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1.5; for (let k = 1; k < 7; k++) { g.beginPath(); for (let x = 0; x <= w + 8; x += 8) g.lineTo(x, hy + 14 + k * k * 4 + Math.sin(x * .02 + k * 1.7) * 5); g.stroke(); }
+    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .45, w / 2, h / 2, Math.max(w, h) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,10,.45)'); g.fillStyle = v; g.fillRect(0, 0, w + 1, h + 1);
+  });
+}
+
+/* ---------- characters ---------- */
+function drawFace() {
+  const mood = over ? 'dead' : danger > .12 ? 'scared' : thief && thief.state !== 'caught' ? 'angry' : happy > 0 ? 'happy' : 'idle', y = 684, ink = '#0b2530';
+  const dx = clamp((aimX - 200) / 178, -1, 1) * 4;
+  g.globalAlpha = .95; oval(148, y + 12, 9, 5.5, '#ff9fb0'); oval(252, y + 12, 9, 5.5, '#ff9fb0'); g.globalAlpha = 1;
+  g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = 4;
+  for (const s of [-1, 1]) {
+    const x = 200 + s * 30;
+    if (mood === 'dead') { g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke(); continue; }
+    if (mood === 'happy') { g.beginPath(); g.arc(x, y + 5, 9, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); continue; }
+    if (blink < .12 && mood === 'idle') { g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.stroke(); continue; }
+    const r = mood === 'scared' ? 13.5 : 12; disc(x, y, r, '#fff');
+    disc(x + dx, y - (mood === 'scared' ? 0 : 4), mood === 'scared' ? 4 : 6.8, ink); disc(x + dx + 2, y - 6.5, 2.2, '#fff');
+    if (mood === 'angry') { g.beginPath(); g.moveTo(x + s * 13, y - 16); g.lineTo(x - s * 9, y - 9); g.stroke(); }
+  }
+  g.lineWidth = 3.6; g.beginPath();
+  if (mood === 'happy') { g.arc(200, y + 5, 10, 0, Math.PI); g.closePath(); g.fillStyle = '#7d1826'; g.fill(); g.stroke(); }
+  else if (mood === 'scared') { for (let i = 0; i <= 12; i++) g.lineTo(188 + i * 2, y + 14 + Math.sin(i * 1.6 + time * 20) * 2.2); g.stroke(); }
+  else if (mood === 'dead' || mood === 'angry') { g.arc(200, y + 21, 9, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+  else { g.arc(200, y + 7, 8, .25, Math.PI - .25); g.stroke(); }
+}
+function drawThief() {
+  const t = thief, { x, y } = t, sw = Math.sin(t.ph) * (t.amp ? .16 : .05);
+  if (t.state !== 'caught') {
+    g.strokeStyle = '#6b4a22'; g.lineWidth = 6; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x, vy0 - 20); g.lineTo(x, y - 30); g.stroke();
+    g.strokeStyle = '#d9b06a'; g.lineWidth = 3.4; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]);
+  }
+  g.save(); g.translate(x, y); g.rotate(t.state === 'caught' ? t.rot : sw); g.scale(1.06, 1.06);
+  const kick = Math.sin(t.age * 9) * 4; g.lineCap = 'round';
+  // sack
+  g.save(); g.translate(24, 16); g.rotate(.25); oval(0, 4, 18, 20, lin(-18, 0, 18, 0, '#d8a765', '#8f6230')); box(-6, -21, 12, 8, 3, '#8f6230'); star(0, 5, 8, '#fff0c0'); g.restore();
+  // legs, striped body
+  g.strokeStyle = '#27304a'; g.lineWidth = 9; g.beginPath(); g.moveTo(-7, 32); g.lineTo(-10 + kick * .5, 47); g.moveTo(7, 32); g.lineTo(10 + kick, 46); g.stroke();
+  oval(-13 + kick * .5, 51, 8, 5, '#11141f'); oval(13 + kick, 50, 8, 5, '#11141f');
+  g.save(); path(-17, 6, 34, 32, 12); g.clip(); g.fillStyle = '#f4f4f4'; g.fillRect(-20, 4, 40, 40); g.fillStyle = '#23283a'; for (let i = 0; i < 4; i++) g.fillRect(-20, 9 + i * 8.5, 40, 4.2); g.restore();
+  // arms holding the rope
+  if (t.state !== 'caught') { g.strokeStyle = '#23283a'; g.lineWidth = 8; g.beginPath(); g.moveTo(-14, 13); g.quadraticCurveTo(-31, -8, -4, -35); g.moveTo(14, 13); g.quadraticCurveTo(31, -8, 4, -43); g.stroke(); }
+  // head: beanie, mask, moustache
+  oval(0, -11, 21, 20, lin(0, -30, 0, 10, '#f7c993', '#dd9d62')); disc(-21, -9, 4.5, '#e2a76c'); disc(21, -9, 4.5, '#e2a76c');
+  g.beginPath(); g.arc(0, -15, 21.5, Math.PI, 0); g.closePath(); g.fillStyle = lin(0, -37, 0, -15, '#4a5474', '#232940'); g.fill(); box(-23, -20, 46, 8, 4, '#e2554a');
+  box(-21.5, -12, 43, 13, 6, '#14161f');
+  const wide_ = t.state === 'caught';
+  for (const s of [-1, 1]) { oval(s * 8.5, -5.5, 5.5, wide_ ? 6 : 4.8, '#fff'); disc(s * 8.5 + (wide_ ? 0 : Math.sin(t.age * 3) * 2.2), -5.2, 2.3, '#111'); }
+  oval(0, 1.5, 4.4, 3.4, '#d58752');
+  g.strokeStyle = '#3a2414'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 5); g.quadraticCurveTo(-7, 3, -11, 7); g.moveTo(0, 5); g.quadraticCurveTo(7, 3, 11, 7); g.stroke();
+  g.restore();
+  if (t.state === 'caught') { for (let i = 0; i < 3; i++) { const a = time * 7 + i * TAU / 3; star(x + Math.cos(a) * 34, y - 34 + Math.sin(a) * 9, 7, '#ffd23f'); } return; }
+  if (t.loot) coin(t.loot.x, t.loot.y, t.loot.l, 1, null, .8);
+  if (t.state === 'in') {                          // time left, drawn around him
+    const f = Math.max(0, t.t / t.T); g.lineCap = 'round'; g.lineWidth = 6; g.strokeStyle = 'rgba(10,14,30,.6)'; g.beginPath(); g.arc(x, y + 4, 60, 0, TAU); g.stroke();
+    g.strokeStyle = f > .5 ? '#ffd23f' : '#ff5a4a'; g.beginPath(); g.arc(x, y + 4, 60, -Math.PI / 2, -Math.PI / 2 + TAU * f); g.stroke();
+    const c = target();
+    if (c) { const r = sizeOf(c.l) + 5 + Math.sin(time * 10) * 2; g.strokeStyle = '#ff5a4a'; g.lineWidth = 3.5; g.setLineDash([9, 6]); g.lineDashOffset = -time * 40; g.beginPath(); g.arc(c.x, c.y, r, 0, TAU); g.stroke(); g.setLineDash([]); }
+  }
+}
+function hammerIcon(x, y, s, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  box(-3, -8, 6, 30, 3, lin(-3, 0, 3, 0, '#d99a55', '#8a5626')); box(-15, -17, 30, 14, 4, lin(0, -17, 0, -3, '#f2f6fb', '#8d9ab0')); box(-15, -17, 6, 14, 3, '#ff6b5e'); box(9, -17, 6, 14, 3, '#ff6b5e'); g.restore();
+}
+
+/* ---------- HUD ---------- */
+function card(b, fill = 'rgba(11,16,38,.74)', edge = 'rgba(255,255,255,.16)') { box(0, 0, b.w, b.h, 14, fill); g.lineWidth = 1.5; g.strokeStyle = edge; g.stroke(); }
+function at(b, fn) { g.save(); g.translate(b.x, b.y); g.scale(b.k, b.k); fn(b); g.restore(); }
+function bar(x, y, w, h, f, col) { box(x, y, w, h, h / 2, 'rgba(255,255,255,.18)'); if (f > 0) box(x, y, Math.max(h, w * Math.min(1, f)), h, h / 2, col); }
+const MUTE = '#c3cdea';
+function drawMission(b) {
+  const gold = mission.done; card(b, gold ? 'rgba(92,62,8,.88)' : undefined, gold ? '#ffd23f' : undefined);
+  const count = mission.p + '/' + mission.goal, ar = lang === 'ar', f = mission.p / mission.goal, tall = b.h > 70, start = ar ? 'right' : 'left', end = ar ? 'left' : 'right', p = 12;
+  const sx = ar ? b.w - p : p, ex = ar ? p : b.w - p, title = gold ? T.done : missionText();
+  text(T.daily, sx, 15, 12, '#ffd23f', start, '', b.w - 44);
+  if (streak > 0 && streakDay >= mission.day - 1) {    // days-in-a-row flame
+    const fx = ar ? ex + 5 : ex - 5; g.beginPath(); g.moveTo(fx, 6); g.quadraticCurveTo(fx + 8, 14, fx + 4, 20); g.quadraticCurveTo(fx, 23, fx - 4, 20); g.quadraticCurveTo(fx - 7, 14, fx, 6); g.fillStyle = '#ff8a3c'; g.fill();
+    text(String(streak), ar ? fx + 11 : fx - 11, 15, 13, '#ffb98a', end);
+  }
+  if (tall) {
+    let z = 15, rows = wrap(title, z, b.w - 16); while (rows.length > 2 && z > 9) rows = wrap(title, --z, b.w - 16);
+    rows.forEach((t, i) => text(t, b.w / 2, (rows.length > 1 ? 37 : 46) + i * 18, z, '#fff', 'center', '', b.w - 14));
+    text(count, b.w / 2, 73, 13, MUTE); bar(p, 84, b.w - 2 * p, 7, f, gold ? '#ffd23f' : '#4fd8c4');
+  } else {
+    text(title, sx, 32, 15, '#fff', start, '', b.w - 90); text(count, ex, 32, 14, MUTE, end); bar(p, 43, b.w - 2 * p, 5, f, gold ? '#ffd23f' : '#4fd8c4');
+  }
+}
+function drawHud() {
+  at(ui.score, b => { card(b); text(T.score, b.w / 2, 14, 12, MUTE); const s = 1 + scorePop * .16; g.translate(b.w / 2, 35); g.scale(s, s); text(String(Math.round(shownScore)), 0, 0, 27, '#ffd23f', 'center', '', b.w - 16); });
+  at(ui.info, b => {
+    card(b); const y = b.h > 60 ? 17 : 14; text(T.stage + ' ' + stage, b.w / 2, y, 14, '#fff');
+    bar(14, y + 10, b.w - 28, 5, (drops % STAGE_DROPS) / STAGE_DROPS, '#7da2ff'); text(T.best + ' ' + best, b.w / 2, b.h - 13, 13, MUTE, 'center', '', b.w - 14);
+  });
+  at(ui.next, b => {
+    card(b); const r = sizeOf(nxt);
+    if (b.h > 70) { text(T.next, b.w / 2, 14, 12, MUTE); coin(b.w / 2, 54, nxt, 1, null, Math.min(1, 27 / r)); }
+    else { const ar = lang === 'ar'; text(T.next, ar ? b.w - 11 : 11, b.h / 2, 13, MUTE, ar ? 'right' : 'left', '', 50); coin(ar ? 32 : b.w - 32, b.h / 2, nxt, 1, null, Math.min(1, 21 / r)); }
+  });
+  at(ui.mission, drawMission);
+  at(ui.hammer, b => {
+    const hot = hammerLeft && danger > .12, on = !!hammerLeft;
+    if (hot) { const s = 1 + Math.sin(time * 12) * .04; g.translate(b.w / 2, b.h / 2); g.scale(s, s); g.translate(-b.w / 2, -b.h / 2); }
+    box(0, 3, b.w, b.h, 14, on ? '#7a1f1a' : '#1a2138'); box(0, 0, b.w, b.h - 2, 14, on ? lin(0, 0, 0, b.h, '#e4574a', '#b4322a') : 'rgba(44,54,84,.95)');
+    g.globalAlpha = on ? 1 : .45; if (b.h > 60) hammerIcon(b.w / 2, 25, .95, -.5); else hammerIcon(b.w / 2, 18, .68, -.5); g.globalAlpha = 1;
+    text(on ? T.hammer : T.used, b.w / 2, b.h - 14, 14, on ? '#fff' : '#b9c3df', 'center', '', b.w - 12);
+  });
+}
+function drawResults() {
+  const a = clamp((overT - .8) * 3.2, 0, 1), e = 1 - Math.pow(1 - a, 3); if (a <= 0) return;
+  g.fillStyle = 'rgba(5,8,22,' + .62 * e + ')'; g.fillRect(vx0 - 20, vy0 - 20, VW + 40, VH + 40);
+  g.save(); g.translate(pan.x, pan.y + (1 - e) * 60); g.scale(pan.k, pan.k); g.globalAlpha = e;
+  box(-3, -1, 326, 362, 28, '#ffc93c'); box(0, 2, 320, 356, 26, lin(0, 0, 0, 356, '#2a3a78', '#141b40'));
+  const rec = score > oldBest && score > 0;
+  text(rec ? T.record : T.over, 160, 34, 24, rec ? '#ffe27a' : '#fff', 'center', '', 290);
+  text(T.score, 160, 63, 13, MUTE); text(String(Math.round(score * clamp((overT - .9) * 1.6, 0, 1))), 160, 93, 42, '#ffd23f', 'center', '', 290);
+  text(T.best + ' ' + best, 160, 124, 15, MUTE);
+  const st = (x, name, fn) => { box(x, 142, 90, 74, 14, 'rgba(255,255,255,.09)'); text(name, x + 45, 157, 12, MUTE, 'center', '', 82); fn(x + 45, 187); };
+  st(17, T.combo, (x, y) => text('x' + maxCombo, x, y, 24)); st(115, T.big, (x, y) => coin(x, y, bigL, 1, null, 21 / sizeOf(bigL))); st(213, T.thieves, (x, y) => text(String(caughtN), x, y, 24));
+  g.save(); g.translate(17, 226); drawMission({ w: 286, h: 54 }); g.restore();
+  const p = Math.sin(time * 4) * 1.5; box(BTN.x, BTN.y + 4, BTN.w, BTN.h, 26, '#0b5c42'); box(BTN.x - p, BTN.y - p * .5, BTN.w + 2 * p, BTN.h + p, 26, lin(0, BTN.y, 0, BTN.y + BTN.h, '#168a62', '#0f7552'));
+  text(T.again, 160, BTN.y + 27, 20, '#fff', 'center', '', 200); g.restore(); g.globalAlpha = 1;
+}
+
+function draw() {
+  const k = DPR * scale;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bg, 0, 0);
+  if (bgOld && bgT > 0) { g.globalAlpha = bgT; g.drawImage(bgOld, 0, 0); g.globalAlpha = 1; } else bgOld = null;
+  const m = shake * shake * (calm ? 2 : 13), sx = Math.sin(time * 71) * m, sy = Math.cos(time * 59) * m;
+  const cam = (dx, dy) => g.setTransform(k, 0, 0, k, (dx - vx0) * k, (dy - vy0) * k);
+  cam(sx, sy);
+
+  if (glow > 0) { g.globalAlpha = glow * .55; g.drawImage(glowSpr, -190, 40, 780, 780); g.globalAlpha = 1; }
+  g.drawImage(jarBack, -20, 100, 440, 650);
+  if (danger > .05) { g.globalAlpha = Math.min(.55, danger * .7) * (.75 + .25 * Math.sin(time * 9)); g.fillStyle = lin(0, 130, 0, 420, 'rgba(255,60,50,.8)', 'rgba(255,60,50,0)'); g.fillRect(L, 130, R - L, 290); g.globalAlpha = 1; }
+  g.setLineDash([9, 8]); g.strokeStyle = danger > .05 ? '#ff7a6b' : 'rgba(255,255,255,.4)'; g.lineWidth = danger > .05 ? 3.5 : 2;
+  g.beginPath(); g.moveTo(L, LINE); g.lineTo(R, LINE); g.stroke(); g.setLineDash([]);
+
+  const showCur = !over && cooldown < .2, r = sizeOf(cur), ax = clampX(aimX, r);
+  if (showCur) {                                   // landing preview
+    let ly = FLOOR - r; for (const c of coins) { const q = r + sizeOf(c.l), dx = Math.abs(c.x - ax); if (dx < q) ly = Math.min(ly, c.y - Math.sqrt(q * q - dx * dx)); }
+    if (ly > DROP_Y + r) { g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; g.setLineDash([3, 8]); g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, DROP_Y + r); g.lineTo(ax, ly - r); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(ax, ly, r - 1, 0, TAU); g.stroke(); }
+  }
+  for (const c of coins) {
+    coin(c.x, c.y, c.l, 1, c);
+    const s = Math.sin(time * 1.3 + c.id * 7);     // travelling glint
+    if (s > .93 && c.l !== RUST) { const q = sizeOf(c.l), z = (s - .93) / .07; star(c.x - q * .45, c.y - q * .55, (4 + q * .16) * z, '#fff', 4, .22, time); }
+    if (showCur && c.l === cur && cur >= 0) { g.strokeStyle = 'rgba(255,255,255,' + (.45 + .3 * Math.sin(time * 6)) + ')'; g.lineWidth = 2.5; g.beginPath(); g.arc(c.x, c.y, sizeOf(c.l) + 1, 0, TAU); g.stroke(); }
+  }
+  g.drawImage(jarFront, -20, 100, 440, 650); drawFace();
+
+  for (const p of rings) { g.globalAlpha = clamp(p.life * 2.4, 0, .9); g.strokeStyle = p.col; g.lineWidth = 1 + p.life * 14; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.stroke(); }
+  g.lineCap = 'round';
+  for (const p of pops) { g.globalAlpha = clamp(p.life / p.max, 0, 1); g.strokeStyle = p.col; g.lineWidth = p.r * 1.6; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .025, p.y - p.vy * .025); g.stroke(); }
+  g.globalAlpha = 1;
+  if (showCur) {
+    const s = 1 - cooldown * 3; coin(ax, DROP_Y + Math.sin(time * 3) * 1.5, cur, 1, null, s);
+    if (!seen && !drops) { const hx = ax + Math.sin(time * 2.4) * 46, hy = DROP_Y + 62; g.lineWidth = 2; g.strokeStyle = '#1c2340'; box(hx - 5, hy - 16, 10, 28, 5, '#fff'); g.stroke(); box(hx - 12, hy + 4, 25, 22, 9, '#fff'); g.stroke(); box(hx - 4, hy - 6, 8, 16, 4, '#fff'); }
+  }
+  if (thief) drawThief();
+  if (hamT > 0) { const q = 1 - hamT / .55, sw = q < .31 ? -1.2 + q * 1.2 : Math.min(1, (q - .31) * 12) * 2 - .83; g.globalAlpha = Math.min(1, hamT * 8); hammerIcon(200, 380, 7, sw); g.globalAlpha = 1; }
+  for (const p of floats) { g.globalAlpha = clamp(p.life * 2.2, 0, 1); text(p.t, p.x, p.y, p.size, p.col, 'center', 'rgba(10,14,34,.85)'); }
+  g.globalAlpha = 1;
+
+  if (msg.life > 0 && !over) {
+    const age = msg.max - msg.life, s = age < .18 ? .5 + age * 3.6 : Math.max(1, 1.15 - (age - .18)); g.save(); g.globalAlpha = clamp(msg.life * 4, 0, 1);
+    g.translate(200, msg.t === T.thief ? 300 : 262); g.scale(s, s); text(msg.t, 0, 0, msg.big ? 54 : 32, msg.col, 'center', '#121a3a', 330);
+    if (msg.sub) text(msg.sub, 0, msg.big ? 44 : 34, 19, '#fff', 'center', '#121a3a', 340); g.restore();
+  }
+  cam(0, 0); drawHud();
+  if (flash > 0) { g.globalAlpha = flash * (calm ? .2 : .6); g.fillStyle = '#fff'; g.fillRect(vx0, vy0, VW, VH); g.globalAlpha = 1; }
+  if (over) drawResults();
+  for (const p of confetti) { g.save(); g.globalAlpha = clamp(p.life, 0, 1); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.col; g.fillRect(-4, -2.5 * Math.abs(Math.cos(p.a * 2)) - .5, 8, 5 * Math.abs(Math.cos(p.a * 2)) + 1); g.restore(); }
+}
+
+/* ---------- input ---------- */
+const toWorld = e => ({ x: e.clientX / scale + vx0, y: e.clientY / scale + vy0 });
+let aiming = false, ptr = null, keyDir = 0;
+const overButton = p => inRect(p, { x: pan.x + BTN.x * pan.k, y: pan.y + BTN.y * pan.k, w: BTN.w, h: BTN.h, k: pan.k });
+function again() { if (over && resultsShown) reset(); }
+const onThief = p => thief && thief.state !== 'caught' && Math.hypot(p.x - thief.x, p.y - thief.y - 4) < Math.max(62, 30 / scale);
+cv.addEventListener('pointerdown', e => {
+  if (paused || (e.pointerType === 'mouse' && e.button)) return;
+  wakeAudio(); cv.focus({ preventScroll: true });
+  const p = toWorld(e);
+  if (over) { if (overButton(p)) again(); return; }
+  if (onThief(p)) return catchThief();
+  if (inRect(p, ui.hammer)) return hammer();
+  if (ptr !== null || [ui.score, ui.info, ui.next, ui.mission].some(b => inRect(p, b))) return;
+  aiming = true; ptr = e.pointerId; aimX = clamp(p.x, L, R);
+  try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+});
+cv.addEventListener('pointermove', e => {
+  if (paused) return;
+  const p = toWorld(e);
+  if (aiming ? e.pointerId === ptr : e.pointerType === 'mouse') aimX = clamp(p.x, L, R);
+  if (e.pointerType === 'mouse') cv.style.cursor = (over ? resultsShown && overButton(p) : onThief(p) || inRect(p, ui.hammer)) ? 'pointer' : 'default';
+});
+cv.addEventListener('pointerup', e => {
+  if (e.pointerId !== ptr) return;
+  if (aiming && !paused) { aimX = clamp(toWorld(e).x, L, R); drop(); }
+  aiming = false; ptr = null;
+});
+cv.addEventListener('pointercancel', e => { if (e.pointerId === ptr) { aiming = false; ptr = null; } });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {                 // e.code, so it also works with an Arabic keyboard layout
+  if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.code;
+  if (k === 'Escape') { again(); return; }         // closes the results; default behaviour is never blocked
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'Space', 'Enter', 'KeyA', 'KeyD', 'KeyH', 'KeyT'].includes(k)) return;
+  e.preventDefault(); wakeAudio();
+  if (k === 'ArrowLeft' || k === 'KeyA') keyDir = -1;
+  else if (k === 'ArrowRight' || k === 'KeyD') keyDir = 1;
+  else if (e.repeat) return;
+  else if (k === 'KeyH') hammer();
+  else if (k === 'KeyT') catchThief();
+  else over ? again() : drop();
+});
+addEventListener('keyup', e => {
+  if ((keyDir < 0 && (e.code === 'ArrowLeft' || e.code === 'KeyA')) || (keyDir > 0 && (e.code === 'ArrowRight' || e.code === 'KeyD'))) keyDir = 0;
+});
+addEventListener('blur', () => { keyDir = 0; });
+addEventListener('resize', () => { dirty = true; });
+addEventListener('error', () => { try { if (inYT) yt.health.logError(); } catch (e) {} });
+
+/* ---------- loop ---------- */
+let last = 0, raf = 0;
+function frame(t) {
+  raf = requestAnimationFrame(frame);
+  if (dirty || (window.devicePixelRatio || 1) !== lastDpr) { lastDpr = window.devicePixelRatio || 1; resize(); }
+  const dt = last ? clamp((t - last) / 1000, 0, .05) : 0; last = t;
+  update(dt); draw();
+}
+let lastDpr = window.devicePixelRatio || 1;
+function pause() {
+  if (paused) return;
+  paused = true; aiming = false; ptr = null; keyDir = 0; cancelAnimationFrame(raf);
+  if (ac) ac.suspend().catch(() => {}); save();
+}
+function resume() {
+  if (!paused) return;
+  paused = false; last = 0; if (!drops) checkDay();
+  if (ac && soundOn) ac.resume().catch(() => {}); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+}
+async function start() {
+  if (inYT) {
+    setSound(yt.system.isAudioEnabled());
+    yt.system.onAudioEnabledChange(setSound);
+    yt.system.onPause(pause); yt.system.onResume(resume);
+    try { setLang(await yt.system.getLanguage()); } catch (e) { setLang('en'); }
+  } else setLang((/[?&]lang=(\w+)/.exec(location.search) || [])[1]);     // ?lang=ar for local testing
+  reset(); resize(); draw();
+  if (inYT) yt.game.firstFrameReady();
+  // a slow save must not hold the player back: after 4 s play starts and the save is merged when it arrives
+  await Promise.race([load(), new Promise(r => setTimeout(r, 4000))]);
+  cancelAnimationFrame(raf); if (!paused) raf = requestAnimationFrame(frame);
+  if (inYT) yt.game.gameReady();
+}
+start();
+</script>
+</body>
+</html>
