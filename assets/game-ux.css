@@ -383,3 +383,36 @@ body.mv-ux-focus .mv-ux-shelf:hover {
   transform: translateY(0);
   opacity: 1;
 }
+
+/* Phones: one slim row, so the game itself starts higher on the screen */
+@media (max-width: 640px) {
+  .mv-ux-bar-wrap {
+    margin: 6px auto 8px;
+  }
+  .mv-ux-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 5px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mv-ux-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .mv-ux-stats,
+  .mv-ux-actions {
+    flex-wrap: nowrap;
+    gap: 5px;
+    flex: 0 0 auto;
+  }
+  .mv-ux-pill {
+    padding: 4px 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .mv-ux-progress-track,
+  .mv-ux-stats .mv-ux-pill:last-child,
+  .mv-ux-bar .mv-ux-actions {
+    display: none;
+  }
+}

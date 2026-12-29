@@ -230,7 +230,9 @@ main, main > section, #gamesGrid, #gamesGrid > *, main section.grid > * { min-wi
   main > section.flex.items-center.justify-between > div:last-child { align-self:flex-end; }
   .flex,.grid,.game-card { min-width:0; }
 }
-@media (max-width:390px) {
+@media (max-width:520px) {
+  header .group > span { white-space:nowrap; }
+  header .group > div { flex:0 0 auto; }
   #surpriseBtn [data-i18n="surprise"] { display:none; }
   #surpriseBtn { width:36px; padding:0; justify-content:center; }
   header > div { padding-inline:10px!important; }
@@ -451,6 +453,10 @@ html.dark #moodFilterChips .mood-btn.active {
     @media(min-width:640px) {
       .hero-preview-wrap { right:22px !important; }
       .hero-copy { max-width:58%; }
+    }
+    @media(min-width:768px) {
+      /* leave room for the 3x3 preview, so it never covers the buttons */
+      .hero-copy { max-width:min(32rem, calc(100% - 275px)) !important; }
     }
     /* Tighten the first viewport without changing content or behavior. */
     main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top:1rem !important; }

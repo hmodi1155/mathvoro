@@ -1,7 +1,7 @@
 /* Zip Unlimited Pro v2.0 - MathVoro
  * Features:
  * - Instant Backbite Hamiltonian Path Generator (5x5, 6x6, 7x7, 8x8) + Daily Seeded Mode
- * - Strategic Wall Placement (authentic LinkedIn Zip feel)
+ * - Strategic Wall Placement
  * - Ultra-smooth Touch & Mouse Dragging + Backtracking + Arrow/WASD Keyboard controls
  * - Crisp Gradient SVG Ribbon rendering
  * - Smart Hint Engine (detects divergence or guides next cells)

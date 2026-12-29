@@ -949,3 +949,34 @@ body.colorblind-on .cb-symbol {
     font-size: 0.78rem;
   }
 }
+
+/* Phones: keep all six header buttons on screen */
+@media (max-width: 520px) {
+  .header-inner {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .header-actions .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .brand {
+    min-width: 0;
+    gap: 7px;
+  }
+  .brand-icon {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+  }
+  .brand-title {
+    font-size: 0.86rem;
+  }
+  .brand-sub {
+    display: none;
+  }
+}
